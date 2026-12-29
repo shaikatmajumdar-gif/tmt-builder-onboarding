@@ -36,6 +36,18 @@
   - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Sales L2: Learn How Agentforce Sales Works](#-sales-l2-learn-how-agentforce-sales-works)
   - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Service L1: Learn How to Sell Agentforce Service](#-service-l1-learn-how-to-sell-agentforce-service)
   - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Agentforce L1: Learn How to Sell Agentforce 360](#-agentforce-l1-learn-how-to-sell-agentforce-360)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/a41d0a58-caad-4bfc-9bbc-cd61b896bc6c" /> Platform Administrator Certification Prep](https://github.com/shaikatmajumdar-gif/salesforce-platform-administrator-certification/blob/main/README.md)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/a41d0a58-caad-4bfc-9bbc-cd61b896bc6c" /> Agentforce Specialist Certification Prep](https://github.com/shaikatmajumdar-gif/salesforce-agentforce-specialist-certification/blob/main/README.md)
+
+- **[<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 3: SF ecosystem and AI Tool fluency & Async Cert Prep](#-week-3-sf-ecosystem-ai-tool-fluency--async-cert-prep)**
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 Foundations Hands-On Lab Pre-Work](#-data-360-foundations-hands-on-lab-pre-work)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 L1: Learn How to Sell Data 360](#-data-360-l1-learn-how-to-sell-data-360)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Agentforce L2: Learn How Agentforce 360 Works](#-agentforce-l2-learn-how-agentforce-360-works)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Platform L2: Learn How Agentforce 360 Platform Development and Security Works](#-platform-l2-learn-how-agentforce-360-platform-development-and-security-works)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 L2: Learn How Data 360 Works](#-data-360-l2-learn-how-data-360-works)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/a41d0a58-caad-4bfc-9bbc-cd61b896bc6c" /> Platform Administrator Certification Prep *(continued from week 2)*](https://github.com/shaikatmajumdar-gif/salesforce-platform-administrator-certification/blob/main/README.md)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/a41d0a58-caad-4bfc-9bbc-cd61b896bc6c" /> Agentforce Specialist Certification Prep *(continued from week 2)*](https://github.com/shaikatmajumdar-gif/salesforce-agentforce-specialist-certification/blob/main/README.md)
+
 
 [🔝 Back to **Top**](#-table-of-contents)
 
@@ -122,7 +134,7 @@
 #### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 Foundations Hands-On Lab Pre-Work 
 - 1️⃣6️⃣ 🔗 [Scenario](16-scenario/README.md) · Link · 10 questions
 
-#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 L1: Learn How to Sell Data 360 
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 L1: Learn How to Sell Data 360
 - 1️⃣7️⃣ 🎓 [The Business Data Problem and Strategic Value of Data 360](17-the-business-data-problem-and-strategic-value-of-data-360/README.md) · Module · 48 questions
   - 1️⃣ 📄 [Uncover Untapped Data Opportunities with Data 360](17-the-business-data-problem-and-strategic-value-of-data-360/01-uncover-untapped-data-opportunities-with-data-360/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Leverage All Data Types](17-the-business-data-problem-and-strategic-value-of-data-360/02-leverage-all-data-types/README.md) · Section · 9 questions
