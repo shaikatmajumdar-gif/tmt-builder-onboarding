@@ -32,6 +32,10 @@
 
 - **[<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 2: Onboarding Kickoff & Cert Prep](#-week-2-onboarding-kickoff--cert-prep)**
   - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Apex Triggers + Apex Testing](#-apex-triggers--apex-testing)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Sales L1: Learn How to Sell Agentforce Sales](#-sales-l1-learn-how-to-sell-agentforce-sales)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Sales L2: Learn How Agentforce Sales Works](#-sales-l2-learn-how-agentforce-sales-works)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Service L1: Learn How to Sell Agentforce Service](#-service-l1-learn-how-to-sell-agentforce-service)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Agentforce L1: Learn How to Sell Agentforce 360](#-agentforce-l1-learn-how-to-sell-agentforce-360)
 
 [🔝 Back to **Top**](#-table-of-contents)
 
@@ -109,6 +113,9 @@
   - 2️⃣ 📄 [Respond Effectively to COMMIT Phase Objections](15-conversations-objections-and-urgency-building/02-respond-effectively-to-commit-phase-objections/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Build Urgency That's Real](15-conversations-objections-and-urgency-building/03-build-urgency-that-s-real/README.md) · Section · 10 questions
 
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
 
 ### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 3: SF ecosystem and AI Tool fluency & Async Cert Prep
 
