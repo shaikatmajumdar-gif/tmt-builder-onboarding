@@ -101,7 +101,14 @@
   - 1️⃣ 📄 [Turn Objections Into Commitments](15-conversations-objections-and-urgency-building/01-turn-objections-into-commitments/README.md) · Section · 9 questions
   - 2️⃣ 📄 [Respond Effectively to COMMIT Phase Objections](15-conversations-objections-and-urgency-building/02-respond-effectively-to-commit-phase-objections/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Build Urgency That's Real](15-conversations-objections-and-urgency-building/03-build-urgency-that-s-real/README.md) · Section · 10 questions
+
+
+### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 3: SF ecosystem and AI Tool fluency & Async Cert Prep
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 Foundations Hands-On Lab Pre-Work 
 - 1️⃣6️⃣ 🔗 [Scenario](16-scenario/README.md) · Link · 10 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 L1: Learn How to Sell Data 360 
 - 1️⃣7️⃣ 🎓 [The Business Data Problem and Strategic Value of Data 360](17-the-business-data-problem-and-strategic-value-of-data-360/README.md) · Module · 48 questions
   - 1️⃣ 📄 [Uncover Untapped Data Opportunities with Data 360](17-the-business-data-problem-and-strategic-value-of-data-360/01-uncover-untapped-data-opportunities-with-data-360/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Leverage All Data Types](17-the-business-data-problem-and-strategic-value-of-data-360/02-leverage-all-data-types/README.md) · Section · 9 questions
@@ -113,6 +120,8 @@
   - 2️⃣ 📄 [Connect Data from Anywhere](18-data-360-fundamentals/02-connect-data-from-anywhere/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Harmonize and Unify Data](18-data-360-fundamentals/03-harmonize-and-unify-data/README.md) · Section · 10 questions
   - 4️⃣ 📄 [Analyze Data and Drive Action](18-data-360-fundamentals/04-analyze-data-and-drive-action/README.md) · Section · 10 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Agentforce L2: Learn How Agentforce 360 Works
 - 1️⃣9️⃣ 🎓 [Analyze Agentforce 360 Architecture](19-analyze-agentforce-360-architecture/README.md) · Module · 39 questions
   - 1️⃣ 📄 [Get Started with Agentforce 360 Architecture](19-analyze-agentforce-360-architecture/01-get-started-with-agentforce-360-architecture/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Explore Key Components of Agentforce 360](19-analyze-agentforce-360-architecture/02-explore-key-components-of-agentforce-360/README.md) · Section · 10 questions
@@ -156,6 +165,8 @@
   - 1️⃣ 📄 [Configure Subagents, Actions, and Agent Script in Agentforce Builder](26-executing-the-adlc-with-the-unified-agentforce-studio-toolch/01-configure-subagents-actions-and-agent-script-in-agentforce-b/README.md) · Section · 9 questions
   - 2️⃣ 📄 [Use Testing Center for AI-Assisted Test Generation and Systematic Diagnosis](26-executing-the-adlc-with-the-unified-agentforce-studio-toolch/02-use-testing-center-for-ai-assisted-test-generation-and-syste/README.md) · Section · 8 questions
   - 3️⃣ 📄 [Track Performance, Engagement, and Business Value with Agentforce Observability](26-executing-the-adlc-with-the-unified-agentforce-studio-toolch/03-track-performance-engagement-and-business-value-with-agentfo/README.md) · Section · 10 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Platform L2: Learn How Agentforce 360 Platform Development and Security Works
 - 2️⃣7️⃣ 🎓 [Salesforce Platform Development and Security Architecture](27-salesforce-platform-development-and-security-architecture/README.md) · Module · 31 questions
   - 1️⃣ 📄 [Explore the Foundations of Salesforce Platform](27-salesforce-platform-development-and-security-architecture/01-explore-the-foundations-of-salesforce-platform/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Learn the Developer Services Architecture](27-salesforce-platform-development-and-security-architecture/02-learn-the-developer-services-architecture/README.md) · Section · 11 questions
@@ -169,6 +180,8 @@
 - 3️⃣0️⃣ 🎓 [Scale Test: Features, Configuration, and Discovery Best Practices](30-scale-test-features-configuration-and-discovery-best-practic/README.md) · Module · 12 questions
   - 1️⃣ 📄 [Articulate Features and Configuration Best Practices](30-scale-test-features-configuration-and-discovery-best-practic/01-articulate-features-and-configuration-best-practices/README.md) · Section · 1 questions
   - 2️⃣ 📄 [Conduct Technical Discovery for Scale Test](30-scale-test-features-configuration-and-discovery-best-practic/02-conduct-technical-discovery-for-scale-test/README.md) · Section · 11 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 L2: Learn How Data 360 Works
 - 3️⃣1️⃣ 🎓 [Data 360 Data Ingestion and Architecture](31-data-360-data-ingestion-and-architecture/README.md) · Module · 46 questions
   - 1️⃣ 📄 [Design Your Data Ingestion Strategy](31-data-360-data-ingestion-and-architecture/01-design-your-data-ingestion-strategy/README.md) · Section · 11 questions
   - 2️⃣ 📄 [Configure Data Lake Objects](31-data-360-data-ingestion-and-architecture/02-configure-data-lake-objects/README.md) · Section · 8 questions
@@ -196,7 +209,13 @@
   - 1️⃣ 📄 [Get Started with Unstructured Data in Data 360](36-unstructured-data-in-data-360/01-get-started-with-unstructured-data-in-data-360/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Ingest Knowledge Article Data](36-unstructured-data-in-data-360/02-ingest-knowledge-article-data/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Create a Search Index Configuration](36-unstructured-data-in-data-360/03-create-a-search-index-configuration/README.md) · Section · 10 questions
+
+### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 4: DMJ Essentials, Platform Essentials & Capstone Work
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Operational Excellence Hands-On Lab Pre-Work
 - 3️⃣7️⃣ 🔗 [MASTER PBO - Data 360 Operational Excellence Hands-On Lab Participant Guide](37-master-pbo-data-360-operational-excellence-hands-on-lab-part/README.md) · Link · 11 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Agentforce L3: Value Creation of Agentforce 360
 - 3️⃣8️⃣ 🎓 [Advanced Agentic Workflow Architecture](38-advanced-agentic-workflow-architecture/README.md) · Module · 43 questions
   - 1️⃣ 📄 [Get Your Demo Org and Slide Template](38-advanced-agentic-workflow-architecture/01-get-your-demo-org-and-slide-template/README.md) · Section · 12 questions
   - 2️⃣ 📄 [Operationalize Hybrid Reasoning and Agent Script](38-advanced-agentic-workflow-architecture/02-operationalize-hybrid-reasoning-and-agent-script/README.md) · Section · 10 questions
@@ -219,6 +238,8 @@
   - 1️⃣ 📄 [Build an Agent in a Sandbox](42-sandbox-project-implementation-and-handoff/01-build-an-agent-in-a-sandbox/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Calculate Your Project’s CCR](42-sandbox-project-implementation-and-handoff/02-calculate-your-projects-ccr/README.md) · Section · 9 questions
   - 3️⃣ 📄 [Execute Change Management and Project Handoff](42-sandbox-project-implementation-and-handoff/03-execute-change-management-and-project-handoff/README.md) · Section · 11 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Agentforce L3: Value Creation of Agentforce 360
 - 4️⃣3️⃣ 🎓 [Data 360 Advanced Architecture, Governance and Packaging](43-data-360-advanced-architecture-governance-and-packaging/README.md) · Module · 48 questions
   - 1️⃣ 📄 [Design Multi-Org Architectures](43-data-360-advanced-architecture-governance-and-packaging/01-design-multi-org-architectures/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Understand the Open Lakehouse Data Pipeline](43-data-360-advanced-architecture-governance-and-packaging/02-understand-the-open-lakehouse-data-pipeline/README.md) · Section · 10 questions
@@ -245,10 +266,14 @@
   - 1️⃣ 📄 [Get to Know Data Graphs](47-data-graphs-in-data-360/01-get-to-know-data-graphs/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Create a Data Graph](47-data-graphs-in-data-360/02-create-a-data-graph/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Manage a Data Graph](47-data-graphs-in-data-360/03-manage-a-data-graph/README.md) · Section · 10 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Claude Code for Building Agentforce Agents
 - 4️⃣8️⃣ 🎓 [Claude Code for Building Agentforce Agents](48-claude-code-for-building-agentforce-agents/README.md) · Module · 29 questions
   - 1️⃣ 📄 [Install and Run Claude Code for the First Time](48-claude-code-for-building-agentforce-agents/01-install-and-run-claude-code-for-the-first-time/README.md) · Section · 9 questions
   - 2️⃣ 📄 [Configure Claude Code for Salesforce Development](48-claude-code-for-building-agentforce-agents/02-configure-claude-code-for-salesforce-development/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Build an Agentforce Agent with Claude Code](48-claude-code-for-building-agentforce-agents/03-build-an-agentforce-agent-with-claude-code/README.md) · Section · 10 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/c704ac88-0b27-4846-bac0-b540b7565f38" /> Agentblazer Innovator: Get Hands-On with Prompt Builder
 - 4️⃣9️⃣ 🛠️ [Quick Start: Create a Prompt Builder Flex Template](49-quick-start-create-a-prompt-builder-flex-template/README.md) · Project · 19 questions
   - 1️⃣ 📄 [Build a Flex Prompt Template](49-quick-start-create-a-prompt-builder-flex-template/01-build-a-flex-prompt-template/README.md) · Section · 9 questions
   - 2️⃣ 📄 [Add a Flow to Your Prompt Template](49-quick-start-create-a-prompt-builder-flex-template/02-add-a-flow-to-your-prompt-template/README.md) · Section · 10 questions
@@ -259,11 +284,15 @@
   - 2️⃣ 📄 [Translate Text with a Prompt Template and Record-Triggered Flow](51-superbadge-prompt-builder-templates/02-translate-text-with-a-prompt-template-and-record-triggered-f/README.md) · Section · 9 questions
   - 3️⃣ 📄 [Build an AI-Generated Summary of Related Records](51-superbadge-prompt-builder-templates/03-build-an-ai-generated-summary-of-related-records/README.md) · Section · 10 questions
   - 4️⃣ 📄 [Create a Prompt Template for an Engagement Email](51-superbadge-prompt-builder-templates/04-create-a-prompt-template-for-an-engagement-email/README.md) · Section · 9 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/c704ac88-0b27-4846-bac0-b540b7565f38" /> Hands-On Lab: Agentforce Builder & Agent Script
 - 5️⃣2️⃣ 🎓 [Hands-on Workshop: Next-Generation Agentforce Builder with Agent Script](52-hands-on-workshop-next-generation-agentforce-builder-with-ag/README.md) · Module · 39 questions
   - 1️⃣ 📄 [Get Started with Agentforce Builder](52-hands-on-workshop-next-generation-agentforce-builder-with-ag/01-get-started-with-agentforce-builder/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Build Subagents](52-hands-on-workshop-next-generation-agentforce-builder-with-ag/02-build-subagents/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Add Actions and Data](52-hands-on-workshop-next-generation-agentforce-builder-with-ag/03-add-actions-and-data/README.md) · Section · 9 questions
   - 4️⃣ 📄 [Trace the Decision-Making Process](52-hands-on-workshop-next-generation-agentforce-builder-with-ag/04-trace-the-decision-making-process/README.md) · Section · 10 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/c704ac88-0b27-4846-bac0-b540b7565f38" /> Agentblazer Legend: Test and Monitor Your Agent
 - 5️⃣3️⃣ 🎓 [Agentforce Testing Tools and Strategies](53-agentforce-testing-tools-and-strategies/README.md) · Module · 19 questions
   - 1️⃣ 📄 [Explore Agent Testing Tools and Considerations](53-agentforce-testing-tools-and-strategies/01-explore-agent-testing-tools-and-considerations/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Refine Your Agents Using a Five-Step Testing Strategy](53-agentforce-testing-tools-and-strategies/02-refine-your-agents-using-a-five-step-testing-strategy/README.md) · Section · 9 questions
