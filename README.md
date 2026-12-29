@@ -30,6 +30,13 @@
 
 ## 🗺️ Contents
 
+- **[<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 2: Onboarding Kickoff & Cert Prep](#-week-2-onboarding-kickoff--cert-prep)**
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Apex Triggers + Apex Testing](#-apex-triggers--apex-testing)
+
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
 ### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 2: Onboarding Kickoff & Cert Prep
 
 #### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Apex Triggers + Apex Testing
