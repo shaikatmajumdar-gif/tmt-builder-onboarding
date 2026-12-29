@@ -1,0 +1,243 @@
+{
+ "guide": {
+  "overview": "This unit explains why you need a testing strategy before you test an Agentforce agent, and walks through the five-step AI Agent Testing Loop. The loop covers identifying test scenarios and creating test data, setting evaluation parameters, running tests, validating results with a human, and reviewing results to iterate. It applies after you have manually tested and refined the agent in Agentforce Builder. The unit also explains why you must retest agents as data, permissions and business processes change. The running example is the Coral Cloud Service agent. The quiz scenario is Maria at Global Stay Resorts.",
+  "key_learnings": [
+   {
+    "heading": "Why follow a testing strategy",
+    "points": [
+     "Agent testing is the foundation for releasing reliable and trustworthy agents.",
+     "Users can engage with an agent in many ways, so there are many variables. A strategy helps you cover them instead of testing ad hoc.",
+     "This strategy applies after you have manually tested in the Preview panel and refined the agent in Agentforce Builder.",
+     "The AI Agent Testing Loop is the step-by-step strategy. You create test scenarios, select evaluation metrics and run automated tests. Then you validate the results and use the feedback to refine the agent's accuracy and performance."
+    ]
+   },
+   {
+    "heading": "Step 1: Identify test scenarios and create test data",
+    "points": [
+     "Batch test in Test Suites (Beta). You can write your own natural-language scenarios and upload them, or click Create test suite to have AI generate test cases from the agent's metadata and the data it's permitted to access.",
+     "To find good scenarios, review the agent's subagents in Agentforce Builder, including the Classification Description and Scope fields, and each instruction. Then write or generate inputs that test against those details.",
+     "Example scenarios for the Experience Management subagent: 'Tell me about the ___ experience', 'Do you have any bookings for the ___ experience in July?', 'I need to change my booking', 'I'd like to confirm my booking'.",
+     "A good set of test inputs has three attributes. Volume means enough cases to cover scenarios and edge cases. Diversity means a wide range of inputs and contexts, including out-of-scope inputs and inputs that challenge guardrails. Quality means well-defined, accurate cases aligned with the agent's objectives.",
+     "Test Suites (Beta) uses .csv files to hold test scenarios. You can create your own, or download AI-generated tests and use them as is or edit them.",
+     "Recommended approach: start by generating 10 or 20 scenarios, download the .csv and review it against the agent's parameters. Revise and add scenarios to match expected user input. As performance improves, generate larger batches."
+    ]
+   },
+   {
+    "heading": "Step 2: Set evaluation parameters",
+    "points": [
+     "The New Test workflow guides you through four screens. You give basic information such as the test name and the agent to test. You can optionally include context variables that simulate user or conversation context. You also choose how Test Suites (Beta) evaluates the agent's performance and quality.",
+     "It's a good idea to test all of the evaluation criteria options so you know the agent is reliable and performing well.",
+     "After you click Generate Test Cases, you see a list of tests matching your criteria. If you uploaded your own .csv, those tests appear in the list.",
+     "Each test case validates how the agent processes an utterance. It includes the Utterance (the input query), the Expected Subagent (the subagent the agent should evaluate), the Expected Actions (the actions it should execute) and the Expected Response (the desired result in plain language)."
+    ]
+   },
+   {
+    "heading": "Step 3: Run the tests and evaluate results",
+    "points": [
+     "After completing the New Test workflow, click Run Test Suite.",
+     "Review the results for the actual Agent Response and for each evaluation criterion you selected."
+    ]
+   },
+   {
+    "heading": "Step 4: Validate your results",
+    "points": [
+     "Automated tests tell you whether cases passed or failed, but a human should review the responses.",
+     "Human review checks that responses align with how users engage with the agent and how the agent should respond. It also checks that they aren't toxic or unwanted.",
+     "It can catch missed subtleties such as tone mismatches or context-specific inaccuracies."
+    ]
+   },
+   {
+    "heading": "Step 5: Review your results and iterate",
+    "points": [
+     "Testing is iterative. Use the results to refine subagents, actions and instructions until you reach an acceptable level of accuracy.",
+     "Testing can also reveal outdated data the agent has access to, or permissions that need adjusting."
+    ]
+   },
+   {
+    "heading": "Retest your agents",
+    "points": [
+     "Agents and businesses evolve, so retest for continued accuracy and trust.",
+     "Factors that can affect performance: changes to the data the agent uses, permissions, updates to subagents, actions or prompts, and changes to related product features or business processes.",
+     "Continued testing helps the agent stay relevant as business goals change."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "AI Agent Testing Loop",
+    "definition": "The five-step strategy for testing and fine-tuning agents: identify scenarios and create test data, set evaluation parameters, run tests and evaluate results, validate results, then review and iterate."
+   },
+   {
+    "term": "Test Suites (Beta)",
+    "definition": "The Agentforce Studio tool for batch testing an agent. It uses .csv files of test scenarios and can use AI to generate test cases."
+   },
+   {
+    "term": "Utterance",
+    "definition": "The input query sent to the agent in a test case."
+   },
+   {
+    "term": "Expected Subagent",
+    "definition": "The subagent the agent should evaluate for a given utterance."
+   },
+   {
+    "term": "Expected Actions",
+    "definition": "The actions the agent should execute for a given utterance."
+   },
+   {
+    "term": "Expected Response",
+    "definition": "The desired result of a test case, described in plain language."
+   },
+   {
+    "term": "Context variables",
+    "definition": "Optional settings in the New Test workflow that simulate information about the user or conversation context."
+   },
+   {
+    "term": "Volume, Diversity, Quality",
+    "definition": "The three attributes of a good set of test inputs: enough cases, a wide range of inputs including out-of-scope ones, and well-defined, relevant cases."
+   },
+   {
+    "term": "Classification Description and Scope",
+    "definition": "Subagent fields in Agentforce Builder that describe what the agent should handle. Review them when designing test scenarios."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why a testing strategy matters before testing.",
+   "List the five steps of the AI Agent Testing Loop in order.",
+   "Name the three attributes of a good test input set: volume, diversity, quality.",
+   "Recall that Test Suites (Beta) uses .csv files and can generate cases with AI via Create test suite.",
+   "Recall the recommendation to start with 10 or 20 generated scenarios.",
+   "List the four parts of a test case: Utterance, Expected Subagent, Expected Actions, Expected Response.",
+   "Describe the four-screen New Test workflow and the role of context variables.",
+   "Explain why human validation is needed after automated results.",
+   "List what to refine during iteration: subagents, actions and instructions. Note that testing can also expose outdated data or permission issues.",
+   "List the factors that call for retesting."
+  ],
+  "quiz": [
+   {
+    "question": "Based on the quiz scenario, what is the most important reason for Maria to adopt a comprehensive testing strategy before a full launch?",
+    "options": [
+     "To minimize the cost of future updates to the agent.",
+     "To ensure the agent can handle an exhaustive list of known error messages.",
+     "To account for the wide range of unpredictable ways users might interact with the agent.",
+     "To provide a historical record of all development iterations."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit says there are many variables in how users engage with an agent, so a strategy is needed to cover that range. Cost savings, error-message lists and historical records are not the stated purpose."
+   },
+   {
+    "question": "After running a batch test in Test Suites (Beta) for the Global Stay Resorts agent, Maria sees several failed tests. According to the five-step strategy, what is the next logical step Maria should take to address these failures and further improve the agent?",
+    "options": [
+     "Immediately redeploy the agent to the production environment.",
+     "Skip to the final iteration step, assuming the issue is minor.",
+     "Review the test results and perform human validation to understand why the tests failed.",
+     "Automatically generate a new set of test cases without reviewing the current failures."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "After running tests (Step 3), Step 4 is to validate the results with human review. Only then do you iterate in Step 5. Redeploying, skipping steps or ignoring the failures defeats the purpose of the strategy."
+   },
+   {
+    "question": "Which option lists the five steps of the AI Agent Testing Loop in the correct order?",
+    "options": [
+     "Set evaluation parameters; identify scenarios; run tests; iterate; validate",
+     "Identify scenarios and create test data; set evaluation parameters; run tests and evaluate; validate results; review and iterate",
+     "Run tests; identify scenarios; validate; set parameters; iterate",
+     "Identify scenarios; run tests; set evaluation parameters; iterate; validate"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The order is: identify scenarios and create test data, set evaluation parameters, run tests and evaluate results, validate results, then review results and iterate."
+   },
+   {
+    "question": "Which of these are attributes of a good set of test inputs?",
+    "options": [
+     "Volume",
+     "Diversity",
+     "Quality",
+     "Secrecy"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit names volume (enough cases for coverage and edge cases), diversity (varied inputs, including out-of-scope ones and ones that challenge guardrails) and quality (well-defined, relevant cases). Secrecy is not an attribute."
+   },
+   {
+    "question": "What file format does Test Suites (Beta) use to hold test scenarios?",
+    "options": [
+     ".json",
+     ".xml",
+     ".csv",
+     ".xlsx"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Test Suites (Beta) uses .csv files. You can write your own or download AI-generated ones, then use them as is or edit them."
+   },
+   {
+    "question": "What does a test case's Expected Actions field contain?",
+    "options": [
+     "The input query sent to the agent",
+     "The related actions the agent should execute",
+     "The desired result in plain language",
+     "The subagent the agent should evaluate"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Expected Actions are the actions the agent should execute. The input query is the Utterance, the desired result is the Expected Response, and the subagent is the Expected Subagent."
+   },
+   {
+    "question": "What is the recommended way to begin generating test scenarios with AI in Test Suites (Beta)?",
+    "options": [
+     "Generate thousands of scenarios at once",
+     "Generate 10 or 20 scenarios, then download and review the .csv against the agent's parameters",
+     "Skip generation and test only in the Preview panel",
+     "Generate one scenario per subagent and stop"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Starting with 10 or 20 saves time and lets you revise and add scenarios. As the agent improves, you can generate larger batches."
+   },
+   {
+    "question": "Why is human validation needed even though automated tests report pass or fail?",
+    "options": [
+     "Automated tests cannot be run more than once",
+     "A human can catch toxic or unwanted output, tone mismatches and context-specific inaccuracies",
+     "Human validation replaces the need to iterate",
+     "Pass or fail results are never shown"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Human review confirms responses fit how users engage with the agent and how it should respond. It can also catch subtleties that automated pass/fail results miss."
+   },
+   {
+    "question": "Which of these can trigger the need to retest an agent?",
+    "options": [
+     "Changes to the data the agent uses",
+     "Changes to permissions",
+     "Updates to subagents, actions or prompts",
+     "Changes to related business processes"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All of these can affect agent performance. Retesting keeps the agent accurate and trusted as the business evolves."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

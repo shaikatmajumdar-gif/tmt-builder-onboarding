@@ -1,0 +1,276 @@
+{
+ "guide": {
+  "overview": "This unit shows how to enforce a required workflow in a multi-turn Agentforce conversation. The example is a Pronto candidate-screening agent. A step variable, `Current_Interview_Step`, records where the candidate is in the interview. Four subagents (`Establish_Interest`, `Determine_Eligibility`, `Pass_to_Human`, `End_The_Interview`) each do one job. Inside a subagent, the LLM judges the candidate's answer and uses a utility action to set the next step value. The `Agent_Router` (the `start_agent` subagent) then reads the variable with deterministic If/Else logic and transitions to the matching subagent. This follows the Agent Script pattern \"Enforce Required Workflows Through Subagents In Multi Turn Conversations\". The unit takes about 10 minutes and ends with a +100 point challenge.",
+  "key_learnings": [
+   {
+    "heading": "Why step variables and subagents",
+    "points": [
+     "A step (state) variable defines the current subagent. The agent router selects the subagent based on the variable's value.",
+     "Inside a subagent, the LLM evaluates the customer's answer and sets the step variable's next value.",
+     "Use this pattern when the agent must pass through subagents in a defined order, and the order can depend on earlier answers.",
+     "Use it for long multi-turn conversations where a response may be incomplete or invalid. The agent stays in the same subagent and asks clarifying questions.",
+     "Use it so the agent moves on only when the current subagent's task is complete."
+    ]
+   },
+   {
+    "heading": "Building the Establish_Interest subagent",
+    "points": [
+     "In the Explorer, hover over Subagent, select the plus sign, then choose New Subagent. Name it `Establish Interest` and use the description 'Confirm if, and why the candidate is interested in working at Pronto.' Select Create and Open.",
+     "Reasoning instructions: confirm whether the candidate is interested, let them give context, and ask the first question from the list variable.",
+     "List indexes start at 0. The first question is `{!@variables.Interview_Questions[0]}`. In Script view, replace the placeholder `LISTQUESTION1` with that reference.",
+     "The Canvas view does not display list variable values. It shows `{! }` instead.",
+     "Add a utility action: under Actions Available For Reasoning, choose Create a utility action. Set Utility Type to 'Set a variable', Name to `Set_Current_Interview_Step`, and Description to 'Set the Current_Interview_Step variable.'",
+     "In the instructions, use the @ menu to reference the action and the variable. If the candidate is interested, call `Set_Current_Interview_Step` with `Current_Interview_Step` set to \"Interested\". If not interested, set it to \"End The Interview\"."
+    ]
+   },
+   {
+    "heading": "Utility actions versus custom actions",
+    "points": [
+     "Custom actions trigger external business logic, such as Prompt Templates, Flows, Apex, Predictive Models, or APIs.",
+     "Utility actions handle conversational operations and session management natively in the reasoning engine. They need no custom development.",
+     "`@utils.setVariables` captures information from the user's natural language response and maps it to variables.",
+     "`@utils.transition` routes permanently to a different subagent. It is a one-way transfer, and prior instruction context is discarded.",
+     "`@utils.escalate` hands the conversation to a human representative, for example via Omni-Channel.",
+     "`@utils.end_session` closes the conversation immediately. Use it after a task completes or when the conversation enters an invalid or inappropriate state."
+    ]
+   },
+   {
+    "heading": "Determine_Eligibility, Pass_to_Human and End_The_Interview",
+    "points": [
+     "Create `Determine_Eligibility` by pasting Agent Script in Script view of the Interest subagent, below the last `with Current_Interview_Step = ...` line.",
+     "It asks `Interview_Questions[1]` and `Interview_Questions[2]`, each needing a yes or no. It waits for the first answer before asking the next.",
+     "If the candidate has not answered yes to both, it explains that passing is required. If both pass, it sets `Current_Interview_Step` to \"Eligible\". If the candidate is not eligible, it sets it to \"End The Interview\".",
+     "Known bug: editing the subagent in Canvas breaks the list variable references so they show as `{! }`, which causes an agent error. Fix it in Script view by restoring `{!@variables.Interview_Questions[1]}` and `{!@variables.Interview_Questions[2]}`.",
+     "`Pass_to_Human` (name 'Pass to Human'): tells the candidate they passed screening and that Pronto HR will reach out in a few days.",
+     "`End_The_Interview` (name 'End The Interview'): thanks the candidate, apologizes, and says they do not meet the current qualifications for the role."
+    ]
+   },
+   {
+    "heading": "Adding logic to Agent_Router",
+    "points": [
+     "Delete the default instruction 'Select the best tool to call based on conversation history and user's intent.'",
+     "Type `/` to open Inline Actions and choose If/Else (Conditional). Pick the variable Current Interview Step and compare `==` to \"New Interview\". Nest a Transition to the Interest subagent inside it.",
+     "To add the next condition outside the first If, switch to Script view, because Canvas would nest it inside the first If.",
+     "Conditions: Interested transitions to the eligibility subagent. Eligible transitions to Pass to Human. End The Interview transitions to End The Interview. Pass to Human gives instructions to discuss the role or working at Pronto if the candidate has further questions.",
+     "The router is deterministic. If/then conditions mean your instructions decide the path, not the LLM."
+    ]
+   },
+   {
+    "heading": "Transitions, tools and actions",
+    "points": [
+     "Transitions move execution from one subagent to another. They can be exposed as reasoning actions for the LLM, run deterministically with conditionals, or chained after actions.",
+     "Transitions are one-way and do not return to the originating subagent. With `@utils`, the current subagent's prompt is discarded.",
+     "In reasoning instructions, a deterministic transition is written `transition to @subagent.Name`, without the `@utils.` prefix.",
+     "Tips: name transition actions with a `go_to_` prefix, reference them in prompts (for example `{!@actions.go_to_escalation}`), use deterministic transitions sparingly, and avoid transition loops such as A to B and back to A.",
+     "Tools are executables the LLM can call. They are defined in `reasoning.actions` and can be actions or utilities.",
+     "`subagent.actions` are available from logic-based reasoning instructions. `subagent.reasoning.actions` are available to the LLM and can be referenced in prompt-based instructions. Canvas handles this distinction automatically."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Step variable",
+    "definition": "A state variable, here `Current_Interview_Step`, whose value identifies the current stage and drives which subagent is active."
+   },
+   {
+    "term": "Agent Router",
+    "definition": "The `start_agent` subagent. It checks the step variable and transitions to the matching subagent using If/Else logic."
+   },
+   {
+    "term": "Utility action",
+    "definition": "A native action for conversational operations, such as setting variables, transitioning, escalating, or ending the session. It needs no custom development."
+   },
+   {
+    "term": "Custom action",
+    "definition": "An action that triggers external business logic such as a Flow, Apex, Prompt Template, Predictive Model, or API."
+   },
+   {
+    "term": "`@utils.setVariables`",
+    "definition": "A utility that captures information from the user's response and maps it to variables."
+   },
+   {
+    "term": "`@utils.transition`",
+    "definition": "A utility that permanently routes to another subagent. It is one-way, and the prior instruction context is discarded."
+   },
+   {
+    "term": "`@utils.escalate`",
+    "definition": "A utility that hands the conversation to a human representative."
+   },
+   {
+    "term": "`@utils.end_session`",
+    "definition": "A utility that closes the conversation immediately."
+   },
+   {
+    "term": "Deterministic logic",
+    "definition": "Logic such as if/then conditions in which your instructions, not the LLM, decide what the agent does."
+   },
+   {
+    "term": "Reasoning actions (tools)",
+    "definition": "Actions and utilities in `subagent.reasoning.actions` that the LLM can call and that prompts can reference."
+   },
+   {
+    "term": "List variable index",
+    "definition": "List indexes start at 0, so the first item is `@variables.Interview_Questions[0]`."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Determine_Eligibility subagent",
+    "language": "agentscript",
+    "code": "subagent Determine_Eligibility:\n    label: \"Determine Eligibility\"\n    description: \"Confirm if the candidate is eligible to work at Pronto.\"\n    reasoning:\n        instructions: ->\n            | Ask the candidate: {!@variables.Interview_Questions[1]}\n             Request a simple yes or no response. Wait for a response to this first question before asking the next question.\n            | Ask the candidate: {!@variables.Interview_Questions[2]}\n             Request a simple yes or no response.\n             If they have not answered yes to both questions, explain that passing is required for the role.\n             If the candidate has passed both, call {!@actions.Set_Current_Interview_Step} with {!@variables.Current_Interview_Step} set to \"Eligible\".\n             If the candidate is NOT eligible to work, call {!@actions.Set_Current_Interview_Step} with {!@variables.Current_Interview_Step} set to \"End The Interview\".\n        actions:\n            Set_Current_Interview_Step: @utils.setVariables\n                description: \"Set the Current_Interview_Step variable.\"\n                with Current_Interview_Step = ..."
+   },
+   {
+    "title": "Router conditional transition",
+    "language": "agentscript",
+    "code": "# Now that the candidate is interested, check for eligibility to work\nif @variables.Current_Interview_Step == \"Interested\":\n    transition to @subagent.Eligibility"
+   }
+  ],
+  "revision_checklist": [
+   "Explain how a step variable and subagents enforce workflow order.",
+   "Create a subagent and a `Set a variable` utility action.",
+   "Reference list items with zero-based indexes.",
+   "Name the four utility types and what each does.",
+   "Contrast utility actions with custom actions.",
+   "Fix `{! }` list variable breakage in Script view.",
+   "Build the router's If/Else transitions for each `Current_Interview_Step` value.",
+   "Remember that transitions are one-way, and avoid transition loops.",
+   "Distinguish `subagent.actions` from `subagent.reasoning.actions`."
+  ],
+  "quiz": [
+   {
+    "question": "Why use step variables to track progress across multi-turn conversations?",
+    "options": [
+     "To automatically generate new list variables based on candidate responses.",
+     "To ensure the agent follows required workflows by identifying which subagent should be active.",
+     "To bypass the Agent Router and allow the LLM to choose any subagent randomly.",
+     "To convert Canvas view scripts into permanent Agent Script files."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The step variable defines the current subagent, and the router selects the subagent from its value. That enforces the required order. The other options describe things step variables do not do. They don't generate lists, bypass the router, or convert scripts."
+   },
+   {
+    "question": "When using the Agent Router to manage subagent flow, how does the system guarantee deterministic transitions?",
+    "options": [
+     "By allowing the LLM to select the best tool based on conversational intent.",
+     "By utilizing If/Else conditional logic that evaluates the state variable to trigger a transition command.",
+     "By configuring the Agent Router to loop indefinitely until the candidate provides a valid answer.",
+     "By disabling all utility actions except for the final subagent in the sequence."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "If/Else conditions on the state variable trigger the transitions, so your instructions decide the path and the LLM does not. LLM tool selection is non-deterministic. Infinite looping is something to avoid. Disabling utility actions is not part of the pattern."
+   },
+   {
+    "question": "What is the index of the first question in the `Interview_Questions` list variable?",
+    "options": [
+     "1",
+     "0",
+     "-1",
+     "It depends on the subagent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "List indexes start at 0, so the first question is `{!@variables.Interview_Questions[0]}`."
+   },
+   {
+    "question": "Which utility handles a one-way, permanent route to another subagent, discarding the prior instruction context?",
+    "options": [
+     "`@utils.setVariables`",
+     "`@utils.escalate`",
+     "`@utils.transition`",
+     "`@utils.end_session`"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "`@utils.transition` passes control to another subagent permanently and discards the current subagent's prompt. `setVariables` captures values, `escalate` hands off to a human, and `end_session` closes the conversation."
+   },
+   {
+    "question": "How do custom actions differ from utility actions?",
+    "options": [
+     "Custom actions trigger external logic such as Flows, Apex, or Prompt Templates, while utility actions run natively in the reasoning engine.",
+     "Custom actions can only set variables, while utility actions call Apex.",
+     "They are the same thing with different names.",
+     "Utility actions require Apex development; custom actions do not."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Custom actions call external business logic. Utility actions manage variables, routing and sessions natively and need no custom development."
+   },
+   {
+    "question": "After editing the `Determine_Eligibility` subagent in Canvas, the agent errors because list references show as `{! }`. What is the fix?",
+    "options": [
+     "Delete the subagent and start over.",
+     "Switch to Script view and restore `{!@variables.Interview_Questions[1]}` and `{!@variables.Interview_Questions[2]}`.",
+     "Rename the list variable.",
+     "Add a `go_to_` prefix to the action."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Canvas edits currently break list variable references, which is a known bug. Restoring the references in Script view fixes the error."
+   },
+   {
+    "question": "Which are valid ways to expose or execute transitions? (Select all that apply.)",
+    "options": [
+     "As reasoning actions the LLM can select",
+     "Deterministically with conditionals",
+     "Chained after actions complete",
+     "By guaranteeing a return to the originating subagent"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Transitions can be reasoning actions, conditional, or chained after actions. They are one-way and never return to the originating subagent."
+   },
+   {
+    "question": "Why is it easier to add the second router condition (Interested to Eligibility) in Script view?",
+    "options": [
+     "Canvas does not support If statements.",
+     "In Canvas, new instructions added after the first If are nested inside it unless the If is closed.",
+     "Script view runs faster.",
+     "Conditions can only be written in Script view."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit notes that adding instructions without closing the If statement places them inside it. Script view lets you add a separate top-level condition."
+   },
+   {
+    "question": "In a subagent's reasoning instructions, how is a deterministic transition written?",
+    "options": [
+     "`@utils.transition to Subagent`",
+     "`transition to @subagent.Name`",
+     "`go_to @Name`",
+     "`@actions.transition`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Transitions in reasoning instructions do not use the `@utils.` prefix. They use `transition to @subagent.Name`."
+   },
+   {
+    "question": "What should be avoided when designing subagent transitions?",
+    "options": [
+     "Using the `go_to_` prefix",
+     "Transition loops such as A to B and then B back to A",
+     "Referencing transitions in prompts",
+     "Using conditionals in the router"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Circular transitions can cause infinite loops. The `go_to_` prefix and prompt references are recommended tips."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

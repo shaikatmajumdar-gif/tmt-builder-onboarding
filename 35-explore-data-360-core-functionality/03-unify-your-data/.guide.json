@@ -1,0 +1,244 @@
+{
+ "guide": {
+  "overview": "This unit walks you through unifying data in Data 360 (Data Cloud) using identity resolution. You map a missing required field (Home Phone to Formatted E164 Phone Number on the Contact Point Phone entity), create an identity resolution ruleset named Individual Match on the Individual object, configure two match rules, fix a reconciliation rule warning for Individual Id using Source Priority, run the ruleset, and then click Verify step to earn 100 points. You complete the work in a new custom Data Cloud Playground, which expires, so finish while it is active.",
+  "key_learnings": [
+   {
+    "heading": "Why identity resolution matters",
+    "points": [
+     "Identity resolution turns bits of data into a unified profile. First you define the rules Data 360 uses to decide which records match and which data goes into a customer's unified profile.",
+     "When you set up a ruleset, you decide how data is matched and reconciled. You can prioritize high consolidation rates or take a more conservative approach.",
+     "Unified link objects act as a bridge between source data and unified profile data. They let you trace each piece of a unified profile back to its original source.",
+     "Learning objectives: create an identity resolution ruleset and validate the output data."
+    ]
+   },
+   {
+    "heading": "Map required fields",
+    "points": [
+     "On the Data Mapping screen, a warning icon shows that a required field for identity resolution is missing.",
+     "Go to Data Streams and select the Contact_Home data stream. Under Data Mapping, click Review.",
+     "Map Home Phone from the Contact_Home DLO to Formatted E164 Phone Number under the Contact Point Phone entity. Then click Save & Close."
+    ]
+   },
+   {
+    "heading": "Create the ruleset",
+    "points": [
+     "Go to Data Cloud, then Connect & Unify, then Identity Resolution, and click New.",
+     "Select Create New Ruleset and click Next. Keep the default Data Space. Choose Individual as the Primary Data Model Object, which is also preselected in the next field.",
+     "Leave the Ruleset Id blank, because only one ruleset runs in this practice org. Click Next.",
+     "Name the ruleset Individual Match.",
+     "To reduce costs by limiting jobs, make sure Run jobs automatically is disabled. Also disable the Use case sensitive matching to link Individual ID and Fully Qualified Key option. Then click Save.",
+     "Running the ruleset creates unified individual profiles, the Unified Individual object, unified link objects, and unified contact point objects."
+    ]
+   },
+   {
+    "heading": "Configure match rules",
+    "points": [
+     "In the Ruleset Properties panel under Match Rules, click Configure. Read the instructions and click Next.",
+     "Rule 1: click Configure and select Fuzzy Name and Normalized Address. Change the Match Method for City from Exact to Fuzzy - Medium Precision, because cities can be misspelled. Click Next.",
+     "Rule 2: click Add Match Rule and select Fuzzy Name and Normalized Phone and Normalized Email. Remove Last Name with the trashcan icon to find more matches. Click Next, then Save.",
+     "Fuzzy matching tolerates variation, such as misspellings. Normalized matching standardizes formats before comparing."
+    ]
+   },
+   {
+    "heading": "Reconciliation rules",
+    "points": [
+     "Reconciliation rules decide which matched record supplies the value for a single-value field, such as First Name, in the unified profile.",
+     "Example: Liz, Elizabeth, and Eliza Berkeley share the email eberkeley@example.com and match through Fuzzy Name and Normalized Email. They become one unified profile, and the reconciliation rule picks which first name to use.",
+     "Source data is not altered. The unified link object still links the profile to all three first names.",
+     "Reconciliation can be based on frequency of a value, recency (Most Recent), or the source object. Source priority can help standardize IDs.",
+     "If fields have similar data, such as an ID, you get a warning to choose which source to use."
+    ]
+   },
+   {
+    "heading": "Update reconciliation rules and run",
+    "points": [
+     "Open the Warnings tab and click Individual.Individual Id. Select the checkbox next to Individual ID and click Update Selected, or click the field link.",
+     "Disable the Default Reconciliation Rule and set the Field Reconciliation Rule to Source Priority.",
+     "Use the arrows so Contact_Home has first priority, followed by Lead_Home. Click Save, then click Run Ruleset.",
+     "Click Verify step to earn 100 points. It only checks that the rule was set up correctly, so you don't have to wait for identity resolution to finish running."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Identity resolution",
+    "definition": "The process that uses match and reconciliation rules to combine source records into unified profiles."
+   },
+   {
+    "term": "Ruleset",
+    "definition": "A set of match rules and reconciliation rules that controls how records are matched and unified. This unit's ruleset is named Individual Match."
+   },
+   {
+    "term": "Match rule",
+    "definition": "A rule that determines which records are considered the same person, for example Fuzzy Name and Normalized Address."
+   },
+   {
+    "term": "Reconciliation rule",
+    "definition": "A rule that determines which matched record supplies the value for a single-value field in the unified profile. Options include Most Recent, frequency, and Source Priority."
+   },
+   {
+    "term": "Unified link object",
+    "definition": "An object that bridges source data and unified profile data so each value can be traced to its source."
+   },
+   {
+    "term": "Source Priority",
+    "definition": "A reconciliation method that ranks source objects. In this unit, Contact_Home comes first and Lead_Home second."
+   },
+   {
+    "term": "Fuzzy match",
+    "definition": "A match method that tolerates variations such as misspellings, for example Fuzzy - Medium Precision for City."
+   },
+   {
+    "term": "Contact Point Phone",
+    "definition": "The data model entity that holds phone numbers. Home Phone is mapped to its Formatted E164 Phone Number field."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Map Home Phone from Contact_Home to Formatted E164 Phone Number on Contact Point Phone.",
+   "Create the Individual Match ruleset on the Individual object with the Ruleset Id blank.",
+   "Disable Run jobs automatically and case sensitive matching.",
+   "Rule 1: Fuzzy Name and Normalized Address, with City set to Fuzzy - Medium Precision.",
+   "Rule 2: Fuzzy Name and Normalized Phone and Normalized Email, with Last Name removed.",
+   "Set Individual Id reconciliation to Source Priority: Contact_Home first, then Lead_Home.",
+   "Click Run Ruleset, then Verify step for 100 points.",
+   "Understand that unified link objects keep source traceability."
+  ],
+  "quiz": [
+   {
+    "question": "Which Contact_Home DLO field must you map to fix the required-field warning, and where does it map?",
+    "options": [
+     "Home Phone to Formatted E164 Phone Number on Contact Point Phone",
+     "Email to Email Address on Contact Point Email",
+     "Home Phone to Individual Id on Individual",
+     "Last Name to Formatted E164 Phone Number"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit maps Home Phone from Contact_Home to Formatted E164 Phone Number under the Contact Point Phone entity. The other options map the wrong fields."
+   },
+   {
+    "question": "Which Primary Data Model Object do you choose for the Individual Match ruleset?",
+    "options": [
+     "Account",
+     "Individual",
+     "Lead",
+     "Contact Point Email"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The ruleset matches source records from the Individual object, which is chosen as the Primary Data Model Object."
+   },
+   {
+    "question": "Why is Run jobs automatically disabled in this unit?",
+    "options": [
+     "It is not supported in Data 360",
+     "To reduce costs by limiting jobs",
+     "It would delete the source data",
+     "It is required to verify the step"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to disable it to reduce costs by limiting jobs."
+   },
+   {
+    "question": "Why do you change the City match method to Fuzzy - Medium Precision?",
+    "options": [
+     "Cities can be misspelled",
+     "Cities are always blank",
+     "Exact matching is not available",
+     "It is required for phone matching"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Because some cities can be misspelled, fuzzy matching finds more matches than exact matching."
+   },
+   {
+    "question": "What change do you make to the second match rule (Fuzzy Name and Normalized Phone and Normalized Email)?",
+    "options": [
+     "Remove Last Name",
+     "Remove Email",
+     "Change Phone to exact",
+     "Add Address"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You remove Last Name with the trashcan icon to customize the rule and find more matches."
+   },
+   {
+    "question": "What does a reconciliation rule decide?",
+    "options": [
+     "Which source records are deleted",
+     "Which matched record's value is used for a single-value field in the unified profile",
+     "Which data stream refreshes first",
+     "Which users can see the profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Reconciliation rules pick which matched record contributes the value, such as which first name to use. Source data is not changed."
+   },
+   {
+    "question": "How do you configure the Individual.Individual Id reconciliation rule?",
+    "options": [
+     "Default rule, Most Recent",
+     "Source Priority with the default rule disabled, Contact_Home first, then Lead_Home",
+     "Source Priority with Lead_Home first",
+     "Frequency with the default rule enabled"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You disable the Default Reconciliation Rule, set Source Priority, and order Contact_Home first, then Lead_Home."
+   },
+   {
+    "question": "Which are created when the ruleset runs? (Select all that apply.)",
+    "options": [
+     "Unified Individual object",
+     "Unified link objects",
+     "Unified contact point objects",
+     "A new Salesforce org"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Running the ruleset creates unified individual profiles, the Unified Individual object, unified link objects, and unified contact point objects. It does not create an org."
+   },
+   {
+    "question": "What is the purpose of unified link objects?",
+    "options": [
+     "They bridge source data and unified profiles so each value can be traced to its source",
+     "They store ruleset names",
+     "They replace data streams",
+     "They send data to external systems"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Unified link objects let you trace each piece of a unified profile back to its original source."
+   },
+   {
+    "question": "Do you need to wait for identity resolution to finish before clicking Verify step?",
+    "options": [
+     "Yes, it must finish first",
+     "No, the check only confirms the rule was set up correctly",
+     "Yes, but only for fuzzy rules",
+     "No, because the ruleset is never run"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says you don't have to wait for identity resolution to run your ruleset before you check your work."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

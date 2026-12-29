@@ -1,0 +1,268 @@
+{
+ "guide": {
+  "overview": "This unit teaches you how to turn customer needs into the right Agentforce Voice use case and conversation flow. It covers a Four-Step Translation Framework (map the process, identify the sweet spot with an Impact vs. Complexity Matrix, define user personas, set success metrics), industry mapping examples (Retail, Healthcare, Finance, Real Estate, Supply Chain), customer proof points (Sammons Financial, Engine, Canada Goose, Adecco, Florida Prepaid, Zing Health, Salesforce Customer Zero), how to demo with the Shared Agentforce Demo Environment (ADE), and the principle of starting simple with one clear problem before expanding.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and mindset",
+    "points": [
+     "Apply a prioritization framework to identify the highest-value Agentforce Voice use case for a given customer.",
+     "Map industry-specific pain points to Agentforce Voice capabilities and relevant customer proof points.",
+     "To close enterprise deals, map the business process to the agent role instead of listing features. The goal is needs-based architecture, not feature matching."
+    ]
+   },
+   {
+    "heading": "The Four-Step Translation Framework",
+    "points": [
+     "Step 1, map the process: visualize the current workflow, find the bottlenecks, and find where humans waste time on low-value tasks.",
+     "Step 2, identify the sweet spot with the Impact vs. Complexity Matrix. High impact/low complexity is where you start. These are quick wins such as FAQ agents or simple order lookups.",
+     "High impact/high complexity use cases are planned for phase 2. They are multistep strategic initiatives such as lead qualification or complex loan processing.",
+     "The skill accelerator: Salesforce provides 30+ preconfigured agentic skills and 60+ MCP tools out of the box. Developers can focus on behavior rather than infrastructure.",
+     "Because of the skill accelerator, use cases once labeled complex can now be phase 1 quick wins using standard building blocks. Examples are telecom outage troubleshooting, retail returns, and prescription refills.",
+     "Step 3, define user personas: determine who is calling. Novice users need guided, menu-driven flows. Expert users need direct commands and shortcuts.",
+     "Step 4, set success metrics: translate business goals into KPIs such as case deflection rate, handle time reduction, and CSAT."
+    ]
+   },
+   {
+    "heading": "Industry-specific mapping examples",
+    "points": [
+     "Retail: the pain point is basic status checks and returns during peak surges. The role is The Always-On Associate. Key actions are order status lookup APIs and automated return initiation.",
+     "Healthcare: the pain point is fragmented patient data wasting call center minutes. The role is The Care Coordinator. The key action is summarizing patient records from an EHR (like Epic) to reduce call handling time.",
+     "Finance: the pain point is high volume of balance inquiries that need strict regulatory compliance. The role is The Compliance Officer. The key action is straight-through processing for balance checks grounded in real-time bank data.",
+     "Real Estate: the pain point is zero engagement for leads calling after hours or on weekends. The role is The After-Hours Agent. Key actions are prequalifying buyers and scheduling tours autonomously.",
+     "Supply Chain: the pain point is fragmented logistics data and siloed communication. The role is The Logistics Orchestrator. The key action is managing complex agentic implementations for grounding and inventory logic."
+    ]
+   },
+   {
+    "heading": "Customer proof points by segment",
+    "points": [
+     "Financial Services (Sammons Financial): agent 'Sam' autonomously handles about 20% of calls from 2M+ annual inbound calls, with $10M in savings.",
+     "Travel and Hospitality (Engine): pilot to 75% of inbound traffic in 90 days, 100% CSAT in month 1, 71% deflection rate, live in 12 days. The unit also cites 30% autonomous inquiry resolution and a 10% reduction in service costs.",
+     "Retail (Canada Goose): 15% call deflection, 13.9% reduction in wait times (down to 4.91 minutes), and 89% of routine work handled by Agentforce.",
+     "HR/Recruiting (Adecco): 100K+ candidate prescreening conversations, 80% of candidates choose voice over chat, recruiters go from reaching about 10% of candidates to prescreening 100%, saving up to 15 minutes per interview, live in production in 3 weeks.",
+     "Education/Government (Florida Prepaid): handles 75% of business-hours calls and 100% of after-hours cases for FAQ and policy answers. AI-handled calls average about 1.6 minutes versus 10.9 minutes for human-handled calls.",
+     "Healthcare (Zing Health): 150,000+ member calls per month. AI agent Mia gives bilingual (EN/ES) support across 33 Medicare Advantage plans, with intelligent routing and seamless handoff.",
+     "Salesforce Customer Zero: 100% of after-hours calls handled by Agentforce Voice, live since February 2026 (1-800-NO-SOFTWARE)."
+    ]
+   },
+   {
+    "heading": "Demo by industry with the Shared ADE",
+    "points": [
+     "After mapping the industry to a use case, use the Shared Agentforce Demo Environment (ADE) to walk through a prebuilt scenario live.",
+     "The ADE includes a utilities scenario that has resonated with utilities customers. Use it as a model for structuring industry-specific conversations.",
+     "Register at agentforcesharedorgdemo.my.site.com/register and join the Slack channel #proj-service-channels-agentforce-shared-ade for demo scripts and scenario updates.",
+     "Analyze the customer's needs and select the right conversation flow before the demo.",
+     "Use the Internal Agentforce Voice FAQs to prepare for tough technical questions."
+    ]
+   },
+   {
+    "heading": "Strategic prioritization: start simple",
+    "points": [
+     "Not every problem needs an agent right now. A customer who wants AI to do everything is a red flag.",
+     "Guide the customer to one clear problem, such as password resets or FAQs. This builds trust and validates metrics before expanding across the enterprise.",
+     "You are selling a blueprint for future success, not just a bot. Use specific proof points, such as Engine's results, to resonate with the prospect's industry.",
+     "The next topic is headless development, for engineering teams that want to build from a local environment instead of the low-code canvas."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Impact vs. Complexity Matrix",
+    "definition": "A prioritization tool that places use cases by business impact and implementation complexity. High impact/low complexity goes first. High impact/high complexity goes to phase 2."
+   },
+   {
+    "term": "Skill accelerator",
+    "definition": "Salesforce's 30+ preconfigured agentic skills and 60+ MCP tools out of the box. They lower complexity so that many use cases can become phase 1 quick wins."
+   },
+   {
+    "term": "Quick win",
+    "definition": "A high-impact, low-complexity use case, such as an FAQ agent or a simple order lookup."
+   },
+   {
+    "term": "User persona",
+    "definition": "A description of who is calling. Novices need guided, menu-driven flows. Experts need direct commands and shortcuts."
+   },
+   {
+    "term": "Case deflection rate",
+    "definition": "The share of contacts resolved by the agent without a human. It is a core KPI for voice agents."
+   },
+   {
+    "term": "Shared ADE",
+    "definition": "The Shared Agentforce Demo Environment, used to run prebuilt industry scenarios live, including a utilities scenario."
+   },
+   {
+    "term": "The Always-On Associate",
+    "definition": "The Agentforce Voice role for Retail: order status lookups and automated returns."
+   },
+   {
+    "term": "The Care Coordinator",
+    "definition": "The Agentforce Voice role for Healthcare: summarizing EHR patient records to cut call handling time."
+   },
+   {
+    "term": "The Compliance Officer",
+    "definition": "The Agentforce Voice role for Finance: straight-through balance checks grounded in real-time bank data."
+   },
+   {
+    "term": "The After-Hours Agent",
+    "definition": "The Agentforce Voice role for Real Estate: prequalifying buyers and scheduling tours."
+   },
+   {
+    "term": "The Logistics Orchestrator",
+    "definition": "The Agentforce Voice role for Supply Chain: managing complex agentic implementations for grounding and inventory logic."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can list the Four-Step Translation Framework steps.",
+   "I can explain the Impact vs. Complexity Matrix and where quick wins versus phase 2 items go.",
+   "I can explain how the skill accelerator (30+ skills, 60+ MCP tools) changes complexity.",
+   "I can match novice and expert personas to flow styles.",
+   "I can name the KPIs: case deflection, handle time reduction and CSAT.",
+   "I can map Retail, Healthcare, Finance, Real Estate and Supply Chain to their roles and key actions.",
+   "I can recall proof points for Sammons, Engine, Canada Goose, Adecco, Florida Prepaid, Zing Health and Customer Zero.",
+   "I can describe how to prepare for and run a Shared ADE demo.",
+   "I can explain why to start with one simple problem."
+  ],
+  "quiz": [
+   {
+    "question": "You're meeting with a healthcare provider struggling with high call volumes for appointment scheduling and post-discharge follow-up. Which use case should you recommend as the highest-priority starting point?",
+    "options": [
+     "Post-discharge follow-up calls, because they involve clinical protocols and require complex integrations with EHR systems",
+     "Live agent coaching during complex patient escalations, because it reduces average handle time across all call types",
+     "Appointment scheduling automation, because it’s high-volume, repetitive, and low-complexity—delivering fast ROI with minimal integration risk",
+     "Real-time insurance eligibility verification, because it resolves the most common reason patients call before an appointment"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The framework says to start with high impact/low complexity quick wins. Appointment scheduling is high-volume, repetitive and low-complexity. Post-discharge follow-up involves clinical protocols and complex integrations, so it fits a later phase. The other options are not supported as the best starting point."
+   },
+   {
+    "question": "An insurance customer references Engine's Agentforce Voice deployment as a proof point they find compelling. Which outcome from Engine's rollout best illustrates the business value of Agentforce Voice at scale?",
+    "options": [
+     "Engine reduced average handle time by 30% across all inbound calls by deploying Agentforce Voice as a live agent coaching tool.",
+     "Engine achieved 71% call deflection and 100% CSAT in month one, growing to handle 75% of all inbound traffic within 90 days.",
+     "Engine used Agentforce Voice to replace their entire CCaaS stack with Agentforce Contact Center in an 11-week go-live.",
+     "Engine saved $10M annually by automating Tier 1 support across 12 languages with Agentforce Voice."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Engine's documented results are 71% deflection, 100% CSAT in month 1, and 75% of inbound traffic in 90 days. The 30% figure is autonomous inquiry resolution, not a handle-time reduction from coaching. Engine went live in 12 days, not 11 weeks. The $10M savings belongs to Sammons Financial."
+   },
+   {
+    "question": "Which of the following are steps in the Four-Step Translation Framework? (Select all that apply.)",
+    "options": [
+     "Map the process",
+     "Identify the sweet spot",
+     "Define user personas",
+     "Set success metrics",
+     "Deploy to every channel at once"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The four steps are map the process, identify the sweet spot using the Impact vs. Complexity Matrix, define user personas, and set success metrics. Deploying everywhere at once contradicts the start-simple guidance."
+   },
+   {
+    "question": "Where should high impact/high complexity use cases, such as complex loan processing, normally be placed?",
+    "options": [
+     "Phase 1 as a quick win, always",
+     "Phase 2",
+     "Never pursued",
+     "Only as a demo"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "High impact/high complexity use cases are multistep strategic initiatives planned for phase 2. The skill accelerator may move some of them into phase 1, but phase 2 is the default."
+   },
+   {
+    "question": "How does the skill accelerator change complexity analysis?",
+    "options": [
+     "It removes the need to define success metrics",
+     "Its 30+ preconfigured agentic skills and 60+ MCP tools let some formerly complex use cases, like retail returns, become phase 1 quick wins",
+     "It makes all use cases equally complex",
+     "It replaces the need for user personas"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Prebuilt skills and tools let developers focus on behavior rather than infrastructure. Use cases such as telecom outage troubleshooting, retail returns and prescription refills can now be phase 1 quick wins."
+   },
+   {
+    "question": "Which flow design best fits novice callers versus expert callers?",
+    "options": [
+     "Novices get direct commands and shortcuts. Experts get guided menus.",
+     "Novices get guided, menu-driven flows. Experts get direct commands and shortcuts.",
+     "Both always get the same flow.",
+     "Both should be routed to a human."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Defining user personas means matching the flow to the caller. Novices need guidance and menus. Experts want direct commands and shortcuts."
+   },
+   {
+    "question": "A real estate customer loses leads who call after hours and on weekends. Which role and action map best?",
+    "options": [
+     "The Compliance Officer, straight-through balance checks",
+     "The After-Hours Agent, prequalifying buyers and scheduling tours autonomously",
+     "The Logistics Orchestrator, inventory logic",
+     "The Care Coordinator, summarizing EHR records"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Real Estate maps to The After-Hours Agent, which prequalifies buyers and schedules tours. The other roles belong to Finance, Supply Chain and Healthcare."
+   },
+   {
+    "question": "A prospect says they want AI to handle everything immediately. How should you respond?",
+    "options": [
+     "Agree, because broad scope shows ambition",
+     "Treat it as a red flag and guide them to one clear problem, like password resets or FAQs, to build trust and validate metrics first",
+     "Refuse to proceed",
+     "Start with the most complex use case"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says not every problem needs an agent right now. Wanting AI to do everything is a red flag. Start with a single clear problem and expand after validating metrics."
+   },
+   {
+    "question": "Which proof point matches Adecco?",
+    "options": [
+     "100K+ prescreening conversations, 80% of candidates choosing voice over chat, live in 3 weeks",
+     "Handling 75% of business-hours calls and 100% of after-hours cases",
+     "150K+ member calls per month across 33 Medicare Advantage plans",
+     "15% call deflection and 4.91-minute wait times"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Adecco is the HR/Recruiting example. The second option is Florida Prepaid, the third is Zing Health, and the fourth is Canada Goose."
+   },
+   {
+    "question": "Which steps help you prepare for a Shared ADE industry demo? (Select all that apply.)",
+    "options": [
+     "Register at the ADE registration site",
+     "Join #proj-service-channels-agentforce-shared-ade for scripts and updates",
+     "Select the right conversation flow based on the customer's needs before the demo",
+     "Review the Internal Agentforce Voice FAQs for tough technical questions",
+     "Skip preparation and improvise"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists registering, joining the Slack channel, analyzing needs and selecting the flow before the demo, and using the internal FAQs. Improvising is not recommended."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

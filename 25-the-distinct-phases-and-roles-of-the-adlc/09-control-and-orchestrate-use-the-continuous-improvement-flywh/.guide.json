@@ -1,0 +1,237 @@
+{
+ "guide": {
+  "overview": "This unit covers the final phase of the agent development lifecycle (ADLC): control and orchestrate. It is the long-term destination that wraps around the whole cycle, with governance running throughout to keep agents secure, trusted, compliant, and high quality. You'll learn how real-world data from the observe phase feeds back into plan and build to form a continuous improvement flywheel. You'll also learn how the experiment phase validates changes with the A/B Testing API, how AI operations leaders (such as the chief AI officer) redefine success criteria and prioritize the next subagents or actions, and how Agent Fabric and the Agent2Agent (A2A) protocol let specialized agents work as one governed team. The unit ends with a table of phases, core tools, and responsible roles.",
+  "key_learnings": [
+   {
+    "heading": "Turn production data into future performance",
+    "points": [
+     "Control and orchestrate is where the lifecycle comes full circle to drive long-term value. It is not a one-time launch.",
+     "The team uses real-world data from the observe phase to fuel the next generation of the agent.",
+     "This creates a continuous improvement flywheel: every customer interaction makes the system smarter.",
+     "The agent evolves alongside business needs and customer expectations instead of sitting still.",
+     "Governance runs throughout the cycle. It ensures agents are secure, trusted, compliant, and high quality."
+    ]
+   },
+   {
+    "heading": "Validate improvements with the experiment phase",
+    "points": [
+     "Before committing to a full iteration, the experiment phase proves that changes actually improve results.",
+     "It uses the A/B Testing API to compare a new agent version against the current production version.",
+     "The unit compares this to a clinical trial for your digital workforce. You gather empirical evidence instead of guessing that a new instruction works.",
+     "The agent QA lead runs these controlled experiments and identifies the version that maximizes resolution rates or customer satisfaction.",
+     "Only the most effective updates reach customers. This builds a culture of continuous optimization."
+    ]
+   },
+   {
+    "heading": "Lead the evolution with AI operations leaders",
+    "points": [
+     "The chief AI officer and other operations leaders use production insights to redefine success criteria and identify new automation opportunities.",
+     "They look at the delta between current performance and business goals to prioritize the next set of subagents or actions.",
+     "This phase bridges technical maintenance and strategic growth. It turns the agent from a static tool into a living part of the enterprise that scales with every cycle."
+    ]
+   },
+   {
+    "heading": "Close the feedback loop for permanent gains",
+    "points": [
+     "Observations are fed back into the plan and build phases. This eliminates recurring friction points.",
+     "The structured loop prevents the agent from making the same mistake twice.",
+     "The organization moves from reactive fixes to proactive, constant optimization.",
+     "This is how a single pilot grows into a sophisticated agentic workforce."
+    ]
+   },
+   {
+    "heading": "Orchestrate the workforce with Agent Fabric",
+    "points": [
+     "Agent Fabric and the Agent2Agent (A2A) protocol let multiple specialized agents collaborate on complex, cross-departmental tasks.",
+     "The orchestration layer makes separate sales, service, and marketing agents work as a unified, governed team rather than isolated silos.",
+     "The ADLC gives the structure to move from prototypes to production. Clear ownership across all phases produces reliable business assets."
+    ]
+   },
+   {
+    "heading": "Phases, tools, and roles",
+    "points": [
+     "Design: Salesforce catalog and setup with Agentforce. Role: agent builder.",
+     "Plan: define measurable success criteria. Role: chief AI officer.",
+     "Build: Agent Script and the deterministic sandwich. Role: agent builder.",
+     "Test: scenario mapping and edge case validation. Role: agent tester.",
+     "Evaluate: custom scoring evals for judgment accuracy. Role: agent QA lead.",
+     "Deploy: experience layer (AXL) multi-surface rendering. Role: agent QA lead.",
+     "Experiment: A/B testing API empirical validation. Role: agent QA lead.",
+     "Observe: session trace OTel API transparency. Role: agent supervisor.",
+     "Control and orchestrate: Agent Fabric multi-agent orchestration. Role: AI operations leaders."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Control and orchestrate",
+    "definition": "The final ADLC phase. It wraps around the whole cycle, feeds observe data back into plan and build, and coordinates multiple agents under governance."
+   },
+   {
+    "term": "Continuous improvement flywheel",
+    "definition": "The loop in which real-world production data improves each new generation of the agent, so every interaction makes the system smarter."
+   },
+   {
+    "term": "Experiment phase",
+    "definition": "The phase that uses the A/B Testing API to compare a new agent version with the current production version and gather empirical evidence."
+   },
+   {
+    "term": "A/B Testing API",
+    "definition": "The tool used in the experiment phase to compare agent versions, for example on resolution rates or customer satisfaction."
+   },
+   {
+    "term": "AI operations leaders",
+    "definition": "Leaders such as the chief AI officer who use production insights to redefine success criteria and prioritize the next subagents or actions."
+   },
+   {
+    "term": "Agent Fabric",
+    "definition": "The orchestration layer used with the A2A protocol so that specialized agents work as a unified, governed team."
+   },
+   {
+    "term": "Agent2Agent (A2A) protocol",
+    "definition": "The protocol that lets multiple specialized agents collaborate on cross-departmental tasks."
+   },
+   {
+    "term": "Agent QA lead",
+    "definition": "The role responsible for evaluate, deploy, and experiment, including running A/B experiments."
+   },
+   {
+    "term": "Agent supervisor",
+    "definition": "The role responsible for the observe phase, using session trace OTel API transparency."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why control and orchestrate is the long-term destination that wraps around the whole cycle, with governance throughout.",
+   "Describe how observe data feeds back into plan and build to form the flywheel.",
+   "State what the experiment phase does and which API it uses (A/B Testing API).",
+   "Name the role that runs experiments (agent QA lead).",
+   "Explain how AI operations leaders use production insights to redefine success criteria and prioritize subagents or actions.",
+   "Explain what Agent Fabric and A2A enable (unified, governed multi-agent collaboration).",
+   "Recall the ADLC table: phase, core tool or action, and responsible role for all nine phases."
+  ],
+  "quiz": [
+   {
+    "question": "How does the control and orchestrate phase use data from the observe phase to create a continuous improvement flywheel?",
+    "options": [
+     "It archives all observe phase session logs and uses them to train a new foundational model from scratch.",
+     "It routes all flagged interactions to a human team for manual review before any agent updates are approved.",
+     "It feeds real-world performance insights back into the plan and build phases, allowing AI operations leaders to redefine success criteria and prioritize the next set of subagents or actions.",
+     "It automatically deploys the best-performing agent version from the experiment phase without requiring QA lead sign-off."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The flywheel works by feeding observe-phase insights back into plan and build, so leaders can redefine success criteria and prioritize the next subagents or actions. The unit doesn't describe training a new model from scratch, mandatory manual review of every flagged interaction, or auto-deploying without the QA lead."
+   },
+   {
+    "question": "How do Agent Fabric and the A2A protocol function within the control and orchestrate phase?",
+    "options": [
+     "They replace the agent builder’s role by autonomously writing new subagent instructions based on production performance data.",
+     "They restrict the orchestration scope to agents built within the same Salesforce org to ensure governance and compliance.",
+     "They enable multiple specialized agents—across sales, service, and marketing—to collaborate as a unified, governed team rather than operating as isolated silos.",
+     "They generate a compliance report for the chief AI officer documenting every agent decision made during the observe phase."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Agent Fabric with A2A is an orchestration layer for multi-agent collaboration as a governed team. It doesn't replace the builder, limit scope to one org, or produce compliance reports."
+   },
+   {
+    "question": "Which tool does the experiment phase use to compare a new agent version with the current production version?",
+    "options": [
+     "Session trace OTel API",
+     "A/B Testing API",
+     "Experience layer (AXL)",
+     "Agent Script"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The experiment phase uses the A/B Testing API for empirical validation. The OTel API belongs to observe, AXL to deploy, and Agent Script to build."
+   },
+   {
+    "question": "Who is responsible for the control and orchestrate phase according to the lifecycle table?",
+    "options": [
+     "Agent tester",
+     "Agent supervisor",
+     "AI operations leaders",
+     "Agent builder"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The table assigns control and orchestrate, with Agent Fabric multi-agent orchestration, to AI operations leaders."
+   },
+   {
+    "question": "Which statements about the experiment phase are true? (Select all that apply.)",
+    "options": [
+     "It works like a clinical trial that gathers empirical evidence.",
+     "It lets the agent QA lead identify the version that maximizes resolution rates or customer satisfaction.",
+     "It replaces the need for production data from the observe phase.",
+     "It ensures only the most effective updates reach customers."
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The experiment phase gathers empirical evidence through controlled tests and picks the best version. It doesn't replace observe data, which is what drives the flywheel."
+   },
+   {
+    "question": "What do AI operations leaders look at when prioritizing the next subagents or actions?",
+    "options": [
+     "The delta between current performance and business goals",
+     "Only the number of agents already deployed",
+     "The syntax of Agent Script files",
+     "The cookie preferences of end users"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Leaders compare current performance with business goals to decide what to automate or build next."
+   },
+   {
+    "question": "What is the main benefit of closing the feedback loop into plan and build?",
+    "options": [
+     "It removes the need for governance.",
+     "It prevents the agent from making the same mistake twice and shifts the team from reactive fixes to proactive optimization.",
+     "It guarantees the agent never needs another iteration.",
+     "It limits the agent to a single pilot use case."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Feeding observations back eliminates recurring friction points and supports constant optimization. Governance still runs throughout, and the cycle continues."
+   },
+   {
+    "question": "Which pairing of phase and responsible role is correct?",
+    "options": [
+     "Plan – Agent tester",
+     "Observe – Agent supervisor",
+     "Test – Chief AI officer",
+     "Build – Agent QA lead"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Observe belongs to the agent supervisor. Plan belongs to the chief AI officer, test to the agent tester, and build to the agent builder."
+   },
+   {
+    "question": "What does the orchestration layer prevent when sales, service, and marketing agents work together?",
+    "options": [
+     "Any cross-department collaboration",
+     "Isolated silos, because the agents work as a unified, governed team",
+     "The use of the A2A protocol",
+     "The need for measurable success criteria"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agent Fabric and A2A let separate specialized agents collaborate on cross-departmental tasks as one governed team instead of silos."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

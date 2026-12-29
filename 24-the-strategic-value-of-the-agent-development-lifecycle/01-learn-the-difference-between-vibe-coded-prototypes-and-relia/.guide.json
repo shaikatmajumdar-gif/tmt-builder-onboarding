@@ -1,0 +1,221 @@
+{
+ "guide": {
+  "overview": "This unit explains why most AI agent pilots never reach production and what separates a vibe-coded prototype from a reliable agentic system. Only 5% of organizations that have deployed AI pilots (88%) have scaled them across the enterprise, and 95% of AI pilots fail before delivering real value. The causes are a lack of structured process, undefined roles, and no post-deployment accountability. The unit introduces context engineering as the successor to prompt engineering, and the agent development lifecycle (ADLC) as the way to close the ownership gap by assigning personas to each stage. It ends with a four-dimension comparison of prototypes and reliable systems.",
+  "key_learnings": [
+   {
+    "heading": "Why AI pilots fail to reach production",
+    "points": [
+     "88% of organizations have deployed AI pilots, but only 5% have successfully scaled them across the enterprise. This is often called pilot purgatory.",
+     "95% of AI pilots fail before they deliver real value because of a lack of rigor.",
+     "The three root causes are a lack of structured process, undefined roles, and no post-deployment accountability.",
+     "Building a glossy prototype was never the hard part. The real challenge is building an agentic enterprise where humans and reliable agents work side by side.",
+     "Customers don't need better prompts. They need reliability for high-value business tasks."
+    ]
+   },
+   {
+    "heading": "Vibe-coding versus engineering",
+    "points": [
+     "Vibe-coding means trying to coax an LLM into behaving through clever word choices.",
+     "The unit compares it to a custom kit car built in a garage. It looks great in the driveway, but you wouldn't trust it as part of a global delivery fleet.",
+     "Without a structured process, AI stays a shiny distraction rather than a dependable coworker."
+    ]
+   },
+   {
+    "heading": "Prompt engineering versus context engineering",
+    "points": [
+     "The industry is moving past prompt engineering and into context engineering.",
+     "Context engineering is the blueprints and flight path for your agent.",
+     "It means designing a system of subagents, instructions, rules, and actions that gives the agent exact boundaries.",
+     "It is the foundation of production-grade AI because it replaces coaxing with engineered, bounded behavior."
+    ]
+   },
+   {
+    "heading": "The ownership gap and the ADLC",
+    "points": [
+     "Agents that seem impressive often fail in production because most organizations haven't defined who is responsible for testing, performance evaluation, or course-correction. This is the ownership gap.",
+     "Without accountability, AI tooling can only go so far.",
+     "The agent development lifecycle (ADLC) closes the gap by assigning specific personas to each stage of the journey.",
+     "The ADLC turns AI from a black box into a governed, transparent business asset.",
+     "The next unit covers the specific roles that keep an agent running once it is live."
+    ]
+   },
+   {
+    "heading": "Prototype versus reliable system: four dimensions",
+    "points": [
+     "Testing: a prototype focuses on happy-path demos. A reliable system validates edge cases and failure modes.",
+     "Logic: a prototype relies on probabilistic natural language. A reliable system uses deterministic, rule-based logic.",
+     "Ownership: a prototype lacks clear ownership and metrics. A reliable system defines specific roles for every stage.",
+     "Control: a prototype leads to prompt doom loops. A reliable system uses a structured Agent Script."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Vibe-coding",
+    "definition": "Trying to coax an LLM into behaving through clever word choices rather than rigorous engineering."
+   },
+   {
+    "term": "Prompt engineering",
+    "definition": "Crafting wording in prompts to influence LLM behavior. The approach the industry is moving past for production agents."
+   },
+   {
+    "term": "Context engineering",
+    "definition": "Designing a system of subagents, instructions, rules, and actions that gives an agent exact boundaries. The blueprints and flight path for the agent."
+   },
+   {
+    "term": "Agent development lifecycle (ADLC)",
+    "definition": "A structured lifecycle that assigns specific personas to each stage of building and running an agent. It closes the ownership gap and makes AI governed and transparent."
+   },
+   {
+    "term": "Ownership gap",
+    "definition": "The lack of defined responsibility for testing, performance evaluation, and course-correction of an agent."
+   },
+   {
+    "term": "Pilot purgatory",
+    "definition": "The state where AI pilots are deployed but never scale to the enterprise."
+   },
+   {
+    "term": "Prompt doom loop",
+    "definition": "A cycle of endlessly tweaking prompts to fix agent behavior, typical of vibe-coded prototypes."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "The structured approach used by reliable agentic systems in place of prompt doom loops."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can quote the 88% deployed, 5% scaled, and 95% fail statistics.",
+   "I can name the three root causes of pilot failure: no structured process, undefined roles, no post-deployment accountability.",
+   "I can define vibe-coding and explain the kit car analogy.",
+   "I can distinguish prompt engineering from context engineering.",
+   "I can explain the ownership gap and how the ADLC closes it.",
+   "I can contrast prototypes with reliable systems on testing, logic, ownership, and control."
+  ],
+  "quiz": [
+   {
+    "question": "What does the term vibe-coding refer to in the context of AI agent development?",
+    "options": [
+     "Using structured subagents and deterministic logic to engineer precise agent behavior",
+     "Trying to coax an LLM into behaving through clever word choices rather than rigorous engineering",
+     "Automating A/B test creation using the Experiment phase of the ADLC",
+     "Building rich UI components with the Agentforce Experience Layer to improve user engagement"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Vibe-coding is coaxing an LLM into behaving through clever word choices. The first option describes context engineering, the opposite of vibe-coding. The other two are unrelated to the unit."
+   },
+   {
+    "question": "What is context engineering, and why does it replace prompt engineering for production-grade AI?",
+    "options": [
+     "It's a technique for writing shorter, more efficient prompts to reduce LLM token usage in high-volume deployments.",
+     "It refers to curating a library of prewritten answers that the LLM selects from based on keyword matching.",
+     "It involves designing a system of subagents, instructions, rules, and actions to give the agent precise boundaries grounded in business logic.",
+     "It's the process of optimizing the order of conversation turns so the LLM produces more natural-sounding responses."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Context engineering designs a system of subagents, instructions, rules, and actions that sets exact boundaries. It isn't about shortening prompts, keyword matching, or conversation turn order."
+   },
+   {
+    "question": "Which statistic describes AI pilot scaling according to this unit?",
+    "options": [
+     "88% of organizations have deployed pilots, and only 5% have scaled them across the enterprise",
+     "50% of organizations have deployed pilots, and 25% have scaled them",
+     "5% have deployed pilots, and 88% have scaled them",
+     "95% of pilots scale successfully"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit states that 88% of organizations have deployed AI pilots but only 5% have scaled them across the enterprise. It also says 95% of pilots fail before delivering value."
+   },
+   {
+    "question": "Which are the causes the unit gives for AI pilots failing to reach production? (Select all that apply.)",
+    "options": [
+     "Lack of structured process",
+     "Undefined roles",
+     "No post-deployment accountability",
+     "LLMs being unable to process natural language"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit names a lack of structured process, undefined roles, and no post-deployment accountability. It doesn't claim LLMs can't process natural language."
+   },
+   {
+    "question": "What is the ownership gap?",
+    "options": [
+     "A shortage of data storage for agent conversations",
+     "Organizations not defining who is responsible for testing, performance evaluation, or course-correction of agents",
+     "A lack of licenses for agent builders",
+     "A difference between prompt length and token limits"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The ownership gap is the absence of defined responsibility for testing, evaluation, and course-correction. The ADLC closes it by assigning personas to stages."
+   },
+   {
+    "question": "How does a reliable agentic system differ from a vibe-coded prototype in its logic?",
+    "options": [
+     "It relies on probabilistic natural language",
+     "It uses deterministic, rule-based logic",
+     "It focuses only on happy-path demos",
+     "It avoids defining metrics"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Reliable systems use deterministic, rule-based logic. Probabilistic natural language, happy-path focus, and missing metrics describe prototypes."
+   },
+   {
+    "question": "Which of these characterize a vibe-coded prototype? (Select all that apply.)",
+    "options": [
+     "Focuses on happy-path demos",
+     "Leads to prompt doom loops",
+     "Lacks clear ownership and metrics",
+     "Validates edge cases and failure modes"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Prototypes focus on happy-path demos, lead to prompt doom loops, and lack clear ownership and metrics. Validating edge cases and failure modes is a trait of reliable systems."
+   },
+   {
+    "question": "What does the ADLC do to make AI a governed, transparent business asset?",
+    "options": [
+     "It replaces all LLMs with rules",
+     "It assigns specific personas to each stage of the agent's journey",
+     "It removes the need for testing",
+     "It limits agents to demos"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The ADLC bridges the ownership gap by assigning specific personas to each stage, turning AI from a black box into a governed, transparent asset."
+   },
+   {
+    "question": "What replaces prompt doom loops in a reliable agentic system?",
+    "options": [
+     "More clever prompt wording",
+     "A structured Agent Script",
+     "Happy-path demos",
+     "Manual review only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The comparison table pairs prompt doom loops (prototype) with a structured Agent Script (reliable system)."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

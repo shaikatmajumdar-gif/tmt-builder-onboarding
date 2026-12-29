@@ -1,0 +1,228 @@
+{
+ "guide": {
+  "overview": "This unit explains how Agentforce internal deployment channels put AI where employees already work: Lightning Experience, collaboration hubs such as Microsoft Teams, and email. Each channel solves a different productivity problem, from contextual CRM automation to taming the asynchronous email surge, and all of them stay inside the Salesforce ecosystem. The unit also gives sellers a positioning playbook built on the digital workforce narrative and on ROI proof points.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Describe how Agentforce integrates with Lightning Experience and email to support sales and service workflows.",
+     "Explain the productivity and ROI benefits of deploying agents in CRM and collaboration environments.",
+     "The three internal channels covered are Lightning Experience, collaboration hubs (for example Microsoft Teams) and email. Each tackles a distinct productivity challenge."
+    ]
+   },
+   {
+    "heading": "Lightning Experience: the productivity hub",
+    "points": [
+     "Agent deployment in Lightning Experience is the foundation for employee-facing automation.",
+     "Contextual intelligence: agents are embedded directly in the CRM. They can summarize records, update fields and search knowledge bases within the user's natural workflow.",
+     "Native permissions: the agent is built on the platform, so it respects every security rule and sharing setting already set up in the org.",
+     "Integrated workflow: the agent has native access to the 27 years of workflows, Apex code and business processes that run the customer's business."
+    ]
+   },
+   {
+    "heading": "The collaboration teammate",
+    "points": [
+     "Customers can bring CRM data into collaboration hubs through autonomous agents.",
+     "Platform portability: with the Agentforce Experience Layer, a business builds logic once and it renders natively as a component.",
+     "Employee support: agents handle routine internal questions such as 'What is the status of this IT ticket?'. Teams can stay in their primary collaboration hub.",
+     "Cross-cloud intelligence: a service agent can learn from sales data and the reverse, which breaks down departmental silos."
+    ]
+   },
+   {
+    "heading": "Email: manage the asynchronous surge",
+    "points": [
+     "Email is a high-volume, high-friction channel and one of the fastest places to show Agentforce ROI.",
+     "Autonomous triage: agents read unstructured incoming emails, categorize them, and autonomously draft professional responses or create CRM cases.",
+     "Learning architecture: AI workflows extract structured insights, such as competitor mentions or customer pain points, from email threads. They log these to custom objects for analysis.",
+     "Seamless escalation: if an inquiry is too complex, the agent summarizes the whole thread and routes it to a service rep. The rep gets full context, so customers never have to repeat themselves."
+    ]
+   },
+   {
+    "heading": "The seller playbook: positioning internal agents",
+    "points": [
+     "Lead with the digital workforce narrative.",
+     "Augmentation over replacement: agents are not replacing employees. They reclaim the 500,000+ hours human teams spend on repetitive tasks.",
+     "Immediate ROI: cite customers like Smartsheet, whose employees saved 54 minutes per day after deploying internal help desk agents."
+    ]
+   },
+   {
+    "heading": "What's next",
+    "points": [
+     "The next unit covers external digital messaging channels such as WhatsApp and SMS. These deliver 24/7 service without additional headcount."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Lightning Experience agent",
+    "definition": "An Agentforce agent embedded in the CRM UI. It summarizes records, updates fields and searches knowledge inside the user's workflow."
+   },
+   {
+    "term": "Agentforce Experience Layer",
+    "definition": "Lets a business build agent logic once and have it render natively as a component in different surfaces, such as collaboration hubs."
+   },
+   {
+    "term": "Autonomous triage",
+    "definition": "An agent reads unstructured incoming emails, categorizes them, and drafts responses or creates CRM cases on its own."
+   },
+   {
+    "term": "Seamless escalation",
+    "definition": "The agent summarizes the full thread and routes it to a service rep, so full context is kept."
+   },
+   {
+    "term": "Digital workforce narrative",
+    "definition": "A positioning approach in which agents augment employees by reclaiming time spent on repetitive tasks, rather than replacing them."
+   },
+   {
+    "term": "Native permissions",
+    "definition": "The agent follows the org's existing security rules and sharing settings, because it is built on the platform."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three internal channels: Lightning Experience, collaboration hubs such as Teams, and email.",
+   "List what Lightning Experience agents do: summarize records, update fields, search knowledge.",
+   "Explain why native permissions matter.",
+   "Explain the Agentforce Experience Layer and what 'build once' means.",
+   "Describe email autonomous triage, learning architecture and seamless escalation.",
+   "Recall the seller talking points: augmentation over replacement, 500,000+ hours, and Smartsheet saving 54 minutes per day.",
+   "Know the next unit covers external messaging channels: WhatsApp and SMS."
+  ],
+  "quiz": [
+   {
+    "question": "A Sales leader asks how Agentforce can reduce manual work for their reps within Salesforce without requiring reps to switch to a separate app. Which deployment option best addresses this?",
+    "options": [
+     "An Agentforce email agent that autonomously handles all inbound Sales inquiries and creates CRM cases without rep involvement",
+     "An Agentforce Voice agent deployed via Partner Telephony so reps can call the agent directly from any phone",
+     "An agent deployed within Lightning Experience that surfaces contextual intelligence and automates next steps natively inside the CRM where reps already work",
+     "A WhatsApp-based agent that sends reps proactive deal alerts and suggested responses via mobile messaging"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A Lightning Experience agent is embedded in the CRM, so reps get contextual intelligence and automation without leaving it. The email, voice and WhatsApp options all move reps to other channels or tools, or don't address the rep workflow in the CRM."
+   },
+   {
+    "question": "A service leader wants to deploy Agentforce to handle inbound customer emails autonomously—triage, draft responses, and escalate when needed. Which deployment best supports this use case?",
+    "options": [
+     "Lightning Experience deployment with an email action, which lets reps manually trigger email drafts from within the CRM",
+     "An Agentforce email agent that monitors inbound messages, classifies intent, drafts contextual replies, and routes complex cases to a rep",
+     "A WhatsApp agent with an email fallback, which converts WhatsApp conversations into email threads for customers who prefer async communication",
+     "An SMS agent that sends outbound email summaries to customers after each interaction is resolved"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The email agent matches the autonomous triage, response drafting and escalation described for email. The first option is manual rather than autonomous. The WhatsApp and SMS options are different channels and don't handle inbound email."
+   },
+   {
+    "question": "Why does an agent in Lightning Experience respect the org's existing security and sharing settings?",
+    "options": [
+     "It runs outside Salesforce and copies the rules",
+     "It is built on the platform, so it uses native permissions",
+     "Admins must rebuild the rules for each agent",
+     "It ignores sharing to work faster"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Because the agent is built on the platform, it respects every security rule and sharing setting already in the org. It needs no copied or rebuilt rules, and it doesn't bypass sharing."
+   },
+   {
+    "question": "Which are capabilities of agents embedded in Lightning Experience? Select all that apply.",
+    "options": [
+     "Summarizing records",
+     "Updating fields",
+     "Searching knowledge bases",
+     "Replacing the CRM data model"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists summarizing records, updating fields and searching knowledge bases within the user's workflow. Replacing the data model is not mentioned."
+   },
+   {
+    "question": "What does the Agentforce Experience Layer enable in collaboration hubs?",
+    "options": [
+     "Building logic once and rendering it natively as a component",
+     "Rewriting the agent for every hub",
+     "Disabling CRM data access",
+     "Converting email to SMS"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Experience Layer provides platform portability. A business builds logic once and it renders natively as a component."
+   },
+   {
+    "question": "In the email channel, what happens when an inquiry is too complex for the agent?",
+    "options": [
+     "The agent closes the email",
+     "The agent summarizes the whole thread and routes it to a service rep, keeping context",
+     "The customer must restate the issue to a rep",
+     "The email is deleted and a case is created"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Seamless escalation means the agent passes a summary of the full thread to a rep, so customers don't have to repeat themselves."
+   },
+   {
+    "question": "How can email AI workflows support analysis, such as competitor mentions or customer pain points?",
+    "options": [
+     "They extract structured insights from email threads and log them to custom objects",
+     "They forward every email to the sales manager",
+     "They delete unstructured emails",
+     "They only work in Teams"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The learning architecture extracts structured insights from unstructured email threads and logs them directly to custom objects for analysis."
+   },
+   {
+    "question": "Which message best fits the seller playbook for internal agents?",
+    "options": [
+     "Agents will replace employees to cut headcount",
+     "Agents augment employees by reclaiming the 500,000+ hours spent on repetitive tasks",
+     "Agents only work for external customers",
+     "Agents require a separate app for reps"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The playbook stresses augmentation over replacement, using the digital workforce narrative and the 500,000+ hours reclaimed from repetitive work."
+   },
+   {
+    "question": "Which customer example is cited as immediate ROI from an internal help desk agent?",
+    "options": [
+     "Smartsheet, saving employees 54 minutes per day",
+     "Smartsheet, saving 5 minutes per week",
+     "A WhatsApp retailer saving 24 hours per day",
+     "Microsoft, saving 500,000 hours"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Smartsheet saved employees 54 minutes per day by deploying internal help desk agents."
+   },
+   {
+    "question": "Which cross-cloud benefit is described for collaboration-hub agents?",
+    "options": [
+     "A service agent can learn from sales data and vice versa",
+     "Sales and service data must stay separate",
+     "Agents only read service data",
+     "Agents need separate permission models per cloud"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Cross-cloud intelligence lets a service agent learn from sales data and the reverse, which breaks down departmental silos."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

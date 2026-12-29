@@ -1,0 +1,197 @@
+{
+ "guide": {
+  "overview": "This unit covers the design phase of the agent development lifecycle (ADLC). In design, the Agent builder uses the Salesforce catalog to map the available metadata and authoritative data sources before any goals or success criteria are set. Setup with Agentforce speeds this up. It uses natural language to suggest the metadata and actions needed, based on business intent. The aim is an agent that is grounded in authoritative context and built on proven business logic from day one. The unit takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Explain how the Agent builder uses the Salesforce catalog to map available metadata and authoritative data sources before any goals are set.",
+     "Describe how Setup with Agentforce accelerates the design phase."
+    ]
+   },
+   {
+    "heading": "Why this matters",
+    "points": [
+     "Most AI projects fail because they begin with a technical experiment rather than a business objective.",
+     "The badge walks through the actual execution of the agent development lifecycle. It helps you guide buyers through the phases of operation so their agents deliver high-stakes value from day one."
+    ]
+   },
+   {
+    "heading": "Lay the foundation with the Salesforce catalog",
+    "points": [
+     "In the design phase, the Agent builder uses the Salesforce catalog to map out available metadata and authoritative data sources.",
+     "This happens before a single goal is set, because you must understand the environment first.",
+     "The analogy is an architect surveying the land before drawing the blueprints.",
+     "Identifying existing subagents and actions in the catalog means the agent is built on proven business logic rather than a blank slate."
+    ]
+   },
+   {
+    "heading": "Streamline setup with agentic intelligence",
+    "points": [
+     "Designing an agent used to need manual data mapping that could take weeks or even months.",
+     "Setup with Agentforce assists the initial configuration. It uses natural language to suggest the specific metadata and actions needed based on business intent, and it suggests the best data connections based on your industry.",
+     "This grounds the agent in authoritative context from day one and removes the guesswork from the architecture.",
+     "The team can then move into the planning phase with a clear map of what is possible.",
+     "Mapping data is the vital first step. The next step is defining goals, which the chief AI officer does in the following phase, to turn a technically sound agent into a strategic asset."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "ADLC",
+    "definition": "Agent development lifecycle: the phases of building and operating an agent. Design comes first, before planning."
+   },
+   {
+    "term": "Design phase",
+    "definition": "The phase in which the Agent builder maps available metadata and authoritative data sources using the Salesforce catalog, before any goals are set."
+   },
+   {
+    "term": "Salesforce catalog",
+    "definition": "The resource used to survey available metadata, authoritative data sources, and existing subagents and actions."
+   },
+   {
+    "term": "Authoritative data sources",
+    "definition": "Trusted sources of data that ground the agent in accurate context."
+   },
+   {
+    "term": "Setup with Agentforce",
+    "definition": "A natural-language capability that suggests the metadata, actions, and data connections needed based on business intent and industry, which speeds up design."
+   },
+   {
+    "term": "Agent builder",
+    "definition": "The persona who performs the design phase mapping."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "State that design comes before goals and uses the Salesforce catalog to map metadata and authoritative data sources.",
+   "Recall the architect-surveying-the-land analogy.",
+   "Explain why reusing existing subagents and actions in the catalog beats starting from a blank slate.",
+   "Describe how Setup with Agentforce uses natural language, business intent and industry to suggest metadata, actions and data connections.",
+   "Remember that manual mapping used to take weeks or months.",
+   "Explain why design leads into planning and goal definition."
+  ],
+  "quiz": [
+   {
+    "question": "What’s the primary purpose of the design phase in the ADLC, before any success criteria or goals are defined?",
+    "options": [
+     "To generate AI-assisted test scenarios so the agent tester can validate edge cases before building begins",
+     "To map available metadata and authoritative data sources using the Salesforce Catalog, ensuring the agent is built on proven business logic",
+     "To run a live A/B test of competing agent versions to determine which architecture performs best before committing",
+     "To define the agent's conversation tone and brand personality using Custom Scoring Evals"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Design is about surveying the environment. The Agent builder maps metadata and authoritative data sources in the Salesforce catalog so the agent rests on proven business logic. Test scenarios, A/B testing and tone definition are not the purpose of this phase."
+   },
+   {
+    "question": "How does Setup with Agentforce accelerate the Design phase compared to traditional data mapping approaches?",
+    "options": [
+     "It automatically generates all ADLC phase documentation and assigns personas to each stage without human input.",
+     "It replaces the Salesforce Catalog entirely by pulling metadata from external APIs using the A2A Protocol.",
+     "It uses natural language to suggest the specific metadata and actions needed based on business intent, removing the guesswork from the architecture.",
+     "It prebuilds all subagents and Agent Scripts based on industry templates so the Agent builder starts from a finished product"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Setup with Agentforce uses natural language to suggest the metadata and actions needed based on business intent. It doesn't replace the catalog, generate all documentation, or hand over a finished product."
+   },
+   {
+    "question": "Which analogy does the unit use for the design phase?",
+    "options": [
+     "A pilot running a pre-flight checklist",
+     "An architect surveying the land before drawing blueprints",
+     "A chef tasting the dish before serving",
+     "A mechanic road-testing a finished car"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit compares mapping the environment to an architect surveying the land before drawing the blueprints."
+   },
+   {
+    "question": "When does the catalog mapping happen relative to goal setting?",
+    "options": [
+     "After the goals are set",
+     "After the agent is deployed",
+     "Before any goal is set",
+     "Only when an agent fails testing"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The environment must be understood first, so mapping happens before a single goal is set."
+   },
+   {
+    "question": "Why does identifying existing subagents and actions in the catalog help?",
+    "options": [
+     "It guarantees the agent never needs testing",
+     "It ensures the agent is built on proven business logic rather than a blank slate",
+     "It removes the need for authoritative data sources",
+     "It lets the agent skip the planning phase"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Reusing existing subagents and actions means building on proven business logic instead of starting from nothing."
+   },
+   {
+    "question": "What did designing an agent traditionally require, according to the unit?",
+    "options": [
+     "Manual data mapping that could take weeks or even months",
+     "A single click in Setup",
+     "Only a prompt written by the end user",
+     "Third-party migration software"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says manual data mapping could take weeks or even months. Setup with Agentforce shortens this."
+   },
+   {
+    "question": "What does Setup with Agentforce base its suggestions on? Select all that apply.",
+    "options": [
+     "Business intent expressed in natural language",
+     "The industry of the customer",
+     "Random sampling of org users",
+     "Manually mapped field lists only"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "It uses natural language business intent to suggest metadata and actions. It also suggests the best data connections based on your industry."
+   },
+   {
+    "question": "Why do the unit's authors say most AI projects fail?",
+    "options": [
+     "They begin with a technical experiment rather than a business objective",
+     "They use too much authoritative data",
+     "They skip the Salesforce catalog license",
+     "They are built too slowly"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit states that most AI projects fail because they start as technical experiments rather than from a business objective."
+   },
+   {
+    "question": "What is the outcome of the design phase that lets the team move into planning?",
+    "options": [
+     "A deployed production agent",
+     "A clear map of what is possible, grounded in authoritative context",
+     "A final set of test results",
+     "A signed customer contract"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Design gives the team a clear map of what is possible, grounded in authoritative context, so they can move on to planning."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

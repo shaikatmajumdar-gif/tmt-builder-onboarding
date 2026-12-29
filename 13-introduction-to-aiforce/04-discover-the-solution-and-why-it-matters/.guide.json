@@ -1,0 +1,344 @@
+{
+ "guide": {
+  "overview": "This unit explains what AIforce is and why it matters when you talk to customers and partners. AIforce is not a new product. It is an architectural shift that opens the Salesforce platform to any agent, any IDE and any surface. Competitors offer a DIY kit or proprietary gateway. Salesforce offers a managed service built on an open standard, with the Salesforce Trust Layer enforcing security on every action. The unit covers three core capabilities, how coding agents like Claude Code fit in, the agent development lifecycle (ADLC), value by persona, cross-cloud MCPs, the impact on data infrastructure (Data 360) and apps, what is GA versus coming, and how to handle common objections. Use the tables and lists below for quick revision.",
+  "key_learnings": [
+   {
+    "heading": "The differentiator: managed service vs DIY kit",
+    "points": [
+     "AIforce is not a new product. It is a fundamental architectural shift that opens the Salesforce platform to any agent, any IDE and any surface.",
+     "Competitors often hand customers a DIY kit or proprietary gateway, so customers must build and maintain the integrations between their agents and business data.",
+     "Salesforce provides a managed service built on the open standard. The Salesforce Trust Layer automatically enforces security on every single action."
+    ]
+   },
+   {
+    "heading": "Three things you need to know",
+    "points": [
+     "Build with any coding agent or IDE. Backed by the Trust Layer, there are 60+ MCP tools and 30+ preconfigured ADLC skills, all GA now.",
+     "Build with any UI framework. Salesforce Multi-Framework lets teams build agents and apps with industry-standard frameworks like React inside a secure, governed environment.",
+     "Deploy on any surface. The Headless Experience Layer (HXL) separates logic and data from the screen. Customers define intent once and render it natively everywhere users work.",
+     "Example: the travel platform Engine builds its rebooking logic once. The same agent surfaces natively in Slack for internal support teams and as a high-fidelity web component for travelers, with no rewriting per channel."
+    ]
+   },
+   {
+    "heading": "How coding agents like Claude Code fit in",
+    "points": [
+     "Native integration via MCP and skills: platform-hosted MCP servers and open-source ADLC skills make Salesforce legible to external tools, so Claude Code can connect natively to Salesforce APIs, data and logic.",
+     "Building without leaving the IDE: developers can autonomously build, test and observe Agentforce agents from their preferred environment without logging into Salesforce.",
+     "Inheriting enterprise trust: every action is governed by the Trust Layer. Metadata-based access controls such as field-level security (FLS) and sharing rules are strictly enforced.",
+     "Handling the DIY objection: if developers want to Claude code their own agents instead of using Agentforce, they do not have to choose. Point them to Agentforce Labs and the open-source skills for enterprise safety, best practices and full lifecycle management out of the box.",
+     "Model-agnostic: through the LLM Gateway, customers can connect to third-party models like Anthropic's Claude, Google's Gemini or OpenAI's GPT-5 without model lock-in. Agentforce Vibes 2.0 uses Claude Sonnet 4.5 as its default model."
+    ]
+   },
+   {
+    "heading": "The agent development lifecycle",
+    "points": [
+     "AIforce supports the full lifecycle end-to-end: design, build, test and evaluate, deploy, observe.",
+     "Design: define agent behavior, topics and guardrails in natural language.",
+     "Build: use ADLC skills and MCP servers from any IDE (Vibes, Claude Code, Cursor and others).",
+     "Test and Evaluate: validate behavior using pre-built test skills.",
+     "Deploy: push to any surface (Slack, Teams, mobile, custom portal) in one click via HXL.",
+     "Observe: monitor performance, audit decisions and optimize continuously.",
+     "Agentforce Labs is a live, experimental environment with no setup, no gating and no waiting, where developers can start building headless agents right away."
+    ]
+   },
+   {
+    "heading": "Value by persona",
+    "points": [
+     "Developers: ship in days. Pre-built agentic skills let them focus on behavior, not infrastructure.",
+     "Architects: orchestrate easily. API and MCP servers turn Salesforce into an engine that plugs into any tool or IDE.",
+     "Admins: configure with context. Metadata grounding understands the business automatically, with no code.",
+     "Business stakeholders: manage risk and governance. Agent Fabric is the control plane to manage and audit agents across multi-vendor environments.",
+     "New end users: frontline and field workers who have never logged into Salesforce can use workflows natively in Slack, Microsoft Teams or LLMs like ChatGPT.",
+     "Current end users: AIforce is additive in Lightning. Slack and conversational interfaces complement the UI rather than replace it. Position the change as an expansion that needs proactive training and support.",
+     "Partners: build higher-value, more comprehensive solutions and accelerate deal velocity with faster, smoother implementations."
+    ]
+   },
+   {
+    "heading": "Cross-cloud MCPs",
+    "points": [
+     "Tableau MCP: exposes Tableau's governed knowledge engine to any agent for trusted analytics.",
+     "Informatica MCP: exposes data management capabilities as AI tools and reusable services, grounding human and agentic workflows in clean, governed data.",
+     "Data 360 MCP: gives agents real-time trusted context, extends Salesforce data governance, provides a unified customer profile, and lets agents monitor events and segment customers.",
+     "MuleSoft MCP: access MuleSoft capabilities to build, deploy, manage and govern integrations, agents, APIs and MCPs.",
+     "Slack MCP: agents securely access and interact with Slack data (messages, channels, Canvases) to answer questions and take actions.",
+     "Commerce Cloud MCPs: 60+ pre-built commerce MCP tools let agents access product catalogs, generate localized pricing, manage inventory and execute secure cart checkouts on any surface."
+    ]
+   },
+   {
+    "heading": "What it means for data infrastructure",
+    "points": [
+     "Pointing an AI model at raw database tables creates inconsistent processes, lets the AI make judgment calls that business rules should make, and loses governance. Nobody knows which version of a process is real.",
+     "The right approach is to keep business logic inside the Salesforce domain, with Data 360 as the unlock: a harmonized, governed, real-time layer that unifies customer data into a single trusted profile.",
+     "Unify: Identity Resolution, Zero Copy federation, 270+ connectors, structured and unstructured data, without moving data.",
+     "Activate in real time: Data 360 monitors events and fires triggers automatically, with context delivered in under 3 minutes.",
+     "Govern and ground AI: policy-based governance, automated tagging, dynamic masking and agentic grounding."
+    ]
+   },
+   {
+    "heading": "What it means for apps",
+    "points": [
+     "AIforce is an 'and', not an 'or'. The standard Salesforce UI is not going away, and Lightning Experience customers can keep using it as-is.",
+     "AIforce breaks apps out of the browser into Slack, WhatsApp, voice and AI tools through a seamless experience layer.",
+     "Developers can keep building with Lightning Web Components (LWCs) or use React via Salesforce Multi-Framework, including new React components in existing Lightning App Builder pages.",
+     "When agents access Salesforce headlessly, they still rely on the identity, access, security, data, governance and workflows established by the core apps."
+    ]
+   },
+   {
+    "heading": "What's available now and what's coming",
+    "points": [
+     "GA now: 60+ MCP tools, 30+ ADLC Skills (hosted MCP servers), Agentforce Labs, Code Analyzer, Natural Language DevOps, DevOps Center MCP, Agentforce for Scale, Agentforce Vibes, Multi-Framework React, Tableau MCP, Informatica MCP, MuleSoft MCP.",
+     "Data 360 MCP Server: Developer Preview is live.",
+     "Data 360 Skills Library: coming soon.",
+     "Salesforce DX MCP: Beta now."
+    ]
+   },
+   {
+    "heading": "Handling common objections",
+    "points": [
+     "'If Salesforce is headless, why do I need Agentforce?' AIforce opens the platform. Agentforce makes it enterprise-ready. Without it, customers start at phase zero, building governance, permissions, human handoffs and lifecycle management from scratch.",
+     "'Can't I just use my data warehouse?' The DIY/Reverse ETL model gives agents 4-24 hour old data, while Data 360 delivers context in under 3 minutes. Each new warehouse use case needs a 4-6 month pipeline build, while Data 360 use cases activate in days. The warehouse is the system of insight and Data 360 is the system of activation.",
+     "Cloud licenses: Service Cloud has built-in entitlement logic such as SLA timers and milestone tracking. Health Cloud unlocks patient data models (such as HL7/FHIR alignment) and compliance guardrails. Revenue Cloud provides CPQ logic for nested product bundles and discount approvals.",
+     "'Does this lock me into a specific AI model?' No. AIforce is model-agnostic through the LLM Gateway (Claude, Gemini, GPT-5), with data protected in the Trust Layer.",
+     "'How do we manage multiple third-party agents?' Position Agent Fabric as the enterprise control plane, a router and governor that lets third-party agents (for example a Python agent on AWS) share a unified security context with Salesforce agents.",
+     "Next step in the badge: handling pricing conversations."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Slack channel: #ask-headless-toolkit.",
+     "Documents: Headless Toolkit First Call Deck, Headless 360 Objection Handling & FAQ, and the Agent Fabric Pitch Deck (May 2026).",
+     "Website: Agentforce Labs."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "AIforce",
+    "definition": "An architectural shift, not a new product, that opens the Salesforce platform to any agent, any IDE and any surface."
+   },
+   {
+    "term": "Salesforce Trust Layer",
+    "definition": "The layer that automatically enforces security on every action, including FLS and sharing rules, and keeps data protected when using third-party models."
+   },
+   {
+    "term": "MCP (Model Context Protocol)",
+    "definition": "The open standard through which agents connect to tools and data. Salesforce offers 60+ MCP tools and platform-hosted MCP servers."
+   },
+   {
+    "term": "ADLC skills",
+    "definition": "Preconfigured, open-source skills (30+ GA) that support the agent development lifecycle from any IDE."
+   },
+   {
+    "term": "ADLC",
+    "definition": "Agent development lifecycle: design, build, test and evaluate, deploy, observe."
+   },
+   {
+    "term": "Headless Experience Layer (HXL)",
+    "definition": "Layer that separates logic and data from the screen so intent is defined once and rendered natively on any surface."
+   },
+   {
+    "term": "Salesforce Multi-Framework",
+    "definition": "Capability to build agents and apps with industry-standard frameworks such as React in a governed environment."
+   },
+   {
+    "term": "Agentforce Labs",
+    "definition": "A live, experimental environment with no setup or gating where developers can start building headless agents."
+   },
+   {
+    "term": "LLM Gateway",
+    "definition": "Secure connection to third-party models (Claude, Gemini, GPT-5) that avoids model lock-in."
+   },
+   {
+    "term": "Agent Fabric",
+    "definition": "Enterprise control plane that routes, governs and audits multiple agents, including third-party ones, under a unified security context."
+   },
+   {
+    "term": "Data 360",
+    "definition": "Harmonized, governed, real-time layer that unifies customer data into a single trusted profile and is the system of activation."
+   },
+   {
+    "term": "Metadata grounding",
+    "definition": "Capability that lets agents understand the business automatically, so admins configure without code."
+   },
+   {
+    "term": "Agentforce Vibes",
+    "definition": "Coding environment (GA). Vibes 2.0 uses Claude Sonnet 4.5 as its default model."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain that AIforce is an architectural shift, not a new product.",
+   "I can contrast a managed service on the open standard with a competitor's DIY kit.",
+   "I can name the three core capabilities: any coding agent/IDE, any UI framework, any surface.",
+   "I can list the five ADLC phases and describe Agentforce Labs.",
+   "I can state the value for developers, architects, admins, stakeholders, end users and partners.",
+   "I can describe each cross-cloud MCP (Tableau, Informatica, Data 360, MuleSoft, Slack, Commerce Cloud).",
+   "I can explain the three ways Data 360 powers agents, and the under-3-minutes vs 4-24 hours comparison.",
+   "I know which capabilities are GA, Developer Preview, Beta or coming soon.",
+   "I can answer the objections on Agentforce, data warehouses, cloud licenses, model lock-in and multiple agents."
+  ],
+  "quiz": [
+   {
+    "question": "How do Admins benefit from AIforce?",
+    "options": [
+     "They can configure agents using metadata grounding without writing any code.",
+     "They can write custom code using React.",
+     "They can test external APIs in the CLI.",
+     "They can orchestrate infrastructure directly."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "For admins the value is 'configure with context': metadata grounding understands the business automatically with no code. React coding, CLI testing and infrastructure orchestration are developer or architect concerns."
+   },
+   {
+    "question": "What does the MuleSoft MCP allow customers to do?",
+    "options": [
+     "Build custom AI models from scratch.",
+     "Access MuleSoft capabilities to build, deploy, and manage integrations, APIs, and MCPs.",
+     "Bypass the Salesforce Trust Layer.",
+     "Write custom code in React."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The MuleSoft MCP gives access to MuleSoft capabilities to build, deploy, manage and govern integrations, agents, APIs and MCPs. It does not build models, bypass the Trust Layer or relate to React."
+   },
+   {
+    "question": "Which best describes the Salesforce differentiator versus competitors?",
+    "options": [
+     "A DIY kit customers assemble themselves",
+     "A proprietary gateway tied to one model",
+     "A managed service built on the open standard with the Trust Layer enforcing security on every action",
+     "A replacement of Lightning Experience"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Competitors give DIY kits or proprietary gateways. Salesforce offers a managed service on the open standard with automatic Trust Layer enforcement."
+   },
+   {
+    "question": "Which are the three core capabilities to focus on when explaining AIforce?",
+    "options": [
+     "Build with any coding agent or IDE",
+     "Build with any UI framework",
+     "Deploy on any surface",
+     "Store data in any warehouse"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The three capabilities are any coding agent/IDE, any UI framework (Multi-Framework) and any surface (HXL). Warehouse storage is not one of them."
+   },
+   {
+    "question": "When Claude Code connects to Salesforce via MCP servers, what governs its actions?",
+    "options": [
+     "Nothing, since it is external",
+     "The Salesforce Trust Layer, with FLS and sharing rules enforced",
+     "Only the developer's local IDE settings",
+     "Only Agent Fabric"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Every action is automatically governed by the Trust Layer, and metadata-based access controls such as FLS and sharing rules are strictly enforced."
+   },
+   {
+    "question": "What is the role of the Headless Experience Layer (HXL)?",
+    "options": [
+     "It stores unified customer profiles",
+     "It separates logic and data from the screen so intent is defined once and rendered natively on any surface",
+     "It routes third-party agents",
+     "It provides the default LLM"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "HXL lets businesses define intent once and render it everywhere, as in the Engine rebooking example in Slack and as a web component."
+   },
+   {
+    "question": "A customer says their warehouse with Reverse ETL can do the same job. What is the best response?",
+    "options": [
+     "Warehouses cannot be used for AI at all",
+     "Reverse ETL gives agents 4-24 hour old data and each new use case needs a 4-6 month pipeline, while Data 360 delivers context in under 3 minutes and activates new use cases in days",
+     "Data 360 requires moving all data into Salesforce",
+     "Warehouses are faster but less governed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The warehouse is the system of insight and Data 360 is the system of activation. The warehouse can technically be used, but the data is stale and pipelines are slow to build."
+   },
+   {
+    "question": "Which statement about model lock-in is correct?",
+    "options": [
+     "AIforce only works with Salesforce-built models",
+     "Through the LLM Gateway customers can connect to Claude, Gemini or GPT-5 while data stays protected by the Trust Layer",
+     "Customers must pick one model at purchase",
+     "Third-party models bypass the Trust Layer"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "AIforce is model-agnostic, so there is no model lock-in, and data remains protected within the Trust Layer."
+   },
+   {
+    "question": "Which tool is positioned as the enterprise control plane for managing multiple third-party agents, such as a Python agent built on AWS?",
+    "options": [
+     "Code Analyzer",
+     "Agent Fabric",
+     "Agentforce Labs",
+     "Informatica MCP"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agent Fabric acts as a router and governor so third-party agents share a unified security context with Salesforce agents."
+   },
+   {
+    "question": "Which capability is NOT yet generally available according to the availability table?",
+    "options": [
+     "Tableau MCP",
+     "Multi-Framework React",
+     "Data 360 Skills Library",
+     "DevOps Center MCP"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Data 360 Skills Library is coming soon. The others are GA now. Also note that the Data 360 MCP Server is in Developer Preview and Salesforce DX MCP is in Beta."
+   },
+   {
+    "question": "What does 'AIforce is an and, not an or' mean for existing apps?",
+    "options": [
+     "Customers must migrate off Lightning",
+     "Lightning Experience stays as-is, and AIforce extends apps to Slack, voice, WhatsApp and AI tools",
+     "Only React is supported going forward",
+     "LWCs are deprecated"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The standard UI is not going away. Developers can keep using LWCs or use React, and AIforce is additive. Headless access still relies on the existing identity, security and governance of core apps."
+   },
+   {
+    "question": "Which cloud-specific logic is correctly matched?",
+    "options": [
+     "Service Cloud: SLA timers and milestone tracking",
+     "Health Cloud: CPQ nested bundles",
+     "Revenue Cloud: HL7/FHIR patient data models",
+     "Service Cloud: discount approvals"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Service Cloud has entitlement logic such as SLA timers and milestones. Health Cloud has HL7/FHIR-aligned models and compliance guardrails. Revenue Cloud has CPQ logic for bundles and discount approvals."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

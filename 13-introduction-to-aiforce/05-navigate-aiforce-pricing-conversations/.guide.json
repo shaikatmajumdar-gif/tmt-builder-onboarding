@@ -1,0 +1,273 @@
+{
+ "guide": {
+  "overview": "This unit explains how to talk to customers about AIforce pricing. It covers how capacity is measured (in tool calls through the MCP server) and what is included with existing licenses. It also covers how built-in and external agents consume capacity, how customers can add capacity with Flex Credits, and how pay-as-you-go overages and capacity bundles work. It then gives honest answers to the two most common pricing questions: what happens to Agentforce pricing, and whether platform-hosted MCP Servers cost extra. It ends with where to send people for more detail. The key message is that what customers have today is protected, and the pricing model for agentic workloads is still evolving.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Explain the AIforce pricing model and describe how existing Agentforce pricing applies.",
+     "Identify where to direct customers and colleagues when pricing questions need more detail."
+    ]
+   },
+   {
+    "heading": "How capacity is measured and what is included",
+    "points": [
+     "In AIforce, capacity is measured in tool calls. Each time an agent or user invokes a tool through the MCP server, it counts as one call against the allotment.",
+     "Customers can start right away with licenses they already have. This is the most important thing to land in a conversation.",
+     "For User Editions (Enterprise Edition and above), the API calls already included per user give the same number of tool calls from AIforce.",
+     "This lets users be productive on any surface: in Salesforce apps, via the Headless Experience Layer, or in tools like Claude, Frontier or CoPilot."
+    ]
+   },
+   {
+    "heading": "Context determines consumption",
+    "points": [
+     "Salesforce opens AIforce to the customer's agent platform of choice. External agents simply need to be registered on the platform.",
+     "If an agent runs in the context of a specific user, its actions deduct from that user's monthly allotment.",
+     "If an agent runs autonomously as an agent, it needs its own capacity.",
+     "Built-in agents that Salesforce creates on its own platform, such as Piper or standard Agentforce agents, already have the AIforce price included. Customers need to buy nothing extra for them."
+    ]
+   },
+   {
+    "heading": "Scaling and billing",
+    "points": [
+     "When customers need more capacity, either because users exceed their included limits or because standalone agents need platform access, you can sell blocks of AIforce capacity.",
+     "These blocks use Flex Credits as their fuel source. Customers use the same SKU they already use for Data 360 and Agentforce.",
+     "Customers don't have to predict capacity upfront. They can start with existing user licenses, and any overages are billed automatically on a pay-as-you-go schedule.",
+     "For predictable, high-volume agent usage, capacity bundles are the recommended path. They give cost certainty and remove the risk of unexpected overages."
+    ]
+   },
+   {
+    "heading": "Anticipating common pricing questions",
+    "points": [
+     "What happens to Agentforce pricing? It remains in place, including Service Cloud, Sales Cloud and platform-level SKUs. Customers already using Agentforce see no change with AIforce.",
+     "Agentforce Vibes is moving from a free tool to a paid SKU after a grace period that ends on May 31, 2026.",
+     "What is evolving: Salesforce is exploring new pricing models because agent consumption patterns can differ significantly from traditional user-based access.",
+     "The honest message: what customers have today is protected, and what comes next is being thoughtfully designed.",
+     "Is there an upfront cost for platform-hosted MCP Servers? They are part of the Salesforce Platform. Customers don't need separate infrastructure or a separate payment to access them as part of their Salesforce footprint.",
+     "The value is that any AI agent can connect to Salesforce trust and data without custom integration work.",
+     "For specific entitlement and licensing questions, loop in the account team or check the resources."
+    ]
+   },
+   {
+    "heading": "The pricing model is still evolving",
+    "points": [
+     "The pricing model for agentic workloads is still being developed. Salesforce is leaning into transparency.",
+     "Agentic work changes consumption patterns in ways that traditional per-seat models weren't built for.",
+     "The details in this unit reflect the current model. Check the #ask-headless-toolkit Slack channel for updates.",
+     "You don't need every answer, but you should know what's true today, what's still evolving, and where to point people."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Slack channel: #ask-headless-toolkit.",
+     "Document: Headless Toolkit First Call Deck.",
+     "Document: Headless 360 Objection Handling & FAQ."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Tool call",
+    "definition": "The unit of AIforce capacity. Each time an agent or user invokes a tool through the MCP server, it counts as one call against their allotment."
+   },
+   {
+    "term": "MCP server",
+    "definition": "The server through which agents and users invoke tools. Platform-hosted MCP Servers are part of the Salesforce Platform and have no separate upfront cost."
+   },
+   {
+    "term": "Flex Credits",
+    "definition": "The fuel source for blocks of AIforce capacity. It is the same SKU customers already use for Data 360 and Agentforce."
+   },
+   {
+    "term": "Capacity bundle",
+    "definition": "A block of AIforce capacity recommended for predictable, high-volume agent usage. It gives cost certainty and avoids unexpected overages."
+   },
+   {
+    "term": "Pay-as-you-go overage",
+    "definition": "Automatic billing for usage beyond included capacity, so customers don't have to predict needs upfront."
+   },
+   {
+    "term": "Agentforce Vibes",
+    "definition": "A tool that is moving from free to a paid SKU after a grace period ending May 31, 2026."
+   },
+   {
+    "term": "Autonomous agent",
+    "definition": "An agent that runs as itself rather than in a user's context. It needs its own capacity."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define capacity as tool calls through the MCP server.",
+   "I can explain that customers start with existing licenses (Enterprise Edition and above) and their included API calls.",
+   "I can explain user-context versus autonomous agent consumption.",
+   "I know built-in agents like Piper and standard Agentforce agents are already covered.",
+   "I can describe Flex Credits, the same SKU as Data 360 and Agentforce, pay-as-you-go overages, and when to recommend capacity bundles.",
+   "I can say that Agentforce pricing is unchanged and that Agentforce Vibes becomes paid after May 31, 2026.",
+   "I can say that platform-hosted MCP Servers have no separate upfront cost.",
+   "I know to use the account team, #ask-headless-toolkit, the First Call Deck and the Objection Handling & FAQ for more detail."
+  ],
+  "quiz": [
+   {
+    "question": "How are tool call costs handled for built-in Salesforce agents like Piper or standard Agentforce agents?",
+    "options": [
+     "They require a separate capacity bundle purchased in advance.",
+     "They are billed on a pay-as-you-go basis per call.",
+     "The cost is already included in AIforce, nothing extra needs to be purchased.",
+     "They draw from the customer’s existing user seat licenses only."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "For agents Salesforce builds on its own platform, such as Piper and standard Agentforce agents, the price of AIforce is already included. Customers have nothing extra to buy."
+   },
+   {
+    "question": "Where should you direct a customer if they have specific entitlement and licensing questions?",
+    "options": [
+     "Their account team and the provided pricing resources.",
+     "The Agentforce Labs preview environment.",
+     "The open-source GitHub repository.",
+     "The external developers who built their coding agents."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "For specific entitlement and licensing questions, loop in the account team or check the listed resources, such as #ask-headless-toolkit and the Headless 360 Objection Handling & FAQ."
+   },
+   {
+    "question": "How is AIforce capacity measured?",
+    "options": [
+     "In seats per month",
+     "In tool calls made through the MCP server",
+     "In gigabytes of data stored",
+     "In number of registered agents"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Each time an agent or user invokes a tool through the MCP server, it counts as one tool call against the allotment."
+   },
+   {
+    "question": "A registered external agent runs in the context of a specific user. Where does its consumption come from?",
+    "options": [
+     "That user's monthly allotment",
+     "A separate Agentforce Vibes grace pool",
+     "Nowhere, because external agents are free",
+     "Only from Flex Credits"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "If an agent runs in a specific user's context, its actions deduct from that user's monthly allotment. Only autonomous agents need their own capacity."
+   },
+   {
+    "question": "An agent runs autonomously as itself. What does it need?",
+    "options": [
+     "Its own capacity",
+     "Nothing, because it uses the nearest user's allotment",
+     "Only an Enterprise Edition license",
+     "A custom integration"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Autonomous agents aren't tied to a user's allotment, so they require their own capacity."
+   },
+   {
+    "question": "Which customers get included AIforce tool calls through their existing licenses?",
+    "options": [
+     "Only customers who buy Flex Credits",
+     "User Editions of Enterprise Edition and above, based on the API calls already included per user",
+     "Only Agentforce Vibes customers",
+     "Only customers with no external agents"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "For Enterprise Edition and above, the API calls included per user give the same number of tool calls from AIforce."
+   },
+   {
+    "question": "Which statements about adding capacity are true? (Select all that apply.)",
+    "options": [
+     "Blocks of AIforce capacity use Flex Credits.",
+     "Customers use the same SKU as for Data 360 and Agentforce.",
+     "Customers must forecast needs exactly before starting.",
+     "Overages are billed automatically on a pay-as-you-go schedule."
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Capacity blocks use Flex Credits through the existing Data 360/Agentforce SKU, and overages are billed pay-as-you-go. Customers do not have to guess their needs upfront."
+   },
+   {
+    "question": "Which option is recommended for customers with predictable, high-volume agent usage?",
+    "options": [
+     "Pay-as-you-go overages only",
+     "Capacity bundles",
+     "Relying on user licenses alone",
+     "Waiting for new pricing models"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Capacity bundles give cost certainty and remove the risk of unexpected overages."
+   },
+   {
+    "question": "What happens to existing Agentforce pricing with AIforce?",
+    "options": [
+     "It is replaced by AIforce pricing immediately.",
+     "It remains in place, including Service Cloud, Sales Cloud and platform-level SKUs.",
+     "It is doubled for existing customers.",
+     "It applies only to Agentforce Vibes."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce pricing is unchanged: what customers have today is protected."
+   },
+   {
+    "question": "Is there a separate upfront cost to use platform-hosted MCP Servers?",
+    "options": [
+     "Yes, customers must buy separate infrastructure.",
+     "Yes, a per-server fee applies.",
+     "No, they are part of the Salesforce Platform and customers don't need to pay separately for them as part of their footprint.",
+     "No, but customers must build custom integrations."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Platform-hosted MCP Servers are part of the Salesforce Platform. Any AI agent can connect to Salesforce trust and data without custom integration work."
+   },
+   {
+    "question": "What is true about Agentforce Vibes?",
+    "options": [
+     "It stays free forever.",
+     "It moves to a paid SKU after a grace period ends on May 31, 2026.",
+     "It is replaced by Piper.",
+     "It is billed per tool call."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce Vibes is transitioning from a free tool to a paid SKU after the grace period ends on May 31, 2026."
+   },
+   {
+    "question": "Where should you check for updates on the evolving AIforce pricing model?",
+    "options": [
+     "The #ask-headless-toolkit Slack channel",
+     "A public blog only",
+     "The customer's developers",
+     "Release notes from two years ago"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says the details reflect the current model and tells you to check #ask-headless-toolkit for updates."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

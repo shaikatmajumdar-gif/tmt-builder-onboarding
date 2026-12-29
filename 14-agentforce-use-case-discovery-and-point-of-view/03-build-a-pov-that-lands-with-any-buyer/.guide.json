@@ -1,0 +1,256 @@
+{
+ "guide": {
+  "overview": "This unit teaches you how to turn a discovered Agentforce service use case into a point of view (POV) that fits each buyer. The same use case has to land differently with a CCO, COO, CIO, CFO and CEO. You structure the POV with the Why Change / Why Salesforce / Why Now framework. You translate the value proposition by persona. You then use Sales Agent and the Agentforce Discovery Prep Slackbot skill to generate a first draft, and you refine it with your discovery notes. The final check is whether the POV tells a different story depending on who reads it.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Articulate the Agentforce value proposition in language that resonates with C-suite executives.",
+     "Structure a POV using the Why Change/Why Salesforce/Why Now framework.",
+     "Use Sales Agent and the Agentforce Discovery Prep Slackbot skill to generate a first-draft POV before your next meeting."
+    ]
+   },
+   {
+    "heading": "One use case, three different conversations",
+    "points": [
+     "The same use case must land differently depending on who is in the room. A single generic story connects with one buyer and loses the others.",
+     "A CCO cares about CSAT and resolution time. A COO cares about operational efficiency and cost per case. A CIO cares about platform consolidation and the cost of maintaining one more integration.",
+     "The POV is not just a document. It shows each buyer that you understand their specific problem.",
+     "Find a use case similar to the customer's need in the Data Cloud + Agentforce Guide canvas and in the public Agentforce Use Cases and 100+ Industry AI Use Cases pages, and refer to it when building the POV."
+    ]
+   },
+   {
+    "heading": "The three-part structure",
+    "points": [
+     "The framework comes from ARH Module 5: Discovery & POV. A strong Agentforce POV answers three questions in order.",
+     "Why Change? covers the cost of the current state. Be specific: the number of support cases per month and what they cost per year. Give a number the COO can act on.",
+     "Why Salesforce? covers why Agentforce is the right answer at this stage. Be specific about how many cases Agentforce could handle, based on examples from other customers, and calculate the savings.",
+     "Why Now? covers urgency: competitive pressure, a growing service backlog, an opening budget cycle, or the fact that each quarter of waiting adds another quarter of avoidable cost."
+    ]
+   },
+   {
+    "heading": "Translate the value proposition by persona",
+    "points": [
+     "Use the persona table as pre-meeting prep, not as a script to read in the room. Estimate the concerns of the person you are meeting before you arrive.",
+     "CCO: CSAT, NPS and first response time. Pitch: instant, personalized service 24/7, freeing the team for high-value interactions.",
+     "COO: cost per transaction, throughput and process cycle time. Pitch: handle routine volume at scale without proportional headcount increases.",
+     "CIO/Chief AI Officer: platform consolidation, integration cost and governance. Pitch: one trusted platform, with agents built on existing Salesforce data and the Einstein Trust Layer built in, not bolted on.",
+     "CFO: ROI, payback period and cost reduction. Pitch: 40-60% operational cost reduction in the first 90 days for well-defined, high-volume use cases.",
+     "CEO: revenue growth and competitive differentiation. Pitch: 24/7 customer engagement and new capacity without new headcount, which is how competitors are moving.",
+     "The frames come from the Agent-Ready persona discovery questions in ARH Module 5. The best AEs internalize each persona's core concern rather than memorizing talk tracks."
+    ]
+   },
+   {
+    "heading": "Build the POV with Sales Agent",
+    "points": [
+     "Sales Agent generates a first-draft account POV in a single click.",
+     "It pulls from CRM data, Data 360 (for example sales plays, competitive intel and industry POV) and external sources such as Demandbase, Crunchbase and Google News.",
+     "The output includes customer challenges, value proposition by challenge, three discovery questions to validate, and three insights to lead with.",
+     "Your job is to refine, not build from zero. Layer in your discovery notes and the persona frame.",
+     "The UKI FY27 Fast Start: Build Your Industry Agentic POVs deck gives an industry-specific POV structure. Use it when the customer's vertical needs industry framing rather than a horizontal Service story."
+    ]
+   },
+   {
+    "heading": "Put Slackbot to work",
+    "points": [
+     "In Slackbot, paste the prompt and replace [account name] and [customer roles or titles] with your customer's details. It asks the Agentforce Discovery Prep skill to build a first-draft POV in the Why Change/Why Salesforce/Why Now structure and to suggest the persona angle for the people you are meeting.",
+     "Before sending, ask: does this POV tell a different story depending on who reads it? If yes, it is ready. If it reads the same for the CIO and the COO, sharpen the persona framing.",
+     "For the challenge, launch the Maximize Agentforce Adoption skill in Slackbot. The prompt uses the skill name, and you start it by pressing enter/return.",
+     "Answer the 3 questions based on your current customer's situation, then review the action plan Slackbot writes. Ask it to improve or update the plan as needed."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "POV (point of view)",
+    "definition": "A tailored narrative showing a buyer you understand their specific problem and how Agentforce addresses it."
+   },
+   {
+    "term": "Why Change",
+    "definition": "The part of the POV that quantifies the cost of the current state, such as monthly case volume and annual cost."
+   },
+   {
+    "term": "Why Salesforce",
+    "definition": "The part of the POV that explains why Agentforce is the right answer, with the number of cases it could handle based on other customers' examples and the calculated savings."
+   },
+   {
+    "term": "Why Now",
+    "definition": "The part of the POV that creates urgency, such as competitive pressure, backlog, budget cycle or the cost of waiting."
+   },
+   {
+    "term": "Sales Agent",
+    "definition": "A tool that generates a first-draft account POV in one click from CRM data, Data 360 and external sources."
+   },
+   {
+    "term": "Agentforce Discovery Prep skill",
+    "definition": "A Slackbot skill that builds a first-draft Why Change/Why Salesforce/Why Now POV and suggests persona angles."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "The built-in trust and governance layer for Salesforce agents, a key point for CIO and Chief AI Officer conversations."
+   },
+   {
+    "term": "Data 360",
+    "definition": "A source Sales Agent uses for sales plays, competitive intel and industry POV."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Slackbot prompt for a first-draft POV",
+    "language": "text",
+    "code": "Use the Agentforce Discovery Prep skill and build an Agentforce POV for [account name], using account context to generate a first-draft POV using the Why Change/Why Salesforce/Why Now structure, and suggest the right persona angle based on who I will be meeting with, which is [customer roles or titles]."
+   }
+  ],
+  "revision_checklist": [
+   "Name the three POV parts in order and what each must contain.",
+   "Match CCO, COO, CIO/Chief AI Officer, CFO and CEO to their core concerns and value messages.",
+   "List the sources Sales Agent pulls from and the four things its output includes.",
+   "Recall the Slackbot prompt, including the skill name and the two placeholders.",
+   "State the final check: does the POV tell a different story depending on who reads it?",
+   "Describe the Maximize Agentforce Adoption skill steps: launch, press enter, answer 3 questions, review and refine the action plan.",
+   "Know when to use the industry POV deck."
+  ],
+  "quiz": [
+   {
+    "question": "A COO at a retail company says, “We have 12 service agents handling about 6,000 cases a month—mostly order tracking and returns. Hiring more isn’t in the budget, but we need to still deliver a great customer experience.” Which Why Change framing is most effective for this POV?",
+    "options": [
+     "Agentforce consolidates your AI tools onto one platform, which reduces technical debt.",
+     "If 65% of those cases are routine, that’s 3,900 cases a month your team is handling that an agent could resolve, without the cost of additional headcount.",
+     "Agentforce improves NPS by delivering faster resolution times across all channels.",
+     "Salesforce agents are built on Einstein Trust Layer, which ensures data security and compliance."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Why Change must quantify the cost of the current state with a number the COO can act on. Option 2 uses the customer's case volume and ties it to headcount. The other options are CIO (consolidation, trust) or CCO (NPS) framing, and they are not specific to this COO's problem."
+   },
+   {
+    "question": "When using Sales Agent to generate an account POV, which of the following sources does it pull from to build the output?",
+    "options": [
+     "LinkedIn profiles and public news only",
+     "CRM data, Chatter history, and deal notes from closed-won opportunities",
+     "CRM data, Data 360 (sales plays, competitive intel, and industry POV), and external sources such as Demandbase and Crunchbase",
+     "Trailhead content and product documentation"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Sales Agent draws on CRM data, Data 360 and external sources such as Demandbase, Crunchbase and Google News. The other options are too narrow or name sources that the unit does not list."
+   },
+   {
+    "question": "What are the three parts of the POV structure, in order?",
+    "options": [
+     "Why Now, Why Change, Why Salesforce",
+     "Why Change, Why Salesforce, Why Now",
+     "Why Salesforce, Why Change, Why Now",
+     "Why Change, Why Now, Why Salesforce"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A strong POV answers Why Change, then Why Salesforce, then Why Now, in that order."
+   },
+   {
+    "question": "Which persona's core concern is cost per transaction, throughput and process cycle time?",
+    "options": [
+     "CCO",
+     "COO",
+     "CIO",
+     "CEO"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The COO focuses on cost per transaction, throughput and cycle time. The CCO focuses on CSAT, NPS and first response time. The CIO focuses on consolidation and governance. The CEO focuses on growth and differentiation."
+   },
+   {
+    "question": "Which message best fits a CIO or Chief AI Officer?",
+    "options": [
+     "Deliver instant, personalized service 24/7.",
+     "One trusted platform with agents built on your existing Salesforce data and Einstein Trust Layer built in, not bolted on.",
+     "40–60% operational cost reduction in the first 90 days.",
+     "Handle routine volume at scale without proportional headcount increases."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "CIOs care about platform consolidation, integration cost and governance, so the Trust Layer and existing-data message fits. The other options suit the CCO, CFO and COO."
+   },
+   {
+    "question": "Which of the following does the Sales Agent first-draft POV output include?",
+    "options": [
+     "Customer challenges",
+     "Value proposition by challenge",
+     "Three discovery questions to validate",
+     "Three insights to lead with",
+     "A signed contract"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The output includes challenges, value proposition by challenge, three discovery questions and three insights to lead with. It does not produce a contract."
+   },
+   {
+    "question": "What is the final check to run before sending a POV?",
+    "options": [
+     "Whether it is under one page",
+     "Whether it tells a different story depending on who reads it",
+     "Whether it includes every Agentforce feature",
+     "Whether it uses the same talk track for all executives"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "If the POV reads the same for the CIO and the COO, the persona framing needs sharpening. A POV that differs by reader is ready."
+   },
+   {
+    "question": "Which are valid Why Now urgency drivers?",
+    "options": [
+     "Competitive pressure",
+     "A growing service backlog",
+     "An opening budget cycle",
+     "Each quarter of waiting adds avoidable cost",
+     "The customer's preferred font"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists competitive pressure, a growing backlog, an opening budget cycle and the avoidable cost of each quarter of delay as urgency drivers."
+   },
+   {
+    "question": "How should you use the persona table?",
+    "options": [
+     "Read it as a script in the meeting",
+     "As pre-meeting prep: internalize each persona's core concern and let the conversation find the words",
+     "Send it to the customer unchanged",
+     "Use it only for CFO meetings"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The table is for preparation. The best AEs internalize core concerns instead of memorizing talk tracks."
+   },
+   {
+    "question": "When should you use the UKI FY27 Fast Start: Build Your Industry Agentic POVs deck?",
+    "options": [
+     "When the customer's vertical needs industry-specific framing rather than a horizontal Service story",
+     "Only when the buyer is a CFO",
+     "To replace the Why Change/Why Salesforce/Why Now structure",
+     "To configure Slackbot"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The deck adds an industry-specific POV structure for verticals that need it. It supplements the framework and does not replace it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

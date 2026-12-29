@@ -1,0 +1,305 @@
+{
+ "guide": {
+  "overview": "This unit teaches you how to design a Data 360 ingestion strategy by choosing between three architectural patterns: batch ingestion, streaming ingestion and zero copy data federation. Each pattern moves (or accesses) data differently and has its own latency, volume and cost profile. You also learn how to pick a refresh mode (Full Refresh, Upsert or Incremental) that controls how new data is applied to a data lake object (DLO). The unit ends with a decision matrix that maps customer requirements to the right architecture. A data stream is the configuration object that defines how, when and what data enters Data 360.",
+  "key_learnings": [
+   {
+    "heading": "Batch Ingestion (High Volume, Scheduled Latency)",
+    "points": [
+     "Batch is the default mechanism for large historical datasets or data that does not need sub-minute freshness.",
+     "Mechanism: data is imported in discrete chunks (files or query result sets) at scheduled intervals.",
+     "Latency: processing is asynchronous. Data is typically available for segmentation and activation minutes to hours after ingestion, depending on volume.",
+     "Cloud storage connectors (Amazon S3, Google Cloud Storage, Microsoft Azure) poll for files on a schedule such as hourly or daily.",
+     "Ingestion API (Bulk) is for high-volume loads: you upload CSV files via API, verify completion, then the system processes the batch. It supports up to 100 files per job.",
+     "The standard Salesforce CRM connector runs in batch mode by default, checking for data changes every 10-15 minutes."
+    ]
+   },
+   {
+    "heading": "Streaming Ingestion (Low Volume, Near Real-Time)",
+    "points": [
+     "Streaming is for event-driven data where 'the now' matters, for example triggering a flow when a cart is abandoned.",
+     "Mechanism: continuous flow of individual records or small batches (micro-batches).",
+     "Real-Time Data Graphs make data available for real-time lookups and personalization in approximately 300 milliseconds.",
+     "For segmentation, engagement data typically updates in 2-3 minutes.",
+     "Mobile and Web SDKs queue events on the device to save bandwidth and send them to Data 360 continuously.",
+     "Ingestion API (Streaming) is a RESTful endpoint for pushing small payloads.",
+     "Some Salesforce CRM objects can be set to Streaming mode, which relies on Change Data Capture (CDC) in the source org."
+    ]
+   },
+   {
+    "heading": "Zero Copy Data Federation: Overview",
+    "points": [
+     "Zero Copy changes the paradigm from 'ingest and store' to 'connect and query'. Data 360 accesses data where it lives (for example Snowflake, Databricks, Redshift, BigQuery) instead of duplicating it, which preserves governance and avoids fragmentation.",
+     "Data 360 supports two federation methods: query federation (live query and accelerated query) and file federation.",
+     "The options differ in performance, data freshness and credit consumption."
+    ]
+   },
+   {
+    "heading": "Live Query Federation (True Zero Copy)",
+    "points": [
+     "How it works: when a user requests data (for example viewing a profile), Data 360 runs a SQL query directly against the external source in real time.",
+     "Pros: data is always 100% fresh and there are no storage costs in Data 360.",
+     "Cons: higher latency (depends on the external system); costs are incurred per query in Data 360 (credits) and on the external platform (compute).",
+     "Best for interactive analysis, real-time dashboards, infrequent queries, or massive historical logs that are rarely queried.",
+     "Credits are consumed per query based on rows accessed, so it is cost-effective for infrequent lookups but more expensive for frequent queries on infrequently changing data."
+    ]
+   },
+   {
+    "heading": "Accelerated Query Federation (Cached Zero Copy)",
+    "points": [
+     "How it works: Data 360 copies a subset of the external data into a local high-speed cache, which essentially turns Zero Copy into a batch data pipeline.",
+     "Pros: high performance for frequent segmentation and activation, because queries run against the local cache, not the external system.",
+     "Cons: data is only as fresh as the cache interval (configurable from 15 minutes to 7 days); loading the cache consumes Batch Data Pipeline credits.",
+     "Best when queries are frequent and data changes less often, such as segmentation and dashboards, and sub-second freshness is not required."
+    ]
+   },
+   {
+    "heading": "File Federation (Storage)",
+    "points": [
+     "How it works: Data 360 uses metadata from an external storage system (cloud object stores or data lakes) to build virtual tables and reads files in a supported open table format directly, using its own query engine and compute, without ingesting or storing the source data.",
+     "Pros: ideal for large-scale batch processing, historical analytics, petabyte-scale reporting, and AI/ML model training. With an AWS setup in the same region as your Data 360 tenant, no credits are consumed for rows accessed.",
+     "Cons: not suitable for real-time dashboarding. Performance depends on object format, partitioning and external throughput, so use partitioned, columnar formats such as Parquet.",
+     "Cross-region AWS setups or other clouds (such as Azure) consume credits for rows accessed."
+    ]
+   },
+   {
+    "heading": "Refresh Modes",
+    "points": [
+     "Refresh mode determines how Data 360 handles new data versus existing data in the data lake object (DLO).",
+     "Full Refresh: on every cycle, all existing DLO data is deleted and replaced with the new dataset. Use for smaller datasets (under 100 million rows) or reference tables where records are frequently deleted or renamed in the source.",
+     "Upsert: new records are added and existing records (matching the primary key) are updated; records not in the new file are retained. Use for large datasets such as transaction logs where re-ingesting all history is inefficient.",
+     "Incremental: only records changed since the last run are ingested. It requires a reliable DateTime field in the source to track modifications. Use for CRM data or databases with a strict Last Modified Date field to minimize processing time."
+    ]
+   },
+   {
+    "heading": "Decision Matrix",
+    "points": [
+     "Trigger an email 1 minute after an abandoned cart: Streaming. Batch is too slow, and Zero Copy Live Query cannot trigger flows based on event arrival.",
+     "5 PB of transaction history in Snowflake viewed occasionally: Zero Copy (Live Query). Moving 5 PB is expensive and slow.",
+     "Segment 10 million customers nightly on a Snowflake loyalty score: Zero Copy (Accelerated). Caching locally avoids heavy, costly queries against Snowflake.",
+     "Petabytes of Parquet files in Amazon S3 for AI/ML training and batch reporting: Zero Copy (File Federation).",
+     "Nightly product catalog dump from an ERP: Batch (Full Refresh), because the source only provides a nightly batch and streaming offers no advantage.",
+     "Summary: Batch is for volume and history; Streaming is for speed and events; Zero Copy is for virtualization."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data stream",
+    "definition": "The configuration object that defines how, when and what data enters the Data 360 environment."
+   },
+   {
+    "term": "Batch ingestion",
+    "definition": "Importing data in discrete chunks (files or query result sets) at scheduled intervals, with data available minutes to hours later."
+   },
+   {
+    "term": "Streaming ingestion",
+    "definition": "Continuous flow of individual records or small batches for near real-time, event-driven use cases."
+   },
+   {
+    "term": "Zero Copy Data Federation",
+    "definition": "Accessing external data where it lives (connect and query) instead of copying it into Data 360 storage."
+   },
+   {
+    "term": "Live Query Federation",
+    "definition": "True zero copy: Data 360 runs SQL against the external source on request, so data is always fresh but latency and per-query costs are higher."
+   },
+   {
+    "term": "Accelerated Query Federation",
+    "definition": "Zero copy with a local cache of a subset of external data, refreshed every 15 minutes to 7 days, consuming Batch Data Pipeline credits."
+   },
+   {
+    "term": "File Federation",
+    "definition": "Reading open table format files in external cloud storage through virtual tables built from metadata, using Data 360's own query engine and compute."
+   },
+   {
+    "term": "Data lake object (DLO)",
+    "definition": "The storage object in Data 360 whose contents are managed according to the refresh mode."
+   },
+   {
+    "term": "Full Refresh",
+    "definition": "Refresh mode that deletes all existing DLO data and replaces it with the new dataset each cycle."
+   },
+   {
+    "term": "Upsert",
+    "definition": "Refresh mode that adds new records and updates existing ones by primary key, retaining records absent from the new file."
+   },
+   {
+    "term": "Incremental",
+    "definition": "Refresh mode that ingests only records changed since the last run, requiring a reliable DateTime field."
+   },
+   {
+    "term": "Change Data Capture (CDC)",
+    "definition": "Source-org mechanism that CRM Streaming mode relies on to send changes."
+   },
+   {
+    "term": "RESTful endpoint",
+    "definition": "A web service interface used for tasks such as pushing small data payloads or storing and accessing files online."
+   },
+   {
+    "term": "SQL",
+    "definition": "Structured Query Language, the standard language to manage, query and manipulate data in relational databases."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can contrast batch, streaming and zero copy by latency, volume and mechanism.",
+   "I can list batch sources: cloud storage connectors, Ingestion API (Bulk, up to 100 files per job) and CRM default (10-15 minutes).",
+   "I can list streaming sources: Ingestion API (Streaming), Mobile/Web SDKs and CRM Streaming via CDC.",
+   "I remember streaming timings: about 300 ms for real-time data graphs and 2-3 minutes for segmentation.",
+   "I can explain live query, accelerated query and file federation with pros, cons and best uses.",
+   "I remember the accelerated cache interval is 15 minutes to 7 days and consumes Batch Data Pipeline credits.",
+   "I know when same-region AWS file federation does or does not consume credits.",
+   "I can choose between Full Refresh, Upsert and Incremental.",
+   "I can apply the decision matrix to customer scenarios."
+  ],
+  "quiz": [
+   {
+    "question": "Which ingestion pattern is required to trigger immediate actions, such as sending an offer seconds after a customer abandons a cart on a website?",
+    "options": [
+     "Batch Ingestion",
+     "Zero Copy Data Federation",
+     "Bulk Ingestion API",
+     "Streaming Ingestion"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Streaming ingestion processes events continuously in near real time, so it can trigger actions on event arrival. Batch and the Bulk Ingestion API are scheduled and too slow, and Zero Copy cannot trigger flows based on event arrival."
+   },
+   {
+    "question": "What is the primary strategic reason to choose Zero Copy Data Federation over physical data ingestion?",
+    "options": [
+     "To permanently migrate legacy data into Salesforce storage.",
+     "To access massive external datasets without copying or moving them.",
+     "To process real-time events with sub-second latency.",
+     "To clean and transform data using streaming transforms."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Zero Copy changes the paradigm from ingest and store to connect and query, so Data 360 accesses data where it lives. It does not migrate data, is not for event processing, and is not a transformation mechanism."
+   },
+   {
+    "question": "A customer has 5 PB of transaction history in Snowflake that users only need to view occasionally. Which approach fits best?",
+    "options": [
+     "Batch ingestion with Full Refresh",
+     "Streaming ingestion",
+     "Zero Copy Live Query",
+     "Zero Copy Accelerated Query"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Moving 5 PB is expensive and slow. Live query accesses the data on demand with no storage duplication, and infrequent access keeps per-query costs low."
+   },
+   {
+    "question": "Which refresh mode deletes all existing data in the DLO and replaces it with the new dataset on every cycle?",
+    "options": [
+     "Full Refresh",
+     "Upsert",
+     "Incremental",
+     "Streaming"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Full Refresh replaces the whole DLO contents each cycle. Upsert adds/updates by primary key and retains other records; Incremental ingests only changed records."
+   },
+   {
+    "question": "Which refresh mode requires a reliable DateTime field in the source to track modifications?",
+    "options": [
+     "Full Refresh",
+     "Upsert",
+     "Incremental",
+     "Live Query"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Incremental ingests only records changed since the last run, so it needs a dependable DateTime such as Last Modified Date."
+   },
+   {
+    "question": "A customer needs to segment 10 million customers nightly using a Snowflake loyalty score. Which architecture is recommended?",
+    "options": [
+     "Zero Copy Live Query",
+     "Zero Copy Accelerated Query",
+     "Streaming Ingestion API",
+     "Cloud storage streaming"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Accelerated Query caches a subset locally, so heavy segmentation queries do not run against Snowflake each time. Live query would be slow and costly for repeated heavy queries."
+   },
+   {
+    "question": "Which statements about File Federation are true? (Select all that apply.)",
+    "options": [
+     "It reads open table format files via virtual tables without ingesting the data.",
+     "Same-region AWS setups do not consume credits for rows accessed.",
+     "It is ideal for real-time dashboarding.",
+     "Cross-region AWS or other clouds such as Azure consume credits for rows accessed."
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "File Federation builds virtual tables from external metadata and reads files directly; same-region AWS is free of row-access credits while cross-region or other clouds consume credits. It is not suited to real-time dashboarding."
+   },
+   {
+    "question": "What is the configurable cache interval range for Accelerated Query Federation?",
+    "options": [
+     "1 second to 1 hour",
+     "15 minutes to 7 days",
+     "1 hour to 30 days",
+     "300 milliseconds to 3 minutes"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The cache can be refreshed from every 15 minutes up to every 7 days, so data is only as fresh as that interval."
+   },
+   {
+    "question": "By default, how does the standard Salesforce CRM connector operate?",
+    "options": [
+     "Streaming mode with updates in about 300 ms",
+     "Batch mode, checking for changes every 10-15 minutes",
+     "Live query against the CRM org",
+     "File federation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The CRM connector is batch by default; some objects can be set to Streaming, which relies on CDC in the source org."
+   },
+   {
+    "question": "A company receives a nightly product catalog dump from its ERP. Which setup is best?",
+    "options": [
+     "Streaming with Incremental refresh",
+     "Zero Copy Live Query",
+     "Batch with Full Refresh",
+     "Mobile SDK"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The source only provides a nightly batch, so streaming offers no advantage. A catalog is a reference table well suited to Full Refresh."
+   },
+   {
+    "question": "Which refresh mode is best for large datasets such as transaction logs where re-ingesting the whole history is inefficient?",
+    "options": [
+     "Full Refresh",
+     "Upsert",
+     "Delete and reload",
+     "None of these"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Upsert adds new records and updates existing ones by primary key while retaining others, avoiding re-ingestion of the entire history."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,311 @@
+{
+ "guide": {
+  "overview": "This unit explains how to monitor Agentforce agents after deployment. Agentforce Observability is the command center that lets you move from reactive troubleshooting to proactive management. You learn the key business metrics (containment rate, average handle time, task success rate, CSAT), the three pillars of observability (Agent Analytics, Agent Optimization, Agent Health Monitoring), and why native observability beats DIY monitoring built from third-party tools. You also see how to enable Agent Analytics in a demo org, a real-world order-tracking pattern, how to quantify ROI with RAG quality, cost metrics, versioning and batch testing, and how to troubleshoot common observability pitfalls.",
+  "key_learnings": [
+   {
+    "heading": "Role of Agentforce Observability",
+    "points": [
+     "Deploying an agent is only the first step. You must keep monitoring its performance, accuracy and efficiency.",
+     "Agentforce Observability is the central command center for your agents. It gives a real-time view of how agents interact with users and external systems.",
+     "It moves you from reactive troubleshooting to proactive management. You find bottlenecks in reasoning or integration latencies before users are affected."
+    ]
+   },
+   {
+    "heading": "Key metrics in Agentforce Analytics",
+    "points": [
+     "Agentforce Analytics provides pre-built dashboards that track the metrics most important to the business and help prove the ROI of AI.",
+     "Containment Rate: the percentage of sessions where the agent resolved the request without a human stepping in.",
+     "Average Handle Time (AHT): the duration of an interaction from the first prompt to final resolution.",
+     "Task Success Rate: how often the agent successfully executes a specific action, such as booking a meeting or updating a record.",
+     "Customer Satisfaction (CSAT): direct user feedback on their experience with the agent.",
+     "Reviewing these KPIs shows which agents perform well and which need better grounding or instructions."
+    ]
+   },
+   {
+    "heading": "Setting up Agent Analytics in a demo org",
+    "points": [
+     "This applies if you followed the Advanced Agentic Workflow Architecture demo org and enabled Data Cloud.",
+     "In Setup, find your user (for example User, Trail) and turn on Audit and Feedback, Agentforce Session Tracing and Agent Analytics. Agent Optimization is enabled automatically when you turn on Session Tracing.",
+     "Permissions mentioned: Tableau Next Limited Consumer or Tableau Next Consumer, Data Cloud User, and Agentforce Service Agent Configuration.",
+     "You can also go to Setup > Einstein Audit, Analytics, and Monitoring Setup and enable Agentforce Session Tracing, making sure Agentforce Optimization is also enabled.",
+     "Search Agent Analytics in Setup Quick Find. After about 45 minutes to an hour you can install Agent Analytics. Install Service Agent Analytics and Employee Agent Analytics, choosing the default Data Space for each.",
+     "Use your agent so data is generated. After a few hours, see Insights in the Agentforce Studio app under Optimization > Insights, not in the older Setup page.",
+     "Important: the Agentforce Insights page in Setup is being retired with the Summer '26 release (noted for July 2026). Observability data is migrating to Agent Analytics dashboards (Tableau Next). Use App Launcher > Agentforce Studio > Optimization as the primary interface."
+    ]
+   },
+   {
+    "heading": "Why native observability beats DIY",
+    "points": [
+     "DIY monitoring stitches together tools like Datadog or Splunk with custom logging pipelines. It often fails at scale because you must extract logs manually, build custom dashboards and maintain integrations across vendors.",
+     "Native observability is built into the platform, giving end-to-end visibility without the 'integration tax' of moving data to external systems.",
+     "It shows how agents interact with your Data 360 foundation in real time.",
+     "It can be extended with Tableau Next for insight against unique business requirements. Through semantic models, agents with Data Analysis Subagents let users access this information conversationally."
+    ]
+   },
+   {
+    "heading": "The three core pillars",
+    "points": [
+     "Agent Analytics: translates agent behavior into business data. Dashboards track macro trends such as engagement, deflection and abandonment rates across all sessions.",
+     "Agent Optimization: gives granular visibility into specific sessions. AI-driven clustering groups interactions into intents, and response quality is scored from 1 to 5. It pinpoints where an agent is missing knowledge.",
+     "Agent Health Monitoring: gives near real-time alerts for technical issues. It tracks error rates and turns latency against thresholds you define, to catch silent failures before they affect users."
+    ]
+   },
+   {
+    "heading": "Real-world pattern: order tracking",
+    "points": [
+     "A retailer saw too many order-status requests escalated to humans, but high-level dashboards did not explain why.",
+     "Agent Optimization showed three intents. Status check was successful (high quality score). Delivery estimate returned raw JSON instead of a conversational summary (low score). Delay reasons escalated immediately because no grounded knowledge article existed (very low score).",
+     "The team updated the agent's instructions and added a knowledge article, which improved the containment rate."
+    ]
+   },
+   {
+    "heading": "Quantifying strategic transformation",
+    "points": [
+     "RAG quality metrics: with Audit and Feedback on, you get exact 0-1 scores for Average Answer Faithfulness, Average Context Relevance and Average Answer Relevance. These show whether agents are grounded and following company knowledge.",
+     "Cost metrics and ROI: track Data Cloud and Universal credit consumption against performance metrics such as deflection rate to quantify TCO and business value.",
+     "Agent versioning and batch testing: create up to 20 agent versions. Use the Agentforce Testing Center to run automated batch tests with up to 100 AI-generated scenarios, and compare configurations before deployment."
+    ]
+   },
+   {
+    "heading": "Setup steps summarized",
+    "points": [
+     "Enable Einstein in Setup.",
+     "Turn on Agent Analytics by searching Agent Analytics in Setup and toggling it on.",
+     "Launch the app from the App Launcher. The system then collects data on every interaction, and you can use the pre-built dashboards to see trends."
+    ]
+   },
+   {
+    "heading": "Troubleshooting the observability strategy",
+    "points": [
+     "Missing details (you can't see the Knowledge article retrieved or an action's returned data): the tracing settings are incomplete. In Setup > Einstein Audit, Analytics, and Monitoring Setup, turn on both Agentforce Session Tracing and Data Model and Audit and Feedback. The Session Tracing Data Model (STDM) then captures every Flow execution, Apex call and retrieval step.",
+     "High Quality Scores but customers still ask for a human: Quality Scores often measure relevance or politeness, not whether the problem was solved. Add the Task Resolution metric and Escalation Rate. A polite agent with Unresolved tasks needs more specialized actions or Knowledge articles.",
+     "Changes not showing in tags or clusters: basic metrics refresh hourly, but the AI pipeline that generates intents and clusters runs on a daily or weekly batch schedule. For real-time debugging use the Trace tab on the Session Page in Agent Optimization to see unprocessed logs. Rely on clusters for long-term trends.",
+     "Credit consumption rises without better deflection: the agent may make redundant calls or process too much data, for example from verbose topic instructions or custom actions returning massive raw data. Use STDM logs via Data 360 queries to find the steps that use the most tokens. Move complex data-parsing logic out of the LLM prompt into a standard Flow or Apex action.",
+     "Agent drift (an update improves one area but worsens niche scenarios): use Agent Versioning and the Agentforce Testing Center. Run a batch test of up to 100 scenarios and compare coherence and completeness against the previous baseline before deploying."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Observability",
+    "definition": "The central command center for monitoring agent performance, accuracy and efficiency in real time."
+   },
+   {
+    "term": "Agent Analytics",
+    "definition": "Observability pillar that translates agent behavior into business data, with dashboards for engagement, deflection and abandonment rates."
+   },
+   {
+    "term": "Agent Optimization",
+    "definition": "Pillar giving session-level visibility, with AI-driven clustering into intents and 1-5 quality scores."
+   },
+   {
+    "term": "Agent Health Monitoring",
+    "definition": "Pillar giving near real-time alerts on error rates and turns latency against thresholds you define."
+   },
+   {
+    "term": "Containment Rate",
+    "definition": "Percentage of sessions where the agent resolved the request without human intervention."
+   },
+   {
+    "term": "Average Handle Time (AHT)",
+    "definition": "Duration of an interaction from the first prompt to final resolution."
+   },
+   {
+    "term": "Task Success Rate",
+    "definition": "How often the agent successfully executes a specific action."
+   },
+   {
+    "term": "CSAT",
+    "definition": "Customer Satisfaction: direct user feedback about the experience with the agent."
+   },
+   {
+    "term": "Session Tracing Data Model (STDM)",
+    "definition": "Data foundation capturing turn-by-turn logs of every agent interaction, including Flow executions, Apex calls and retrieval steps. It powers Agent Analytics and Agent Optimization."
+   },
+   {
+    "term": "Trace tab",
+    "definition": "Tab on the Session Page in Agent Optimization showing unprocessed logs immediately for real-time debugging."
+   },
+   {
+    "term": "Agentforce Testing Center",
+    "definition": "Tool for automated batch tests with up to 100 AI-generated scenarios, used to compare agent versions."
+   },
+   {
+    "term": "Agent drift",
+    "definition": "When an agent improves in one area but worsens at niche scenarios, often after untested changes."
+   },
+   {
+    "term": "Integration tax",
+    "definition": "The cost of moving data to and integrating external monitoring systems, avoided by native observability."
+   },
+   {
+    "term": "RAG quality metrics",
+    "definition": "0-1 scores for Average Answer Faithfulness, Average Context Relevance and Average Answer Relevance."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how Agentforce Observability supports proactive rather than reactive management.",
+   "Define containment rate, AHT, task success rate and CSAT.",
+   "Name and describe the three pillars: Agent Analytics, Agent Optimization, Agent Health Monitoring.",
+   "List the Setup settings to enable: Audit and Feedback, Agentforce Session Tracing, Agent Analytics.",
+   "Know where to find Insights: Agentforce Studio > Optimization > Insights, since the Setup Agentforce Insights page is being retired.",
+   "Explain why native observability beats DIY tools like Datadog or Splunk.",
+   "Describe what STDM captures and which features it powers.",
+   "Explain why high Quality Scores can coexist with high escalation, and which metrics to add.",
+   "Remember the refresh timing: basic metrics hourly, clusters and intents daily or weekly, Trace tab immediate.",
+   "Recall the limits: up to 20 agent versions and batch tests of up to 100 scenarios.",
+   "Know the three RAG quality metrics and their 0-1 scale."
+  ],
+  "quiz": [
+   {
+    "question": "Which unified data foundation captures detailed, turn-by-turn logs of every agent interaction and serves as the underlying architecture powering both Agent Analytics and Agent Optimization?",
+    "options": [
+     "Legacy Agentforce Analytics",
+     "The Agentforce Testing Center",
+     "The Session Tracing Data Model (STDM)",
+     "The Intent Clustering Pipeline"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Session Tracing Data Model (STDM) captures every turn, including Flow executions, Apex calls and retrieval steps, and underpins Agent Analytics and Agent Optimization. The Testing Center runs batch tests, and the clustering pipeline only groups interactions into intents."
+   },
+   {
+    "question": "A retail organization observes that while their service agent consistently receives high Quality Scores (4 or 5) for its interactions, the human escalation rate remains high. Which troubleshooting step should an architect take to identify why the agent is failing to contain these sessions?",
+    "options": [
+     "Supplement Quality Scores with the Task Resolution metric to determine if the agent is providing polite responses without actually solving the customer's problem.",
+     "The Agentforce Testing Center",
+     "The Session Tracing Data Model (STDM)",
+     "The Intent Clustering Pipeline"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Quality Scores often measure relevance or politeness, not whether the problem was solved. Adding Task Resolution and Escalation Rate shows whether tasks are Unresolved. The other options are not troubleshooting steps for this symptom."
+   },
+   {
+    "question": "Which pillar of observability provides near real-time alerts on error rates and turns latency against thresholds you define?",
+    "options": [
+     "Agent Analytics",
+     "Agent Optimization",
+     "Agent Health Monitoring",
+     "Agentforce Testing Center"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Agent Health Monitoring tracks operational metrics against thresholds and alerts you to silent failures. Analytics covers macro business trends and Optimization covers session-level quality and clustering."
+   },
+   {
+    "question": "Which metric is defined as the percentage of sessions where the agent resolved the request without a human intervening?",
+    "options": [
+     "Containment Rate",
+     "Average Handle Time",
+     "Task Success Rate",
+     "CSAT"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Containment Rate measures sessions resolved without human help. AHT is duration, Task Success Rate is about executing specific actions, and CSAT is user feedback."
+   },
+   {
+    "question": "In the order-tracking example, why did the 'delay reasons' intent get a very low quality score?",
+    "options": [
+     "The agent returned raw JSON",
+     "The agent escalated immediately because no grounded knowledge article existed",
+     "Session Tracing was disabled",
+     "The agent exceeded its credit limit"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "With no grounded knowledge article about delays, the agent escalated at once. Raw JSON was the problem for the delivery estimate intent."
+   },
+   {
+    "question": "You updated an agent's configuration but your clusters and intents have not changed yet. What is the best way to validate the changes on live sessions immediately?",
+    "options": [
+     "Wait for the hourly refresh of clusters",
+     "Use the Trace tab on the Session Page in Agent Optimization",
+     "Reinstall Agent Analytics",
+     "Run a batch test of 100 scenarios"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Basic metrics refresh hourly, but the AI pipeline for intents and clusters runs on a daily or weekly batch schedule. The Trace tab shows unprocessed logs immediately."
+   },
+   {
+    "question": "Credit consumption is rising with no improvement in deflection rate. Which actions does the unit recommend? (Select all that apply.)",
+    "options": [
+     "Use STDM logs via Data 360 queries to find the steps that use the most tokens",
+     "Move complex data-parsing logic from the LLM prompt into a Flow or Apex action",
+     "Make topic instructions more verbose",
+     "Return more raw data from custom actions"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Querying STDM logs finds token-heavy steps, and moving parsing into Flow or Apex lowers cost. Verbose instructions and massive raw data are the causes of the problem."
+   },
+   {
+    "question": "What are the limits for Agent Versioning and the Agentforce Testing Center batch tests described in this unit?",
+    "options": [
+     "5 versions and 25 scenarios",
+     "10 versions and 50 scenarios",
+     "20 versions and up to 100 AI-generated scenarios",
+     "Unlimited versions and 1,000 scenarios"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Teams can create up to 20 agent versions and run batch tests with up to 100 AI-generated scenarios to compare against a baseline."
+   },
+   {
+    "question": "You can see messages in Agent Optimization but not which Knowledge article was retrieved or what an action returned. What should you do?",
+    "options": [
+     "Enable Einstein only",
+     "Turn on both Agentforce Session Tracing and Data Model and Audit and Feedback in Einstein Audit, Analytics, and Monitoring Setup",
+     "Install Employee Agent Analytics",
+     "Create a new agent version"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Incomplete tracing settings cause missing detail. Turning on both settings lets STDM capture every Flow execution, Apex call and retrieval step."
+   },
+   {
+    "question": "Which are advantages of native Salesforce observability over DIY solutions with tools like Datadog or Splunk? (Select all that apply.)",
+    "options": [
+     "End-to-end visibility without an 'integration tax'",
+     "Real-time view of how agents interact with the Data 360 foundation",
+     "Can be extended with Tableau Next",
+     "It requires custom logging pipelines across vendors"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Native observability is built in, avoids moving data to external systems and can be extended with Tableau Next. Custom pipelines across vendors are a drawback of the DIY approach."
+   },
+   {
+    "question": "Which set of scores measures RAG quality on a 0-1 scale?",
+    "options": [
+     "CSAT, AHT, Containment Rate",
+     "Average Answer Faithfulness, Average Context Relevance, Average Answer Relevance",
+     "Engagement, Deflection, Abandonment",
+     "Coherence, Completeness, Latency"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "With Audit and Feedback on, leaders get 0-1 scores for answer faithfulness, context relevance and answer relevance to confirm grounding."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

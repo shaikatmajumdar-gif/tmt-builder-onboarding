@@ -1,0 +1,215 @@
+{
+ "guide": {
+  "overview": "This unit explains how Salesforce stores information about customers using accounts and contacts. Accounts are the companies you do business with, and contacts are the people who work there. You also learn about person accounts for individual customers, walk through creating a business account (Get Cloudy) with two contacts (Alan Johnson and Leung Chan), see how to log a call in the Activity Timeline, and review best practices for keeping account and contact data healthy.",
+  "key_learnings": [
+   {
+    "heading": "Accounts and contacts basics",
+    "points": [
+     "Accounts are companies you are doing business with. Contacts are the people who work for those companies.",
+     "Accounts and contacts are related to many other standard objects, so they are among the most important objects in Salesforce.",
+     "A business account's record shows company information plus related records, such as people who work there, deals in progress, service requests (cases), past meetings or calls, and uploaded documents.",
+     "A contact record lists the person's employer (account), email address, and phone number. It can have its own related lists, such as cases the contact filed, meetings, and call logs.",
+     "Contacts for an account are listed below that account's record details. You can also find them on the Contacts tab in the Recent Contacts list.",
+     "Most account information is also available in the Salesforce mobile app. Tap Accounts, search, and tap the account."
+    ]
+   },
+   {
+    "heading": "Person accounts",
+    "points": [
+     "A person account is a special account type for doing business with a single individual, such as a solo contractor or an individual consumer.",
+     "Person accounts are similar to business accounts. But they record information about one individual, so they do not have their own contacts.",
+     "This unit assumes business accounts only, but almost everything applies to both types."
+    ]
+   },
+   {
+    "heading": "Creating an account and contacts (Get Cloudy example)",
+    "points": [
+     "Open the Accounts tab (choose the Sales app in the app picker if you don't see it) and click New.",
+     "The example account is: Account Name Get Cloudy, Phone 775-555-5309, Account Number 117, Account Site Single Location, Type Customer - Direct, Industry Consulting, Billing City Reno, Billing State/Province NV. Then click Save.",
+     "On the account record, scroll to Contacts and click New. Add Alan Johnson (Sales Manager, phone (720) 444-1229, alan@gogetcloudy.com), then click Save & New.",
+     "Add Leung Chan (Marketing Manager, leung@gogetcloudy.com), then click Save.",
+     "Creating contacts from the account's Contacts related list ties them to that account."
+    ]
+   },
+   {
+    "heading": "Tracking customer interactions",
+    "points": [
+     "Records are only as useful as the data in them. Keep a running record of interactions so you and your coworkers know when you last worked with a customer, what was discussed, and what is scheduled.",
+     "To log a call, open the contact record (e.g. Leung Chan), find the Activity Timeline, click Log a Call, enter the details, and click Save."
+    ]
+   },
+   {
+    "heading": "Best practices",
+    "points": [
+     "Know your company's naming conventions for accounts. They help you find companies, show relationships (for example franchise hierarchies), and tell whether a company or individual already exists.",
+     "Always associate contacts with an account. Contacts without accounts (private contacts) are hidden from all users except you and your system administrators, so they are easy to forget, hard to find, and useless to colleagues.",
+     "Don't let inactive accounts and contacts get lost. Report on those with no activity in the last 30, 60, or 90 days. They may be ripe for a new product, or you may exclude them from list views, reports, and campaigns.",
+     "Maintain active ownership. If an owner changed roles or left the company, find a new owner for the account and its contacts.",
+     "Keep records updated. Enter any new information about an account, contact, or lead into Salesforce."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Account",
+    "definition": "A company (or, for a person account, an individual) that you are doing business with."
+   },
+   {
+    "term": "Contact",
+    "definition": "A person who works for an account, stored with details such as employer, email, and phone number."
+   },
+   {
+    "term": "Person account",
+    "definition": "A special account type for doing business with a single individual. It does not have its own contacts."
+   },
+   {
+    "term": "Private contact",
+    "definition": "A contact not associated with any account. It is visible only to its owner and system administrators."
+   },
+   {
+    "term": "Activity Timeline",
+    "definition": "The section of a record where you log calls and see meetings and other interactions."
+   },
+   {
+    "term": "Related list",
+    "definition": "A list of records connected to an account or contact, such as cases, contacts, or activities."
+   },
+   {
+    "term": "Naming conventions",
+    "definition": "Company-established rules for naming accounts. They help with finding records, showing relationships, and avoiding duplicates."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Define account, contact, and person account, and explain how they relate",
+   "Remember that person accounts don't have their own contacts",
+   "List the steps to create an account and add contacts from its Contacts related list",
+   "Know how to log a call from the Activity Timeline",
+   "Explain why private contacts (no account) are a problem",
+   "Recall the five best practices: naming conventions, associate contacts with accounts, review inactive records, maintain ownership, keep records updated"
+  ],
+  "quiz": [
+   {
+    "question": "What is the relationship between accounts and contacts in Salesforce?",
+    "options": [
+     "Accounts are people and contacts are companies",
+     "Accounts are companies you do business with and contacts are the people who work for them",
+     "Accounts and contacts are the same thing",
+     "Contacts are deals in progress for an account"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Accounts store companies you do business with, and contacts store the people who work at them. The other options reverse or confuse the definitions."
+   },
+   {
+    "question": "What is a person account?",
+    "options": [
+     "An account owned by a single sales rep",
+     "A special account type used for doing business with a single individual",
+     "A contact with no account",
+     "A user's personal Salesforce profile"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A person account records an individual customer, such as a solo contractor or consumer. A contact with no account is a private contact, which is a different thing."
+   },
+   {
+    "question": "Which statement about person accounts is true?",
+    "options": [
+     "They have many contacts",
+     "They don't have their own contacts",
+     "They can only be created by administrators",
+     "They can't be used with the mobile app"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Because a person account represents one individual, it does not have its own contacts."
+   },
+   {
+    "question": "Who can see a contact that is not associated with any account?",
+    "options": [
+     "All users",
+     "Only users in the same role",
+     "Only the owner and system administrators",
+     "Nobody"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Private contacts are hidden from all users except you and your system administrators, so always associate contacts with an account."
+   },
+   {
+    "question": "Where do you click to log a call with a contact?",
+    "options": [
+     "Activity Timeline on the contact record, then Log a Call",
+     "The Accounts tab, then Delete",
+     "The app picker",
+     "The Billing City field"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Open the contact record, find the Activity Timeline, click Log a Call, enter details, and Save."
+   },
+   {
+    "question": "You are creating contacts from an account's Contacts related list and want to add another right after saving the first. Which button do you use?",
+    "options": [
+     "Save",
+     "Save & New",
+     "Cancel",
+     "Log a Call"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Save & New saves the current contact and opens a blank form. The unit uses it between Alan and Leung."
+   },
+   {
+    "question": "Which are recommended best practices for accounts and contacts? (Select all that apply.)",
+    "options": [
+     "Follow company naming conventions for accounts",
+     "Leave contacts without accounts so they stay private",
+     "Report on accounts and contacts with no activity in 30, 60, or 90 days",
+     "Find new owners for records owned by people who left the company"
+    ],
+    "correct": [
+     0,
+     2,
+     3
+    ],
+    "explanation": "Naming conventions, inactivity reports, and active ownership are all recommended. Leaving contacts without accounts is discouraged because they become hidden and useless to colleagues."
+   },
+   {
+    "question": "If you don't see the Accounts tab in your Trailhead Playground, what should you do?",
+    "options": [
+     "Create a new org",
+     "Select Sales from the app picker",
+     "Ask a colleague to log in",
+     "Click Log a Call"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Accounts tab is available in the Sales app, which you select from the app picker."
+   },
+   {
+    "question": "Why might you create a report of accounts and contacts with no recent activity?",
+    "options": [
+     "To delete them automatically",
+     "To find inactive customers who may be ready for a new product or should be excluded from list views, reports, and campaigns",
+     "To convert them into person accounts",
+     "To change their naming conventions"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Inactive records help you decide whether to re-engage customers or exclude them so you can focus on active customers."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

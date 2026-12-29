@@ -1,0 +1,291 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Salesforce Guardian architecture and the shared responsibility model for protecting data. Salesforce and customers work in partnership. Salesforce builds secure infrastructure, and customers set controls and manage user permissions. The platform has three layers of security: Foundationals, Configurables and Enhanceables. Salesforce Guardian is the suite of Enhanceable add-on products. They are grouped into three categories: Data Security, Data Compliance and Data Resilience. The unit closes with an internal-only customer spotlight about a finance and HR cloud provider that built a new org with security and governance in place from day one. It takes about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Shared responsibility model",
+    "points": [
+     "Protecting data is a partnership between Salesforce and its customers.",
+     "Salesforce builds innovative, secure solutions and prepares for evolving threats.",
+     "Customers implement security controls and manage user permissions to ensure data integrity.",
+     "Trusted AI relies on trusted data. Without a governance strategy, data can be unorganized, non-compliant or even unrecoverable.",
+     "With a structured approach, data is relevant, protected for compliance and backed up for any Plan B."
+    ]
+   },
+   {
+    "heading": "The three layers of security",
+    "points": [
+     "Foundationals (Salesforce's responsibility): security features built into the platform. These include metadata-driven architecture, multi-tenancy, network security, site reliability and the verifiably secure Hyperforce environment.",
+     "Configurables (customer responsibility): built-in, out-of-the-box controls that the organization manages to follow best practices. Examples are Multi-Factor Authentication (MFA), Sharing Rules and the Security Health Check tool.",
+     "Enhanceables (advanced controls): premium add-on products that extend customer capabilities with deeper automation and security. They are Shield, Security Center, Privacy Center, Archive, and Backup & Recover."
+    ]
+   },
+   {
+    "heading": "Salesforce Guardian overview",
+    "points": [
+     "Salesforce Guardian is a suite of Enhanceables, which are add-on products. It provides security, compliance and resilience for Agentforce and all Salesforce data.",
+     "It helps customers minimize risk, address complex regulatory requirements and prevent permanent data loss.",
+     "It has three categories: Data Security, Data Compliance and Data Resilience."
+    ]
+   },
+   {
+    "heading": "Data Security: Shield",
+    "points": [
+     "Shield has four individual SKUs, or can be bought as one bundle.",
+     "Event Monitoring: an always-on view of user activity. It helps identify malicious threats in real time, optimize app performance and drive adoption.",
+     "Platform Encryption: secures sensitive data deep within the database. The entire database can be encrypted with Shield Database Encryption, not just at field level. Customers have total control over encryption keys, which helps meet compliance standards, including for Data 360.",
+     "Field Audit Trail: automates tracking of who changed what and when. Customers can set custom data retention policies and use historical data for business trends.",
+     "Data Detect: finds sensitive information, such as PII hidden in long text fields, so protection controls can be applied."
+    ]
+   },
+   {
+    "heading": "Data Security: Security Center",
+    "points": [
+     "Security Center simplifies security management across multiple Salesforce orgs.",
+     "It collects over 80 key user permission and org configuration metrics and consolidates them into a single view of security posture. Users can create alerts on these metrics to be notified when posture changes.",
+     "Security policies let customers configure key settings once and deploy them consistently to connected orgs.",
+     "It works with Mobile App Security, Event Monitoring and Health Check to give a single view of settings across orgs.",
+     "It can classify data in bulk to show where sensitive data lives. Automated risk assessments prioritize threats against recommended thresholds and the organization's risk tolerance, with prescriptive remediation guidance."
+    ]
+   },
+   {
+    "heading": "Data Compliance",
+    "points": [
+     "Data compliance tools are Sandbox, Data Mask & Seed and Privacy Center. They help meet global regulations and protect sensitive information such as contracts and pricing.",
+     "Sandboxes: a secure, isolated mirror of production for building and testing customizations without disrupting live operations.",
+     "Data Mask & Seed: quickly provisions Sandboxes with realistic, anonymized data for secure AI model testing. It uses clicks-not-code tools and automates compliance.",
+     "Privacy Center: captures consent and honors requests such as the Right to Be Forgotten. It automates deletion of unneeded records and obfuscates sensitive information, which reduces risk and improves performance and storage efficiency."
+    ]
+   },
+   {
+    "heading": "Data Resilience",
+    "points": [
+     "Data resilience tools are Backup & Recover and Archive.",
+     "Backup & Recover: automated, continuous backups of data, metadata and files. It sends proactive alerts when data changes and has easy recovery tools to restore records precisely.",
+     "Archive: moves records that meet predefined criteria to secure secondary storage in a read-only state, which removes data bloat and improves org performance. Archived records stay searchable and viewable in production and stay audit-ready."
+    ]
+   },
+   {
+    "heading": "Deal Wins customer spotlight (internal only)",
+    "points": [
+     "The company is a leading provider of cloud-based finance and HR applications.",
+     "Challenge: its legacy org had technical debt and poor historical data management. It chose to build a brand-new org and needed privacy, security and governance built in from day one.",
+     "Journey: it chose native Salesforce products to avoid third-party integration complexity. It moved licenses from the legacy org to the new one at no incremental cost. It valued Security Center's centralized visibility and control of user permissions.",
+     "Solution: Shield, Security Center, Backup & Recover, Data Mask & Seed, Privacy Center, Sandbox and Scale Test. Together they unified security across environments and sped up time-to-market for new features."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Salesforce Guardian",
+    "definition": "A suite of Enhanceable add-on products that provide security, compliance and resilience for Agentforce and Salesforce data."
+   },
+   {
+    "term": "Foundationals",
+    "definition": "Security features built into the platform and managed by Salesforce, such as multi-tenancy, network security and Hyperforce."
+   },
+   {
+    "term": "Configurables",
+    "definition": "Out-of-the-box controls that customers manage, such as MFA, Sharing Rules and Security Health Check."
+   },
+   {
+    "term": "Enhanceables",
+    "definition": "Premium add-on products that extend security capabilities: Shield, Security Center, Privacy Center, Archive, and Backup & Recover."
+   },
+   {
+    "term": "Hyperforce",
+    "definition": "The verifiably secure Salesforce infrastructure environment, part of the Foundationals."
+   },
+   {
+    "term": "Shield",
+    "definition": "A set of four products: Event Monitoring, Platform Encryption, Field Audit Trail and Data Detect."
+   },
+   {
+    "term": "Event Monitoring",
+    "definition": "A Shield product that gives an always-on view of user activity to spot threats in real time."
+   },
+   {
+    "term": "Platform Encryption",
+    "definition": "A Shield product that encrypts sensitive data, including whole-database encryption, with customer control of keys."
+   },
+   {
+    "term": "Field Audit Trail",
+    "definition": "A Shield product that tracks who changed what data and when, with custom retention policies."
+   },
+   {
+    "term": "Data Detect",
+    "definition": "A Shield product that finds sensitive data such as PII in long text fields."
+   },
+   {
+    "term": "Security Center",
+    "definition": "A product that consolidates over 80 permission and configuration metrics across orgs, supports alerts, policies, bulk data classification and risk assessments."
+   },
+   {
+    "term": "Data Mask & Seed",
+    "definition": "A product that provisions Sandboxes with realistic, anonymized data."
+   },
+   {
+    "term": "Privacy Center",
+    "definition": "A product for capturing consent, honoring requests such as Right to Be Forgotten and automating deletion of unneeded records."
+   },
+   {
+    "term": "Backup & Recover",
+    "definition": "A product that gives continuous automated backups and precise restoration of data, metadata and files."
+   },
+   {
+    "term": "Archive",
+    "definition": "A product that offloads records to read-only secondary storage while keeping them searchable and viewable in production."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the three security layers and say who is responsible for each.",
+   "I can explain the shared responsibility model.",
+   "I can give examples of Foundationals and Configurables.",
+   "I can list the five Enhanceable products.",
+   "I can name the three Guardian categories and the products in each.",
+   "I can list the four Shield products and what each does.",
+   "I can describe what Security Center does.",
+   "I can explain the roles of Sandbox, Data Mask & Seed and Privacy Center.",
+   "I can explain how Backup & Recover differs from Archive.",
+   "I can summarize the customer spotlight."
+  ],
+  "quiz": [
+   {
+    "question": "According to the Salesforce shared responsibility model, which category of security features includes foundational infrastructure like multi-tenancy and Hyperforce that are managed entirely by Salesforce?",
+    "options": [
+     "Foundationals",
+     "Configurables",
+     "Enhancables",
+     "Pillars"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Foundationals are built into the platform and are Salesforce's responsibility. They include multi-tenancy, network security, site reliability and Hyperforce. Configurables are managed by customers, Enhanceables are add-on products, and 'Pillars' is not a layer name."
+   },
+   {
+    "question": "Which statement best describes the shared responsibility model between Salesforce and a customer regarding data protection?",
+    "options": [
+     "Salesforce is solely responsible for all data security, including user permissions and individual record integrity.",
+     "The customer is responsible for maintaining site reliability and network security, while Salesforce manages data backups.",
+     "Protecting data is a partnership where Salesforce provides secure infrastructure and the customer manages access and governance.",
+     "Security is managed entirely by third-party add-on products, removing the responsibility from both Salesforce and the customer."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Salesforce provides secure infrastructure, and customers implement controls and manage user permissions. The other options assign responsibility wrongly or remove it entirely."
+   },
+   {
+    "question": "Which of the following are examples of Configurables?",
+    "options": [
+     "Multi-Factor Authentication (MFA)",
+     "Sharing Rules",
+     "Hyperforce",
+     "Security Health Check"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "MFA, Sharing Rules and Security Health Check are built-in controls that the customer manages. Hyperforce is a Foundational managed by Salesforce."
+   },
+   {
+    "question": "Which products make up Shield?",
+    "options": [
+     "Event Monitoring, Platform Encryption, Field Audit Trail, Data Detect",
+     "Security Center, Privacy Center, Archive, Backup & Recover",
+     "Sandbox, Data Mask & Seed, Privacy Center, Archive",
+     "Event Monitoring, Security Center, Data Mask & Seed, Archive"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Shield has four SKUs: Event Monitoring, Platform Encryption, Field Audit Trail and Data Detect. The other options mix in products from other categories."
+   },
+   {
+    "question": "Which tool finds sensitive information such as PII hidden in long text fields?",
+    "options": [
+     "Field Audit Trail",
+     "Data Detect",
+     "Archive",
+     "Event Monitoring"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data Detect locates sensitive data, including PII in long text fields. Field Audit Trail tracks changes, Archive offloads records and Event Monitoring tracks user activity."
+   },
+   {
+    "question": "What does Security Center do?",
+    "options": [
+     "Collects over 80 permission and org configuration metrics into a single view and lets users alert on them",
+     "Provisions Sandboxes with anonymized data",
+     "Archives records to secondary storage",
+     "Encrypts the entire database"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Security Center consolidates over 80 metrics across orgs and supports alerts, policies, bulk data classification and risk assessments. The other options describe Data Mask & Seed, Archive and Platform Encryption."
+   },
+   {
+    "question": "Which Guardian category contains Sandbox, Data Mask & Seed and Privacy Center?",
+    "options": [
+     "Data Security",
+     "Data Compliance",
+     "Data Resilience",
+     "Foundationals"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sandbox, Data Mask & Seed and Privacy Center are Data Compliance tools. Shield and Security Center are Data Security, and Backup & Recover and Archive are Data Resilience."
+   },
+   {
+    "question": "What happens to records moved by Archive?",
+    "options": [
+     "They are permanently deleted",
+     "They move to secure secondary storage in a read-only state and remain searchable and viewable in production",
+     "They are anonymized and copied to a Sandbox",
+     "They are encrypted and hidden from users"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Archive removes data bloat by offloading records that meet predefined criteria. The records stay viewable and searchable in production, so they remain audit-ready."
+   },
+   {
+    "question": "A customer needs to honor a Right to Be Forgotten request and automate deletion of unneeded records. Which product fits?",
+    "options": [
+     "Backup & Recover",
+     "Privacy Center",
+     "Event Monitoring",
+     "Security Center"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Privacy Center captures consent, honors requests such as Right to Be Forgotten, and automates deletion and obfuscation of records."
+   },
+   {
+    "question": "Which are Data Resilience tools?",
+    "options": [
+     "Backup & Recover",
+     "Archive",
+     "Platform Encryption",
+     "Data Mask & Seed"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Backup & Recover and Archive are the Data Resilience tools. Platform Encryption is Data Security, and Data Mask & Seed is Data Compliance."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

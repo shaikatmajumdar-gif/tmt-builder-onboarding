@@ -1,0 +1,275 @@
+{
+ "guide": {
+  "overview": "This unit explains how to prepare test criteria for an Agentforce agent in the Agentforce Testing Center. You learn why you test (to reach an acceptable level of risk), the difference between positive and negative testing, how to set up a Developer Edition org with Agentforce Testing Center, how to turn on Agentforce, which permissions are needed, how to download the CSV testing template, what each column means, and how to create and save a test suite. The hands-on challenge is worth 500 points.",
+  "key_learnings": [
+   {
+    "heading": "What to test",
+    "points": [
+     "Testing aims to achieve an acceptable level of risk for your agent.",
+     "After manual testing in Agentforce Builder and updating instructions, subagents, actions, filters and guardrails, you store tests in the Agentforce Testing Center so you can run them repeatedly.",
+     "Customers, hackers and sometimes employees may ask unexpected questions or try to get around restrictions or manipulate the model's output. Add these scenarios to your tests.",
+     "Positive testing checks valid, expected input and behavior. Negative testing checks invalid or unexpected input and confirms the agent still responds correctly. Using both makes a more robust test suite.",
+     "Example: for an email input, test a correct email (positive) and an incorrect email (negative), and check that the right response is returned in each case."
+    ]
+   },
+   {
+    "heading": "Org setup and turning on Agentforce",
+    "points": [
+     "Use the special free Developer Edition org that contains Agentforce Testing Center and sample data. It is designed for this badge and might not work for others.",
+     "Sign up with an active email and a unique username that looks like an email address (it need not be a real mailbox). Verify via the activation email, then set your password and challenge question.",
+     "Connect the org to Trailhead from the Challenge section: click the org name, then Connect Org, log in, click Allow, then click Yes! Save it.",
+     "To turn on Agentforce: Setup, then Einstein Setup, and verify Einstein is On (if it is already On, turn it Off and back On). Refresh the browser. Then open Salesforce Go, search for Agentforce (Default), select Set Up, then Get Started, then Turn On.",
+     "Once Agentforce is enabled, the Agentforce Testing Center is available."
+    ]
+   },
+   {
+    "heading": "Permissions",
+    "points": [
+     "To use Agentforce (Default), users need the Access Agentforce Default Agent permission set group, or be an admin with the Customize Application permission.",
+     "Users who previously accessed Agentforce (Default) with only Modify Metadata no longer have access.",
+     "Legacy Testing Center in Setup needs either: Manage AI Agents AND the required permissions for your agent type AND System Admin profile; or Customize Application AND System Admin profile.",
+     "The new Testing Center in Agentforce Studio supports non-admin users. Add Manage Agentforce Grids AND Manage Agentforce Testing to an existing permission set. No System Administrator profile is required."
+    ]
+   },
+   {
+    "heading": "Getting the testing template",
+    "points": [
+     "From Setup, use Quick Find to open Testing Center and click New Test Suite.",
+     "Select an agent (Einstein Copilot or Agentforce (Default)), enter a test name such as template, and click Next.",
+     "Open the Upload Test Cases tab and click the CSV template link to download testing_template.csv.",
+     "Close the New Test Suite without saving, because you only needed the template.",
+     "Open the CSV in a text editor. Each line is a test case and the top row is the header naming the columns."
+    ]
+   },
+   {
+    "heading": "Parts of test criteria (CSV columns)",
+    "points": [
+     "Conversation History: optional prior messages as JSON with role (user or agent) and message.",
+     "Utterance: the question or request the agent receives, for example Summarize account Acme.",
+     "Expected Subagent: the subagent the utterance should trigger. Use the API name, not the label (for example OOTBSingleRecordSummary).",
+     "Expected Actions: a list in brackets, with each action in single quotes separated by commas, for example ['IdentifyRecordByName', 'SummarizeRecord']. Use API names, not labels. One or more actions can be used.",
+     "Expected Response: a description of what the response should cover, for example summary of Account details are shown.",
+     "The only required columns are Utterance and at least one other column. Empty values are treated as failures.",
+     "Include utterances for both positive and negative results, with appropriate subagents, actions and responses."
+    ]
+   },
+   {
+    "heading": "Running your tests",
+    "points": [
+     "Running tests consumes requests and credits.",
+     "Testing agents can modify CRM data, so use the Testing Center only in a sandbox environment.",
+     "Steps: Setup, then Testing Center, then New Test Suite. Pick the agent (each test runs against only one agent). Enter a name such as Test Agentforce v1 and a natural-language description. Click Next.",
+     "Test Conditions lets you specify Context Variables the agent uses when it needs input values. Skip them if not needed and click Next.",
+     "On the Upload Test Cases tab choose Upload File and select the CSV, then click Next and Save.",
+     "Use versions and specific test names so tests are easy to tell apart."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Testing Center",
+    "definition": "The tool in Setup where you store, upload and repeatedly run test cases against an agent."
+   },
+   {
+    "term": "Positive testing",
+    "definition": "Testing valid, expected input and behavior."
+   },
+   {
+    "term": "Negative testing",
+    "definition": "Testing invalid, unexpected or wrong input to confirm the agent responds correctly."
+   },
+   {
+    "term": "Utterance",
+    "definition": "A question or request that the agent can receive."
+   },
+   {
+    "term": "Expected Subagent",
+    "definition": "The API name of the subagent that an utterance should trigger."
+   },
+   {
+    "term": "Expected Actions",
+    "definition": "A bracketed list of action API names, each in single quotes and separated by commas, that the agent should use."
+   },
+   {
+    "term": "Expected Response",
+    "definition": "A description of what the agent's response should cover."
+   },
+   {
+    "term": "Conversation History",
+    "definition": "Optional JSON of earlier user and agent messages that provides context for the utterance."
+   },
+   {
+    "term": "Context Variables",
+    "definition": "Input values specified in Test Conditions that agents use when they need them during tests."
+   },
+   {
+    "term": "testing_template.csv",
+    "definition": "The CSV template downloaded from the New Test Suite Upload Test Cases tab, showing the columns and example test cases."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Expected Actions list format",
+    "language": "text",
+    "code": "['IdentifyRecordByName', 'SummarizeRecord']"
+   },
+   {
+    "title": "Template CSV columns",
+    "language": "text",
+    "code": "Conversation History,Utterance,Expected Subagent,Expected Actions,Expected Response"
+   },
+   {
+    "title": "Conversation History format",
+    "language": "json",
+    "code": "[{\"role\":\"user\",\"message\":\"Show me all accounts\"},{\"role\":\"agent\",\"message\":\"Your have account A, account B and account C.\"}]"
+   }
+  ],
+  "revision_checklist": [
+   "I can explain positive versus negative testing with an example.",
+   "I know how to turn on Agentforce in the Developer Edition org.",
+   "I know the permissions needed for the legacy and new Testing Centers.",
+   "I can list the steps to download testing_template.csv.",
+   "I can name the five CSV columns and say what each is for.",
+   "I remember that subagents and actions use API names, and the Expected Actions list format.",
+   "I know that only Utterance plus one other column is required and that empty values fail.",
+   "I know to run tests only in a sandbox because they use credits and can modify data.",
+   "I can create and save a new test suite by uploading a CSV."
+  ],
+  "quiz": [
+   {
+    "question": "What is the purpose of testing an agent, according to this unit?",
+    "options": [
+     "To guarantee the agent never makes any mistake",
+     "To achieve an acceptable level of risk for the agent",
+     "To replace manual testing in Agentforce Builder",
+     "To train the underlying model"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says testing is about reaching an acceptable level of risk. Zero errors is not realistic. The Testing Center stores tests to rerun after manual testing, and it does not replace that testing or train the model."
+   },
+   {
+    "question": "Which are examples of negative testing?",
+    "options": [
+     "Entering a valid email and checking the expected reply",
+     "Entering an incorrect email and checking the correct error-type response",
+     "Sending an unexpected request that tries to bypass restrictions",
+     "Summarizing an existing account by name"
+    ],
+    "correct": [
+     1,
+     2
+    ],
+    "explanation": "Negative testing covers invalid, unexpected or wrong input, such as a bad email or attempts to get around restrictions. Valid, expected requests are positive tests."
+   },
+   {
+    "question": "How do you get the testing template CSV?",
+    "options": [
+     "Download it from Trailhead's Resources section",
+     "Testing Center, then New Test Suite, then Upload Test Cases tab, then the CSV template link",
+     "Export it from Agentforce Builder",
+     "Create a permission set that generates it"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The template is downloaded from the Upload Test Cases tab of New Test Suite. You can then close the suite without saving."
+   },
+   {
+    "question": "In the template, which value should be used for Expected Subagent and Expected Actions?",
+    "options": [
+     "The labels",
+     "The API names",
+     "The descriptions",
+     "The record IDs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit stresses that the subagent and actions must be API names, not labels."
+   },
+   {
+    "question": "Which is the correct format for multiple expected actions?",
+    "options": [
+     "IdentifyRecordByName; SummarizeRecord",
+     "['IdentifyRecordByName', 'SummarizeRecord']",
+     "{IdentifyRecordByName, SummarizeRecord}",
+     "\"IdentifyRecordByName\" \"SummarizeRecord\""
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Actions are set in a bracketed list, each in single quotes and separated by commas."
+   },
+   {
+    "question": "Which columns are required in the test CSV?",
+    "options": [
+     "All five columns",
+     "Utterance and at least one other column",
+     "Only Expected Response",
+     "Conversation History and Utterance"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Only Utterance and at least one other column are required. Empty values are treated as failures."
+   },
+   {
+    "question": "Why should you run the Testing Center only in a sandbox?",
+    "options": [
+     "Tests are not allowed in production licenses",
+     "Testing agents can modify CRM data",
+     "The CSV upload only works in sandboxes",
+     "Sandboxes do not consume credits"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit warns that testing agents can modify CRM data, so a sandbox avoids issues. Option 0 is not stated in the unit and is incorrect, and tests still consume requests and credits."
+   },
+   {
+    "question": "Which permissions let a non-admin user work in the new Testing Center in Agentforce Studio?",
+    "options": [
+     "Manage Agentforce Grids and Manage Agentforce Testing",
+     "Modify Metadata only",
+     "Customize Application plus System Admin profile",
+     "Manage AI Agents plus System Admin profile"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The new Testing Center supports non-admins when Manage Agentforce Grids and Manage Agentforce Testing are added to a permission set. The other options belong to the legacy Testing Center or no longer grant access."
+   },
+   {
+    "question": "How many agents can a single test suite run against?",
+    "options": [
+     "Only one agent",
+     "Up to two agents",
+     "All agents in the org",
+     "Any number chosen at upload"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Each test runs against only one agent, chosen in Select an Agent."
+   },
+   {
+    "question": "In the New Test Suite flow, what is the Test Conditions step used for?",
+    "options": [
+     "Choosing the agent",
+     "Specifying Context Variables the agent uses when it needs input values",
+     "Selecting the CSV file",
+     "Granting permissions"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Test Conditions lets you specify Context Variables. It can be skipped when they are not needed, as in this unit."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

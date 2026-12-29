@@ -1,0 +1,221 @@
+{
+ "guide": {
+  "overview": "This unit explains how Agentforce is built into Customer 360 rather than added on top of it. Customer 360 is the integrated Salesforce CRM platform covering sales, service, marketing and commerce. It was the System of Record, and with Agentforce it becomes a System of Action. The unit describes three layers that work together (Application, Data and Agentic). It then gives real customer examples (Smartsheet, Nebraska Medicine, Reddit) and lists the benefits of a shared metadata framework. Those benefits are build once and deploy everywhere, existing Flows, Apex and security rules that become agent actions, no-amnesia handoff to humans, and a network effect across clouds. The unit takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Articulate how Agentforce integrates within the Customer 360 portfolio.",
+     "Identify cross-cloud dependencies and their impact on Agentforce.",
+     "Describe real-world examples of Agentforce implementations.",
+     "Showcase successful customer implementations and their outcomes."
+    ]
+   },
+   {
+    "heading": "The Agentic Enterprise and Customer 360",
+    "points": [
+     "In the Agentic Enterprise, humans and AI agents work side by side to drive success 24/7. A critical issue at midnight does not have to wait for business hours.",
+     "Customer 360 is the single source of truth. It is the integrated CRM platform spanning sales, service, marketing and commerce, and it captures how your business operates.",
+     "Customer 360 used to be the System of Record. With Agentforce it becomes the System of Action."
+    ]
+   },
+   {
+    "heading": "Not bolted on; woven in (three layers)",
+    "points": [
+     "Agentforce is not a sidecar application. It is woven into the fabric of the platform, and three layers work in unison.",
+     "Application Layer (The Body): existing apps such as Sales Cloud and Service Cloud now feature embedded agents. These apps hold the enterprise's institutional muscle memory, and Agentforce brings them to life with autonomous action.",
+     "Data Layer (The Memory): Data 360 is the unified foundation. It harmonizes structured and unstructured data from any source and gives agents the context they need to make the right decisions.",
+     "Agentic Layer (The Brain): the Agentforce Platform, made up of the Reasoning Engine and Agent Builder. It provides the reasoning, planning and natural language capabilities that drive the agents."
+    ]
+   },
+   {
+    "heading": "Real-world integration in action",
+    "points": [
+     "Smartsheet deployed agents for customer support and internal help desks, and vectorized knowledge articles with Data 360. Results: $2M impact in three months (10x ROI) and over 54 minutes saved per employee daily.",
+     "Nebraska Medicine used the Health Cloud Agent as a single source of truth and pulled patient data from Epic to guide call center agents. It was deployed in less than one day with no partner and cut call handling time by 20%.",
+     "Reddit used Data 360 to unify disparate knowledge articles. Agents can then serve accurate answers across the massive Ad Help Center community."
+    ]
+   },
+   {
+    "heading": "Unified advantage: why it matters",
+    "points": [
+     "Customer 360 shares one metadata framework, which gives benefits that standalone AI tools can't match.",
+     "Build once, deploy everywhere: customizations made in the platform are instantly available to agents.",
+     "Unified workflow: existing Flows, Apex code and security rules become agent actions immediately.",
+     "No-amnesia handoff: when an agent escalates to a human, the full context travels with it, so the customer never has to repeat themselves.",
+     "Network effect: because Agentforce is built into every app, it breaks down departmental silos. An agent in Service Cloud can trigger an action in Sales Cloud because they speak the same language."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Customer 360",
+    "definition": "The integrated Salesforce CRM platform spanning sales, service, marketing and commerce. It is the single source of truth for how a business operates."
+   },
+   {
+    "term": "System of Record",
+    "definition": "The traditional role of Customer 360, which stores and captures business data."
+   },
+   {
+    "term": "System of Action",
+    "definition": "What Customer 360 becomes with Agentforce. Agents act autonomously on the data and processes."
+   },
+   {
+    "term": "Application Layer (The Body)",
+    "definition": "Existing apps such as Sales Cloud and Service Cloud, now with embedded agents."
+   },
+   {
+    "term": "Data Layer (The Memory)",
+    "definition": "Data 360, the unified foundation that harmonizes structured and unstructured data from any source to give agents context."
+   },
+   {
+    "term": "Agentic Layer (The Brain)",
+    "definition": "The Agentforce Platform (Reasoning Engine and Agent Builder), which provides reasoning, planning and natural language capabilities."
+   },
+   {
+    "term": "No-amnesia handoff",
+    "definition": "When an agent escalates to a human, the full context travels with the case, so the customer doesn't have to repeat themselves."
+   },
+   {
+    "term": "Network effect",
+    "definition": "Because Agentforce is built into every app, agents can work across departments. For example, an agent in Service Cloud can trigger an action in Sales Cloud."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The unified data foundation that harmonizes structured and unstructured data. It was used, for example, to vectorize knowledge articles at Smartsheet."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain that Agentforce is woven into Customer 360 and is not a sidecar.",
+   "I can name the three layers (Application/Body, Data/Memory, Agentic/Brain) and what each contains.",
+   "I can explain how Customer 360 moves from System of Record to System of Action.",
+   "I can quote the Smartsheet, Nebraska Medicine and Reddit outcomes.",
+   "I can list the unified-advantage benefits: build once and deploy everywhere, unified workflow, no-amnesia handoff, and network effect.",
+   "I can explain how cross-cloud action works, for example Service Cloud triggering a Sales Cloud action."
+  ],
+  "quiz": [
+   {
+    "question": "How does Agentforce integrate with Customer 360 to enable autonomous action across the enterprise?",
+    "options": [
+     "It operates as a separate application that connects to Customer 360 through APIs and data exports, allowing agents to access information when needed.",
+     "It's embedded into the platform fabric with three unified layers: Application (existing apps with agents), Data (Data 360 foundation), and Agentic (reasoning and planning capabilities).",
+     "It replaces Customer 360 apps with new agent-powered applications that share metadata through a centralized integration hub and workflow engine.",
+     "It functions as an overlay tool that monitors Customer 360 activity and triggers automated responses based on predefined rules and customer behavior patterns."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce is woven into the platform, not bolted on. The Application, Data (Data 360) and Agentic layers work in unison. The other options describe a separate app, a replacement of existing apps, or a rules-based overlay. The unit rejects all three."
+   },
+   {
+    "question": "Which layer is described as 'The Brain', and what does it contain?",
+    "options": [
+     "Application Layer, containing Sales Cloud and Service Cloud",
+     "Data Layer, containing Data 360",
+     "Agentic Layer, containing the Reasoning Engine and Agent Builder",
+     "Metadata Layer, containing Flows and Apex"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Agentic Layer is the Brain. It holds the Agentforce Platform (Reasoning Engine and Agent Builder), which provides reasoning, planning and natural language. The Application Layer is the Body and the Data Layer is the Memory."
+   },
+   {
+    "question": "What does Customer 360 become with Agentforce?",
+    "options": [
+     "A System of Record",
+     "A System of Action",
+     "A standalone AI sidecar",
+     "A data export tool"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Customer 360 was the System of Record. With Agentforce it becomes the System of Action."
+   },
+   {
+    "question": "Which role does Data 360 play in the Agentforce architecture?",
+    "options": [
+     "It is the Application Layer where agents are embedded.",
+     "It is the Data Layer that harmonizes structured and unstructured data to give agents context.",
+     "It is the Reasoning Engine that plans actions.",
+     "It is a sidecar for API data exports."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 is the Data Layer (The Memory). It is the unified foundation that harmonizes structured and unstructured data from any source."
+   },
+   {
+    "question": "Which results did Smartsheet achieve with Agentforce and Data 360?",
+    "options": [
+     "Deployed in under a day with no partner and a 20% drop in call handling time",
+     "$2M impact in three months (10x ROI) and over 54 minutes saved per employee daily",
+     "Unified Ad Help Center knowledge articles",
+     "A 54% reduction in support tickets"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Smartsheet vectorized knowledge articles with Data 360 and got a $2M impact in three months (10x ROI) and over 54 minutes saved per employee daily. The first option describes Nebraska Medicine and the third describes Reddit."
+   },
+   {
+    "question": "Which customer used the Health Cloud Agent, pulled patient data from Epic, and deployed in less than one day with no partner?",
+    "options": [
+     "Reddit",
+     "Smartsheet",
+     "Nebraska Medicine",
+     "None of these"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Nebraska Medicine used the Health Cloud Agent to guide call center agents. It deployed in under a day and cut call handling time by 20%."
+   },
+   {
+    "question": "Which are benefits of Customer 360 sharing one metadata framework? (Select all that apply.)",
+    "options": [
+     "Customizations made in the platform are instantly available to agents.",
+     "Existing Flows, Apex code and security rules become agent actions immediately.",
+     "Customers must repeat their issue after escalation to a human.",
+     "An agent in Service Cloud can trigger an action in Sales Cloud."
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Build once and deploy everywhere, existing Flows, Apex and security rules becoming agent actions, and cross-cloud action (the network effect) are all benefits. The no-amnesia handoff means customers do not have to repeat themselves, so the third option is wrong."
+   },
+   {
+    "question": "What does 'no-amnesia handoff' mean?",
+    "options": [
+     "Agents forget prior conversations after each session to protect privacy.",
+     "When an agent escalates to a human, the full context travels with it.",
+     "Humans are never involved once an agent is deployed.",
+     "Data is deleted from Data 360 after an escalation."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "With no-amnesia handoff, full context goes with the escalation to a human, so the customer never has to repeat themselves."
+   },
+   {
+    "question": "How did Reddit use Data 360?",
+    "options": [
+     "To unify disparate knowledge articles so agents can serve accurate answers across the Ad Help Center community",
+     "To replace Epic patient records",
+     "To build a separate sidecar application",
+     "To reduce call handling time by 20%"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Reddit used Data 360 to unify disparate knowledge articles, so agents could give accurate answers at scale across its Ad Help Center community."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

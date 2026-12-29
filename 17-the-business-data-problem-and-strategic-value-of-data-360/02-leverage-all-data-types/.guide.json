@@ -1,0 +1,210 @@
+{
+ "guide": {
+  "overview": "This unit explains why Data 360 matters for AI: it unifies structured data (tables, rows, columns with a predefined schema) and unstructured data (documents, emails, transcripts, media, feedback) in one framework. Structured data feeds unified profiles and segments. Unstructured data is ingested, broken into chunks and organized into a Search Index, so Agentforce can find the right passage and answer accurately using Retrieval-Augmented Generation (RAG). Bringing both together removes data silos and gives Agentforce the full context to resolve customer issues autonomously. The unit takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and big picture",
+    "points": [
+     "Articulate the strategic opportunity of unifying structured and unstructured data to eliminate data silos.",
+     "Show how Data 360 is the necessary foundation for Agentforce to deliver autonomous, accurate customer resolutions.",
+     "Accessing and unifying both data types turns data from a static record into a dynamic asset that powers intelligent decision-making and AI."
+    ]
+   },
+   {
+    "heading": "Structured data",
+    "points": [
+     "Structured data has a specific, consistent format that follows a predefined schema. It is organized in tables, rows and columns, so traditional databases can easily store, query and analyze it.",
+     "Analogy: a well-organized Excel spreadsheet where every column has a header such as First Name or Order Amount.",
+     "Examples: CRM records (standard Salesforce objects such as Leads, Contacts and Accounts); transactions (e-commerce purchase histories, Order IDs, SKU numbers); customer details (phone numbers, email addresses, zip codes).",
+     "Data 360 typically uses structured data for unified profiles and segments."
+    ]
+   },
+   {
+    "heading": "Unstructured data",
+    "points": [
+     "Unstructured data lacks a predefined, rigid schema. Much of an enterprise's most valuable knowledge, such as the context behind decisions, customer relationship history and tribal knowledge, lives in Slack channels, emails, call transcripts, meeting notes and documents.",
+     "Traditionally this context stayed trapped and was hard to search or operationalize alongside business records.",
+     "Examples: documents (PDF contracts, invoices, legal documents, resumes); communications (email bodies, support case chat transcripts, call center audio); media (training videos, product review images); feedback (open-text survey responses, social media posts).",
+     "Data 360 does not just store unstructured data. It 'reads' it: it ingests documents such as PDFs, emails and transcripts, breaks them into small searchable pieces called chunks, and organizes the chunks into a Search Index.",
+     "This lets Agentforce understand the meaning of content, not just keywords. It can search thousands of files to find the exact paragraph needed to generate an accurate answer. This process is Retrieval-Augmented Generation (RAG).",
+     "Library analogy: without Data 360 you get a list of 50 manuals. With Data 360 a research assistant who has read every page opens the right manual to the right page and tells you which button to press."
+    ]
+   },
+   {
+    "heading": "Why this matters to your customer",
+    "points": [
+     "Data 360 breaks down the silo between structured and unstructured data.",
+     "Without Data 360: companies could act on what a customer bought (structured), but could not easily access the signed PDF contract or the sentiment of the last support call (unstructured).",
+     "With Data 360: you can combine 'Customer bought Product X' (structured) with 'Customer emailed asking for a refund on Product X' (unstructured). This gives Agentforce the full context to resolve issues automatically.",
+     "Together, the two data types provide complete, persistent context so agents and employees can make informed decisions and take autonomous action."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Structured data",
+    "definition": "Information with a consistent format that follows a predefined schema, organized in tables, rows and columns (for example CRM records, transactions)."
+   },
+   {
+    "term": "Unstructured data",
+    "definition": "Information without a predefined, rigid schema, such as PDFs, emails, transcripts, audio, video, images and open-text feedback."
+   },
+   {
+    "term": "Chunks",
+    "definition": "Small, searchable pieces that Data 360 breaks ingested unstructured content into."
+   },
+   {
+    "term": "Search Index",
+    "definition": "The organized collection of chunks that lets Agentforce search content by meaning."
+   },
+   {
+    "term": "Retrieval-Augmented Generation (RAG)",
+    "definition": "A process in which Agentforce retrieves the relevant content (such as the exact paragraph) and uses it to generate a relevant, accurate answer."
+   },
+   {
+    "term": "Unified profile",
+    "definition": "A combined view of a customer that Data 360 typically builds from structured data."
+   },
+   {
+    "term": "Segment",
+    "definition": "A group of customers that Data 360 typically builds from structured data, used for targeting."
+   },
+   {
+    "term": "Data silo",
+    "definition": "Isolated data, such as structured records separated from unstructured content, that cannot be used together."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define structured and unstructured data and give three examples of each.",
+   "I know Data 360 typically uses structured data for unified profiles and segments.",
+   "I can explain how unstructured data is chunked and put into a Search Index.",
+   "I can explain RAG and how it helps Agentforce give accurate answers.",
+   "I can describe the situation with and without Data 360 for a customer's purchase and refund email.",
+   "I can state the strategic value of unifying data: breaking silos so Agentforce has full context for autonomous resolution."
+  ],
+  "quiz": [
+   {
+    "question": "Beyond powering AI agents, how does Data 360 leverage Structured Data (such as CRM records and transaction logs) to drive business value?",
+    "options": [
+     "It converts the data into unstructured PDF documents for long-term archiving.",
+     "It uses this information to build unified profiles and segments for better targeting.",
+     "It randomly \"chunks\" the rows and columns to create a Search Index.",
+     "It removes the predefined schema so the data becomes open-text feedback."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 typically uses structured data for unified profiles and segments. Converting to PDFs, chunking rows to build a Search Index (that is for unstructured data), and removing the schema are not described."
+   },
+   {
+    "question": "A customer struggles to connect their transaction logs (Structured Data) with their signed PDF contracts (Unstructured Data). What is the primary strategic value of unifying these in Data 360?",
+    "options": [
+     "It converts the PDF contracts into Excel spreadsheets for easier filing.",
+     "It gives Agentforce the full context needed to resolve issues automatically.",
+     "It keeps the data in separate silos to ensure the sales team only sees the transaction logs.",
+     "It removes the need for transaction logs so the business can focus solely on documents."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Unifying both data types breaks down silos and gives Agentforce full context for automatic resolution. The other options keep silos, convert formats or discard data, which is the opposite of the goal."
+   },
+   {
+    "question": "Which of the following are examples of structured data?",
+    "options": [
+     "Leads, Contacts and Accounts",
+     "Order IDs and SKU numbers",
+     "PDF contracts",
+     "Call center audio recordings"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "CRM objects and transaction identifiers fit a predefined schema. PDF contracts and audio recordings are unstructured."
+   },
+   {
+    "question": "Which of the following are examples of unstructured data?",
+    "options": [
+     "Chat transcripts from support cases",
+     "Zip codes",
+     "Open-text survey responses",
+     "Email addresses stored in a Contact field"
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "Transcripts and open-text responses lack a rigid schema. Zip codes and email address fields are structured customer details."
+   },
+   {
+    "question": "What does Data 360 do with ingested unstructured documents so Agentforce can use them?",
+    "options": [
+     "Deletes them after summarizing",
+     "Breaks them into chunks and organizes them into a Search Index",
+     "Converts them into Leads and Contacts",
+     "Stores them only as keyword lists"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 chunks documents and organizes the chunks into a Search Index, enabling meaning-based search rather than just keyword matching."
+   },
+   {
+    "question": "What does RAG stand for, and what does it let Agentforce do?",
+    "options": [
+     "Rapid Automated Grouping; sort records into segments",
+     "Retrieval-Augmented Generation; find the exact relevant content and use it to generate an accurate answer",
+     "Relational Account Gateway; link accounts to contacts",
+     "Real-time Audience Generation; build unified profiles"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "RAG retrieves the relevant paragraph from indexed content and uses it to generate a relevant, accurate answer."
+   },
+   {
+    "question": "In the library analogy, what does Data 360 act like?",
+    "options": [
+     "A librarian who only lists 50 manuals",
+     "A research assistant who has read every page and points to the exact paragraph",
+     "A filing cabinet that locks books away",
+     "A spreadsheet with column headers"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Without Data 360 you just get a list of manuals. With it, the assistant has read everything and gives the exact answer, which describes RAG over a Search Index."
+   },
+   {
+    "question": "Without Data 360, which scenario best describes the problem for a company?",
+    "options": [
+     "It cannot store any purchase history",
+     "It can act on what a customer bought but cannot easily access the signed PDF contract or the sentiment of the last support call",
+     "It can only analyze unstructured data",
+     "It has too few data silos"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Structured purchase data is easy to act on, but unstructured context stays trapped in silos."
+   },
+   {
+    "question": "Where does much of an enterprise's 'tribal knowledge' typically live?",
+    "options": [
+     "Only in structured CRM tables",
+     "In Slack channels, emails, call transcripts, meeting notes and documents",
+     "In predefined schemas",
+     "In segment definitions"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "This valuable context lives in unstructured sources, which Data 360 brings together with structured data."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

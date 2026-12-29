@@ -1,0 +1,246 @@
+{
+ "guide": {
+  "overview": "This unit introduces Service Cloud as Salesforce's unified service suite. It brings human service reps and AI agents together across every type of service: Customer Service, Contact Center, Field Service and Employee Service. It explains why customer expectations have changed, how the four solutions work, how Service Cloud is natively built on the Salesforce Platform and shares one data model with Sales, Marketing and Commerce, and how customers get started through editions and Max. It ends with the key takeaways: higher CSAT, lower costs and lower TCO through a single vendor.",
+  "key_learnings": [
+   {
+    "heading": "Why Service Cloud: the problem",
+    "points": [
+     "Customers and employees are AI savvy. They expect service teams to know them personally, understand context and solve problems intelligently, often before they ask.",
+     "Customers still hit fragmented experiences and inconsistency across channels.",
+     "Service teams handle more channels, complexity and volume. Siloed support, patchwork solutions and bad data lead to poor customer experiences.",
+     "Teams need AI-powered service that collaborates, learns and acts in real time."
+    ]
+   },
+   {
+    "heading": "What Service Cloud is",
+    "points": [
+     "Service Cloud offers the full breadth of service solutions: Customer Service, Contact Center, Field Service and Employee Service.",
+     "It turns every service interaction into a proactive, personalized experience, with humans and AI agents working together.",
+     "It helps service leaders reach three goals: higher customer satisfaction, lower costs and greater employee productivity.",
+     "It unites AI agents and human reps on a single, deeply unified service suite, so every process, workflow and channel is AI-ready from day one."
+    ]
+   },
+   {
+    "heading": "The four key solutions",
+    "points": [
+     "Customer Service: customers find answers and manage their accounts themselves through portals and AI tools. Service reps get one place to handle requests, track issues and give fast, accurate support.",
+     "Contact Center: customers get fast help over voice, chat and digital channels, with AI guiding simple questions. Agents get one place to manage all channels and any conversation.",
+     "Field Service: manages work done at customer locations by scheduling and dispatching the right workers. Mobile workers get the information and tools to fix issues quickly and correctly onsite.",
+     "Employee Service: employees get one place to find information, complete tasks and request help with AI assistance. HR and IT teams get one workspace to track requests and deliver consistent support."
+    ]
+   },
+   {
+    "heading": "Built on the Salesforce Platform",
+    "points": [
+     "Service Cloud is natively built on the Salesforce Platform, so it shares a single, trusted data model with Marketing, Sales and Commerce.",
+     "This unified context turns Service from a support function into a growth engine, driving stronger relationships and measurable business growth.",
+     "Sales Cloud: reps see the customer's service history. For example, if a prospect has an open support case, the rep checks in and helps instead of pushing a new sale.",
+     "Marketing Cloud: marketers use service insights to segment customers. They can proactively send helpful tips to customers who had a similar issue, or pause promotional emails until a case is resolved.",
+     "Commerce Cloud: agents see the customer's full purchase history on one screen, so they don't switch between systems and can answer faster."
+    ]
+   },
+   {
+    "heading": "How customers get started",
+    "points": [
+     "Service Cloud comes in various editions for businesses of every size and industry. They are foundational packages, and customers pick the level of features and scale that matches their complexity and budget. Edition details come in a later module.",
+     "Max is the best of Agentforce for Service, designed to make any customer Agentforce ready on day one.",
+     "Max combines Service and AI with Tableau, Slack, Data 360, Flex Credits and more.",
+     "Max simplifies purchasing, future-proofs the customer and provides the tools for maximum value from day one."
+    ]
+   },
+   {
+    "heading": "Key takeaways",
+    "points": [
+     "Service Cloud offers the industry's broadest suite of service capabilities, bringing humans and AI agents together.",
+     "Driven by trusted data, it improves CSAT with personalized, proactive service.",
+     "It reduces costs and lowers total cost of ownership (TCO) through a single vendor for the end-to-end customer experience."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Service Cloud",
+    "definition": "Salesforce's unified service suite that brings human reps and AI agents together across Customer Service, Contact Center, Field Service and Employee Service."
+   },
+   {
+    "term": "Customer Service",
+    "definition": "Solution for self-service through portals and AI tools, plus one place for reps to handle requests and track issues."
+   },
+   {
+    "term": "Contact Center",
+    "definition": "Solution for fast help over voice, chat and digital channels, with AI guiding simple questions and agents managing all channels in one place."
+   },
+   {
+    "term": "Field Service",
+    "definition": "Solution for scheduling and dispatching workers to customer locations and equipping mobile workers to fix issues onsite."
+   },
+   {
+    "term": "Employee Service",
+    "definition": "Solution that gives employees one place to find information, complete tasks and request help, and gives HR and IT one workspace to track requests."
+   },
+   {
+    "term": "Max",
+    "definition": "The best of Agentforce for Service, designed to make any customer Agentforce ready on day one. It combines Service and AI with Tableau, Slack, Data 360, Flex Credits and more."
+   },
+   {
+    "term": "CSAT",
+    "definition": "Customer satisfaction, which Service Cloud aims to improve through personalized, proactive service."
+   },
+   {
+    "term": "TCO",
+    "definition": "Total cost of ownership, which Service Cloud lowers through a single vendor for the end-to-end customer experience."
+   },
+   {
+    "term": "Agentic enterprise",
+    "definition": "An organization that transforms its operations using AI agents working alongside humans."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why fragmented, siloed service fails AI-savvy customers.",
+   "I can name the four Service Cloud solutions and describe each in one sentence.",
+   "I can state the three goals: higher customer satisfaction, lower costs and greater employee productivity.",
+   "I can explain how the shared Salesforce Platform data model helps Sales, Marketing and Commerce.",
+   "I can describe what Max is and what it includes.",
+   "I can explain how Service Cloud improves CSAT and lowers TCO.",
+   "I know that edition details are covered in a later module."
+  ],
+  "quiz": [
+   {
+    "question": "A service leader at a retailer says, \"We handle phone support, on-site repairs, and internal IT requests with separate tools, and nothing talks to each other.\" Which response best explains how Service Cloud addresses this?",
+    "options": [
+     "It offers one suite covering Customer Service, Contact Center, Field Service, and Employee Service, so AI and human reps can deliver connected, proactive service for every type of interaction.",
+     "It replaces phone and field support with a single self-service portal, so customers no longer need to contact the service team.",
+     "It focuses on customer-facing channels and leaves field and employee service to separate products.",
+     "It adds a reporting dashboard that combines data from your existing tools but doesn't change how agents or AI handle service."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Service Cloud is a single suite covering all four solutions, with humans and AI agents working together. The portal option is wrong because self-service is only part of Customer Service. The third option is wrong because Field Service and Employee Service are part of Service Cloud. The dashboard option is wrong because Service Cloud changes how service is delivered, not just how it is reported."
+   },
+   {
+    "question": "Which statement best describes the capability that autonomous AI agents bring to Service Cloud, reflecting the platform's core evolution?",
+    "options": [
+     "The ability to exclusively manage field service appointments and mobile workforce logistics for all customers.",
+     "The ability to handle routine inquiries, provide immediate 24/7 responses, and learn from every interaction to continuously improve.",
+     "The ability to consolidate all agent collaboration into a single Slack channel to maximize internal communication speed.",
+     "The ability to analyze historical sales data to predict quarterly revenue generation with 100% accuracy."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "AI agents bring service that collaborates, learns and acts in real time, handling routine inquiries and responding at any time. Field Service is only one solution and AI is not exclusive to it. Slack is part of Max but isn't the core AI agent capability. Sales forecasting with 100% accuracy is unrelated and an unrealistic claim."
+   },
+   {
+    "question": "Which are the four solutions in the Service Cloud suite?",
+    "options": [
+     "Customer Service, Contact Center, Field Service, Employee Service",
+     "Sales, Marketing, Commerce, Service",
+     "Customer Service, Contact Center, Field Service, Revenue Cloud",
+     "Contact Center, Field Service, Employee Service, Tableau"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The suite is Customer Service, Contact Center, Field Service and Employee Service. Sales, Marketing and Commerce are other clouds that share the platform. Revenue Cloud and Tableau are not Service Cloud solutions."
+   },
+   {
+    "question": "Which solution gives HR and IT teams one workspace to track requests and deliver consistent support?",
+    "options": [
+     "Field Service",
+     "Employee Service",
+     "Contact Center",
+     "Customer Service"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Employee Service supports employees with one place to find information, complete tasks and request help, and gives HR and IT one workspace to track requests."
+   },
+   {
+    "question": "Which three goals does Service Cloud help service leaders achieve?",
+    "options": [
+     "Higher customer satisfaction",
+     "Lower costs",
+     "Greater employee productivity",
+     "Higher licensing fees"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit names higher customer satisfaction, lower costs and greater employee productivity. Higher licensing fees is not a goal."
+   },
+   {
+    "question": "Why does Service Cloud share a single, trusted data model with Sales, Marketing and Commerce?",
+    "options": [
+     "It is natively built on the Salesforce Platform.",
+     "It is a separate product connected by custom integrations.",
+     "Each cloud keeps its own copy of the data.",
+     "It only reads data from Commerce Cloud."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Being natively built on the Salesforce Platform gives a unified data model and context. This turns Service into a growth engine rather than a siloed support function."
+   },
+   {
+    "question": "A prospect has an open support case. How does Service Cloud data help a sales rep?",
+    "options": [
+     "The rep sees the service history and checks in to help rather than pushing a new sale.",
+     "The rep is blocked from contacting the prospect.",
+     "The case is automatically closed.",
+     "The rep can only see purchase history."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Sales Cloud reps get a full view of service history, so they can build trust by helping first."
+   },
+   {
+    "question": "How can Marketing Cloud use service insights?",
+    "options": [
+     "Pause promotional emails until a customer's case is resolved",
+     "Proactively send helpful tips to customers who had a similar issue",
+     "Dispatch field technicians",
+     "Replace the contact center"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Marketing can segment customers using service data, for example by sending helpful tips or pausing promotions during open cases. Dispatching technicians is Field Service and has nothing to do with marketing."
+   },
+   {
+    "question": "What is Max in the context of this unit?",
+    "options": [
+     "A new edition of Sales Cloud",
+     "The best of Agentforce for Service, designed to make any customer Agentforce ready on day one",
+     "A field service mobile app",
+     "A free trial of Slack"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Max combines the full power of Service and AI with Tableau, Slack, Data 360, Flex Credits and more. It simplifies purchasing and future-proofs the customer."
+   },
+   {
+    "question": "How does Service Cloud lower total cost of ownership (TCO)?",
+    "options": [
+     "By using a single vendor for the end-to-end customer experience",
+     "By removing AI from service",
+     "By requiring separate tools for each channel",
+     "By eliminating all human agents"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The key takeaways say a single vendor for the end-to-end experience lowers TCO. Service Cloud uses humans and AI together, not separate tools or no humans."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

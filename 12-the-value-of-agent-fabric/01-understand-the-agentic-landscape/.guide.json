@@ -1,0 +1,221 @@
+{
+ "guide": {
+  "overview": "This unit explains why AI agents are multiplying across the enterprise and why that growth becomes a problem when it is unmanaged. It introduces the shift from digital transformation to agentic transformation. It lists the five sources of agent growth and defines agent sprawl and fragmented intelligence. It then covers the four main risks of unmanaged agents. It ends by setting up Agent Fabric, the agent control plane you will study in the next unit. Agent Fabric is meant to discover, manage and govern every agent, wherever it was built.",
+  "key_learnings": [
+   {
+    "heading": "From digital transformation to agentic transformation",
+    "points": [
+     "Digital transformation moved paper and manual processes into the cloud.",
+     "Agentic transformation is the next phase. It moves from using software to execute work to using AI agents, which are digital workers that act on your behalf to get things done.",
+     "IDC projects that the number of actively deployed AI agents will exceed 1 billion worldwide by 2029."
+    ]
+   },
+   {
+    "heading": "Where the explosion of agents comes from",
+    "points": [
+     "Hyperscalers such as Google and AWS bundle agentic capabilities with their foundational models and provide the raw infrastructure for large-scale deployment.",
+     "Embedded SaaS: agents are becoming a native feature of the software stack. Within a year, roughly 40% of enterprise apps, including marketing platforms, CRMs and HR systems, will have AI agents built in.",
+     "Specialized platforms: purpose-built AI vendors offer turnkey agent solutions for specific functions, such as high-volume customer service or automated IT service management.",
+     "In-house frameworks: teams build custom agents and workflows with frameworks such as CrewAI and LangGraph to handle complex multi-agent scenarios.",
+     "New frontiers: startups and established players such as Anthropic and OpenAI are pushing autonomy further, with agent platforms capable of cross-application reasoning and long-term planning."
+    ]
+   },
+   {
+    "heading": "The innovation bottleneck: agent sprawl",
+    "points": [
+     "Deploying agents in silos without a centralized governance framework creates innovation silos. The rush to adopt new tools adds so much complexity and risk that innovation can halt.",
+     "The early build-agents-anywhere approach helped teams move fast. It has now led to agent sprawl.",
+     "Agent sprawl is like the earlier explosion of apps that produced tangled spaghetti code, which MuleSoft solved for APIs. It is now a challenge of fragmented intelligence.",
+     "Agents built on different platforms have varying security guardrails and no unified strategy. This compounds technical debt and slows innovation.",
+     "Fragmented intelligence means each agent streamlines tasks in its own lane but is blind to the broader enterprise. These agents cannot orchestrate actions across domains and lack the guardrails for secure cross-system collaboration.",
+     "Agentforce does not have this problem because the guardrails, the trust layer and the orchestration are built in. Other vendors may not put trust first. Building agents yourself and standardizing management and governance across platforms at scale is very complex."
+    ]
+   },
+   {
+    "heading": "Risks of unmanaged agents",
+    "points": [
+     "Siloed agents and trapped value: agents cannot communicate across systems. Valuable business data stays trapped, and humans must bridge departmental gaps.",
+     "Inconsistent experiences: different agents behave differently depending on where they were built.",
+     "Security and compliance risk: policies cannot be applied uniformly, which creates exposure.",
+     "Unauthorized access: without proper access controls, agents may operate outside their intended boundaries.",
+     "Customers need a solution that brings visibility and control without limiting the speed of innovation. Agent Fabric, covered in the next unit, is the agent control plane built to discover, manage and govern every agent across the enterprise, no matter where it was built."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentic transformation",
+    "definition": "The shift from using software to execute work to using AI agents, which are digital workers that act on your behalf."
+   },
+   {
+    "term": "AI agent",
+    "definition": "A digital worker that actively works on your behalf to get things done."
+   },
+   {
+    "term": "Agent sprawl",
+    "definition": "The uncontrolled spread of agents built across different platforms, with varying security guardrails and no unified strategy. It compounds technical debt and slows innovation."
+   },
+   {
+    "term": "Fragmented intelligence",
+    "definition": "The result of agent sprawl. Each agent works within its own lane, is blind to the broader enterprise, and cannot orchestrate across domains."
+   },
+   {
+    "term": "Innovation silos",
+    "definition": "What results when agents are deployed in silos without centralized governance. Complexity and risk grow until innovation halts."
+   },
+   {
+    "term": "Hyperscalers",
+    "definition": "Cloud giants such as Google and AWS that bundle agentic capabilities with their foundational models."
+   },
+   {
+    "term": "Embedded SaaS agents",
+    "definition": "Agents built natively into SaaS applications such as marketing, CRM and HR systems."
+   },
+   {
+    "term": "CrewAI and LangGraph",
+    "definition": "Frameworks teams use to build custom in-house agents and multi-agent workflows."
+   },
+   {
+    "term": "Agent Fabric",
+    "definition": "The agent control plane that discovers, manages and governs every agent across the enterprise, wherever it was built. It is covered in the next unit."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can contrast digital transformation with agentic transformation.",
+   "I remember the IDC projection of more than 1 billion deployed agents by 2029.",
+   "I can name the five sources of agent growth: hyperscalers, embedded SaaS, specialized platforms, in-house frameworks and new frontiers.",
+   "I remember that roughly 40% of enterprise apps will have built-in agents within a year.",
+   "I can define agent sprawl and fragmented intelligence.",
+   "I can explain why agent sprawl compounds technical debt and slows innovation.",
+   "I can list the four risks: siloed agents, inconsistent experiences, security and compliance risk, and unauthorized access.",
+   "I can explain why Agentforce differs from other agents: its guardrails, trust layer and orchestration are built in.",
+   "I know Agent Fabric is the agent control plane covered in the next unit."
+  ],
+  "quiz": [
+   {
+    "question": "What term describes the crisis created when AI agents operate in isolation, blind to the broader enterprise and lacking necessary guardrails?",
+    "options": [
+     "Agent sprawl",
+     "Digital déjà vu",
+     "The agentic singularity",
+     "System shock"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agent sprawl is the term the unit uses for agents built across many platforms, with varying guardrails and no unified strategy. The other options are not terms used in the unit."
+   },
+   {
+    "question": "Which of these is a primary risk associated with agent sprawl and agents operating in isolation?",
+    "options": [
+     "Agents become too intelligent and take over human jobs.",
+     "Agents automatically fix all the data quality issues.",
+     "Security and compliance risks rise due to a lack of governance.",
+     "Enterprise application counts decrease significantly."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Without uniform governance, security and compliance policies cannot be applied consistently, which creates exposure. The other options are not risks the unit describes. Agents also do not fix data quality, and app counts do not fall."
+   },
+   {
+    "question": "According to the unit, IDC projects the number of actively deployed AI agents worldwide will exceed what by 2029?",
+    "options": [
+     "1 million",
+     "100 million",
+     "1 billion",
+     "10 billion"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "IDC projects more than 1 billion actively deployed AI agents by 2029."
+   },
+   {
+    "question": "Which of the following are sources of the rapid growth in AI agents described in the unit?",
+    "options": [
+     "Hyperscalers bundling agents with foundational models",
+     "Embedded SaaS agents",
+     "In-house frameworks such as CrewAI and LangGraph",
+     "Reduced demand for automation"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists hyperscalers, embedded SaaS, specialized platforms, in-house frameworks and new frontiers. Reduced demand for automation is not a source."
+   },
+   {
+    "question": "What does 'fragmented intelligence' mean in this context?",
+    "options": [
+     "Agents share one unified knowledge base",
+     "Each agent works in its own lane, blind to the broader enterprise and unable to orchestrate across domains",
+     "Agents are too slow to respond",
+     "Data is split across multiple Salesforce orgs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Fragmented intelligence is the result of agent sprawl. Agents streamline tasks within their own lane but cannot orchestrate across domains or collaborate securely across systems."
+   },
+   {
+    "question": "Which problem did MuleSoft previously solve for APIs that the unit compares to agent sprawl?",
+    "options": [
+     "Spaghetti code",
+     "Data deletion",
+     "License overuse",
+     "Slow networks"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit compares agent sprawl to the tangled 'spaghetti code' challenge that MuleSoft solved for APIs."
+   },
+   {
+    "question": "Which are risks of unmanaged agents named in the unit?",
+    "options": [
+     "Siloed agents and trapped value",
+     "Inconsistent experiences",
+     "Unauthorized access beyond intended boundaries",
+     "Guaranteed lower cloud costs"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit names siloed agents, inconsistent experiences, security and compliance risk, and unauthorized access. Lower cloud costs is not a risk."
+   },
+   {
+    "question": "Why is Agentforce said not to suffer from the sprawl problem in the same way as other agents?",
+    "options": [
+     "It has no agents",
+     "Guardrails, the trust layer and orchestration are built in",
+     "It only runs on hyperscalers",
+     "It does not use AI"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says that with Agentforce the guardrails, the trust layer and the orchestration are built in."
+   },
+   {
+    "question": "What is Agent Fabric, which is introduced at the end of this unit?",
+    "options": [
+     "A frontend UI framework",
+     "The agent control plane that discovers, manages and governs every agent across the enterprise, regardless of where it was built",
+     "A foundational model from a hyperscaler",
+     "A CRM embedded agent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agent Fabric is described as the agent control plane that brings visibility and control to agent chaos without limiting the speed of innovation."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

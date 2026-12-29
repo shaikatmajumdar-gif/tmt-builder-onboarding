@@ -1,0 +1,248 @@
+{
+ "guide": {
+  "overview": "This unit explains how Data 360 turns fragmented data into unified action. Data 360 organizes and unifies data across Salesforce and external sources. It is the heart of the Customer 360 platform. It ingests messy data, cleans it up, works out who it belongs to, and sends it out to power Marketing Cloud, Sales Cloud, Service Cloud and the wider enterprise ecosystem. Data moves through three stages: Connect, Harmonize and unify, and Analyze and act. Data 360 handles both streaming and batch data. By the end of this unit you should be able to name the three stages and describe the features that belong to each one.",
+  "key_learnings": [
+   {
+    "heading": "Big picture: three stages",
+    "points": [
+     "Data 360 is the engine that organizes and unifies data across Salesforce and external sources.",
+     "The flow of data is divided into three stages: Connect, Harmonize and unify, and Analyze and act.",
+     "Data 360 is designed to ingest, harmonize, unify and analyze both streaming and batch data.",
+     "It is the secure data foundation that helps businesses deliver meaningful customer experiences across Salesforce applications and beyond."
+    ]
+   },
+   {
+    "heading": "Connect",
+    "points": [
+     "Connect brings data in from disparate sources to create a foundation for Customer 360.",
+     "It works with structured data (CRM records, order history) and unstructured data (audio files, support chats, PDF documents).",
+     "There are two core methods: data ingestion and zero copy data federation.",
+     "Data ingestion brings data into Data 360 and stores it in data lake objects (DLOs). It can run as scheduled bulk loads (batch) or in near real time as interactions happen (streaming), such as website clicks or mobile app activity.",
+     "Zero copy data federation lets Data 360 query data in external platforms directly, without copying or moving the physical data into Salesforce. Examples are Snowflake, Databricks, Google BigQuery and Amazon Redshift."
+    ]
+   },
+   {
+    "heading": "Harmonize and unify",
+    "points": [
+     "Connected data is often messy and disconnected. This stage turns raw data into trusted enterprise context and an actionable, unified view of the customer.",
+     "Harmonization maps incoming data, which arrives in different formats from different systems, to a standard canonical model called the Customer 360 Data Model.",
+     "Example: 'email' from a marketing system and 'email address' from a service system are recognized as the same attribute in the standard data model.",
+     "Unification happens after harmonization. It consolidates customer or account data from disparate sources into a single, comprehensive, actionable view called a unified profile."
+    ]
+   },
+   {
+    "heading": "Analyze and act",
+    "points": [
+     "This stage turns unified data into business value by generating insights, driving automated engagement and powering trusted AI.",
+     "Unified profiles stop being static records. They become engines for analytics, real-time automation and agentic workflows.",
+     "Analysis includes multidimensional metrics such as customer lifetime value, and detecting real-time behaviors such as abandoned carts.",
+     "Data 360 provides trusted enterprise context to ground Agentforce agents. It combines structured data with unstructured knowledge such as past emails, call transcripts and support tickets, so agents and human teams can give accurate, context-aware answers.",
+     "Acting includes activating audience segments across ad platforms, triggering automated data actions and flows, and empowering Agentforce to act autonomously on trusted data."
+    ]
+   },
+   {
+    "heading": "Wrap up and resources",
+    "points": [
+     "Data 360 integrates, federates and harmonizes data across disparate sources, creates analytics and insights, and activates that data in workflows, apps and Agentforce.",
+     "Resources named in this unit: Salesforce Help 'About Salesforce Data 360', the Trailhead module 'Unstructured Data in Data 360', the Slack channel #help-sell-data-360 and the Data 360 Resource Hub Slack canvas."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data 360",
+    "definition": "The engine that organizes and unifies data across Salesforce and external sources. It is the heart of the Customer 360 platform."
+   },
+   {
+    "term": "Connect",
+    "definition": "The first stage. Data is brought in from disparate sources by data ingestion or zero copy data federation."
+   },
+   {
+    "term": "Harmonize and unify",
+    "definition": "The second stage. Data is mapped to a standard model (harmonize) and consolidated into unified profiles (unify)."
+   },
+   {
+    "term": "Analyze and act",
+    "definition": "The third stage. Unified data produces insights, automation, activation and trusted AI."
+   },
+   {
+    "term": "Data ingestion",
+    "definition": "Bringing data into Data 360 and storing it in DLOs, either as scheduled batch loads or as near real-time streaming."
+   },
+   {
+    "term": "Data lake object (DLO)",
+    "definition": "The storage container in Data 360 for ingested data."
+   },
+   {
+    "term": "Zero copy data federation",
+    "definition": "Directly querying data in external platforms such as Snowflake, Databricks, Google BigQuery and Amazon Redshift without copying or moving the data."
+   },
+   {
+    "term": "Customer 360 Data Model",
+    "definition": "The standard canonical data model that incoming data is mapped to during harmonization."
+   },
+   {
+    "term": "Unified profile",
+    "definition": "A single, comprehensive, actionable view of a customer or account, built from data consolidated across sources."
+   },
+   {
+    "term": "Batch ingestion",
+    "definition": "Scheduled bulk loads of data into Data 360."
+   },
+   {
+    "term": "Streaming ingestion",
+    "definition": "Near real-time ingestion of data as interactions happen, for example website clicks or mobile app activity."
+   },
+   {
+    "term": "Agentforce grounding",
+    "definition": "Using trusted Data 360 context, both structured and unstructured, so Agentforce agents give accurate, context-aware answers."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the three stages in order: Connect, Harmonize and unify, Analyze and act.",
+   "I can explain the two Connect methods: data ingestion and zero copy data federation.",
+   "I know ingested data is stored in DLOs, in batch or streaming mode.",
+   "I can name example zero copy sources: Snowflake, Databricks, Google BigQuery, Amazon Redshift.",
+   "I can explain harmonization with the Customer 360 Data Model and the email example.",
+   "I can define a unified profile and say it comes after harmonization.",
+   "I can list Analyze and act outcomes: insights, activation, flows and data actions, and Agentforce grounding."
+  ],
+  "quiz": [
+   {
+    "question": "What are the three stages of the Data 360 data flow?",
+    "options": [
+     "Ingest, clean, and report.",
+     "Connect, harmonize and unify, and analyze and act.",
+     "Harmonize and transform, analyze and act, and connect.",
+     "Connect, transform, and visualize."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The three stages are Connect, Harmonize and unify, and Analyze and act, in that order. The other options use stage names that Data 360 doesn't use, or put them in the wrong order."
+   },
+   {
+    "question": "Which feature is associated with the harmonize and unify stage of Data 360?",
+    "options": [
+     "Zero-copy: Access data from external platforms without moving it.",
+     "Streaming ingestion: Capture real-time events like website clicks.",
+     "Activation: Trigger personalized actions to advertising platforms.",
+     "Customer 360 Data Model: Map incoming data to a standard canonical model."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Harmonization maps incoming data to the Customer 360 Data Model, a standard canonical model. Zero-copy and streaming ingestion belong to Connect. Activation belongs to Analyze and act."
+   },
+   {
+    "question": "Which two methods does Data 360 use to connect to enterprise data?",
+    "options": [
+     "Data ingestion and zero copy data federation.",
+     "Data activation and segmentation.",
+     "Harmonization and unification.",
+     "Batch export and streaming export."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Connect uses data ingestion, which stores data in DLOs, and zero copy data federation, which queries external data in place. The other options describe later-stage or non-existent methods."
+   },
+   {
+    "question": "Where is data stored when it is brought in through data ingestion?",
+    "options": [
+     "In data lake objects (DLOs).",
+     "In Snowflake.",
+     "In unified profiles only.",
+     "It isn't stored. It is only queried."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Ingested data, batch or streaming, is stored in data lake objects. Querying without storing is zero copy federation, not ingestion."
+   },
+   {
+    "question": "What does zero copy data federation do?",
+    "options": [
+     "Copies external data into Salesforce on a schedule.",
+     "Queries data in external platforms such as Snowflake or Databricks without copying or moving it.",
+     "Deletes duplicate records.",
+     "Streams website clicks in near real time."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "With zero copy federation, Data 360 queries external data directly and does not physically move it. Scheduled copying is batch ingestion, and streaming website clicks is streaming ingestion."
+   },
+   {
+    "question": "Marketing data has an 'email' field and service data has an 'email address' field. Which stage makes sure both are recognized as the same attribute?",
+    "options": [
+     "Connect",
+     "Harmonize",
+     "Analyze and act",
+     "Activation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Harmonization maps differently named fields from different systems to the standard Customer 360 Data Model, so both are seen as the same attribute."
+   },
+   {
+    "question": "What is a unified profile?",
+    "options": [
+     "A raw copy of an external table.",
+     "A single, comprehensive, actionable view of a customer or account consolidated from disparate sources.",
+     "A scheduled batch load.",
+     "An Agentforce agent."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Unification takes harmonized data and consolidates it into a unified profile. The other options describe unrelated things."
+   },
+   {
+    "question": "Which are examples of activities in the Analyze and act stage? (Select all that apply.)",
+    "options": [
+     "Calculating customer lifetime value",
+     "Detecting abandoned carts in real time",
+     "Activating audience segments across ad platforms",
+     "Mapping fields to the canonical data model"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Metrics, real-time behavior detection and activation all belong to Analyze and act. Mapping fields to the canonical model is harmonization."
+   },
+   {
+    "question": "Which types of data can Data 360 connect to?",
+    "options": [
+     "Only structured CRM data.",
+     "Only streaming data.",
+     "Structured data and unstructured data such as audio files, support chats and PDFs.",
+     "Only data in Salesforce orgs."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Data 360 connects to all data sources, structured or unstructured, and it also connects to external sources."
+   },
+   {
+    "question": "How does Data 360 support Agentforce agents?",
+    "options": [
+     "It replaces Agentforce with its own agents.",
+     "It provides trusted enterprise context, combining structured data with unstructured knowledge, to ground agents.",
+     "It only stores agent logs.",
+     "It blocks agents from using unstructured data."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 grounds Agentforce with trusted context. This includes structured data and unstructured knowledge such as emails, call transcripts and support tickets."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

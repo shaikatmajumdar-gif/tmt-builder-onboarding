@@ -1,0 +1,244 @@
+{
+ "guide": {
+  "overview": "This unit covers what you can do with a data graph in Data 360 (Data Cloud) after you create it. You learn the key management actions (edit, delete, clone, refresh, schedule and view refresh history). You also learn which actions are restricted for draft data graphs. The unit then shows how to edit a graph by adding a field, how to review its properties and JSON structure, and how to find it in Data Explorer. The hands-on challenge uses the `my_test_dg` data graph from an earlier unit. You add `Primary Account` to the Individual DMO and rebuild the graph.",
+  "key_learnings": [
+   {
+    "heading": "Managing a data graph",
+    "points": [
+     "Managing a data graph means keeping it accurate, up to date and ready for use across Data 360.",
+     "Actions available once a data graph is created: Edit, Delete, Clone, Refresh, Schedule and View Refresh History.",
+     "Refresh or schedule updates to make sure the latest data is included. Clone a graph to reuse its configuration. Delete graphs you no longer need.",
+     "To refresh manually, open the dropdown menu next to the data graph row in the list view and select Refresh Now.",
+     "A refresh can take about as long as the initial creation, depending on data volume.",
+     "The Last Refreshed On column in the list view shows the timestamp of the most recent update.",
+     "Draft data graphs can't be cloned or refreshed."
+    ]
+   },
+   {
+    "heading": "Editing a data graph",
+    "points": [
+     "Path: in Data Cloud click Explore & Optimize, then Data Graphs. Find `my_test_dg`, open the row dropdown (you may need to scroll right) and select Edit.",
+     "In the challenge, add `Primary Account` as a field on the Individual DMO.",
+     "Click Save and Build. When prompted for the refresh interval, leave it at Weekly and click Save and Build again.",
+     "After saving, a spinning icon appears next to the Last Run Status. It means Data 360 is rebuilding the graph with the new field.",
+     "Wait until the spinner disappears and Last Run Status shows Active before you click Check Challenge."
+    ]
+   },
+   {
+    "heading": "Viewing data graph properties and JSON",
+    "points": [
+     "On the Data Graphs tab, open `my_test_dg`. The data graph editor page shows the DMOs and fields in the graph.",
+     "Click View Properties to see metadata, source details and the objects involved.",
+     "Click Preview to see the JSON representation of the data graph.",
+     "Click Copy to copy the JSON to your clipboard so you can paste it into a file or JSON editor for inspection or troubleshooting."
+    ]
+   },
+   {
+    "heading": "Viewing a data graph in Data Explorer",
+    "points": [
+     "Data Explorer lets you view the data graph once its creation process is complete.",
+     "You need the right permissions. If Data Explorer isn't in your app list, ask your admin to enable it.",
+     "Path: Explore & Optimize, then Data Explorer. Choose the data space that holds the graph from the Data Space dropdown.",
+     "Select Data Graphs from the Object Type dropdown, then select `my_test_dg`.",
+     "Click View next to the record to see the JSON. Click Copy to use the data elsewhere."
+    ]
+   },
+   {
+    "heading": "Playground and resources",
+    "points": [
+     "This badge requires a new custom Data Cloud Playground. The org expires after limited time, and you lose your work if you don't finish before then.",
+     "Resources: Salesforce Help article on viewing your data in Data Explorer, and Trailblazer Community posts on when and why to use data graphs and on optimizing data graph performance and credit usage."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data graph",
+    "definition": "A configured set of related DMOs and fields in Data 360 that is built and refreshed so the data is ready to use."
+   },
+   {
+    "term": "Refresh Now",
+    "definition": "Dropdown option in the data graph list view that manually refreshes the graph."
+   },
+   {
+    "term": "Last Refreshed On",
+    "definition": "List view column that shows the timestamp of the data graph's most recent update."
+   },
+   {
+    "term": "Last Run Status",
+    "definition": "List view column showing the build state of the graph. Active means it is built. A spinning icon means it is rebuilding."
+   },
+   {
+    "term": "Draft data graph",
+    "definition": "A data graph that isn't fully built yet. It can't be cloned or refreshed."
+   },
+   {
+    "term": "View Properties",
+    "definition": "Option in the data graph editor that shows the graph's metadata, source details and objects."
+   },
+   {
+    "term": "Preview (JSON)",
+    "definition": "Option in the editor that shows the JSON representation of the data graph. It can be copied."
+   },
+   {
+    "term": "Data Explorer",
+    "definition": "Data 360 tool for viewing data, including data graphs, by data space and object type."
+   },
+   {
+    "term": "Save and Build",
+    "definition": "Button that saves edits and triggers a build of the data graph. It prompts for a refresh interval."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "List the six actions available on a created data graph.",
+   "Remember that draft data graphs can't be cloned or refreshed.",
+   "Know how to run Refresh Now and where Last Refreshed On appears.",
+   "Know the edit path: Explore & Optimize, Data Graphs, row dropdown, Edit.",
+   "Add `Primary Account` to the Individual DMO, then Save and Build with a Weekly refresh.",
+   "Wait for the spinner to disappear and Last Run Status to show Active before you check the challenge.",
+   "Know how to open View Properties, Preview JSON and Copy in the editor.",
+   "Know the Data Explorer path: data space, Object Type Data Graphs, select the graph, then View or Copy.",
+   "Remember that Data Explorer needs permissions, and an admin can enable it.",
+   "Remember that the Data Cloud Playground expires, so finish while it's active."
+  ],
+  "quiz": [
+   {
+    "question": "Which actions can you perform on a data graph after it is created? Select all that apply.",
+    "options": [
+     "Edit",
+     "Clone",
+     "Schedule",
+     "View Refresh History",
+     "Convert to a calculated insight"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists Edit, Delete, Clone, Refresh, Schedule and View Refresh History. Converting to a calculated insight isn't one of them."
+   },
+   {
+    "question": "Which actions are NOT allowed on a draft data graph?",
+    "options": [
+     "Clone and refresh",
+     "Edit and delete only",
+     "View properties only",
+     "Schedule and view refresh history only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says draft data graphs can't be cloned or refreshed."
+   },
+   {
+    "question": "How do you manually refresh a data graph?",
+    "options": [
+     "Select Refresh Now from the dropdown next to the graph row in the list view",
+     "Delete and recreate the graph",
+     "Click Copy in Data Explorer",
+     "Edit the JSON in Preview"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Manual refresh is done with Refresh Now in the row dropdown of the list view."
+   },
+   {
+    "question": "Which list view column shows the timestamp of the most recent update of a data graph?",
+    "options": [
+     "Last Run Status",
+     "Last Refreshed On",
+     "Object Type",
+     "Data Space"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Last Refreshed On shows the latest update timestamp. Last Run Status shows build status such as Active."
+   },
+   {
+    "question": "In the challenge, which field do you add to which DMO?",
+    "options": [
+     "Primary Account to the Individual DMO",
+     "Email to the Account DMO",
+     "Primary Account to the Contact Point DMO",
+     "Last Name to the Individual DMO"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You edit `my_test_dg` and add `Primary Account` as a field to the Individual DMO."
+   },
+   {
+    "question": "After you click Save and Build on your edit, a spinning icon appears next to Last Run Status. What does it mean, and what should you do?",
+    "options": [
+     "The graph is being rebuilt. Wait for it to disappear before checking the challenge.",
+     "The graph failed. Delete it.",
+     "The graph is a draft. Clone it.",
+     "The refresh schedule is disabled. Reschedule it."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The spinner shows Data 360 is rebuilding the graph with the new field. Wait for it to go away and for the status to show Active before you click Check Challenge."
+   },
+   {
+    "question": "Where do you click to see the JSON representation of a data graph from the editor?",
+    "options": [
+     "View Properties, then Preview",
+     "Refresh Now",
+     "Schedule",
+     "Clone"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In the editor, View Properties gives access to the properties. Preview there shows the JSON, and Copy copies it."
+   },
+   {
+    "question": "To view a data graph in Data Explorer, which selections are needed?",
+    "options": [
+     "Choose the data space, then set Object Type to Data Graphs, then pick the graph",
+     "Choose Object Type Data Streams, then pick the graph",
+     "Open Setup and search for Data Graphs",
+     "Pick the Calculated Insights tab"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In Data Explorer, select the data space, set Object Type to Data Graphs and select the data graph. Then click View for the JSON."
+   },
+   {
+    "question": "What should you do if Data Explorer doesn't appear in your app list?",
+    "options": [
+     "Contact your admin to enable it",
+     "Recreate the data graph",
+     "Switch the refresh interval to Weekly",
+     "Clone the data graph"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data Explorer access requires the right permissions. The unit says to ask your admin if you don't see it."
+   },
+   {
+    "question": "What refresh interval do you leave selected when you save the edited data graph in the challenge?",
+    "options": [
+     "Weekly",
+     "Hourly",
+     "Daily",
+     "Monthly"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says to leave the refresh interval set to Weekly and click Save and Build again."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

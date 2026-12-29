@@ -1,0 +1,251 @@
+{
+ "guide": {
+  "overview": "This unit explains why AI agents need their own lifecycle, the Agent Development Lifecycle (ADLC), instead of the traditional Software Development Lifecycle (SDLC). Traditional code is deterministic, so the same input always gives the same output. AI agents are probabilistic, so their responses can vary with context, retrieved data or model updates. The ADLC replaces one-time deployment with a continuous loop of observability, validation and refinement. It treats every agent as a living product that moves through five stages: Prototype and Review, Build and Ground, Validate and Harden, Deploy and Orchestrate, and Monitor and Refine. Monitoring feeds back into prototyping, which is why the lifecycle is iterative. The unit's learning objective says \"four phases\", but the body describes five stages. Revise the five stages, because they are what the content teaches.",
+  "key_learnings": [
+   {
+    "heading": "Shift from SDLC to ADLC",
+    "points": [
+     "Traditional software uses deterministic code: a specific input always gives the same output.",
+     "AI agents are probabilistic: responses can vary based on context, retrieved data or model updates.",
+     "Because agents behave differently from traditional software, you need a new framework, the Agent Development Lifecycle (ADLC).",
+     "The ADLC moves you from a one-time deployment to a continuous loop of observability, validation and refinement."
+    ]
+   },
+   {
+    "heading": "Why ADLC is different",
+    "points": [
+     "In a traditional lifecycle you often ship and forget once a feature passes binary (pass/fail) testing. Agents break this assumption.",
+     "Non-deterministic behavior: the same question can produce different responses because of variations in knowledge retrieval or model temperature.",
+     "Gradual quality drift: agents rarely fail all at once. They slowly lose accuracy as business logic changes or knowledge articles become outdated.",
+     "Continuous iteration: you never finish an agent. You keep refining prompts and updating data based on real-world performance."
+    ]
+   },
+   {
+    "heading": "The five stages of the agent lifecycle",
+    "points": [
+     "Treat every agent as a living product to scale your digital workforce. The stages take an agent from prototype to production-ready tool.",
+     "Prototype and Review: use Agentforce Studio to define initial topics and instructions. Test in the preview console to check that the agent understands the basic intent and tone of the use case.",
+     "Build and Ground: connect the agent to enterprise data. Use Data 360 for grounding so the agent has the right context. Establish a semantic layer so the agent understands the business meaning behind data fields.",
+     "Validate and Harden: stress-test before customers see the agent. Use Agentforce Grid to run hundreds of simulations. Replace fragile natural language prompts with structured Agent Script for more predictable results.",
+     "Deploy and Orchestrate: move the agent to production using sandboxes and change sets. If a workflow needs several agents working together, use multi-agent orchestration to coordinate their tasks.",
+     "Monitor and Refine: use Agentforce observability tools and session logs to track escalation rates. Use the insights to find knowledge gaps and return to the prototype stage to improve the agent."
+    ]
+   },
+   {
+    "heading": "Why the lifecycle is iterative",
+    "points": [
+     "Monitor and Refine loops back to Prototype and Review, so the lifecycle is a cycle and not a straight line.",
+     "Quality drift, changing business logic and outdated knowledge mean an agent that was good at launch can degrade. Ongoing observability and refinement catch this.",
+     "Escalation rates and session logs show where the agent lacks knowledge, which drives the next round of improvements."
+    ]
+   },
+   {
+    "heading": "Note on Agentforce enablement",
+    "points": [
+     "Starting August 2026, the Agentforce Platform is enabled by default for all orgs with Agentforce access, and the toggle is being removed from Setup.",
+     "New orgs are enabled automatically at no additional cost.",
+     "When guiding customers through the Deploy stage, this enablement step is no longer required for most orgs."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agent Development Lifecycle (ADLC)",
+    "definition": "A continuous framework for building, validating, deploying and refining AI agents, based on observability, validation and refinement."
+   },
+   {
+    "term": "SDLC",
+    "definition": "The traditional Software Development Lifecycle, built around deterministic code and often a ship-and-forget approach after binary testing."
+   },
+   {
+    "term": "Deterministic code",
+    "definition": "Code where a specific input always gives the same output."
+   },
+   {
+    "term": "Probabilistic",
+    "definition": "Describes AI agents whose responses can vary based on context, retrieved data or model updates."
+   },
+   {
+    "term": "Quality drift",
+    "definition": "The gradual loss of agent accuracy as business logic changes or knowledge articles become outdated."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "Where you define an agent's initial topics and instructions during Prototype and Review."
+   },
+   {
+    "term": "Data 360",
+    "definition": "Used in Build and Ground to give the agent the right context from enterprise data."
+   },
+   {
+    "term": "Semantic layer",
+    "definition": "A layer that helps the agent understand the business meaning behind data fields."
+   },
+   {
+    "term": "Agentforce Grid",
+    "definition": "A tool for running hundreds of simulations to stress-test an agent in Validate and Harden."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "Structured instructions that replace fragile natural language prompts to give more predictable results."
+   },
+   {
+    "term": "Multi-agent orchestration",
+    "definition": "Coordinating the tasks of multiple agents that work together in one workflow."
+   },
+   {
+    "term": "Escalation rate",
+    "definition": "A metric tracked in Monitor and Refine, using observability tools and session logs, that helps reveal knowledge gaps."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can contrast deterministic code with probabilistic AI agent behavior.",
+   "I can explain non-deterministic behavior, gradual quality drift and continuous iteration.",
+   "I can name the five ADLC stages in order.",
+   "I know which tools belong to each stage: Agentforce Studio, Data 360, Agentforce Grid, Agent Script, sandboxes and change sets, and observability tools and session logs.",
+   "I can explain when to replace natural language prompts with Agent Script.",
+   "I can explain why the lifecycle loops from Monitor and Refine back to Prototype and Review.",
+   "I know the unit's objective says four phases but the content describes five stages.",
+   "I remember the August 2026 change to default Agentforce enablement."
+  ],
+  "quiz": [
+   {
+    "question": "Which characteristic of AI agents primarily necessitates the shift from a traditional Software Development Lifecycle (SDLC) to the Agent Development Lifecycle (ADLC)?",
+    "options": [
+     "Agents are built using deterministic code where a specific input always guarantees the same output.",
+     "Agents can experience gradual quality drift as business logic evolves or knowledge articles become outdated.",
+     "Agents require a one-time deployment process that eliminates the need for continuous observability.",
+     "Agents rely on binary testing to ensure that responses remain identical regardless of context or model updates."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agents are probabilistic and can slowly lose accuracy as business logic changes or knowledge becomes outdated, so they need continuous observability and refinement. The other options describe traditional software (deterministic code, one-time deployment, binary testing), which is exactly what does not hold for agents."
+   },
+   {
+    "question": "During the Validate and Harden stage of the ADLC, what is the recommended architectural action if an architect identifies that natural language prompts are producing inconsistent or fragile results for a critical business task?",
+    "options": [
+     "Increase the model temperature in Agentforce Studio to allow for more creative and varied intent interpretation.",
+     "Deploy the agent immediately to a production environment to gather real-world data on prompt failures.",
+     "Revert to the Prototype and Review stage and add more natural language instructions to the existing prompt..",
+     "Replace the natural language instructions with structured Agent Script to achieve more predictable and deterministic results."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The unit says to replace fragile natural language prompts with structured Agent Script for more predictable results. A higher temperature adds variability. Deploying before hardening exposes customers to the fragility. Adding more natural language does not fix the underlying fragility."
+   },
+   {
+    "question": "Which stage uses Data 360 to give the agent the right context and a semantic layer to convey the business meaning of data fields?",
+    "options": [
+     "Prototype and Review",
+     "Build and Ground",
+     "Deploy and Orchestrate",
+     "Monitor and Refine"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Build and Ground connects the agent to enterprise data, using Data 360 for grounding and a semantic layer for business meaning."
+   },
+   {
+    "question": "Which tool is used in the Validate and Harden stage to run hundreds of simulations?",
+    "options": [
+     "Agentforce Grid",
+     "The preview console",
+     "Change sets",
+     "Session logs"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce Grid stress-tests agents with hundreds of simulations. The preview console is for early testing in Prototype and Review, change sets are for deployment, and session logs are for monitoring."
+   },
+   {
+    "question": "Why is the ADLC described as an iterative process?",
+    "options": [
+     "Because agents are deterministic and need repeated retesting of identical outputs.",
+     "Because insights from monitoring, such as knowledge gaps, feed back into the prototype stage for improvement.",
+     "Because Agentforce must be re-enabled in Setup for every deployment.",
+     "Because sandboxes and change sets can only be used once per agent."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Monitor and Refine uses observability data to find gaps and sends the team back to prototyping. Agents are probabilistic, not deterministic, and the other options are not part of the content."
+   },
+   {
+    "question": "Which of the following are ways AI agents differ from traditional software, according to the unit? (Select all that apply.)",
+    "options": [
+     "Non-deterministic behavior",
+     "Gradual quality drift",
+     "Continuous iteration instead of ship-and-forget",
+     "Identical output for every input"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit names non-deterministic behavior, gradual quality drift and continuous iteration as the differences. Identical output for every input describes deterministic code, not agents."
+   },
+   {
+    "question": "In which stage do you move an agent to production using sandboxes and change sets, and coordinate multiple agents if needed?",
+    "options": [
+     "Build and Ground",
+     "Validate and Harden",
+     "Deploy and Orchestrate",
+     "Monitor and Refine"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Deploy and Orchestrate covers moving to production with sandboxes and change sets, and using multi-agent orchestration for workflows that need several agents."
+   },
+   {
+    "question": "Which activities belong to the Monitor and Refine stage? (Select all that apply.)",
+    "options": [
+     "Using observability tools and session logs",
+     "Tracking escalation rates",
+     "Identifying knowledge gaps",
+     "Defining initial topics in Agentforce Studio for the first time"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Monitor and Refine uses observability tools and session logs to track escalation rates and find knowledge gaps. Defining initial topics happens in Prototype and Review."
+   },
+   {
+    "question": "What is the main purpose of the Prototype and Review stage?",
+    "options": [
+     "To run hundreds of simulations against the agent",
+     "To define initial topics and instructions and test in the preview console that the agent understands the basic intent and tone",
+     "To coordinate several agents in production",
+     "To track escalation rates in production"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Prototype and Review uses Agentforce Studio and the preview console for initial topics, instructions, intent and tone. Simulations belong to Validate and Harden, orchestration to Deploy and Orchestrate, and escalation tracking to Monitor and Refine."
+   },
+   {
+    "question": "Starting August 2026, what changes for the Deploy stage regarding the Agentforce Platform?",
+    "options": [
+     "Admins must manually enable the platform in Setup for every org.",
+     "The platform is enabled by default for orgs with Agentforce access and the Setup toggle is being removed, so the enablement step is no longer required for most orgs.",
+     "Agentforce is disabled in sandboxes.",
+     "New orgs must pay an additional enablement fee."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The note says the platform is enabled by default for orgs with Agentforce access, the toggle is removed from Setup, and new orgs are enabled automatically at no additional cost."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

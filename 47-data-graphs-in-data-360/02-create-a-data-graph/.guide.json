@@ -1,0 +1,237 @@
+{
+ "guide": {
+  "overview": "This unit shows how to build a data graph in Data 360 (Data Cloud). You first create a data stream from a connected Salesforce CRM source using the Sales data bundle. Then you create a data graph from scratch named `my_test_dg`. You choose the `Individual` DMO as the primary data model object, add related objects such as `Contact Point Address` and `Account Contact`, pick fields, and set a refresh interval. Finally, you wait for Last Run Status to show Active and then check the challenge. The unit runs in a custom Data Cloud Playground, which expires, so finish while it is active.",
+  "key_learnings": [
+   {
+    "heading": "Create a Data Stream",
+    "points": [
+     "A data source must be connected before you can ingest data. In this project a Sales Cloud and Service Cloud org is already connected to your Developer org.",
+     "Path: App Launcher > Data Cloud > Connect & Unify > Data Streams > New.",
+     "Choose Salesforce CRM under Connected Sources, then Next. The Salesforce Org is preselected.",
+     "From View Bundles choose the Sales data bundle, then Next. Review the fields, then Next.",
+     "The default Data Space is preselected and all bundle fields are listed. Leave them as is and click Deploy.",
+     "Processing can take a few moments. If you hit problems, wait a few minutes and retry."
+    ]
+   },
+   {
+    "heading": "Before You Begin a Data Graph",
+    "points": [
+     "Verify that your assigned Data Cloud permission set has access to the default data space. Otherwise eligible DMOs such as `Individual` may not appear as available primary DMOs.",
+     "You must select a primary DMO first. It acts as the core object, and the other related DMOs link to it.",
+     "The primary DMO belongs to the Profile category. You then add related DMOs associated with it."
+    ]
+   },
+   {
+    "heading": "Build the Data Graph from Scratch",
+    "points": [
+     "Path: Data Cloud > Explore & Optimize > Data Graphs > New > Start from Scratch.",
+     "Enter the Data Graph Name `my_test_dg`. The API name is populated automatically to `my_test_dg`.",
+     "Leave the Data Space as `default`.",
+     "Select `Individual` as the Primary Data Model Object, then Next.",
+     "Select fields for `Individual`: Birth Date, Created Date, First Name, Last Name.",
+     "Add related objects with the + button next to `Individual` (or use the search field). Select `Contact Point Address`.",
+     "Next to `Contact Point Address`, click + and select `Account Contact`.",
+     "Select fields for `Account Contact`: Account, Contact Email, Last Activity Date.",
+     "Click Save and Build, choose the Weekly refresh interval, then click Save and Build again.",
+     "For cost savings, or when frequent updates aren't critical, use a less frequent refresh interval.",
+     "If several paths reach a DMO, choose the most appropriate one. Longer paths add more levels to the graph."
+    ]
+   },
+   {
+    "heading": "Build Time, Status and Data Kits",
+    "points": [
+     "Creation can take from 15 minutes to several hours, depending on the size and complexity of the primary DMO and related objects.",
+     "Track progress on the Data Graphs tab. Last Run Status may show Processing or Creating before it changes to Active.",
+     "You can also create a data graph from a data kit, which provides prebuilt data graphs that are easy to deploy and customize.",
+     "Changes to data graphs deployed from a data kit don't affect the original data kit."
+    ]
+   },
+   {
+    "heading": "Verify and Complete the Challenge",
+    "points": [
+     "When Last Run Status shows Active (not Processing or Creating), select Check Challenge.",
+     "The challenge is worth 500 points.",
+     "The badge needs a new custom Data Cloud Playground with limited lifetime. If it expires before you finish, you lose your work and must start over."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data graph",
+    "definition": "A model in Data 360 that links a primary DMO with related DMOs and selected fields, so you can explore and analyze customer relationships."
+   },
+   {
+    "term": "Primary DMO",
+    "definition": "The core data model object of a data graph, in the Profile category (for example `Individual`). Related DMOs link to it."
+   },
+   {
+    "term": "Data stream",
+    "definition": "A configured flow that ingests data from a connected source into Data 360."
+   },
+   {
+    "term": "Data bundle",
+    "definition": "A preset group of objects and fields from a source, such as the Sales bundle, that you deploy as a data stream."
+   },
+   {
+    "term": "Data space",
+    "definition": "A logical partition in Data 360. This project uses the `default` data space."
+   },
+   {
+    "term": "Data kit",
+    "definition": "A package that provides prebuilt data graphs you can deploy and customize without changing the original kit."
+   },
+   {
+    "term": "Last Run Status",
+    "definition": "A column on the Data Graphs page showing the build state, such as Processing, Creating or Active."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Create a data stream with Connect & Unify > Data Streams > New > Salesforce CRM > Sales data bundle > Deploy.",
+   "Check that your permission set has access to the default data space.",
+   "Explain that the primary DMO is the core Profile-category object.",
+   "Build `my_test_dg` from scratch with `Individual` as the primary DMO.",
+   "Add `Contact Point Address`, then `Account Contact`, and pick the listed fields.",
+   "Select a Weekly refresh and click Save and Build.",
+   "Wait for Last Run Status to show Active, then click Check Challenge.",
+   "Remember that data kits provide prebuilt data graphs and that changes don't affect the original kit.",
+   "Remember that the playground expires, so finish while it is active."
+  ],
+  "quiz": [
+   {
+    "question": "Which DMO is used as the primary DMO in this unit's data graph?",
+    "options": [
+     "`Account Contact`",
+     "`Individual`",
+     "`Contact Point Address`",
+     "`Lead`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "`Individual` is the primary DMO. `Contact Point Address` and `Account Contact` are added as related objects."
+   },
+   {
+    "question": "What does the primary DMO do in a data graph?",
+    "options": [
+     "It acts as the core object that the related DMOs link to",
+     "It only stores the refresh schedule",
+     "It must be in the Engagement category",
+     "It is optional"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The primary DMO is the core object, it belongs to the Profile category, and you must select it before you build the graph. Related DMOs are linked to it."
+   },
+   {
+    "question": "Which data bundle do you choose when creating the data stream?",
+    "options": [
+     "Service data bundle",
+     "Marketing bundle",
+     "Sales data bundle",
+     "Commerce bundle"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "You choose Salesforce CRM as the connected source and then the Sales data bundle."
+   },
+   {
+    "question": "Which option starts the data graph build in this unit?",
+    "options": [
+     "Start from Scratch",
+     "Import CSV",
+     "Use Flow",
+     "Clone from Org"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "On the Data Graphs page you click New and then Start from Scratch."
+   },
+   {
+    "question": "What is the data graph name and API name used in the unit?",
+    "options": [
+     "`my_graph` / `my_graph_dg`",
+     "`my_test_dg` / `my_test_dg`",
+     "`individual_dg` / `dg1`",
+     "`test_dg` / `my_test_dg`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You enter `my_test_dg` as the name and the API name is populated automatically to the same value."
+   },
+   {
+    "question": "Which refresh interval does the unit select, and why might you choose it?",
+    "options": [
+     "Hourly, for the freshest data",
+     "Weekly, for cost savings when frequent updates aren't critical",
+     "Daily, because it is mandatory",
+     "No refresh is allowed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit selects Weekly. A less frequent refresh saves cost when frequent updates aren't critical."
+   },
+   {
+    "question": "Your `Individual` DMO doesn't appear as an available primary DMO. What should you check first?",
+    "options": [
+     "Whether the permission set has access to the default data space",
+     "Whether the data graph name is unique",
+     "Whether the refresh interval is Weekly",
+     "Whether a data kit exists"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Without access to the default data space in your Data Cloud permission set, eligible DMOs such as `Individual` may not appear."
+   },
+   {
+    "question": "When can you click Check Challenge?",
+    "options": [
+     "Immediately after clicking Save and Build",
+     "When Last Run Status is Processing",
+     "When Last Run Status shows Active",
+     "After deleting the data stream"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The graph must be Active, not Processing or Creating, before you check the challenge."
+   },
+   {
+    "question": "Which statements about data graphs and data kits are true? Select all that apply.",
+    "options": [
+     "A data kit provides prebuilt data graphs",
+     "Changes to a graph deployed from a data kit affect the original kit",
+     "Creation can take from 15 minutes to several hours",
+     "Longer paths to a DMO add more levels to the graph"
+    ],
+    "correct": [
+     0,
+     2,
+     3
+    ],
+    "explanation": "Data kits provide prebuilt graphs, build time depends on size and complexity, and longer paths add levels. Changes to deployed graphs don't affect the original kit."
+   },
+   {
+    "question": "Which fields are selected for `Individual` in this unit?",
+    "options": [
+     "Birth Date, Created Date, First Name, Last Name",
+     "Account, Contact Email, Last Activity Date",
+     "Phone, Fax, Title",
+     "Only the ID field"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Birth Date, Created Date, First Name and Last Name are chosen for `Individual`. Account, Contact Email and Last Activity Date belong to `Account Contact`."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

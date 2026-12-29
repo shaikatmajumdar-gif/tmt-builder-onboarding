@@ -1,0 +1,320 @@
+{
+ "guide": {
+  "overview": "This unit explains how Data 360 ingests, models, processes and displays unstructured data such as PDFs, audio, chat transcripts and web pages. You compare structured DLOs with Unstructured Data Lake Objects (UDLOs) and see how UDLOs map to Unstructured Data Model Objects (UDMOs). You then look at ingestion options (managed Agentforce Data Libraries vs connector-based pipelines) and their file size limits. Document AI extracts structured schemas from documents. Advanced parsers (Docling, LLM-assisted preprocessing) handle complex tables and diagrams. Content Harmonization gives users a consistent Content Viewer and engagement telemetry. A four-step diagnostic sequence helps you troubleshoot missing files.",
+  "key_learnings": [
+   {
+    "heading": "Unstructured data architecture: DLO vs UDLO",
+    "points": [
+     "Structured pipelines ingest tabular rows into Data Lake Objects (DLOs), which are then mapped to Data Model Objects (DMOs).",
+     "Unstructured pipelines use Unstructured Data Lake Objects (UDLOs). A UDLO does not store raw file text in rows. It is a metadata reference to files in external blob storage (Amazon S3, Google Cloud Storage, Azure) or Salesforce repositories.",
+     "A UDLO tracks Content Type, Total Records, File Path (the primary key), Size and Last Updated timestamps.",
+     "Workloads consume unstructured data through Unstructured Data Model Objects (UDMOs).",
+     "When you map a UDLO to a UDMO, field-level mappings are created automatically because the schemas are identical. These mappings are strictly read-only.",
+     "N:1 mapping is supported. For example, you can map case recordings from three regional AWS buckets (three UDLOs) into one consolidated UDMO.",
+     "When you create a UDLO from a deployed data kit, Data 360 automatically maps all the unstructured fields."
+    ]
+   },
+   {
+    "heading": "The unstructured data flow",
+    "points": [
+     "The flow has three stages: Unstructured Ingestion (UDLO), then Logical Harmonization (UDMO), then Vector & Hybrid Indexing (Search Index).",
+     "Ingestion: the connector or file upload creates the UDLO, capturing file paths, system attributes and metadata pointers without copying binary content.",
+     "Harmonization: you map the UDLO to a UDMO (1:1 or N:1). The UDMO is the standardized logical object used by workloads, security policies and downstream features.",
+     "Indexing: you point a search index at the UDMO. It parses, chunks and vectorizes the content. It automatically materializes Chunk DMOs (CDMOs) and Index DMOs (IDMOs) that hold searchable passages and embeddings.",
+     "You can also configure search indexes directly on Large Text Fields (such as resolution notes, chat logs or long descriptions) on standard or custom DMOs. This grounds agents in free text inside structured CRM records without creating a UDLO."
+    ]
+   },
+   {
+    "heading": "Configuring ingestion",
+    "points": [
+     "Blob store connectors exist for Amazon S3, Google Cloud Storage and Azure Storage. You must configure file notification pipelines so Data 360 is alerted when new files arrive.",
+     "Dedicated unstructured connectors cover Confluence, Microsoft SharePoint and Google Drive.",
+     "Web Data Sources ingest web pages and documentation using the Web Content Crawler or Web Content Sitemap connectors.",
+     "Native options: users upload files directly into Agentforce Data Libraries, or you ingest file attachments on standard and custom Salesforce objects. These integrate with Retrievers.",
+     "Managed Agentforce Data Libraries give a rapid, curated setup for specific knowledge bases or proofs of concept. You upload local files with no S3 bucket or notification pipeline, and Data 360 manages the UDLOs and UDMOs for you.",
+     "Connector-based UDLO pipelines give automated, enterprise-scale ingestion. They support file notification triggers, high-volume batch refreshes, complex folder hierarchies and fine-grained metadata control.",
+     "File size limits: TXT and HTML are limited to 4 MB, and larger files are added to the UDLO but not chunked or vectorized. Audio and video are limited to 1 GB or 1 hour. Images (JPEG, PNG) are limited to 20 MB. PDFs can be up to 100 MB."
+    ]
+   },
+   {
+    "heading": "Document AI",
+    "points": [
+     "Document AI reads unstructured or semi-structured documents such as invoices, resumes, purchase orders and lab reports. It extracts data into a structured DLO with a defined schema, which can be mapped to DMOs.",
+     "Two outcomes: passage retrieval (chunking and embeddings for RAG search), and structured schema extraction (key-value pairs, tables and visual elements into DLO fields, or JSON output via API).",
+     "Schema-defined Document AI beats standard LLM OCR because it enforces a strict output schema instead of returning unstructured text dumps. It extracts only the fields you define, not every data point.",
+     "Source Object Auto-Extraction (On Arrival) is configured on a UDMO. When a new document lands in the bucket or Data Library, Document AI parses it and populates the target DLO.",
+     "Flow / Apex On-Demand (Real-Time) is triggered programmatically when a business event occurs.",
+     "Real-time limits: files up to 10 MB and 25 pages per document (PDF, Word or PowerPoint).",
+     "Batch limits: files up to 25 MB and 100 pages per PDF.",
+     "Throughput across all Document AI functions is a maximum of 50 requests per minute."
+    ]
+   },
+   {
+    "heading": "Advanced document parsing for search indexes",
+    "points": [
+     "Search index pipelines parse documents into text chunks for vectorization and RAG. This is different from Document AI, which extracts schemas into DLOs.",
+     "Default Layout Parser: built-in settings for standard linear, un-nested layouts (PDF, HTML, DOCX, PPTX).",
+     "LLM-Assisted Visual Data Preprocessing: uses LLMs to target and extract context from visual elements, charts and tables rather than processing the whole document.",
+     "Docling Parser: a third-party framework combining multiple open-source models for advanced layout understanding and table extraction across documents, spreadsheets, presentations and web pages.",
+     "Docling plus LLM-based image processing interprets RACI flowcharts and process maps (arrows, decision nodes, swim lanes) as structured sequential processes instead of disconnected labels.",
+     "For nested multi-level tables, it preserves multi-tiered headers, merged cells and column hierarchies across chunk boundaries, so the LLM doesn't misattribute row attributes.",
+     "Billing: LLM-based parsing, LLM visual data preprocessing and LLM-assisted image processing route content to LLMs. They are billed against the Intelligent Processing usage type (Data 360 Intelligent Processing under Flex Credits), not standard unstructured processing."
+    ]
+   },
+   {
+    "heading": "Content Harmonization and troubleshooting",
+    "points": [
+     "Content Harmonization transforms Word, PDF, HTML and Markdown sources into a single normalized schema. Users read files consistently in the Content Viewer, available in Data Explorer or in the Service Cloud Enterprise Knowledge component.",
+     "Enabling harmonization automatically creates an engagement telemetry data stream and DLO. It tracks Document View, Scroll Depth and Page Exits, which shows whether content is failing users.",
+     "Harmonization is supported only for files ingested through UDMOs. Files ingested through standard DMOs, including file attachment UDMOs, are not harmonized.",
+     "Diagnostic step 1, verify source ingestion: check the UDLO in Data Explorer for File Path, File Size and Content Type.",
+     "Diagnostic step 2, validate processing status: inspect the UDMO processing status in Data Explorer.",
+     "Diagnostic step 3, inspect chunk and vector outputs: check Records Processed and Chunks Created in the search index Process History tab. SELECT * on Chunk and Index DMOs is not supported and returns 0 rows, so run a scoped `vector_search` query in Query Editor filtered by `SourceRecordId__c`.",
+     "Diagnostic step 4, execute a retrieval test: use the Retriever Playground or Query API to confirm relevant chunks come back with appropriate similarity scores and filters.",
+     "The next unit covers configuring search indexes and retrievers."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "DLO",
+    "definition": "Data Lake Object. Stores structured, tabular ingested data and is mapped to DMOs."
+   },
+   {
+    "term": "UDLO",
+    "definition": "Unstructured Data Lake Object. A metadata reference to files in external blob storage or Salesforce repositories. It tracks Content Type, Total Records, File Path (primary key), Size and Last Updated."
+   },
+   {
+    "term": "UDMO",
+    "definition": "Unstructured Data Model Object. The standardized logical object that workloads consume. UDLO-to-UDMO field mappings are automatic and read-only."
+   },
+   {
+    "term": "CDMO",
+    "definition": "Chunk Data Model Object. Created automatically by a search index to store searchable text passages."
+   },
+   {
+    "term": "IDMO",
+    "definition": "Index Data Model Object. Created automatically by a search index to store numerical embeddings."
+   },
+   {
+    "term": "Agentforce Data Library",
+    "definition": "A managed, native way to upload files directly in Salesforce. Data 360 manages the underlying UDLOs and UDMOs."
+   },
+   {
+    "term": "Document AI",
+    "definition": "A Data 360 capability that extracts defined schema fields (key-value pairs, tables) from complex documents into DLOs or JSON."
+   },
+   {
+    "term": "Docling Parser",
+    "definition": "A third-party parsing framework combining open-source models for advanced layout understanding and table extraction."
+   },
+   {
+    "term": "Content Harmonization",
+    "definition": "A feature that normalizes Word, PDF, HTML and Markdown into one schema for the Content Viewer. It also creates an engagement telemetry stream."
+   },
+   {
+    "term": "Content Viewer",
+    "definition": "The viewer for harmonized files, available in Data Explorer and the Service Cloud Enterprise Knowledge component."
+   },
+   {
+    "term": "Intelligent Processing",
+    "definition": "The usage type billed when LLM-based parsing, visual preprocessing or image processing is used."
+   },
+   {
+    "term": "Large Text Field",
+    "definition": "A long free-text field on a standard or custom DMO that can be indexed directly without a UDLO."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how a UDLO differs from a DLO, and list the UDLO attributes it tracks.",
+   "State that UDLO-to-UDMO mappings are automatic and read-only, and that N:1 mapping is supported.",
+   "Recall the three-stage flow: UDLO, then UDMO, then Search Index (CDMO and IDMO).",
+   "Know that search indexes can be built on Large Text Fields without a UDLO.",
+   "List the supported connectors: S3, GCS, Azure, SharePoint, Confluence, Google Drive and web crawler or sitemap.",
+   "Compare managed Data Libraries with connector-based pipelines.",
+   "Memorize the file limits: TXT/HTML 4 MB, audio/video 1 GB or 1 hour, images 20 MB, PDF 100 MB.",
+   "Distinguish passage retrieval (chunking) from Document AI structured extraction.",
+   "Recall Document AI triggers (on-arrival auto-extraction vs Flow/Apex) and limits: real-time 10 MB/25 pages, batch 25 MB/100 pages, 50 requests per minute.",
+   "Compare the Default Layout Parser, LLM visual preprocessing and Docling, and know that LLM parsing is billed as Intelligent Processing.",
+   "Explain Content Harmonization, its supported formats, the UDMO-only restriction and the telemetry metrics.",
+   "Run the four-step diagnostic sequence and remember that SELECT * on CDMO or IDMO returns 0 rows."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary architectural difference between a standard DLO and a UDLO?",
+    "options": [
+     "A UDLO physically stores audio files in the local database, while a DLO deletes them.",
+     "A DLO is restricted to 4 MB files, while a UDLO can store unlimited relational data.",
+     "A standard DLO physically stores ingested data, while a UDLO acts as a reference to files stored in an external blob store.",
+     "A UDLO requires manual SQL queries to build, while a DLO is generated randomly by AI."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A UDLO is a metadata reference (file path, size, content type and so on) to files in external blob storage or Salesforce repositories. A DLO stores the ingested tabular data. The other options invent behaviors that don't exist."
+   },
+   {
+    "question": "How does Data 360 handle field-level mappings when you map an Unstructured Data Lake Object (UDLO) to an Unstructured Data Model Object (UDMO)?",
+    "options": [
+     "You must write a custom data transform to map the fields.",
+     "Data 360 automatically maps all identical fields, and the field-level mappings are strictly read-only.",
+     "The system maps the fields, but allows you to overwrite the primary key.",
+     "Data 360 forces the user to utilize the Auto Mapping ML model to guess the fields."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The UDLO and UDMO schemas are identical, so mappings are created automatically. They are read-only, so no custom transform or key overwrite is possible."
+   },
+   {
+    "question": "When Content Harmonization is enabled, what information does the automatically generated engagement telemetry DLO track?",
+    "options": [
+     "The exact geographic coordinates of the external blob store where the file resides.",
+     "The total number of rows extracted by Document AI.",
+     "The IP addresses of the internal Data 360 processing servers.",
+     "User interaction metrics inside the Content Viewer, such as Document View, Page Exit, and Scroll Depth."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Telemetry tracks how users interact with the Content Viewer: Document View, Scroll Depth and Page Exits. The other options are unrelated to engagement."
+   },
+   {
+    "question": "When architecting a real-time solution that uses Document AI to extract structured data from PDF files, what hard platform limit must you enforce?",
+    "options": [
+     "The PDF must be uploaded directly from a MuleSoft Direct connector.",
+     "The PDF cannot exceed 10 MB in size or a maximum of 25 pages.",
+     "The PDF must first be harmonized into an HTML file.",
+     "The PDF can only be processed if it contains a verified customer email address."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Real-time (transactional) Document AI processing supports files up to 10 MB and 25 pages. Batch allows 25 MB and 100 pages. The other options are not requirements."
+   },
+   {
+    "question": "Which sequence describes the unstructured data flow for AI grounding?",
+    "options": [
+     "Search Index, then UDMO, then UDLO",
+     "UDLO, then UDMO, then Search Index",
+     "UDMO, then UDLO, then Search Index",
+     "DLO, then DMO, then UDLO"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Files are ingested as a UDLO, harmonized logically into a UDMO, and then a search index is pointed at the UDMO to chunk and vectorize."
+   },
+   {
+    "question": "A 6 MB HTML file is ingested. What happens?",
+    "options": [
+     "It is chunked and vectorized normally.",
+     "It is added to the UDLO but not chunked or vectorized for search indexing.",
+     "Ingestion fails and no UDLO record is created.",
+     "It is automatically split into two 3 MB files."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "TXT and HTML files are limited to 4 MB. Larger files are added to the UDLO but are not chunked or vectorized."
+   },
+   {
+    "question": "Which are valid ways to ingest unstructured data into Data 360? (Select all that apply.)",
+    "options": [
+     "Amazon S3, Google Cloud Storage or Azure connectors",
+     "Microsoft SharePoint, Confluence or Google Drive unstructured connectors",
+     "Uploading files directly into an Agentforce Data Library",
+     "Web Content Crawler or Web Content Sitemap connectors"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four are described ingestion approaches: blob store connectors, enterprise repository connectors, native Data Library uploads and web data source connectors."
+   },
+   {
+    "question": "Which statement about Document AI is correct?",
+    "options": [
+     "It extracts every data point in a file automatically.",
+     "It extracts only the fields you define in your schema and enforces a strict output schema.",
+     "It can only be triggered through Flow, not on file arrival.",
+     "It has no throughput limits."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Document AI is schema-defined and pulls only the explicitly defined fields. It can also run on arrival via a UDMO, and it is limited to 50 requests per minute across all functions."
+   },
+   {
+    "question": "Which parsing option best preserves multi-tiered headers and merged cells in nested tables, and interprets RACI flowcharts as sequential processes?",
+    "options": [
+     "Default Layout Parser alone",
+     "Docling Parser combined with LLM-based image processing",
+     "A SELECT * query on the Chunk DMO",
+     "Content Harmonization"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Docling with LLM-based image processing reconstructs complex visuals. The default layout parser suits linear, un-nested layouts."
+   },
+   {
+    "question": "Under which usage type is LLM-based parsing or LLM visual data preprocessing billed?",
+    "options": [
+     "Standard unstructured processing",
+     "Intelligent Processing (Data 360 Intelligent Processing under Flex Credits)",
+     "Segmentation",
+     "Data Storage"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "These features route content to LLMs, so consumption is billed against Intelligent Processing instead of standard unstructured processing."
+   },
+   {
+    "question": "Which files can be harmonized by Content Harmonization?",
+    "options": [
+     "Files ingested through UDMOs, in Word, PDF, HTML or Markdown formats",
+     "Any file ingested through a standard DMO, including file attachment UDMOs",
+     "Only audio and video files",
+     "Only images"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Harmonization supports Word, PDF, HTML and Markdown files ingested through UDMOs. Files ingested through standard DMOs, including file attachment UDMOs, are not harmonized."
+   },
+   {
+    "question": "A file isn't appearing in agent responses, and you've confirmed the UDLO and UDMO processing status are fine. How do you inspect the generated chunks?",
+    "options": [
+     "Run SELECT * on the Chunk DMO",
+     "Run a scoped `vector_search` query in Query Editor filtered by `SourceRecordId__c`",
+     "Delete and re-create the UDLO",
+     "Check the Content Viewer telemetry"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Direct SELECT * queries on Chunk and Index DMOs are unsupported and return 0 rows. Use a scoped `vector_search` filtered by `SourceRecordId__c`, and check Records Processed and Chunks Created in Process History."
+   },
+   {
+    "question": "When is a managed Agentforce Data Library a better fit than a connector-based UDLO pipeline?",
+    "options": [
+     "High-volume batch refreshes with complex folder hierarchies",
+     "A rapid, curated knowledge base or proof of concept with no external bucket or notification pipeline",
+     "Automated file notification triggers from S3",
+     "Fine-grained metadata control"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data Libraries let you upload files locally and Data 360 manages the UDLOs and UDMOs. The other options describe strengths of connector-based pipelines."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

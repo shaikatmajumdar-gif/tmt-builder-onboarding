@@ -1,0 +1,200 @@
+{
+ "guide": {
+  "overview": "This unit explains why AI agents often stall after deployment and how to prevent that. The cause is an ownership gap: organizations build agents well but haven't defined who tests them, evaluates their performance over time, or course-corrects them when they underperform. Agentforce addresses this by defining five core personas for the Agent Development Lifecycle (ADLC): chief AI officer, agent builder, agent tester, agent QA lead and agent supervisor. Each persona has a distinct mandate. Running the whole lifecycle on one unified platform, instead of stitching together point solutions or hyperscaler tools, makes it possible to assign clear ownership. The result is a governed, dependable agent rather than a flashy demo or a black box.",
+  "key_learnings": [
+   {
+    "heading": "The accountability gap",
+    "points": [
+     "Most organizations are good at the initial build but stumble once the agent has to work in production.",
+     "They haven't defined who is responsible for testing or who evaluates performance over time. This creates a critical ownership gap that stops AI from delivering real value.",
+     "Pilots stall because nobody knows who should course-correct an underperforming agent.",
+     "Agentforce addresses the gap by defining the exact roles needed for long-term success."
+    ]
+   },
+   {
+    "heading": "The five core ADLC personas and their mandates",
+    "points": [
+     "Chief AI officer: translates business goals (for example, reducing case volume or increasing upsell opportunities) into measurable outcomes.",
+     "Agent builder: implements functionality and technical quality.",
+     "Agent tester: validates reliability across scenarios.",
+     "Agent QA lead: diagnoses preproduction quality issues.",
+     "Agent supervisor: monitors live performance and intervenes when needed. This is the post-deployment role.",
+     "Assigning these roles moves customers from a black box to a governed business asset and keeps the system from going off the rails."
+    ]
+   },
+   {
+    "heading": "Why a unified platform matters",
+    "points": [
+     "Point solutions and hyperscalers often force customers to stitch together fragmented tools, which makes clear ownership across the lifecycle nearly impossible.",
+     "Agentforce provides full lifecycle management on one unified platform.",
+     "With a unified platform, every metric is watched and every failure has a clear owner.",
+     "This turns the agent from a shiny distraction into a dependable coworker, and a flashy demo into a permanent, reliable team member.",
+     "Assigning the right people to the right roles is the first step toward a mature AI strategy."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "ADLC",
+    "definition": "Agent Development Lifecycle: the phases of building, testing, deploying and monitoring an agent."
+   },
+   {
+    "term": "Ownership gap",
+    "definition": "The absence of defined responsibility for testing, performance evaluation and course-correction after deployment. It is why most pilots stall."
+   },
+   {
+    "term": "Chief AI officer",
+    "definition": "Persona who translates business goals into measurable outcomes."
+   },
+   {
+    "term": "Agent builder",
+    "definition": "Persona who implements functionality and technical quality."
+   },
+   {
+    "term": "Agent tester",
+    "definition": "Persona who validates reliability across scenarios."
+   },
+   {
+    "term": "Agent QA lead",
+    "definition": "Persona who diagnoses preproduction quality issues."
+   },
+   {
+    "term": "Agent supervisor",
+    "definition": "Persona who monitors live performance and intervenes."
+   },
+   {
+    "term": "Point solution",
+    "definition": "A standalone tool covering one part of the lifecycle. Stitching several together fragments ownership."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the five ADLC personas.",
+   "I can state each persona's primary mandate.",
+   "I can explain the ownership gap and why it stalls AI pilots after deployment.",
+   "I can explain why point solutions and hyperscaler tooling make accountability hard.",
+   "I can explain why a unified platform enables clear ownership across the lifecycle."
+  ],
+  "quiz": [
+   {
+    "question": "Which ADLC persona is specifically responsible for translating high-level business objectives—such as reducing case volume or increasing upsell opportunities—into measurable agent outcomes?",
+    "options": [
+     "Agent builder",
+     "Agent supervisor",
+     "Agent QA lead",
+     "Chief AI officer"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The chief AI officer translates business goals into measurable outcomes. The builder implements functionality, the QA lead diagnoses preproduction issues, and the supervisor monitors live performance."
+   },
+   {
+    "question": "Why do most AI pilots stall after deployment rather than scaling into reliable production systems?",
+    "options": [
+     "The underlying large language models are not powerful enough to handle real enterprise data volumes.",
+     "Enterprise security policies block agents from accessing the CRM data they need to function accurately.",
+     "Organizations haven’t defined who is responsible for testing, performance evaluation, or course-correction after go-live.",
+     "Customers prefer interacting with human agents and resist adopting AI-driven self-service tools."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit attributes stalled pilots to an ownership gap: no one is defined as responsible for testing, evaluating performance or course-correcting. The other options are not given as causes."
+   },
+   {
+    "question": "How many core personas are needed to manage the ADLC?",
+    "options": [
+     "Three",
+     "Four",
+     "Five",
+     "Seven"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "There are five: chief AI officer, agent builder, agent tester, agent QA lead and agent supervisor."
+   },
+   {
+    "question": "Which persona monitors live performance and intervenes when needed?",
+    "options": [
+     "Agent supervisor",
+     "Agent tester",
+     "Agent builder",
+     "Chief AI officer"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The agent supervisor owns live performance monitoring and intervention. The tester validates reliability across scenarios before that."
+   },
+   {
+    "question": "Which persona diagnoses preproduction quality issues?",
+    "options": [
+     "Agent supervisor",
+     "Agent QA lead",
+     "Chief AI officer",
+     "Agent builder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent QA lead diagnoses quality issues before production. The supervisor works on live agents."
+   },
+   {
+    "question": "What is the primary responsibility of the agent builder?",
+    "options": [
+     "Validate reliability across scenarios",
+     "Translate business goals into outcomes",
+     "Implement functionality and technical quality",
+     "Monitor live performance"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The builder implements functionality and technical quality. The other options belong to the tester, chief AI officer and supervisor."
+   },
+   {
+    "question": "Which persona validates reliability across scenarios?",
+    "options": [
+     "Agent tester",
+     "Agent builder",
+     "Agent supervisor",
+     "Chief AI officer"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Validating reliability across scenarios is the agent tester's mandate."
+   },
+   {
+    "question": "Why does a unified platform help with accountability?",
+    "options": [
+     "It removes the need for any human roles",
+     "It avoids stitching together fragmented tools, so every metric is watched and every failure has a clear owner",
+     "It guarantees agents never fail",
+     "It lets only the builder manage the lifecycle"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Fragmented point solutions and hyperscaler tooling make clear ownership across the lifecycle nearly impossible. One platform enables full lifecycle management and clear owners. Roles are still required, and the unit does not promise that agents never fail."
+   },
+   {
+    "question": "What does assigning the five roles help customers achieve?",
+    "options": [
+     "Move from a black box to a governed business asset",
+     "Replace the ADLC with a point solution",
+     "Avoid testing agents",
+     "Eliminate the need for business goals"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says assigning these roles moves customers from a black box to a governed business asset."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

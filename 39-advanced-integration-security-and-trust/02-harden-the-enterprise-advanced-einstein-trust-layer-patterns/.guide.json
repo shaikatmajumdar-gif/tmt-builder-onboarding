@@ -1,0 +1,238 @@
+{
+ "guide": {
+  "overview": "This unit shows how the Einstein Trust Layer hardens AI agents for enterprise use, building on the earlier Model Context Protocol (MCP) connection work. It uses an iceberg analogy. The LLM is the visible tip, and the security foundation underneath is the Trust Layer. You learn the core protections: zero data retention, data masking and reasoning tracing. You then learn the three guardrail stages (preventative, runtime and auditability) and the compliance features that matter in regulated industries. A financial services example and a short list of Setup best practices round it out: assign permission sets, enable LLM data masking, and test with adversarial edge cases.",
+  "key_learnings": [
+   {
+    "heading": "The Iceberg Effect of AI Security",
+    "points": [
+     "Many AI solutions focus only on the LLM, which is the visible tip of the iceberg. Enterprise-grade AI also needs the security foundation below the surface.",
+     "The Einstein Trust Layer keeps sensitive data within your trust boundary.",
+     "Zero data retention (ZDR): Salesforce has contractual agreements with LLM providers such as OpenAI and Anthropic. The providers commit to never persisting your data or using it to train their public models.",
+     "Data masking: the Trust Layer identifies and masks PII, such as SSNs or credit card details, before the prompt leaves the Salesforce boundary.",
+     "Reasoning tracing: a step-by-step audit of the agent's logic. It turns the AI from a black box into a transparent, auditable system."
+    ]
+   },
+   {
+    "heading": "Multi-Layered Guardrails",
+    "points": [
+     "Preventative guardrails (pre-execution): assign specific Agent User Profiles to enforce strict data access. Use Prompt Defense settings to block injection attacks that try to manipulate agent instructions.",
+     "Runtime guardrails (during execution): Toxicity Detection scans inputs and outputs in real time to prevent harmful or off-brand content. Adherence Checks keep the agent within business rules.",
+     "Auditability (post-execution): Data 360 logs every interaction so compliance teams can review prompts and outputs for regulatory requirements.",
+     "Consider Toxicity Detection for Prompt Templates as an additional guardrail.",
+     "Treat the steps as a baseline and check Salesforce Help for the latest documentation."
+    ]
+   },
+   {
+    "heading": "Auditability and Global Compliance",
+    "points": [
+     "Regulated industries such as healthcare (HIPAA), finance (SOX) and government (FedRAMP) treat auditability as nonnegotiable.",
+     "Audit trails: Data 360 logs every interaction, prompt and output.",
+     "Encryption: AES-256 encryption and TLS 1.2+ compliance protect all data transmission.",
+     "Secure data retrieval: the Agentforce Reasoning Engine respects existing Salesforce permissions, so the agent can never access data that the interacting user isn't allowed to access."
+    ]
+   },
+   {
+    "heading": "Real-World Pattern: Financial Services Compliance",
+    "points": [
+     "A global wealth management firm uses AI agents to help advisors with portfolio recommendations under SOX, FINRA and GDPR.",
+     "Challenges: PII such as SSN and income data must not be shared with external models. Every recommendation needs an audit trail. Access must be restricted by advisor role.",
+     "Solution: data masking redacts PII before the prompt reaches the LLM. Zero-data retention means external providers don't store the data or train on it. Reasoning tracing lets compliance teams audit the logic behind each decision. Agent user profiles limit advisors to the information their role needs.",
+     "Result: advisors get portfolio insights in seconds, the firm maintains 100% compliance, and advisors trust the AI because they can see its reasoning."
+    ]
+   },
+   {
+    "heading": "Implementation Best Practices",
+    "points": [
+     "Assign permission sets: in Setup, create and assign permission sets that limit agents to only the data they need.",
+     "Enable LLM data masking: use the Einstein Trust Layer menu in Setup to turn on masking for sensitive fields like email, phone and SSN.",
+     "Test with edge cases: before production, run simulated conversations with adversarial prompts to confirm guardrails trigger correctly.",
+     "Check help.salesforce.com for the latest information and step-by-step guidance."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "The security foundation that keeps sensitive data within the trust boundary during AI interactions, using zero data retention, data masking and reasoning tracing."
+   },
+   {
+    "term": "Zero data retention (ZDR)",
+    "definition": "Contractual commitment from LLM providers not to persist Salesforce customer data or use it to train their public models."
+   },
+   {
+    "term": "Data masking (PII masking)",
+    "definition": "Identifies and masks sensitive data such as SSNs and credit card numbers before the prompt leaves the Salesforce boundary."
+   },
+   {
+    "term": "Reasoning tracing",
+    "definition": "A step-by-step audit of an agent's logic that makes AI decisions transparent and auditable."
+   },
+   {
+    "term": "Preventative guardrails",
+    "definition": "Pre-execution controls: Agent User Profiles for data access and Prompt Defense against injection attacks."
+   },
+   {
+    "term": "Runtime guardrails",
+    "definition": "Controls during execution: Toxicity Detection and Adherence Checks."
+   },
+   {
+    "term": "Auditability",
+    "definition": "Post-execution logging in Data 360 of every interaction, prompt and output for compliance review."
+   },
+   {
+    "term": "Agent User Profile",
+    "definition": "A profile assigned to an agent to enforce strict data access."
+   },
+   {
+    "term": "Prompt Defense",
+    "definition": "Settings that block prompt injection attacks that try to manipulate agent instructions."
+   },
+   {
+    "term": "Toxicity Detection",
+    "definition": "Real-time scanning of inputs and outputs to prevent harmful or off-brand content."
+   },
+   {
+    "term": "Adherence Checks",
+    "definition": "Runtime checks that keep the agent within business rules."
+   },
+   {
+    "term": "Agentforce Reasoning Engine",
+    "definition": "Engine that respects existing Salesforce permissions, so an agent can't access data the interacting user can't."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain the iceberg analogy: the LLM is the tip and the Trust Layer is the foundation below.",
+   "Name the three core mechanisms: zero data retention, data masking and reasoning tracing.",
+   "Sort controls into preventative (Agent User Profiles, Prompt Defense), runtime (Toxicity Detection, Adherence Checks) and auditability (Data 360 logs).",
+   "Recall the compliance examples: HIPAA, SOX, FedRAMP, plus FINRA and GDPR in the finance example.",
+   "Remember AES-256 and TLS 1.2+.",
+   "Know that the Reasoning Engine respects the user's Salesforce permissions.",
+   "List the Setup best practices: assign permission sets, enable LLM data masking, and test with adversarial prompts."
+  ],
+  "quiz": [
+   {
+    "question": "What technical benefit does Reasoning Tracing provide to an enterprise customer?",
+    "options": [
+     "It allows the agent to work without a data foundation.",
+     "It provides transparency into why the agent made a decision.",
+     "It automatically updates the agent’s instructions every hour.",
+     "It eliminates the need for any user permissions."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Reasoning tracing gives a step-by-step audit of the agent's logic, so the AI is not a black box. It doesn't remove the need for a data foundation or permissions, and it doesn't update instructions."
+   },
+   {
+    "question": "A wealth management firm must prevent sharing sensitive data (SSNs, income) with external LLMs during agent interactions. Which Einstein Trust Layer component must the architect configure?",
+    "options": [
+     "Reasoning tracing, because it provides a transparent, step-by-step audit of the agent’s logic to ensure the AI does not function as a black box.",
+     "PII masking, because it identifies and redacts sensitive data fields before the prompt ever leaves the Salesforce boundary.",
+     "Zero-data retention, because it requires external LLM providers to store encrypted versions of the data for regulatory compliance and future model training.",
+     "Toxicity detection, because it scans incoming prompts for malicious code and automatically assigns the Agent User Profile to the external model."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "PII masking redacts sensitive fields before the prompt leaves the Salesforce boundary. Reasoning tracing is for auditing. ZDR means providers do not store data or train on it, so that option is wrong. Toxicity detection screens for harmful content and doesn't assign profiles."
+   },
+   {
+    "question": "Which of the following are guardrails at the preventative (pre-execution) stage?",
+    "options": [
+     "Agent User Profiles",
+     "Prompt Defense settings",
+     "Toxicity Detection",
+     "Data 360 interaction logging"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Agent User Profiles and Prompt Defense act before execution. Toxicity Detection is a runtime guardrail, and Data 360 logging is auditability (post-execution)."
+   },
+   {
+    "question": "Which guardrails operate at runtime, during execution?",
+    "options": [
+     "Toxicity Detection and Adherence Checks",
+     "Agent User Profiles and Prompt Defense",
+     "Data 360 audit logs and reasoning traces only",
+     "Permission set assignment only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Toxicity Detection scans inputs and outputs in real time, and Adherence Checks keep the agent within business rules. The other options are preventative or post-execution."
+   },
+   {
+    "question": "What does zero data retention (ZDR) guarantee?",
+    "options": [
+     "LLM providers never persist your data or use it to train their public models.",
+     "Salesforce deletes all audit logs immediately.",
+     "Prompts are never sent to any LLM.",
+     "Data is stored in encrypted form by the LLM provider for future training."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "ZDR is based on contractual agreements with providers like OpenAI and Anthropic that they won't persist the data or train on it."
+   },
+   {
+    "question": "Where does Data 360 fit in the guardrail lifecycle?",
+    "options": [
+     "Auditability, logging every interaction, prompt and output post-execution",
+     "Preventative, blocking injection attacks",
+     "Runtime, scanning for toxicity",
+     "It is not part of the lifecycle"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data 360 provides the audit trail that compliance teams review after execution."
+   },
+   {
+    "question": "How does the Agentforce Reasoning Engine handle data access?",
+    "options": [
+     "It respects existing Salesforce permissions, so the agent can't access data the interacting user can't.",
+     "It gives agents access to all org data to improve accuracy.",
+     "It bypasses sharing rules for admin agents.",
+     "It relies only on the LLM provider to enforce access."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Secure data retrieval means the agent is bound by the interacting user's existing permissions."
+   },
+   {
+    "question": "Which are recommended implementation best practices in Setup?",
+    "options": [
+     "Assign permission sets that limit agents to the data they need",
+     "Enable LLM data masking for fields such as email, phone and SSN",
+     "Test with simulated adversarial prompts before production",
+     "Skip testing if guardrails are configured"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit recommends least-privilege permission sets, enabling masking from the Einstein Trust Layer menu, and edge-case testing. Skipping testing is wrong because guardrails must be verified."
+   },
+   {
+    "question": "Which encryption and transport standards does the unit cite for protecting data transmission?",
+    "options": [
+     "AES-256 and TLS 1.2+",
+     "DES and SSL 2.0",
+     "RSA-512 only",
+     "No encryption is mentioned"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit cites AES-256 encryption and TLS 1.2+ compliance for all data transmission."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

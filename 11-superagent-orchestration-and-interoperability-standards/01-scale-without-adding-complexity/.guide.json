@@ -1,0 +1,227 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce multi-agent orchestration. It contrasts a standard single-task Agentforce agent, which is built for one cloud and runs a predefined workflow, with a superagent. A superagent is a general-purpose coordinator that breaks complex requests into pieces and directs a team of specialist subagents. The unit walks through the three orchestration steps: task decomposition, intelligent task routing and agent delegation. It also covers shared context, which lets customers deal with a single point of contact without repeating themselves. The aim is to scale from one agent to many without scaling complexity.",
+  "key_learnings": [
+   {
+    "heading": "Single agents vs. superagent",
+    "points": [
+     "Most AI today is task-centric. A standard Agentforce agent is built for a specific cloud (such as Service or Sales) and executes a predefined workflow.",
+     "Standard agents are powerful but designed to work alone, handling one job at a time.",
+     "A superagent is a general-purpose coordinator. It doesn't just run a script: it breaks down complex requests and directs a team of specialist agents.",
+     "The shift is described as moving from a single expert to a fully coordinated team, with the superagent directing the right specialists at the right time."
+    ]
+   },
+   {
+    "heading": "Why multi-agent orchestration matters",
+    "points": [
+     "Customers need a coordinated AI workforce that collaborates across departments, Salesforce orgs and even third-party platforms, not an isolated chatbot.",
+     "Agents work together as a unified team on complex, end-to-end workflows.",
+     "A business can scale from one agent to many without scaling complexity. The customer deals with a single point of contact while specialists work behind the scenes."
+    ]
+   },
+   {
+    "heading": "Three core orchestration steps",
+    "points": [
+     "Task decomposition: when a request has multiple intents, the orchestrating agent (the superagent) splits it into distinct actions, each destined for the right specialized subagent. This avoids the slower responses that come from forcing one agent to handle everything, and lets each component focus on what it does best.",
+     "Intelligent task routing: each task is routed to the best-fit subagent by matching the user's intent against subagent metadata and descriptions.",
+     "Agent delegation: the orchestrating agent hands tasks to the appropriate subagents, then coordinates a unified response back to the customer. Subagents are domain-specific specialists, each with their own role, instructions and actions, that execute their work and return results."
+    ]
+   },
+   {
+    "heading": "LLM-based and deterministic routing",
+    "points": [
+     "Large language model-based routing is flexible by default.",
+     "For scenarios that need precision, Agent Script enables deterministic routing via graph nodes. This removes the need for if-else instructions.",
+     "Deterministic routing works in concert with LLM-based routing. It doesn't replace it."
+    ]
+   },
+   {
+    "heading": "Shared context",
+    "points": [
+     "Throughout the interaction, all agents share user history and context.",
+     "Customers never repeat themselves, even when multiple agents collaborate behind the scenes.",
+     "The primary agent retains the full session state, which gives a seamless, unified experience across every touchpoint."
+    ]
+   },
+   {
+    "heading": "Resources named in this unit",
+    "points": [
+     "A Guidebook for Agentforce Interoperability Patterns (document).",
+     "Multi-Agent Orchestration Demo (video).",
+     "Orchestrate Other Agents (Beta) release notes.",
+     "Superagent Architecture Diagrams: Agent Fabric, Slackbot & Agentforce (Slack Canvas)."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Standard Agentforce agent",
+    "definition": "A task-centric agent built for a specific cloud (like Service or Sales) that executes a predefined workflow and is designed to work alone."
+   },
+   {
+    "term": "Superagent",
+    "definition": "A general-purpose coordinator (the orchestrating agent) that decomposes complex requests and directs a team of specialist subagents."
+   },
+   {
+    "term": "Multi-agent orchestration",
+    "definition": "Agentforce capability that lets agents work together as a unified team on complex, end-to-end workflows, so a business can scale without scaling complexity."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A domain-specific specialist with its own role, instructions and actions that executes assigned work and returns results."
+   },
+   {
+    "term": "Task decomposition",
+    "definition": "Breaking a multi-intent request into distinct actions, each destined for the right specialized subagent."
+   },
+   {
+    "term": "Intelligent task routing",
+    "definition": "Sending each task to the best-fit subagent by matching user intent against subagent metadata and descriptions."
+   },
+   {
+    "term": "Agent delegation",
+    "definition": "The orchestrating agent hands tasks to subagents and coordinates a unified response back to the customer."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "Capability that enables deterministic routing via graph nodes, without if-else instructions, alongside LLM-based routing."
+   },
+   {
+    "term": "Shared context",
+    "definition": "User history and session state shared by all agents, retained by the primary agent, so customers never repeat themselves."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can contrast a standard single-task Agentforce agent with a superagent.",
+   "I can name and explain the three orchestration steps: task decomposition, intelligent task routing and agent delegation.",
+   "I can explain how routing uses subagent metadata and descriptions.",
+   "I know Agent Script gives deterministic routing via graph nodes and works alongside LLM-based routing.",
+   "I can describe how shared context lets customers avoid repeating themselves.",
+   "I can explain how businesses scale agents without scaling complexity."
+  ],
+  "quiz": [
+   {
+    "question": "How does a superagent differ from a standard single-task Agentforce agent?",
+    "options": [
+     "A superagent is limited to one cloud (like Service or Sales), while a standard agent can span departments.",
+     "A superagent acts as a general-purpose coordinator that decomposes requests and directs a team of specialist agents, while a standard agent is designed to work alone on a single task.",
+     "A superagent uses only deterministic script logic, while a standard agent relies entirely on LLM-based routing.",
+     "A superagent eliminates the need for subagents by combining all domain expertise into a single model."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A superagent is a general-purpose coordinator that breaks down complex requests and directs specialist subagents. A standard agent is built for one cloud and works alone on a predefined workflow. The other options reverse that relationship, invent a deterministic-only claim, or say subagents are eliminated. Subagents are in fact central to orchestration."
+   },
+   {
+    "question": "When LLM-based routing needs to be replaced with precise, predictable task routing, which Agentforce capability enables deterministic routing via graph nodes?",
+    "options": [
+     "Floating Context",
+     "Agent Delegation",
+     "Agent Script",
+     "Task Decomposition"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Agent Script enables deterministic routing via graph nodes, so if-else instructions aren't needed. Agent Delegation is the handoff step and Task Decomposition is the splitting step. Floating Context isn't a capability described in this unit."
+   },
+   {
+    "question": "Which are the three core steps of the orchestration process?",
+    "options": [
+     "Task decomposition, intelligent task routing, agent delegation",
+     "Data ingestion, model training, deployment",
+     "Task routing, grounding, escalation",
+     "Authentication, decomposition, reporting"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names task decomposition, intelligent task routing and agent delegation as the three core steps."
+   },
+   {
+    "question": "What does task decomposition do?",
+    "options": [
+     "It merges several subagents into one agent.",
+     "It breaks a multi-intent request into distinct actions, each destined for the right specialized subagent.",
+     "It deletes unused subagents.",
+     "It stores user history for later sessions."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The orchestrating agent splits a request with multiple intents into distinct actions so each subagent can focus on what it does best. This avoids the slower responses of a single agent doing everything."
+   },
+   {
+    "question": "By default, how does intelligent task routing choose a subagent?",
+    "options": [
+     "By matching the user's intent against subagent metadata and descriptions",
+     "By picking subagents at random",
+     "By always using the first subagent created",
+     "By asking the customer which subagent to use"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Routing is LLM-based by default and matches the user's intent against subagent metadata and descriptions to find the best fit."
+   },
+   {
+    "question": "What is the purpose of shared context in multi-agent orchestration?",
+    "options": [
+     "It lets customers avoid repeating themselves, since all agents share user history and the primary agent retains full session state.",
+     "It forces each subagent to use the same actions.",
+     "It replaces the need for task routing.",
+     "It limits collaboration to a single cloud."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Shared context gives a seamless, unified experience across all agents, so customers never repeat themselves even when multiple agents collaborate."
+   },
+   {
+    "question": "Which statements about subagents are true? (Select all that apply.)",
+    "options": [
+     "They are domain-specific specialists.",
+     "Each has its own role, instructions and actions.",
+     "They execute assigned work and return results.",
+     "They are the single point of contact that the customer must choose between."
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Subagents are specialists with their own role, instructions and actions that return results to the orchestrating agent. The customer interacts with a single point of contact and doesn't pick among subagents."
+   },
+   {
+    "question": "What business benefit does multi-agent orchestration promise?",
+    "options": [
+     "Scaling from one agent to many without scaling complexity",
+     "Removing the need for any human oversight",
+     "Restricting AI to one department",
+     "Replacing Salesforce orgs with third-party platforms"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Customers interact with a single point of contact while a coordinated team of specialists works behind the scenes. That lets a business scale agents without scaling complexity."
+   },
+   {
+    "question": "How does deterministic routing via Agent Script relate to LLM-based routing?",
+    "options": [
+     "It completely replaces LLM-based routing in all cases.",
+     "It works in concert with LLM-based routing, for scenarios requiring precision.",
+     "It is only used for task decomposition.",
+     "It requires if-else instructions in every agent."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "LLM-based routing stays flexible by default. Agent Script graph nodes add deterministic routing where precision is needed, working alongside LLM routing and removing the need for if-else instructions."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,189 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce 360, the Salesforce AI agent platform that acts as a customer's digital workforce. It opens with a support-center scenario: a team buried under repetitive questions (order status, password resets) while high-value complex cases that need empathy and negotiation wait in the queue. The unit explains how Agentforce differs from rigid, scripted chatbots, and it lists the strategic advantages to emphasize when you position it. It takes about 5 minutes. The source is short and high level. It names no specific industries, so don't invent any.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Describe what Agentforce is and its core functionalities.",
+     "Identify the key problems Agentforce solves for customers.",
+     "Explain the primary features and benefits of Agentforce.",
+     "Recognize the industries and scenarios where Agentforce is most effective."
+    ]
+   },
+   {
+    "heading": "What Agentforce 360 is",
+    "points": [
+     "Agentforce 360 is the Salesforce AI agent platform that transforms how businesses interact with customers.",
+     "It is positioned as more than software: it is the customer's digital workforce.",
+     "Agents use advanced AI to understand context, learn from every interaction, and adapt to specific business needs.",
+     "Agents don't just chat. They make decisions, take action, and execute workflows without human intervention."
+    ]
+   },
+   {
+    "heading": "The problem it solves",
+    "points": [
+     "Support teams get overwhelmed by repetitive inquiries such as order status and password resets.",
+     "While the team handles those, complex, high-value cases that need empathy and negotiation sit in the queue. This is a bottleneck that plays out thousands of times a day.",
+     "Agentforce takes on repetitive work so people can focus on the complex cases that need a human touch."
+    ]
+   },
+   {
+    "heading": "Agentforce vs. traditional chatbots",
+    "points": [
+     "Traditional chatbots are rigid and scripted. They freeze when the script breaks.",
+     "Agentforce understands context, learns from interactions, adapts, decides, and acts."
+    ]
+   },
+   {
+    "heading": "Strategic advantages (why it matters when positioning)",
+    "points": [
+     "Deploy prebuilt skills across CRM, Slack, Tableau, partners, and more.",
+     "Let agents take action with existing workflows, code, and APIs.",
+     "Connect agents to any enterprise data without training AI models.",
+     "Deliver accurate outcomes powered by the Atlas Reasoning Engine."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce 360",
+    "definition": "The Salesforce AI agent platform that works as a customer's digital workforce. Its agents understand context, make decisions, and take action."
+   },
+   {
+    "term": "Digital workforce",
+    "definition": "AI agents that carry out work, such as executing workflows, alongside human employees."
+   },
+   {
+    "term": "Atlas Reasoning Engine",
+    "definition": "The engine that powers Agentforce so it can deliver accurate outcomes."
+   },
+   {
+    "term": "Prebuilt skills",
+    "definition": "Ready-made agent capabilities that can be deployed across CRM, Slack, Tableau, partners, and more."
+   },
+   {
+    "term": "Traditional chatbot",
+    "definition": "A rigid, scripted bot that freezes when the script breaks."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain what Agentforce 360 is: the Salesforce AI agent platform that acts as a digital workforce.",
+   "I can contrast Agentforce with scripted chatbots that freeze when the script breaks.",
+   "I can describe the support-center bottleneck Agentforce addresses.",
+   "I can list the four strategic advantages: prebuilt skills, action via existing workflows, code, and APIs, data without model training, and Atlas Reasoning Engine accuracy.",
+   "I remember that agents make decisions, take action, and execute workflows without human intervention."
+  ],
+  "quiz": [
+   {
+    "question": "What distinguishes Agentforce from traditional chatbots in how it handles customer interactions?",
+    "options": [
+     "It follows predefined scripts to ensure consistent responses across all customer inquiries.",
+     "It uses advanced AI to understand context, learn from interactions, and execute workflows without human intervention.",
+     "It requires human approval before taking any action to maintain quality control standards.",
+     "It specializes in handling only high-value complex cases that require empathy and negotiation."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce uses advanced AI to understand context, learn from interactions, and execute workflows without human intervention. Scripted responses describe traditional chatbots. The source doesn't say Agentforce needs human approval for every action. It also isn't limited to complex cases. Those cases are the ones humans are freed up to handle."
+   },
+   {
+    "question": "Which engine powers accurate outcomes in Agentforce?",
+    "options": [
+     "Einstein Discovery Engine",
+     "Atlas Reasoning Engine",
+     "Flow Orchestration Engine",
+     "Tableau Engine"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states that accurate outcomes are powered by the Atlas Reasoning Engine."
+   },
+   {
+    "question": "In the opening scenario, what problem does the support center have?",
+    "options": [
+     "Too few customers contact support.",
+     "Repetitive inquiries bury the team while complex, high-value cases wait in the queue.",
+     "Agents can't connect to Slack.",
+     "The chatbot is too advanced to maintain."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The team is buried under repetitive inquiries like order status and password resets. Complex cases needing empathy and negotiation languish."
+   },
+   {
+    "question": "Which are strategic advantages of Agentforce named in this unit? (Select all that apply.)",
+    "options": [
+     "Deploy prebuilt skills across CRM, Slack, Tableau, and partners",
+     "Connect agents to enterprise data without training AI models",
+     "Let agents take action with existing workflows, code, and APIs",
+     "Replace all human employees"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three appear in the source's list of advantages. The unit never claims agents replace all humans. It frames them as a digital workforce that frees people for complex work."
+   },
+   {
+    "question": "What happens to a traditional chatbot when its script breaks?",
+    "options": [
+     "It learns and adapts",
+     "It freezes",
+     "It escalates to the Atlas Reasoning Engine",
+     "It rewrites its script"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says traditional bots freeze when a script breaks. Agentforce adapts instead."
+   },
+   {
+    "question": "How does the unit describe Agentforce agents beyond chatting?",
+    "options": [
+     "They only answer questions",
+     "They make decisions, take action, and execute workflows",
+     "They only summarize data",
+     "They only route cases to humans"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says they don't just chat. They make decisions and take action, and they execute workflows."
+   },
+   {
+    "question": "What does it mean that agents can connect to enterprise data 'without training AI models'?",
+    "options": [
+     "Customers must build and train a custom model first.",
+     "Agents can use a customer's existing data without a model-training project.",
+     "Agents can't use customer data.",
+     "Agents only use public data."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The source lists connecting agents to any enterprise data without training AI models as an advantage, so no model-training effort is required."
+   },
+   {
+    "question": "When you position Agentforce, how does the unit frame what you offer?",
+    "options": [
+     "A simple scripted chatbot tool",
+     "A digital workforce with strategic advantages",
+     "A reporting dashboard only",
+     "A replacement for CRM"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says you aren't selling a tool. You're offering strategic advantages and a digital workforce."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

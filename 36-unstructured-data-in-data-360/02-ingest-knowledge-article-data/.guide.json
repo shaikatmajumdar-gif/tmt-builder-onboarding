@@ -1,0 +1,226 @@
+{
+ "guide": {
+  "overview": "This unit shows how to bring Salesforce Knowledge article data into Data 360 (Data Cloud) from your Salesforce CRM org. Knowledge articles hold both structured and unstructured data in custom text fields, such as process steps and FAQs. That makes them useful for grounding service replies and prompts in a customer's context. You ingest them with the Knowledge data bundle, which comes with default mappings to data model objects (DMOs). You do this in a Data 360 Playground by creating a new data stream from the Salesforce CRM source, deploying it, and checking that each data stream shows Success. The next unit builds a vector search index configuration on the Knowledge article object.",
+  "key_learnings": [
+   {
+    "heading": "Why Knowledge articles matter",
+    "points": [
+     "Knowledge articles come from your Salesforce Knowledge base. Experienced service agents and internal writers author them.",
+     "They are documents that can cover processes, such as how to reset a product to its defaults. They can also cover frequently asked questions, such as how much storage a product supports.",
+     "They contain both structured and unstructured data in custom text fields.",
+     "This data is useful for grounding service replies and prompts that are contextualized for a customer's use case."
+    ]
+   },
+   {
+    "heading": "How ingestion works",
+    "points": [
+     "In Data 360, you use the Knowledge article bundle (the Knowledge data bundle) to ingest Knowledge article data from your Salesforce org.",
+     "The bundle includes default mappings to the relevant data model objects (DMOs) in Data 360.",
+     "Knowledge objects were added in version 3.0 of the Service Cloud data bundle.",
+     "The badge requires a new custom Data 360 Playground. It has limited time. If it expires before you finish, you lose your work and must start over."
+    ]
+   },
+   {
+    "heading": "Steps to create the Knowledge data stream",
+    "points": [
+     "Launch your Data Cloud custom playground if you haven't already.",
+     "Click the App Launcher, enter `data`, and click the Data Cloud app.",
+     "In Data Cloud, click Connect & Unify, then click Data Streams, then click New.",
+     "Select the Salesforce CRM data source and click Next.",
+     "Leave the default Salesforce org selected, select the Knowledge data bundle, and click Next.",
+     "Review the fields in the data stream. The default selection is fine for this challenge. Click Next.",
+     "Review the new data streams and objects to be deployed from the data stream kit, then click Deploy."
+    ]
+   },
+   {
+    "heading": "Verifying your work",
+    "points": [
+     "Wait a few minutes, then refresh the page. The Last Run Status for each data stream must say Success before you proceed.",
+     "To verify, select a Knowledge object and review the mappings between the data lake object (DLO) and the data model object (DMO) in the Data Lake Objects tab.",
+     "Next unit: create a vector search index configuration for the Knowledge article object."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Knowledge article",
+    "definition": "A document in your Salesforce Knowledge base, such as a process guide or FAQ, with structured and unstructured data in custom text fields."
+   },
+   {
+    "term": "Knowledge data bundle",
+    "definition": "A Salesforce CRM data bundle that ingests Knowledge article data into Data 360. It includes default mappings to DMOs."
+   },
+   {
+    "term": "Data stream",
+    "definition": "A configured flow that brings data from a source, here Salesforce CRM, into Data 360."
+   },
+   {
+    "term": "Data stream kit",
+    "definition": "The package of data streams and objects that is deployed when you click Deploy on a bundle."
+   },
+   {
+    "term": "Data lake object (DLO)",
+    "definition": "The storage object in Data 360 where ingested data lands before it is mapped to a DMO."
+   },
+   {
+    "term": "Data model object (DMO)",
+    "definition": "A standardized Data 360 object to which ingested data is mapped."
+   },
+   {
+    "term": "Grounding",
+    "definition": "Supplying relevant, trusted data, such as Knowledge content, to make service replies and prompts specific to a customer's use case."
+   },
+   {
+    "term": "Last Run Status",
+    "definition": "The data stream status column. It must show Success before you proceed."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain that Knowledge articles hold structured and unstructured data in custom text fields.",
+   "Say why Knowledge data is useful for grounding replies and prompts.",
+   "Name the Knowledge data bundle and the Salesforce CRM source.",
+   "Recall that Knowledge objects came in version 3.0 of the Service Cloud data bundle.",
+   "Follow the path Connect & Unify > Data Streams > New > Salesforce CRM > Knowledge bundle > Deploy.",
+   "Confirm that Last Run Status says Success for every data stream.",
+   "Verify the DLO-to-DMO mappings in the Data Lake Objects tab.",
+   "Know that the next unit creates a vector search index configuration."
+  ],
+  "quiz": [
+   {
+    "question": "What kind of data do Salesforce Knowledge articles contain?",
+    "options": [
+     "Only structured data",
+     "Only unstructured data",
+     "Both structured and unstructured data in custom text fields",
+     "Only image files"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Knowledge articles contain both structured and unstructured data in custom text fields. That is why they are useful for grounding."
+   },
+   {
+    "question": "Which Data 360 feature do you use to ingest Knowledge article data from your Salesforce org?",
+    "options": [
+     "The Knowledge data bundle",
+     "A CSV upload",
+     "A Marketing Cloud connector",
+     "A flow in Flow Builder"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You ingest Knowledge article data with the Knowledge article (data) bundle from the Salesforce CRM data source. It includes default DMO mappings."
+   },
+   {
+    "question": "Which data source do you select when creating the new data stream?",
+    "options": [
+     "Amazon S3",
+     "Salesforce CRM",
+     "Web connector",
+     "Mobile SDK"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You select the Salesforce CRM data source, leave the default org selected, and then choose the Knowledge bundle."
+   },
+   {
+    "question": "In which version of the Service Cloud data bundle were Knowledge objects added?",
+    "options": [
+     "1.0",
+     "2.5",
+     "3.0",
+     "4.0"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Knowledge objects were added in version 3.0 of the Service Cloud data bundle."
+   },
+   {
+    "question": "Where do you navigate in Data Cloud to start creating the data stream?",
+    "options": [
+     "Setup > Users",
+     "Connect & Unify > Data Streams > New",
+     "Segments > New",
+     "Einstein Studio > Models"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "In the Data Cloud app, click Connect & Unify, then Data Streams, then New."
+   },
+   {
+    "question": "What should you check before moving on after deploying?",
+    "options": [
+     "That Last Run Status for each data stream says Success",
+     "That the playground has been deleted",
+     "That all fields were deselected",
+     "That a segment has been published"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Wait a few minutes, refresh, and make sure the Last Run Status for each data stream is Success."
+   },
+   {
+    "question": "How do you verify the mappings after ingestion?",
+    "options": [
+     "Run a SOQL query in Developer Console",
+     "Select a Knowledge object and review the DLO-to-DMO mappings in the Data Lake Objects tab",
+     "Open the Knowledge article in Lightning Experience",
+     "Check Setup Audit Trail"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Select a Knowledge object and review the data mappings between the data lake object and the data model object in the Data Lake Objects tab."
+   },
+   {
+    "question": "What is the recommended field selection for this challenge?",
+    "options": [
+     "Deselect all optional fields",
+     "Add every available custom field",
+     "Keep the default selection",
+     "Include only the title field"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit says the default selection is perfectly fine for this challenge."
+   },
+   {
+    "question": "Which are valid purposes of Knowledge article data in Data 360? Select all that apply.",
+    "options": [
+     "Grounding service replies",
+     "Grounding prompts contextualized to a customer's use case",
+     "Replacing the Salesforce CRM org",
+     "Being the source data for a vector search index in the next unit"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The articles ground replies and prompts, and the next unit creates a vector search index configuration on the Knowledge article object. They do not replace the CRM org."
+   },
+   {
+    "question": "What happens if your Data 360 Playground expires before you finish the badge?",
+    "options": [
+     "Your work is kept indefinitely",
+     "You lose access to your work and must start over",
+     "Points are doubled",
+     "The org is extended automatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "If you don't complete all units before the org expires, you lose access to your work and must start over."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

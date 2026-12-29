@@ -1,0 +1,243 @@
+{
+ "guide": {
+  "overview": "This unit shows you how to give the Pronto Interview Agent reference data and actions. First, you create an Agentforce Data Library from a job description PDF and attach it to the agent. Next, you add the standard Answer Questions with Knowledge (AQWK) action to the Pass to Human subagent from the Asset Library. Then you reference that action in the subagent's instructions with the @ menu. Last, you add a placeholder action, Set Eligibility to True, to see how Flow and Prompt Template actions fit in. You then delete the placeholder, because the agent doesn't yet gather and verify candidate contact information.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Create an Agentforce Data Library and associate it with an agent. The library gives the agent reference data about candidate roles.",
+     "Configure and manage actions within a subagent.",
+     "Add actions such as Flows and Prompt Templates."
+    ]
+   },
+   {
+    "heading": "Add an Agentforce Data Library",
+    "points": [
+     "Purpose: the agent needs the job description of the role candidates are interested in, so you give it a data library.",
+     "Save the agent first. Then download the Job Description PDF to your computer.",
+     "Select the back arrow to leave Agentforce Builder. Select Data, then Data Libraries. This opens a new browser tab.",
+     "Create the library with Name `Pronto Roles To Hire` and Description `Job descriptions for roles at Pronto`. Select Save.",
+     "Set Data Type to Files. Select Select Files, choose the downloaded PDF, and select Upload. When the upload completes, select Done.",
+     "Return to Agentforce Studio and open the Pronto Interview Agent. Select Data, then Data Library. In the Data Library section, select the Pronto Roles To Hire library.",
+     "Sequence to remember: create the library, upload the file, open the agent, then Data > Data Library > choose the library. You don't link it through the canvas or the Asset Library."
+    ]
+   },
+   {
+    "heading": "Add the AQWK action",
+    "points": [
+     "Answer Questions With Knowledge is often called the AQWK action. It is a standard action in the Asset Library, and it uses the data library to answer questions.",
+     "Select the plus (+) sign next to the Pass to Human subagent and select Add from Asset Library.",
+     "Search for Answer. Select the Select button for Answer Questions with Knowledge, then select Add to Agent.",
+     "The subagent now shows the associated action in the explorer, in the canvas, and in Agent Script."
+    ]
+   },
+   {
+    "heading": "Use the AQWK action in instructions",
+    "points": [
+     "Open the Pass to Human subagent in Canvas view.",
+     "Add this sentence to the end of the existing instructions: `Answer whatever other questions the candidate has about the role or Pronto using`.",
+     "After the word 'using', type the @ symbol. A menu lists the resources available to this subagent.",
+     "Select Actions, then select Answer Questions with Knowledge. This inserts a reference to the action in the instructions."
+    ]
+   },
+   {
+    "heading": "Add placeholder actions",
+    "points": [
+     "Scenario: you want an action that records a candidate's eligibility by setting the Eligibility field on the Candidate object to True. A Salesforce Flow suits this, so you add a placeholder and create the flow later.",
+     "Save the agent. Select the plus (+) sign next to the Pass to Human subagent.",
+     "Set Action Name to `Set Eligibility to True`. Set Description to `Set the Eligibility field on the Candidate object to True.` Set Reference Action Type to Placeholder action. Select Create and Open.",
+     "Other action types include Flow and Prompt Template. If an active flow called Set Eligibility to True existed, you would choose Flow as the type and then select that flow.",
+     "The subagent now has the new action. You could create the flow and update the action to use it.",
+     "In this scenario you remove the action. The agent doesn't yet gather and verify the candidate's contact information, so more work is needed before this functionality makes sense.",
+     "To delete it: in the Explorer, hover over the action, select the 3 dots, select Delete, then select Save."
+    ]
+   },
+   {
+    "heading": "Resources and challenge",
+    "points": [
+     "Resources listed include Agent Script patterns (using variables, list variables, enforcing subagent sequencing with variables), the Agentforce Builder website, and the Trailhead modules Quick Start: Assemble a Service Agent with Agentforce Builder and Programmatic Instructions in Agentforce.",
+     "The unit ends with a challenge worth 100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Data Library",
+    "definition": "A library of reference data, such as uploaded files, that an agent can use to ground its answers. In this unit it is named Pronto Roles To Hire and holds the job description PDF."
+   },
+   {
+    "term": "AQWK action",
+    "definition": "The Answer Questions With Knowledge action, a standard action in the Asset Library. It answers questions from the agent's data."
+   },
+   {
+    "term": "Asset Library",
+    "definition": "The library of standard actions you can add to a subagent through Add from Asset Library."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A part of the agent that has its own instructions and actions. In this unit, the Pass to Human subagent."
+   },
+   {
+    "term": "Placeholder action",
+    "definition": "An action type that reserves a spot for an action you will build later, such as a flow."
+   },
+   {
+    "term": "Reference Action Type",
+    "definition": "The setting that decides what an action calls. Options include Flow, Prompt Template, and Placeholder action."
+   },
+   {
+    "term": "@ menu",
+    "definition": "The menu that appears when you type @ in subagent instructions. It lists the resources available to the subagent, such as actions."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "The script view of the agent, where the subagent and its associated actions also appear."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Instruction sentence added to the Pass to Human subagent",
+    "language": "",
+    "code": "Answer whatever other questions the candidate has about the role or Pronto using @actions.Answer_Questions_with_Knowledge"
+   },
+   {
+    "title": "Placeholder action settings",
+    "language": "",
+    "code": "Action Name: Set Eligibility to True\nDescription: Set the Eligibility field on the Candidate object to True.\nReference Action Type: Placeholder action"
+   }
+  ],
+  "revision_checklist": [
+   "I can list the steps to create the Pronto Roles To Hire data library with Data Type Files.",
+   "I can attach a data library to an agent using Data > Data Library.",
+   "I know the AQWK action stands for Answer Questions With Knowledge and comes from the Asset Library.",
+   "I can add an action to a subagent with the + sign and Add from Asset Library.",
+   "I can reference an action in instructions by typing @ and selecting Actions.",
+   "I can create a placeholder action and name the action types (Flow, Prompt Template, Placeholder).",
+   "I can delete an action from the Explorer and save the agent.",
+   "I understand why the Set Eligibility to True action was removed in this unit."
+  ],
+  "quiz": [
+   {
+    "question": "Which standard agent in the Asset Library uses the Agentforce Data Library?",
+    "options": [
+     "Set Eligibility to True",
+     "Pronto Roles To Hire",
+     "Pass to Human",
+     "Answer Questions with Knowledge"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Answer Questions with Knowledge (the AQWK action) is the standard Asset Library item that uses the data library to answer questions. The question says 'agent', but this is an action. Set Eligibility to True is a placeholder action you create yourself. Pronto Roles To Hire is the data library, not an Asset Library item. Pass to Human is a subagent."
+   },
+   {
+    "question": "After creating a Data Library, what is the correct sequence of steps to make this data available to the agent?",
+    "options": [
+     "Open the agent, select Data, select Data Library, and choose the data library.",
+     "Open the agent, type the @ symbol in the canvas instructions, and select the data library.",
+     "Open the specific subagent, select Add from Asset Library, and search for the data library.",
+     "Open the Data Library browser tab, select the agent, and link the PDF directly to the canvas."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You open the agent, select Data, then Data Library, and choose the library. The @ menu references resources such as actions, not the data library. The Asset Library holds standard actions, not your libraries. The PDF is uploaded to the library, not linked to the canvas."
+   },
+   {
+    "question": "What Data Type did you choose when creating the Pronto Roles To Hire data library?",
+    "options": [
+     "Files",
+     "Knowledge articles",
+     "Flow",
+     "Prompt Template"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You set Data Type to Files and uploaded the Job Description PDF. Flow and Prompt Template are action types, not data types."
+   },
+   {
+    "question": "Why was the Job Description PDF added to a data library?",
+    "options": [
+     "So the agent has reference data about the roles candidates are interested in",
+     "So the agent can set the Eligibility field to True",
+     "So the agent can transfer conversations to a human",
+     "So the agent can run a flow"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The data library gives the agent reference data about the roles at Pronto. The other options describe unrelated actions or subagents."
+   },
+   {
+    "question": "How do you add the AQWK action to the Pass to Human subagent?",
+    "options": [
+     "Select + next to the subagent, choose Add from Asset Library, search for Answer, select the action, and select Add to Agent",
+     "Type @ in the global agent settings and choose Data Library",
+     "Create a flow named Answer Questions with Knowledge",
+     "Delete the subagent and recreate it"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The AQWK action is a standard Asset Library action, added through the + next to the subagent and then Add from Asset Library."
+   },
+   {
+    "question": "What happens when you type the @ symbol in a subagent's instructions in Canvas view?",
+    "options": [
+     "A menu opens that lists the resources available to the subagent, such as Actions",
+     "The agent is saved and published",
+     "The data library is uploaded",
+     "The subagent is deleted"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The @ symbol opens a menu of resources available to the subagent. You choose Actions and then the specific action to reference it in the instructions."
+   },
+   {
+    "question": "Which Reference Action Types are mentioned for actions in this unit? Select all that apply.",
+    "options": [
+     "Placeholder action",
+     "Flow",
+     "Prompt Template",
+     "Data Library"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit mentions Placeholder action, Flow, and Prompt Template as action types. A Data Library is attached to the agent through Data, not chosen as an action type."
+   },
+   {
+    "question": "Why was the Set Eligibility to True placeholder action deleted at the end of the unit?",
+    "options": [
+     "The agent doesn't yet gather and verify the candidate's contact information, so more work is needed before this action makes sense",
+     "Placeholder actions can't be deleted once saved",
+     "Flows can't set fields on the Candidate object",
+     "The AQWK action replaces it automatically"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit explains the agent isn't yet gathering and verifying contact information, so the action is removed for now. You delete it from the Explorer through the 3 dots menu and Delete, then save."
+   },
+   {
+    "question": "Which choice describes how the action is removed from the subagent?",
+    "options": [
+     "Hover over it in the Explorer, select the 3 dots, select Delete, and save the agent",
+     "Select the back arrow in Agentforce Builder",
+     "Remove the data library from Data Library",
+     "Edit the PDF and re-upload it"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Actions are deleted in the Explorer through the 3 dots menu and Delete. Then you select Save."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

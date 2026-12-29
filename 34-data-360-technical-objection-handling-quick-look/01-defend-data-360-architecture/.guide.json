@@ -1,0 +1,289 @@
+{
+ "guide": {
+  "overview": "This unit teaches Solution Engineers and Specialist AEs how to defend Data 360 architecture when customers push back. Customers often compare Data 360 with their existing data lakes, legacy Master Data Management (MDM) systems and standalone AI tools. You practice with Slackbot as an AI sparring partner. You set a skeptical persona, such as an Enterprise Architect or CIO, then work through six scenarios. They cover Zero Copy, the Key Ring and identity resolution, Data Spaces and ABAC, Insights, RAG with Agentforce, and Segmentation and Activation. The unit takes about 5 minutes and ends with a challenge.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and purpose",
+    "points": [
+     "Apply your knowledge of Data 360's core architecture to confidently handle common technical customer objections.",
+     "Use Slackbot to simulate customer conversations and practice objection handling.",
+     "Knowing the features is only the first step. The real test is how well you defend the architecture when a customer pushes back.",
+     "Customers will compare Data 360 to their existing data lakes, legacy MDM systems and standalone AI tools."
+    ]
+   },
+   {
+    "heading": "Setting up the Slackbot sparring partner",
+    "points": [
+     "Open Slackbot and paste the persona prompt. Choose a role for the skeptic, such as Enterprise Architect, and a role for yourself, such as Solution Engineer.",
+     "The prompt tells Slackbot to give a tough technical objection on a topic you supply. The objection might say Data 360 won't work for the enterprise, is too expensive or is redundant.",
+     "You respond, and Slackbot grades you on accuracy, conciseness and architectural best practices. It then asks a follow-up question and keeps replies brief and conversational.",
+     "Paste the scenario prompts one at a time.",
+     "Slackbot may produce stubborn or inaccurate objections. To end the roleplay, tell Slackbot to 'stop this scenario'. If it gives no feedback, ask for feedback."
+    ]
+   },
+   {
+    "heading": "Scenario 1: Data ingestion and Zero Copy",
+    "points": [
+     "Customer context: Snowflake is the enterprise data lake.",
+     "Explain Zero Copy Data Federation. Customers do not need to physically copy petabytes of transaction history into Salesforce.",
+     "Use External Data Lake Objects to create reference pointers. This keeps storage costs down while giving access to live data."
+    ]
+   },
+   {
+    "heading": "Scenario 2: Data modeling and unification (Key Ring vs Golden Record)",
+    "points": [
+     "Customer context: a legacy MDM system already exists.",
+     "Contrast the MDM Golden Record with the Data 360 Key Ring.",
+     "MDM is destructive. It picks one best email and ignores the others.",
+     "Data 360 is non-destructive. It keeps all contact points linked to the Unified Individual. This makes it flexible for Marketing, Sales and Service contexts."
+    ]
+   },
+   {
+    "heading": "Scenario 3: Governance and security",
+    "points": [
+     "Customer context: a global brand that cannot let European marketers see North American data and cannot expose PII to service agents.",
+     "Use Data Spaces for macro-level logical partitioning.",
+     "Then explain Attribute-Based Access Control (ABAC) using Data Tagging.",
+     "Use Dynamic Data Masking to obfuscate PII, such as Social Security Numbers, from specific users in real time."
+    ]
+   },
+   {
+    "heading": "Scenario 4: Insights and performance",
+    "points": [
+     "Customer concern: compute cost and latency when calculating Lifetime Value and real-time website clicks.",
+     "Complex, historical metrics such as Lifetime Value should use Calculated Insights on optimized batch schedules. This saves Data Services or Flex Credits.",
+     "Real-time website clicks should use Streaming Insights or Real-Time Insights to drive immediate actions."
+    ]
+   },
+   {
+    "heading": "Scenario 5: Agentforce and trusted AI",
+    "points": [
+     "Customer concern: LLM hallucinations and agents giving incorrect answers about complex policies.",
+     "Explain Retrieval Augmented Generation (RAG).",
+     "Data 360 ingests unstructured data, such as 50-page policy PDFs, and chunks it.",
+     "Vector Search Indexes then ground the AI agent in trusted, enterprise-specific knowledge."
+    ]
+   },
+   {
+    "heading": "Scenario 6: Segmentation and activation",
+    "points": [
+     "Customer fears: sending a B2C retail promo to a B2B corporate email, bypassing a system-level opt-out, and passing complex 1:N purchase history into flat marketing tables.",
+     "Defend the Hybrid Strategy. Marketers filter the audience on the Unified Individual to evaluate aggregate metrics.",
+     "They set the Activation Membership to output the standard Individual. This strictly preserves source-specific consent and context.",
+     "Data 360 handles 1:N Related Attributes, such as a list of recent purchases, by automatically packaging them as JSON code blocks. Downstream marketing platforms can parse them easily."
+    ]
+   },
+   {
+    "heading": "Summary",
+    "points": [
+     "Objection handling is a muscle that must be trained.",
+     "Practicing with Slackbot prepares you to articulate the value of Zero Copy, the Key Ring model, Data Spaces, optimized Insights, RAG-powered Agentforce and secure Segmentation and Activation in real customer meetings."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Zero Copy Data Federation",
+    "definition": "Accessing data in an external platform, such as a Snowflake data lake, without physically copying it into Salesforce."
+   },
+   {
+    "term": "External Data Lake Object",
+    "definition": "An object that creates a reference pointer to external data. It keeps storage costs down and gives access to live data."
+   },
+   {
+    "term": "Golden Record",
+    "definition": "The MDM approach of choosing one best value, such as one email, and ignoring the others. This is destructive."
+   },
+   {
+    "term": "Key Ring",
+    "definition": "The Data 360 approach that keeps all contact points linked to the Unified Individual. It is non-destructive."
+   },
+   {
+    "term": "Unified Individual",
+    "definition": "The unified profile that links a person's contact points across sources."
+   },
+   {
+    "term": "Data Space",
+    "definition": "A mechanism for macro-level logical partitioning of data, for example by region or brand."
+   },
+   {
+    "term": "Attribute-Based Access Control (ABAC)",
+    "definition": "Access control based on attributes, implemented with Data Tagging."
+   },
+   {
+    "term": "Dynamic Data Masking",
+    "definition": "Real-time obfuscation of PII, such as Social Security Numbers, from specific users."
+   },
+   {
+    "term": "Calculated Insights",
+    "definition": "Complex, historical, multidimensional metrics, such as Lifetime Value, that run on optimized batch schedules."
+   },
+   {
+    "term": "Streaming Insights / Real-Time Insights",
+    "definition": "Insights for real-time events, such as website clicks, that drive immediate actions."
+   },
+   {
+    "term": "Retrieval Augmented Generation (RAG)",
+    "definition": "A technique that grounds an AI agent in trusted, enterprise-specific knowledge retrieved from ingested, chunked unstructured data."
+   },
+   {
+    "term": "Vector Search Index",
+    "definition": "An index over chunked unstructured data. It is used to retrieve relevant content to ground the agent."
+   },
+   {
+    "term": "Hybrid Strategy",
+    "definition": "Filtering an audience on the Unified Individual while setting Activation Membership to the standard Individual to preserve consent and context."
+   },
+   {
+    "term": "Related Attributes (1:N)",
+    "definition": "One-to-many data, such as recent purchases. Data 360 packages it as JSON code blocks for activation."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain Zero Copy and External Data Lake Objects against a Snowflake data lake objection.",
+   "I can contrast the destructive MDM Golden Record with the non-destructive Key Ring.",
+   "I can describe Data Spaces, ABAC, Data Tagging and Dynamic Data Masking.",
+   "I can choose Calculated Insights or Streaming/Real-Time Insights depending on the metric.",
+   "I can explain RAG, chunking and Vector Search Indexes for grounding Agentforce.",
+   "I can defend the Hybrid Strategy and the JSON packaging of 1:N Related Attributes.",
+   "I know how to set up the Slackbot persona, stop a scenario and ask for feedback."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary benefit of using a Slackbot to practice technical objection handling?",
+    "options": [
+     "It automatically builds Data 360 dashboards for your customer.",
+     "It generates custom SQL code for complex Calculated Insights.",
+     "It simulates realistic, dynamic customer scenarios so you can safely test your knowledge.",
+     "It permanently masks your customer's PII data."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Slackbot acts as a sparring partner. It plays a skeptical CIO or Enterprise Architect so you can practice in a safe environment. It does not build dashboards, generate SQL or mask data."
+   },
+   {
+    "question": "What is the primary reason a Technical Seller must understand Data 360's distinct architectural concepts?",
+    "options": [
+     "To write complex SQL queries for legacy database migrations.",
+     "To bypass the need for any data transforms or harmonization during implementation.",
+     "To manually configure physical servers and storage nodes for the customer's tenant.",
+     "To effectively counter common technical objections regarding data duplication, rigid data models, and enterprise security governance."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Sellers must defend the architecture against objections about duplication (Zero Copy), rigid models (Key Ring) and governance (Data Spaces, ABAC). The other options describe tasks that are not the seller's role or are not true."
+   },
+   {
+    "question": "A customer uses Snowflake as their data lake and worries about copying petabytes of transaction history. What should you explain?",
+    "options": [
+     "Zero Copy Data Federation with External Data Lake Objects as reference pointers",
+     "They must migrate all history into Salesforce first",
+     "Use Calculated Insights to compress the data",
+     "Use Data Spaces to archive the history"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Zero Copy lets Data 360 reference live data in place through External Data Lake Objects. This keeps storage costs down. The other options do not address copying."
+   },
+   {
+    "question": "How does the Data 360 Key Ring differ from an MDM Golden Record?",
+    "options": [
+     "Both are destructive",
+     "The Golden Record keeps all contact points, and the Key Ring keeps one",
+     "The Key Ring is non-destructive and keeps all contact points linked to the Unified Individual, while MDM picks one best value",
+     "The Key Ring only works for Marketing"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "MDM is destructive because it picks one best email and ignores the rest. Data 360 keeps all contact points linked, which makes it flexible across Marketing, Sales and Service."
+   },
+   {
+    "question": "Which combination addresses a requirement to keep European marketers from seeing North American data and to hide PII from service agents?",
+    "options": [
+     "Zero Copy and Vector Search Indexes",
+     "Data Spaces for logical partitioning, plus ABAC with Data Tagging and Dynamic Data Masking",
+     "Streaming Insights and Calculated Insights",
+     "Key Ring and Golden Record"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data Spaces partition data at the macro level. ABAC through Data Tagging and Dynamic Data Masking obfuscates PII in real time for specific users."
+   },
+   {
+    "question": "Which approach fits Lifetime Value versus real-time website clicks?",
+    "options": [
+     "Streaming Insights for Lifetime Value and Calculated Insights for clicks",
+     "Calculated Insights on batch schedules for Lifetime Value, and Streaming or Real-Time Insights for clicks",
+     "Calculated Insights for both",
+     "Zero Copy for both"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Complex historical metrics suit optimized batch Calculated Insights, which saves Data Services or Flex Credits. Real-time clicks need Streaming or Real-Time Insights to trigger immediate actions."
+   },
+   {
+    "question": "How do you address concerns about LLM hallucinations about complex customer policies?",
+    "options": [
+     "Retrieval Augmented Generation, where unstructured data such as policy PDFs is ingested and chunked and Vector Search Indexes ground the agent",
+     "Disable the agent",
+     "Use Dynamic Data Masking on the policies",
+     "Use Calculated Insights to write the answers"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "RAG grounds the agent in trusted, enterprise-specific knowledge. Data 360 ingests unstructured data, chunks it and retrieves it through Vector Search Indexes."
+   },
+   {
+    "question": "In the Hybrid Strategy for segmentation and activation, what is done to preserve consent and context?",
+    "options": [
+     "Filter on the standard Individual and activate the Unified Individual",
+     "Filter the audience on the Unified Individual, and set the Activation Membership to the standard Individual",
+     "Copy all profiles into a Golden Record",
+     "Remove all opt-outs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Filtering on the Unified Individual gives aggregate metrics. Outputting the standard Individual strictly preserves source-specific consent and context, which avoids mixing B2C and B2B or bypassing opt-outs."
+   },
+   {
+    "question": "How does Data 360 deliver 1:N Related Attributes, such as recent purchases, to flat-table marketing platforms?",
+    "options": [
+     "It drops them",
+     "It packages them automatically as JSON code blocks that downstream platforms can parse",
+     "It requires manual CSV exports",
+     "It converts them into a single Golden Record"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 automatically packages 1:N Related Attributes as JSON code blocks for easy parsing downstream."
+   },
+   {
+    "question": "Which are correct ways to run a Slackbot practice session? Select all that apply.",
+    "options": [
+     "Paste the persona prompt first, then paste the scenario prompts one at a time",
+     "Tell Slackbot to 'stop this scenario' when you want to end the roleplay",
+     "Ask for feedback if Slackbot does not provide any",
+     "Assume every Slackbot objection is technically accurate"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit says to set the persona and then paste scenarios one at a time. It also says to use 'stop this scenario' to end a roleplay and to ask for feedback if none is given. Slackbot may give stubborn or inaccurate objections, so you shouldn't assume they are accurate."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

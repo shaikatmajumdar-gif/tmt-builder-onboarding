@@ -1,0 +1,236 @@
+{
+ "guide": {
+  "overview": "This unit explains why scaling AI inside an enterprise tends to fail and how Agentforce multi-agent orchestration addresses it. Organizations usually get stuck between two failed architectures: the monolithic agent (one huge agent that does everything) and the fragmented maze (many isolated agents that don't share context). Multi-agent orchestration uses a superagent as the primary orchestrator and single point of contact. The superagent coordinates specialist subagents through three pillars: task decomposition, intelligent task routing and agent delegation. The result is that you scale from one agent to many without scaling complexity. Time estimate: about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Analyze the two failed AI scaling architectures and explain the operational consequences of each.",
+     "Explain how multi-agent orchestration resolves the monolith-versus-maze dilemma through three core pillars.",
+     "Articulate the business value of establishing a superagent as the primary orchestrator."
+    ]
+   },
+   {
+    "heading": "What multi-agent orchestration and the superagent are",
+    "points": [
+     "A single agent can't solve every problem. Agentforce multi-agent orchestration lets agents work together as a unified team on complex, end-to-end workflows.",
+     "It lets a business scale agents from one to many without scaling complexity. It does this by giving users a single point of contact: a superagent.",
+     "A superagent is the primary orchestrator. It is the central intelligence and the user's single point of contact. It maintains conversation context, decomposes complex requests and delegates sub-tasks to domain experts (specialist subagents)."
+    ]
+   },
+   {
+    "heading": "Why it matters (business value)",
+    "points": [
+     "Move beyond chat: replace monolithic, bloated agents with specialized subagents that reason, plan and act. Their narrow scopes and limited responsibilities mean they hallucinate less and give more relevant, accurate responses.",
+     "Stop agent sprawl: users get one point of contact instead of a confusing maze. The orchestrator keeps shared context and user history through the whole interaction, so users never repeat themselves when tasks are delegated.",
+     "Innovate with centralized governance: business units such as finance, legal or marketing can safely build and test their own purpose-built agents. With Agentforce observability, IT keeps clear visibility and fine-grained control over every action and decision across the agent network.",
+     "When positioning this to customers, the superagent is the front door. A team of specialist subagents works behind the scenes to deliver a seamless customer experience."
+    ]
+   },
+   {
+    "heading": "Pitfall 1: The monolithic agent",
+    "points": [
+     "Organizations try to build one single, massive agent to handle every business process.",
+     "Reality: the agent becomes bloated and extremely difficult to maintain.",
+     "Result: it is a single point of failure, slow to update and hard to govern."
+    ]
+   },
+   {
+    "heading": "Pitfall 2: The fragmented maze",
+    "points": [
+     "Organizations deploy dozens of isolated, specialized agents, for example separate agents for sales, service and shipping.",
+     "Siloed experiences: users must know exactly which agent to ask for help.",
+     "User friction: customers juggle multiple chat windows, re-authenticate several times and navigate different digital properties.",
+     "Context loss: isolated agents can't share data. A user who gives an order number to a sales agent must repeat it after transfer to a service agent. The agents lack floating context that persists across engagement channels."
+    ]
+   },
+   {
+    "heading": "The three core pillars of a superagent",
+    "points": [
+     "Task decomposition: breaks multi-step requests into distinct actions for different agents.",
+     "Intelligent task routing: routes each task to the best-fit agent by matching intent against agent metadata.",
+     "Agent delegation: hands tasks off to subagents and coordinates a unified customer response.",
+     "Agents share user history and context, so customers never repeat themselves when agents collaborate behind the scenes."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Multi-agent orchestration",
+    "definition": "Agentforce capability that lets multiple agents work together as a unified team on complex, end-to-end workflows, behind a single point of contact."
+   },
+   {
+    "term": "Superagent",
+    "definition": "The primary orchestrator and user's single point of contact. It keeps conversation context, decomposes requests and delegates sub-tasks to specialist subagents."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A specialist agent with a narrow scope and limited responsibilities. It handles delegated tasks and hallucinates less as a result."
+   },
+   {
+    "term": "Monolithic agent",
+    "definition": "One massive agent built to handle every business process. It is hard to maintain and is a single point of failure."
+   },
+   {
+    "term": "Fragmented maze",
+    "definition": "Many isolated, specialized agents that don't share context. They cause siloed experiences, user friction and context loss."
+   },
+   {
+    "term": "Task decomposition",
+    "definition": "Pillar that breaks multi-step requests into distinct actions for different agents."
+   },
+   {
+    "term": "Intelligent task routing",
+    "definition": "Pillar that sends tasks to the best-fit agent by matching intent against metadata."
+   },
+   {
+    "term": "Agent delegation",
+    "definition": "Pillar that hands tasks off to subagents and coordinates a unified customer response."
+   },
+   {
+    "term": "Floating context",
+    "definition": "Context that persists across engagement channels. Isolated agents lack it, so users must repeat information."
+   },
+   {
+    "term": "Agent sprawl",
+    "definition": "An uncontrolled proliferation of disconnected agents that creates a confusing maze for users."
+   },
+   {
+    "term": "Agentforce observability",
+    "definition": "Gives IT clear visibility and fine-grained control over every action and decision across the agent network."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe the monolithic agent pitfall and its consequences (bloated, hard to maintain, single point of failure, slow to update, hard to govern).",
+   "I can describe the fragmented maze pitfall (siloed experiences, user friction, context loss).",
+   "I can define a superagent and say how it differs from a subagent.",
+   "I can name and explain the three pillars: task decomposition, intelligent task routing, agent delegation.",
+   "I can explain the three business benefits: move beyond chat, stop agent sprawl, centralized governance.",
+   "I know that shared context and user history mean customers never repeat themselves."
+  ],
+  "quiz": [
+   {
+    "question": "A company builds one massive AI agent to handle every business process—sales, service, billing, and logistics. Six months later, a single bug in the billing logic brings the entire system down. Which architectural pitfall does this scenario best illustrate?",
+    "options": [
+     "The fragmented maze, where isolated agents cannot share context across departments",
+     "The monolithic agent pitfall, where a single bloated system becomes a single point of failure",
+     "A task decomposition failure, where the superagent breaks requests into incorrect sub-tasks",
+     "An intelligent routing error, where the LLM mismatches user intent to the wrong subagent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "One agent handling everything is the monolithic pitfall. A bug in one area takes down the whole system because it is a single point of failure. The maze involves many isolated agents. The other two options describe orchestration pillars, and this scenario has no superagent."
+   },
+   {
+    "question": "In multi-Agent orchestration, which core pillar is responsible for matching a user’s request to the best-fit subagent based on the agent’s metadata and descriptions?",
+    "options": [
+     "Agent delegation",
+     "Floating context",
+     "Intelligent task routing",
+     "Task decomposition"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Intelligent task routing matches intent against agent metadata to find the best-fit agent. Delegation hands off the task, and decomposition splits the request. Floating context is not one of the three pillars."
+   },
+   {
+    "question": "Which of the following are consequences of the fragmented maze architecture? (Select all that apply.)",
+    "options": [
+     "Users must know which agent to ask",
+     "Users re-authenticate multiple times",
+     "One bug can bring down the entire system",
+     "Users repeat information such as an order number after a transfer"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The maze causes siloed experiences, user friction (multiple windows and re-authentication) and context loss. A single point of failure is the monolith's problem."
+   },
+   {
+    "question": "What is the role of a superagent?",
+    "options": [
+     "It replaces all subagents with one large agent",
+     "It acts as primary orchestrator and single point of contact, keeping context and delegating to specialists",
+     "It only handles authentication for other agents",
+     "It is a specialist agent for a single department"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The superagent is the central intelligence and front door. It maintains context, decomposes requests and delegates to domain experts. It does not replace subagents."
+   },
+   {
+    "question": "Which pillar breaks a multi-step request into distinct actions for different agents?",
+    "options": [
+     "Task decomposition",
+     "Intelligent task routing",
+     "Agent delegation",
+     "Agentforce observability"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Task decomposition splits multi-step requests into distinct actions. Routing picks the agent, and delegation hands off the work. Observability is a governance capability, not a pillar."
+   },
+   {
+    "question": "Why do specialized subagents tend to give more accurate responses than a monolithic agent?",
+    "options": [
+     "They have narrow scopes and limited responsibilities, so they hallucinate less",
+     "They never need context",
+     "They bypass governance",
+     "They use more channels"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Narrow scope and limited responsibility reduce hallucination and improve relevance. The other options are not claimed, and subagents share context rather than needing none."
+   },
+   {
+    "question": "How does Agentforce observability support centralized governance?",
+    "options": [
+     "It lets IT see and finely control every action and decision across the agent network",
+     "It stops business units from building agents",
+     "It merges all agents into one",
+     "It removes the need for a superagent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Observability gives IT visibility and fine-grained control. This lets business units like finance, legal or marketing safely build and test their own agents."
+   },
+   {
+    "question": "Which describes the monolithic agent's operational consequences?",
+    "options": [
+     "Slow to update, hard to govern, and a single point of failure",
+     "Users must juggle multiple chat windows",
+     "Agents lose floating context across channels",
+     "Too many specialist agents exist"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A bloated monolith is difficult to maintain, slow to update, hard to govern and a single point of failure. The other options describe the maze."
+   },
+   {
+    "question": "Which pillar hands off tasks to subagents and coordinates a unified customer response?",
+    "options": [
+     "Task decomposition",
+     "Agent delegation",
+     "Intelligent task routing",
+     "Floating context"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agent delegation hands tasks to subagents and coordinates the unified response."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

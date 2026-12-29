@@ -1,0 +1,195 @@
+{
+ "guide": {
+  "overview": "This unit covers the experiment phase of the agent development lifecycle (ADLC). After an agent is deployed, the A/B testing API runs different agent versions against each other in real-world scenarios. This produces empirical evidence about which logic performs best. The agent QA lead uses that evidence to choose configurations that maximize resolution rates and customer satisfaction. Verifiable metrics replace subjective opinion. The organization can refine its agents without putting the whole user experience at risk. The unit ends by pointing to the next phase, where the agent supervisor monitors performance in real time.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Explain how the A/B testing API is used in the experiment phase to compare different agent versions in real-world scenarios and generate empirical evidence for which logic performs best.",
+     "Articulate why empirical validation replaces subjectivity in AI performance management. It lets the agent QA lead identify configurations that maximize resolution rates and customer satisfaction."
+    ]
+   },
+   {
+    "heading": "Prove performance through empirical evidence",
+    "points": [
+     "Deployment is not the finish line. It is the beginning of a competition between agent versions.",
+     "The experiment phase uses the A/B testing API to run different versions of an agent against each other in real-world scenarios.",
+     "The unit compares this to a clinical trial for your digital workforce. You gather data to prove which instruction or action works better instead of guessing.",
+     "The goal is that only the most effective logic reaches your customers."
+    ]
+   },
+   {
+    "heading": "Maximize ROI with data-driven choices",
+    "points": [
+     "By comparing version performance, the agent QA lead can identify which agent configuration maximizes resolution rates or customer satisfaction.",
+     "This removes subjectivity from AI performance and replaces it with verifiable metrics.",
+     "Experiments let the organization refine its strategy without risking the entire user experience.",
+     "The result is a series of small, validated wins that lead to a high-performing agentic enterprise."
+    ]
+   },
+   {
+    "heading": "What comes next",
+    "points": [
+     "Once the best logic is selected, the work continues. The agent supervisor maintains performance through real-time monitoring when thousands of customers interact with the agent at once."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Experiment phase",
+    "definition": "The ADLC phase in which different agent versions are compared in real-world scenarios to gather evidence about which performs best."
+   },
+   {
+    "term": "A/B testing API",
+    "definition": "The API used in the experiment phase to run different agent versions against each other and generate empirical performance data."
+   },
+   {
+    "term": "Empirical evidence",
+    "definition": "Measured data from real-world use, used instead of assumptions or subjective judgment to decide which logic is best."
+   },
+   {
+    "term": "Agent QA lead",
+    "definition": "The role that uses experiment results to identify which agent configuration maximizes resolution rates or customer satisfaction."
+   },
+   {
+    "term": "Agent supervisor",
+    "definition": "The role that maintains agent performance through real-time monitoring. It is covered after the experiment phase."
+   },
+   {
+    "term": "Resolution rate",
+    "definition": "A metric showing how often the agent resolves customer issues. It is one of the metrics used to compare versions."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe what the A/B testing API does in the experiment phase.",
+   "I can explain the clinical trial analogy.",
+   "I can name the role that uses experiment results (agent QA lead).",
+   "I can list the metrics used to compare versions (resolution rates, customer satisfaction).",
+   "I can explain how experiments limit risk to the user experience.",
+   "I know the agent supervisor's real-time monitoring comes next."
+  ],
+  "quiz": [
+   {
+    "question": "Why does the content compare the experiment phase to a clinical trial for your digital workforce?",
+    "options": [
+     "Because the agent supervisor monitors live sessions the way a doctor monitors a patient’s vitals during surgery.",
+     "Because the chief AI officer must obtain regulatory approval before deploying any updated agent version to production.",
+     "Because the A/B resting API generates empirical data to prove which agent version performs better, rather than relying on assumptions or subjective judgment.",
+     "Because the agent QA lead diagnoses agent failures the way a clinician diagnoses symptoms using lab results."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A clinical trial gathers data to prove what works. The A/B testing API likewise generates empirical data on which agent version performs better instead of relying on guesses. Live monitoring belongs to the agent supervisor in a later phase. Regulatory approval and diagnosing failures are not what the analogy is about."
+   },
+   {
+    "question": "What specific benefit does the experiment phase provide to an agent QA lead evaluating two competing agent configurations?",
+    "options": [
+     "It allows the QA lead to bypass the deploy phase and push the winning version directly to all users simultaneously.",
+     "It generates a complete audit log of all customer conversations so the QA lead can review them for compliance issues.",
+     "It provides verifiable metrics—such as resolution rates and customer satisfaction scores—to identify which configuration performs best without relying on subjectivity.",
+     "It automatically merges the best elements of both agent versions into a single optimized configuration without human review."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The benefit is verifiable metrics, such as resolution rates and customer satisfaction, that replace subjectivity. The other options describe things the unit does not claim: bypassing deployment, audit logs, or automatic merging."
+   },
+   {
+    "question": "Which tool does the experiment phase use to compare agent versions?",
+    "options": [
+     "The A/B testing API",
+     "A change set",
+     "The Data Loader",
+     "A flow trigger"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The experiment phase uses the A/B testing API to run different agent versions against each other. The other options are not mentioned."
+   },
+   {
+    "question": "Where are agent versions compared in the experiment phase?",
+    "options": [
+     "Only in a developer's head during design",
+     "In real-world scenarios",
+     "Only in unit tests with mock data",
+     "Only after the agent is retired"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The A/B testing API runs versions against each other in real-world scenarios, which is why the evidence is empirical."
+   },
+   {
+    "question": "Which metrics can the agent QA lead use to pick the best agent configuration?",
+    "options": [
+     "Resolution rates",
+     "Customer satisfaction",
+     "Number of cookies accepted",
+     "Opinions of the most senior stakeholder"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Resolution rates and customer satisfaction are the verifiable metrics named in the unit. Cookies are unrelated, and stakeholder opinion is the subjectivity the experiment phase is meant to replace."
+   },
+   {
+    "question": "What does empirical validation replace in AI performance management?",
+    "options": [
+     "Real-time monitoring",
+     "Subjectivity",
+     "Customer interactions",
+     "Agent versions"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Empirical validation removes subjectivity and replaces it with verifiable metrics. Monitoring comes later and is still needed."
+   },
+   {
+    "question": "How do experiments help the organization refine its strategy?",
+    "options": [
+     "By releasing every change to all users at once",
+     "By refining without risking the entire user experience",
+     "By removing the need for QA roles",
+     "By stopping deployment altogether"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Experiments let the organization improve in small validated steps without risking the whole user experience."
+   },
+   {
+    "question": "According to the unit, what is deployment?",
+    "options": [
+     "The finish line",
+     "The beginning of a competition between versions",
+     "A step that is skipped when testing",
+     "The point where the agent supervisor is no longer needed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says deployment is not the finish line. It is the beginning of a competition, which the A/B testing API runs."
+   },
+   {
+    "question": "What question does the unit raise at the end, and which role answers it?",
+    "options": [
+     "How to write agent instructions, answered by the QA lead",
+     "How to keep watch over the digital workforce with thousands of simultaneous customers, answered by the agent supervisor through real-time monitoring",
+     "How to price the agent, answered by sales",
+     "How to retire old agents, answered by the admin"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit leads into the agent supervisor, who maintains performance through real-time monitoring."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

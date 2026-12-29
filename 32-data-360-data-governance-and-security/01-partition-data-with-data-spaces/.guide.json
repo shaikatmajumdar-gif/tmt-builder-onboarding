@@ -1,0 +1,232 @@
+{
+ "guide": {
+  "overview": "This unit explains how data spaces create logical partitions in Data 360 so that enterprises with multiple brands, subsidiaries or regions can use one centralized instance without letting data intermingle. You learn what a data space is, how the default data space works, how ingestion, querying, calculated insights, segmentation and policy enforcement all operate within a data space, and how source systems such as Salesforce CRM and Marketing Cloud Engagement route data into data spaces. Data spaces are the macro-level foundation of governance, applied before granular user-level permissions (covered in the next unit on access control).",
+  "key_learnings": [
+   {
+    "heading": "The need for logical boundaries",
+    "points": [
+     "Enterprise customers often run multiple brands, subsidiaries or global regions under one corporate umbrella and want a centralized Data 360 instance.",
+     "Privacy regulations, regional compliance laws and internal business rules mean data can't intermingle freely.",
+     "Example: a marketing user for the European division shouldn't be able to query, segment or activate records belonging to the North American division.",
+     "The solution is to architect logical partitions, which Data 360 calls data spaces."
+    ]
+   },
+   {
+    "heading": "What is a data space?",
+    "points": [
+     "A data space is a logical boundary in the Data 360 instance that segregates data, metadata and processes.",
+     "When Data 360 is first enabled, it automatically creates a default data space. Every Data 360 org starts with it.",
+     "For smaller organizations the default data space may be enough.",
+     "Enterprise architectures may need custom data spaces to isolate data streams and profiles so business units interact only with data relevant to them."
+    ]
+   },
+   {
+    "heading": "How data spaces impact the architecture",
+    "points": [
+     "Data spaces aren't merely folders for organization. Almost every major object and process in Data 360 operates strictly within the context of a data space.",
+     "Ingestion and querying: when you configure a data stream you select the data space where the data deploys. In Data Explorer you first select the data space to query.",
+     "Calculated insights: whether you build via SQL or the Visual Builder, you select a data space from the dropdown, and the insight calculates only the data within that space.",
+     "Segmentation: marketers define the data space for their segment. The segment canvas exposes only the data model objects (DMOs), such as the account or unified individual DMOs, mapped to that selected space.",
+     "Policy enforcement: data space assignment and security policies control query access, so users see only the metadata and records they're permitted to view."
+    ]
+   },
+   {
+    "heading": "Map source systems to data spaces",
+    "points": [
+     "When designing an ingestion strategy, define how external source systems route their data into data spaces. Data spaces handle this flexibly depending on the source.",
+     "Salesforce CRM (filtering): ingest a single object, such as Contacts, from a CRM org into a single data lake object (DLO), then use filters to share that DLO across multiple data spaces.",
+     "Example: assign the Contact DLO to a Region 1 data space with the filter Region EQUALS Region 1, and associate the same DLO to a Region 2 data space with a different filter.",
+     "Marketing Cloud Engagement (business units): when configuring data streams, you map business units directly to data spaces. A business unit can be mapped to multiple data spaces, and a single data space can accept data from multiple business units."
+    ]
+   },
+   {
+    "heading": "Why data spaces come first",
+    "points": [
+     "Data spaces are the foundational layer of governance in Data 360.",
+     "Architecting the right data spaces first ensures enterprise data from CRMs, marketing platforms and external data lakes is partitioned securely before granular user-level permissions are applied.",
+     "Resources: Salesforce Help articles About Data Spaces and Add Data to a Data Space Using Data Lake Objects."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data space",
+    "definition": "A logical boundary in the Data 360 instance that segregates data, metadata and processes."
+   },
+   {
+    "term": "Default data space",
+    "definition": "The data space Data 360 creates automatically when first enabled; may be sufficient for smaller organizations."
+   },
+   {
+    "term": "Data lake object (DLO)",
+    "definition": "The storage object that ingested data lands in; a DLO can be associated with multiple data spaces, each with its own filter."
+   },
+   {
+    "term": "Data model object (DMO)",
+    "definition": "A model object, such as the account or unified individual DMO, that is mapped to a data space and exposed on the segment canvas for that space."
+   },
+   {
+    "term": "Data stream",
+    "definition": "The ingestion configuration for a source; you select the data space where its data deploys."
+   },
+   {
+    "term": "Calculated insight",
+    "definition": "A multidimensional metric built via SQL or Visual Builder that calculates only the data within the selected data space."
+   },
+   {
+    "term": "Marketing Cloud Engagement business unit",
+    "definition": "A source-side unit that is mapped to data spaces when configuring data streams; many-to-many mapping to data spaces is allowed."
+   },
+   {
+    "term": "Data Explorer",
+    "definition": "The tool used to query data; you first select the appropriate data space."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why enterprises need logical boundaries in a single Data 360 instance.",
+   "I can define a data space and state that it segregates data, metadata and processes.",
+   "I know Data 360 creates a default data space when first enabled.",
+   "I can list how data streams, Data Explorer, calculated insights, segmentation and policy enforcement depend on a data space.",
+   "I can describe how one CRM DLO is shared across data spaces using filters.",
+   "I can explain the many-to-many mapping of Marketing Cloud Engagement business units to data spaces.",
+   "I understand data spaces come before granular user-level permissions."
+  ],
+  "quiz": [
+   {
+    "question": "How can data spaces segregate data from a single Salesforce CRM org into region-specific partitions?",
+    "options": [
+     "By deploying separate standard data bundles for each region",
+     "By using filters on the data lake object when associating it to different data spaces",
+     "By creating separate Data 360 instances for each region",
+     "By applying different fully qualified keys to the data model object"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A single object such as Contacts is ingested into one DLO, which is then associated with multiple data spaces, each with a filter (for example Region EQUALS Region 1). Separate bundles, separate instances or different fully qualified keys aren't how data spaces partition the data."
+   },
+   {
+    "question": "Before a user can build a segment or a calculated insight, what architectural context must they select first?",
+    "options": [
+     "The data space",
+     "The external data lake",
+     "The target data model object (DMO)",
+     "The data stream"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Segments and calculated insights both operate within a data space. The marketer defines the data space for a segment, and a data space is chosen from the dropdown for a calculated insight. The available DMOs depend on that selection."
+   },
+   {
+    "question": "What does Data 360 do when it is first enabled?",
+    "options": [
+     "Creates a default data space automatically",
+     "Requires you to create at least three custom data spaces",
+     "Creates one data space per region",
+     "Creates no data spaces until a segment is built"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Every Data 360 org starts with an automatically created default data space, which may be enough for smaller organizations."
+   },
+   {
+    "question": "Which best describes a data space?",
+    "options": [
+     "A folder used only to organize assets",
+     "A logical boundary that segregates data, metadata and processes",
+     "A physical copy of the Data 360 instance",
+     "A permission set assigned to users"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A data space is a logical boundary segregating data, metadata and processes. It's more than a folder, it isn't a separate instance, and it isn't a permission set, although it works with security policies."
+   },
+   {
+    "question": "A calculated insight is built in a particular data space. What data does it calculate?",
+    "options": [
+     "Data from all data spaces in the org",
+     "Only the data within that selected data space",
+     "Only data from the default data space",
+     "Only data from Marketing Cloud Engagement"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The insight only calculates the data within the data space selected from the dropdown, whether it is built with SQL or the Visual Builder."
+   },
+   {
+    "question": "What determines the DMOs a marketer sees on the segment canvas?",
+    "options": [
+     "The user's profile only",
+     "The data space selected for the segment, and the DMOs mapped to it",
+     "All DMOs in the org, regardless of data space",
+     "The data stream's refresh schedule"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The segment canvas exposes only the DMOs mapped to the data space selected for the segment."
+   },
+   {
+    "question": "Which statements about mapping Marketing Cloud Engagement business units to data spaces are true? (Select all that apply.)",
+    "options": [
+     "A business unit can be mapped to multiple data spaces",
+     "A single data space can accept data from multiple business units",
+     "Business units can only be mapped one-to-one",
+     "Mapping is done when configuring data streams"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Business units are mapped to data spaces when configuring data streams, and the mapping is flexible in both directions. It isn't restricted to one-to-one."
+   },
+   {
+    "question": "Why is a European marketing user kept from querying North American records in a multi-region enterprise?",
+    "options": [
+     "Data spaces and security policies partition data and control query access",
+     "Data Explorer cannot query regional data",
+     "European users are always given the default data space",
+     "Calculated insights block cross-region records"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data space assignment and security policies control query access, so users only see the metadata and records they're permitted to view. This supports compliance with privacy and regional rules."
+   },
+   {
+    "question": "In what order should governance be applied in Data 360?",
+    "options": [
+     "Granular user-level permissions first, then data spaces",
+     "Data spaces first, then granular user-level permissions",
+     "Only data spaces; user-level permissions aren't needed",
+     "Segments first, then data spaces"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data spaces are the foundational macro-level layer. Partition data with the right data spaces first, then apply granular user-level rules, which the next unit covers."
+   },
+   {
+    "question": "When configuring a data stream, what must you select?",
+    "options": [
+     "The data space where the data deploys",
+     "Only the segment that will use the data",
+     "The calculated insight to populate",
+     "The Marketing Cloud business unit's password"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Ingestion operates within a data space, so you select the data space where the data stream's data deploys."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

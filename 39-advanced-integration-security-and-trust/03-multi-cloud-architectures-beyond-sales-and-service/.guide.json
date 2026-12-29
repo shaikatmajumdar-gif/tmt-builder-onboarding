@@ -1,0 +1,296 @@
+{
+ "guide": {
+  "overview": "This unit explains how Salesforce's unified metadata framework and the Data 360 foundation let Agentforce agents work across Sales, Service and Industry Clouds (such as Agentforce Health, Manufacturing and Financial Services) without being re-integrated. It covers how agents inherit permissions and keep conversation context as users move between apps. It walks through the Nebraska Medicine multi-cloud EHR agent pattern, a five-step approach to architecting multi-cloud workflows, and common pitfalls with their fixes. Time estimate: about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Explain the benefit of the unified metadata framework in a multi-app environment.",
+     "Describe how to maintain context continuity when an agent moves between apps."
+    ]
+   },
+   {
+    "heading": "The unified metadata advantage",
+    "points": [
+     "Salesforce runs on a unified metadata framework. A customer object, security rule or business process defined once can be accessed across the whole platform.",
+     "An agent does not need to be re-integrated to understand data as it moves from Agentforce Sales to Agentforce Service or to Industry Clouds such as Agentforce Health.",
+     "Because metadata is shared, agents automatically inherit the permissions, sharing rules and field-level security the customer already set up.",
+     "A Sales Agent can access only the data it is authorized to see. A Service Agent keeps access to the relevant support history.",
+     "This works without duplicating data or creating silos."
+    ]
+   },
+   {
+    "heading": "Maintain context continuity",
+    "points": [
+     "A customer journey often spans departments, for example a new purchase (Sales) followed by a question about a previous medical device shipment (Agentforce Health).",
+     "Without a multi-cloud architecture, agents lose the thread of the conversation when switching contexts.",
+     "Agentforce uses the underlying Data 360 foundation to carry the state of the conversation between clouds.",
+     "This lets the agent reason across different data models, such as a sales opportunity and a health record, and give one cohesive experience."
+    ]
+   },
+   {
+    "heading": "Scale with Industry Clouds",
+    "points": [
+     "Agentforce is not limited to standard CRM objects. Industry Clouds such as Agentforce 360 for Manufacturing or Financial Services let agents understand specialized industry schemas.",
+     "For example, an agent in Agentforce Manufacturing can reason natively over Sales Agreements and Account Forecasts.",
+     "This industry-specific intelligence helps automate complex, high-value workflows unique to a business sector."
+    ]
+   },
+   {
+    "heading": "Real-world pattern: Nebraska Medicine multi-cloud EHR agent",
+    "points": [
+     "Before the project, patient data sat in separate systems: Epic EHR (medical records), Agentforce Health (care coordination) and Agentforce Service (support). Service agents had to toggle between three screens, which caused long hold times.",
+     "The solution was an EHR-connected agent with a three-part architecture, acting as a single conversational interface for patient data.",
+     "Reasoning (Agentforce 360): orchestrates reasoning across all systems and gives answers in real time.",
+     "Memory (Data 360): harmonizes Epic EHR data with Salesforce patient records into a unified view of patient history.",
+     "Connectivity (MuleSoft): connects Epic to Salesforce securely and transforms complex medical formats such as HL7 (Health Level Seven) into objects the agent can process.",
+     "Service agents now ask the agent for a status update on a patient's care plan instead of searching several databases.",
+     "Results: Speed, a 20% reduction in call-handling time. Accuracy, zero data duplication, because Epic stays the system of record and Agentforce is the orchestration layer. Security, full HIPAA compliance supported by the Einstein Trust Layer, which handles encryption and PII masking.",
+     "Headless automation: the same architecture can run background work that needs no conversation, such as nightly scans across clouds that find risks or update patient scores without human intervention."
+    ]
+   },
+   {
+    "heading": "How to architect multi-cloud workflows",
+    "points": [
+     "Step 1, define a unified data model: map external data (IoT telemetry, inventory levels) into Data 360 and build a semantic layer so a term like Asset Health Score means the same thing in every department.",
+     "Step 2, build your agent in Agentforce Studio: create an agent that performs multiple tasks across clouds. For example, a Manufacturing Service Agent can query asset telemetry, check work order history and autonomously create new work orders.",
+     "Step 3, connect legacy systems: use MuleSoft to bring legacy data such as SAP inventory into Salesforce, so the agent can check parts availability before creating a work order.",
+     "Step 4, deploy across channels: install the agent where users work, for example Agentforce Service for support teams and Slack for factory managers. Headless automation, such as a nightly Opportunity Health Scan, can also identify risks automatically.",
+     "Step 5, enable context continuity: when an agent hands off to a human, the full conversation history must travel with the case. This prevents agent amnesia."
+    ]
+   },
+   {
+    "heading": "Avoid common multi-cloud pitfalls",
+    "points": [
+     "Lost context during handoffs: a sales rep has to re-ask for information the agent already gathered, which means history was not mapped correctly. Fix: make agent interactions write to Data 360 engagement history objects, and use the Conversational API for stateful, multi-turn conversations.",
+     "Unreadable legacy data: the agent says it can't find data that exists in a system like SAP, usually because of an incompatible format. Fix: use MuleSoft DataWeave to transform legacy formats into Salesforce objects, and define clear field mappings in Data 360 so external IDs map to Salesforce IDs.",
+     "Inconsistent definitions: two agents give conflicting recommendations because they use different logic for the same metric. Fix: use Calculated Insights as a single source of truth in Data 360. With Semantic Models and Data Analysis Subagents, create Calculated Fields and/or Metrics with clear names and well-worded descriptions.",
+     "API limit issues: nightly jobs fail when they process too many records at once. Fix: use batch processing with the Inbound Automation API, split large datasets into smaller chunks and monitor usage in Agentforce Analytics.",
+     "Legacy system latency: real-time queries slow legacy systems and frustrate users. Fix: use Data 360 to cache frequently accessed legacy data. The agent queries the fast cache for routine information and uses real-time queries only for high-stakes decisions."
+    ]
+   },
+   {
+    "heading": "Wrap up",
+    "points": [
+     "A multi-cloud strategy succeeds when the agent maintains context as a user moves between lines of business.",
+     "Building on the Data 360 foundation avoids fragmented, app-specific code and gives a consistent agentic experience that scales across every app and department."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Unified metadata framework",
+    "definition": "The Salesforce platform capability that lets an object, security rule or process defined once be used across all apps, so agents inherit it without re-integration."
+   },
+   {
+    "term": "Context continuity",
+    "definition": "An agent's ability to carry conversation state across apps and clouds, and across handoffs to humans, so users don't repeat themselves."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The data foundation that harmonizes data and carries conversation state across clouds. It acts as the agent's memory."
+   },
+   {
+    "term": "Industry Clouds",
+    "definition": "Industry-specific offerings such as Agentforce Health, Manufacturing and Financial Services, with specialized schemas that agents can reason over natively."
+   },
+   {
+    "term": "MuleSoft",
+    "definition": "The connectivity layer that links external and legacy systems (Epic, SAP) to Salesforce and transforms their data formats."
+   },
+   {
+    "term": "HL7 (Health Level Seven)",
+    "definition": "A complex medical data format that MuleSoft transforms into objects the agent can process."
+   },
+   {
+    "term": "DataWeave",
+    "definition": "The MuleSoft transformation language used to convert legacy data formats into Salesforce objects."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "The layer that handles encryption and PII masking, supporting HIPAA compliance in the Nebraska Medicine pattern."
+   },
+   {
+    "term": "Headless automation",
+    "definition": "Background agent automation that needs no conversation, such as nightly scans like an Opportunity Health Scan."
+   },
+   {
+    "term": "Calculated Insights",
+    "definition": "Data 360 capability used to define one source of truth for a metric so all clouds and agents use the same definition."
+   },
+   {
+    "term": "Conversational API",
+    "definition": "API used for stateful, multi-turn conversations, helping avoid lost context during handoffs."
+   },
+   {
+    "term": "Inbound Automation API",
+    "definition": "API used with batch processing to keep nightly jobs within limits by working in smaller chunks."
+   },
+   {
+    "term": "Agent amnesia",
+    "definition": "Loss of conversation history when a task is handed off, prevented by sending the full history with the case."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain how the unified metadata framework lets agents work across apps without re-integration.",
+   "I know agents inherit permissions, sharing rules and field-level security.",
+   "I can explain how Data 360 carries conversation state across clouds.",
+   "I can describe the Nebraska Medicine pattern: Reasoning (Agentforce 360), Memory (Data 360), Connectivity (MuleSoft).",
+   "I can list its results: 20% faster calls, zero duplication, HIPAA support via the Einstein Trust Layer.",
+   "I can recite the five architecture steps.",
+   "I can match each pitfall (lost context, unreadable legacy data, inconsistent definitions, API limits, latency) to its fix.",
+   "I can say what headless automation is and give an example."
+  ],
+  "quiz": [
+   {
+    "question": "What is a primary advantage of the unified metadata framework when deploying agents across multiple apps?",
+    "options": [
+     "It requires different code for every department.",
+     "It enables customizations and security rules made in the platform available to agents across all apps.",
+     "It prevents agents from accessing any sales data.",
+     "It allows every agent to use the same name."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Metadata defined once (objects, security rules, processes) is shared across the platform, so agents inherit it in every app without re-integration. The other options describe the opposite (per-department code), block access, or are irrelevant."
+   },
+   {
+    "question": "An enterprise is implementing a multi-cloud strategy using Agentforce Sales and Agentforce Health. What is the primary architectural mechanism that allows the agent to maintain context continuity as a user switches between these two apps?",
+    "options": [
+     "The agent relies on the Data 360 foundation to carry the conversation state and reason across different data models.",
+     "Each app uses the Inbound Automation API to rebuild the conversation history from scratch upon every app transition.",
+     "The agent utilizes static field-level security settings to bypass the need for carrying previous conversation history.",
+     "Custom Apex triggers are required to manually copy the engagement history between the separate app metadata silos."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce uses Data 360 to carry conversation state and reason across data models. The Inbound Automation API is for batch processing, field-level security governs access and not history, and the metadata is unified, so there are no silos needing Apex copying."
+   },
+   {
+    "question": "In the Nebraska Medicine pattern, which component transforms HL7 medical data into objects the agent can process?",
+    "options": [
+     "Data 360",
+     "MuleSoft",
+     "Einstein Trust Layer",
+     "Slack"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "MuleSoft provides connectivity between Epic and Salesforce and transforms formats such as HL7. Data 360 harmonizes data, and the Trust Layer handles encryption and PII masking."
+   },
+   {
+    "question": "In the Nebraska Medicine architecture, what role does Data 360 play?",
+    "options": [
+     "Reasoning",
+     "Memory",
+     "Connectivity",
+     "Channel deployment"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Reasoning is Agentforce 360, Memory is Data 360 (harmonizing Epic and Salesforce records into a unified patient history), and Connectivity is MuleSoft."
+   },
+   {
+    "question": "Which results did Nebraska Medicine achieve with its unified architecture? (Select all that apply.)",
+    "options": [
+     "A 20% reduction in call-handling time",
+     "Zero data duplication, with Epic remaining the system of record",
+     "Full HIPAA compliance supported by the Einstein Trust Layer",
+     "Migration of all medical records out of Epic into Salesforce"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three are the stated outcomes. Epic remains the system of record, so records were not migrated out of it."
+   },
+   {
+    "question": "Two agents give conflicting recommendations for the same metric. What is the recommended fix?",
+    "options": [
+     "Use Calculated Insights in Data 360 to define a single source of truth",
+     "Increase the batch size of the nightly job",
+     "Cache the legacy data",
+     "Rename the agents"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Conflicts come from different logic for the same metric. Calculated Insights (or clearly named and described Calculated Fields and Metrics in Semantic Models) enforce one consistent definition."
+   },
+   {
+    "question": "A nightly automation job fails because it processes too many records at once. What should you do?",
+    "options": [
+     "Use MuleSoft DataWeave to transform the records",
+     "Use batch processing with the Inbound Automation API, break the data into smaller chunks, and monitor usage in Agentforce Analytics",
+     "Switch to real-time queries",
+     "Write engagement history to Data 360"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "API limit issues are solved by batching with the Inbound Automation API and monitoring usage. DataWeave addresses format issues, and engagement history addresses lost context."
+   },
+   {
+    "question": "An agent says it can't find inventory data that exists in SAP. What is the most likely cause and fix?",
+    "options": [
+     "Incompatible data format. Use MuleSoft DataWeave and define clear field mappings in Data 360.",
+     "Too many API calls. Use batch processing.",
+     "Conflicting metric definitions. Use Calculated Insights.",
+     "Lost handoff history. Use the Conversational API."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data that exists but is not found usually means an incompatible format. DataWeave transforms it, and Data 360 mappings link external IDs to Salesforce IDs."
+   },
+   {
+    "question": "A sales rep must re-ask a customer for information an agent already gathered. Which fixes apply? (Select all that apply.)",
+    "options": [
+     "Make agent interactions write to Data 360 engagement history objects",
+     "Use the Conversational API for stateful, multi-turn conversations",
+     "Duplicate all data into each app",
+     "Remove the handoff to humans"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Lost context means history was not mapped correctly. Writing to engagement history objects and using the Conversational API preserve state. Duplicating data creates silos, and removing handoffs doesn't address the cause."
+   },
+   {
+    "question": "How should you reduce the impact of legacy system latency on users?",
+    "options": [
+     "Run every query in real time",
+     "Cache frequently accessed legacy data in Data 360 and use real-time queries only for high-stakes decisions",
+     "Disable the agent in busy periods",
+     "Move the agent to Slack"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent queries the fast cache for routine information and uses real-time queries only when the decision is high-stakes."
+   },
+   {
+    "question": "Why do agents in a unified metadata environment respect existing access controls without extra work?",
+    "options": [
+     "They inherit the permissions, sharing rules and field-level security already defined",
+     "They ignore security to improve speed",
+     "Each agent has its own copy of the data",
+     "Security is configured separately in each agent's code"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Shared metadata means agents automatically inherit existing permissions, sharing rules and field-level security. No duplication or per-app code is needed."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

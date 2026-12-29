@@ -1,0 +1,274 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in which you build and distribute a Sales Email prompt template in Prompt Builder for the fictional Coral Cloud Resorts. You work in a custom Prompt Builder-Copilot-AI Service Playground. First you enable Einstein and Einstein for Sales. Then you add a lookup from Guest Event to External Reservation, so reservation fields can be merged into the prompt. Next you create, preview and activate a template named Welcome Guest. Finally you use it from a Contact record (Sofia Rodriguez) to draft and send a welcome email with Einstein. A prompt template is a reusable prompt that combines instructions with existing data, keeps data secure while talking to a large language model (LLM), and sends a request to the LLM, which returns a response.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and core concepts",
+    "points": [
+     "You create a draft sales email using Prompt Builder and distribute the sales email prompt template.",
+     "A prompt template is a reusable prompt that keeps data secure while communicating with an LLM. You combine existing data with instructions to build it.",
+     "The flow is: the template creates a request, the request goes to an LLM to generate content, and the LLM sends back a response.",
+     "One template can be reused across many products, customers and sales users, which saves time."
+    ]
+   },
+   {
+    "heading": "Playground setup",
+    "points": [
+     "The project needs a special, limited-time custom Prompt Builder-Copilot-AI Service Playground that contains Einstein AI and sample data. Click Create Playground and note the expiration date.",
+     "If the org expires before you finish, you lose your work and must start over.",
+     "This org may not work for other badges. You can also use it for Quick Start: Prompt Builder, Quick Start: Agentforce and Quick Start: Create a Prompt Builder Flex Template, which are part of the Drive Productivity with Salesforce AI Trail.",
+     "If you open the org from the Challenge section, make sure the new demo org is listed before you click Launch."
+    ]
+   },
+   {
+    "heading": "Enable Einstein and Einstein for Sales",
+    "points": [
+     "In Setup, search Quick Find for Einstein Setup and make sure the Turn on Einstein toggle is On. It may already be on if you did Quick Start: Agentforce.",
+     "Refresh the browser so the new admin settings appear.",
+     "In Setup, search for Einstein for Sales and turn on Sales Emails with the toggle."
+    ]
+   },
+   {
+    "heading": "Connect Guest Event to External Reservation",
+    "points": [
+     "Before drafting the template, create a lookup field on Guest Event that looks up a reservation. This lets the reservation's fields be pulled into the email.",
+     "Path: Setup > Object Manager > Guest Event > Fields & Relationships > New > Lookup Relationship > Next. Set Related To to External Reservation, then click Next four more times and Save. The detail screens stay at their defaults.",
+     "Create a new External Reservation from the External Reservations tab in the Sales app. Set Check-in Date to today, Check-out Date to 5 days later, and Room Type to `Suite`, then Save.",
+     "Open Guest Events > All Guest Events list view > `GE-00000001`. Edit the External Reservation field, select `ER-00000004`, and Save."
+    ]
+   },
+   {
+    "heading": "Create the Welcome Guest template",
+    "points": [
+     "In Setup, open Prompt Builder and click New Prompt Template.",
+     "Settings: Prompt Template Type = Sales Email. Name = `Welcome Guest`. API Name = `Welcome_Guest`. Description = 'This template is used to craft a welcome email for guests, sent once they check in.' Recipient = Contact. Related Object = Guest Event.",
+     "Paste in the prompt text. It sets a persona (a receptionist for Coral Cloud Resorts), uses sender merge fields (`{!$Input:Sender.Name}`, `Sender.Phone`, `Sender.Email`), and uses the recipient merge field `{!$Input:Recipient.Name}`.",
+     "The instructions ask for clear, concise, active-voice language, a subject line meant to increase open rate, and a body format. The body has a title welcoming the guest, a reservation paragraph, breakfast information (6 to 10 AM, and whether the reservation includes it), the wifi network `Coral_Cloud_Guests` (password prompts for surname and room number), and a closing that invites the guest to make inquiries.",
+     "Select the model GPT 4 Omni Mini.",
+     "Replace the placeholders `Check_in_Date__c`, `Check_out_Date__c` and `Room_Type__c` with real merge fields. Delete each placeholder, leave the cursor there, click +Insert Resource, and choose Guest Event > External Reservation > Check-In Date, Check-Out Date or Room Type. The result looks like `Input:Guest_Event__c.External_Reservation__r.Check_in_Date__c`.",
+     "Click Save. The template merges data from the contact, the sender (User) and external reservations. Contact and user data live in Salesforce CRM. Reservations are a related list exposed in the CRM through Data 360 enrichment.",
+     "Writing prompts is a skill that improves with practice."
+    ]
+   },
+   {
+    "heading": "Preview and activate",
+    "points": [
+     "Click Preview Settings. Set Recipient to Sofia Rodriguez and Related Record to `GE-00000001`, then click Preview.",
+     "Click View Rendered Response to review the Resolution (the prompt with merge fields filled in) and the Response (the LLM-generated email).",
+     "Placeholders such as the sender's name may remain in the preview because they are not resolved for the preview user. Examples are `[Your Name]` and the phone placeholder.",
+     "Click Activate. Activation is required before users can use the template in the org."
+    ]
+   },
+   {
+    "heading": "Distribute and use the template",
+    "points": [
+     "Open Contacts and find Sofia Rodriguez. In the Activity section, click the arrow next to Email (the envelope icon) and select her email address.",
+     "In the email draft, click Draft with AI. In the 'Use pre-made instructions…' box select the Welcome Guest template, then select the `GE-00000001` guest event and click Continue.",
+     "After Einstein drafts the message, click Done and then Send. The welcome email goes to Sofia.",
+     "Finish by clicking Verify step in the Challenge section (+100 points)."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Prompt template",
+    "definition": "A reusable prompt that combines instructions with existing data, keeps data secure while communicating with an LLM, and is used to generate content."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "The Setup tool for creating, previewing, activating and managing prompt templates."
+   },
+   {
+    "term": "LLM (large language model)",
+    "definition": "The generative AI model that receives the request built from the template and returns a response."
+   },
+   {
+    "term": "Sales Email template type",
+    "definition": "A Prompt Template Type used to draft sales emails to a recipient such as a Contact. It appears in Draft with AI in the email composer."
+   },
+   {
+    "term": "Merge field / resource",
+    "definition": "A placeholder inserted with +Insert Resource that pulls record data into the prompt, such as `{!$Input:Recipient.Name}` or the External Reservation's check-in date."
+   },
+   {
+    "term": "Related Object",
+    "definition": "The object whose record and related fields are available to the template. Here it is Guest Event."
+   },
+   {
+    "term": "Lookup relationship",
+    "definition": "A field linking one record to another. Here Guest Event looks up External Reservation."
+   },
+   {
+    "term": "Resolution",
+    "definition": "The preview view showing the prompt after merge fields are replaced with real data."
+   },
+   {
+    "term": "Response",
+    "definition": "The preview view showing the content the LLM generated."
+   },
+   {
+    "term": "Draft with AI",
+    "definition": "The button in the email composer that lets a user pick an active prompt template and have Einstein draft the email."
+   },
+   {
+    "term": "Data 360 enrichment",
+    "definition": "The mechanism that exposes the reservations related list in the CRM, so the template can use it."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Welcome Guest prompt text (excerpt)",
+    "language": "text",
+    "code": "You’re a receptionist for the Coral Cloud Resorts hotel.\nYour name is {!$Input:Sender.Name}, with phone {!$Input:Sender.Phone} and email {!$Input:Sender.Email}.\nA guest has just checked-in, and you want to send them a welcome email.\n- First add a title that includes the name of the guest and welcomes them: {!$Input:Recipient.Name}.\n- Add a paragraph explaining the characteristics of the reservation, including its Input:Guest_Event__c.External_Reservation__r.Check_in_Date__c, Input:Guest_Event__c.External_Reservation__r.Check_out_Date__c, and Input:Guest_Event__c.External_Reservation__r.Room_Type__c."
+   }
+  ],
+  "revision_checklist": [
+   "Explain what a prompt template is and the request, LLM, response flow.",
+   "Create a custom Prompt Builder-Copilot-AI Service Playground and note its expiration date.",
+   "Turn on Einstein in Einstein Setup and Sales Emails in Einstein for Sales.",
+   "Create a lookup from Guest Event to External Reservation and link `ER-00000004` to `GE-00000001`.",
+   "Create the Welcome Guest template with type Sales Email, API name `Welcome_Guest`, recipient Contact and related object Guest Event.",
+   "Insert the External Reservation merge fields for check-in date, check-out date and room type.",
+   "Select GPT 4 Omni Mini, then save and preview with Sofia Rodriguez and `GE-00000001`.",
+   "Tell Resolution and Response apart, then activate the template.",
+   "Use Draft with AI on Sofia's Contact record to send the email.",
+   "Click Verify step in the Challenge section."
+  ],
+  "quiz": [
+   {
+    "question": "What is a prompt template?",
+    "options": [
+     "A reusable prompt that combines instructions with existing data and keeps data secure when talking to an LLM",
+     "A Flow that updates records automatically",
+     "A report type for AI usage",
+     "A page layout for emails"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A prompt template is a reusable prompt that combines instructions with data. It creates a request for the LLM, and the LLM sends back a response. The other options describe different features."
+   },
+   {
+    "question": "Which Prompt Template Type do you select for the Welcome Guest template?",
+    "options": [
+     "Flex",
+     "Sales Email",
+     "Field Generation",
+     "Record Summary"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project creates a Sales Email template so it appears in Draft with AI in the email composer. The Related Object is Guest Event and the recipient is Contact."
+   },
+   {
+    "question": "Why do you create a lookup field from Guest Event to External Reservation before drafting the template?",
+    "options": [
+     "To let the template pull the reservation's fields, such as check-in date, check-out date and room type, into the email",
+     "To change the LLM model",
+     "To enable Einstein Setup",
+     "To make the template active"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The lookup lets the template reach the External Reservation data through Guest Event, for example `Guest_Event__c.External_Reservation__r.Room_Type__c`."
+   },
+   {
+    "question": "What must you do for users to be able to use the template in the org?",
+    "options": [
+     "Save it only",
+     "Activate it",
+     "Preview it only",
+     "Rename the API name"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Activation is an important final step in Prompt Builder. Saving and previewing alone don't make the template available to users."
+   },
+   {
+    "question": "Which are required steps in Setup before creating the template? Select all that apply.",
+    "options": [
+     "Turn on Einstein with the Turn on Einstein toggle in Einstein Setup",
+     "Turn on Sales Emails in Einstein for Sales",
+     "Deploy a custom Apex class",
+     "Create a lookup from Guest Event to External Reservation"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The project enables Einstein, enables Sales Emails under Einstein for Sales, and creates the lookup relationship. No Apex is needed."
+   },
+   {
+    "question": "In the preview, what does the Resolution show, compared with the Response?",
+    "options": [
+     "Resolution is the final LLM email, and Response is the prompt text",
+     "Resolution is the prompt with merge fields replaced by real data, and Response is the LLM-generated output",
+     "They are identical",
+     "Resolution is the error log"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Resolution shows the prompt after merge fields are filled in (for example Sofia Rodriguez and the dates). Response shows what the LLM generated."
+   },
+   {
+    "question": "How do you replace the `Check_in_Date__c` placeholder with real data?",
+    "options": [
+     "Type the field label over it",
+     "Delete the placeholder, then use +Insert Resource and choose Guest Event > External Reservation > Check-In Date",
+     "Change the API name of the template",
+     "Edit the Guest Event page layout"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You delete the placeholder, leave the cursor in place, and insert the resource. This creates a merge field that resolves for the chosen record."
+   },
+   {
+    "question": "Where does a user start to send the welcome email to Sofia Rodriguez with the template?",
+    "options": [
+     "From the Contact record, in the Activity section's Email action, by clicking Draft with AI",
+     "From the Guest Event list view's Delete action",
+     "From Einstein Setup",
+     "From Object Manager"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "On Sofia's Contact record, open the Email action in Activity, click Draft with AI, select Welcome Guest and the `GE-00000001` guest event, then Continue. After that click Done and Send."
+   },
+   {
+    "question": "What happens if your custom playground expires before you finish the badge?",
+    "options": [
+     "Your work is kept for a year",
+     "You lose access to your work and must start over",
+     "The badge is awarded automatically",
+     "You are moved to another org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The playground is time-limited. After it expires and a short grace period passes, the org is removed and you must start over."
+   },
+   {
+    "question": "Which model is selected for the Welcome Guest template?",
+    "options": [
+     "GPT 4 Omni Mini",
+     "Claude",
+     "Gemini",
+     "Einstein Discovery"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project instructs you to select GPT 4 Omni Mini under Models."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

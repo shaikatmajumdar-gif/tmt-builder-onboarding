@@ -1,0 +1,236 @@
+{
+ "guide": {
+  "overview": "This unit prepares you for the Prompt Builder Templates superbadge. It explains what a superbadge is, the three assessment objectives (configure Flex, Field Generation and Sales Email prompt templates in Prompt Template Workspace, adjust an existing flow to use a prompt template, and send an email with an email prompt template), the recommended learning, and the prework: a special Developer Edition org connected to Trailhead. It also introduces the Tranquil Trails Wellness Co. use case. The unit has about 25 minutes of reading and a +500 point challenge. The challenge only checks that you have connected the right org. It doesn't build anything.",
+  "key_learnings": [
+   {
+    "heading": "What a superbadge is",
+    "points": [
+     "A superbadge is a hands-on technical skills assessment. You take business requirements and apply your skills to a complex, real-world problem.",
+     "Superbadges don't give step-by-step guidance and often take longer than other Trailhead content.",
+     "Trailhead provides recommended learning and Help articles to support you.",
+     "The time estimate assumes you already have experience with the concepts and have finished the recommended learning."
+    ]
+   },
+   {
+    "heading": "Assessment objectives",
+    "points": [
+     "Use the Prompt Template Workspace to configure Flex, Field Generation, and Sales Email prompt template types.",
+     "Adjust an existing flow to incorporate a prompt template.",
+     "Send an email using an email prompt template."
+    ]
+   },
+   {
+    "heading": "Recommended learning",
+    "points": [
+     "Prompt Builder Basics: how to create prompt templates and use them in your orgs.",
+     "Quick Start: Create a Sales Email Prompt Template: generate personalized, targeted emails at scale.",
+     "Quick Start: Create a Prompt Builder Flex Template: integrate a flow and a Flex prompt template to generate a custom newsletter."
+    ]
+   },
+   {
+    "heading": "Prework: special Developer Edition org",
+    "points": [
+     "You need a free Developer Edition org with special configuration. It contains sample data and setup built for this superbadge's challenges.",
+     "Follow the instructions in the 'Verify Account' email to log in and finish signing up.",
+     "Store the username and password securely, for example in a password manager.",
+     "If you don't log in for 30 days, you may need to reconnect the org to Trailhead.",
+     "The special org does not have Data 360 provisioned, so not all Prompt Builder features are available.",
+     "The custom Tranquil Trails app in the org is handy for navigation but isn't required."
+    ]
+   },
+   {
+    "heading": "Language requirement",
+    "points": [
+     "The challenges use translation abilities that aren't available in all large language models (LLMs) and don't support all languages.",
+     "The language must be set to English in My Personal Information settings, or the challenges will not pass.",
+     "This requirement may go away as the platform evolves."
+    ]
+   },
+   {
+    "heading": "Connecting the org to Trailhead",
+    "points": [
+     "Log in to your Trailhead account.",
+     "Select Connect org on the Choose a hands-on org screen.",
+     "Enter the username and password of the new Developer Edition org.",
+     "Click Allow on the Allow Access? page.",
+     "Click Yes! Save it on the 'Want to connect this org for hands-on challenges?' page.",
+     "You are redirected back to the Get Ready page and can use the org for the superbadge.",
+     "Before you begin the challenges, review the Prompt Builder Templates Superbadge: Trailhead Challenge Help article. Its accessibility section covers accessibility considerations."
+    ]
+   },
+   {
+    "heading": "Use case: Tranquil Trails Wellness Co.",
+    "points": [
+     "Tranquil Trails is a global wellness provider. It connects clients with personal wellness coaches.",
+     "The company wants AI-driven features so coaches can engage clients in a more personalized way at scale.",
+     "You play the Salesforce Administrator and use the Agentforce Platform to reach these goals.",
+     "The focus is on collecting clients' feedback about their goals and recent activities. That feedback is used to give personalized suggestions and keep coaches aware of clients' evolving needs."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Superbadge",
+    "definition": "A hands-on technical skills assessment based on business requirements, with no step-by-step guidance."
+   },
+   {
+    "term": "Prompt Template Workspace",
+    "definition": "The Prompt Builder area where you configure prompt templates such as Flex, Field Generation and Sales Email."
+   },
+   {
+    "term": "Flex prompt template",
+    "definition": "A prompt template type that can be integrated with a flow, for example to generate a custom newsletter."
+   },
+   {
+    "term": "Field Generation prompt template",
+    "definition": "A prompt template type that generates content for a field."
+   },
+   {
+    "term": "Sales Email prompt template",
+    "definition": "A prompt template type used to generate personalized, targeted emails at scale."
+   },
+   {
+    "term": "Data 360",
+    "definition": "A feature not provisioned in this superbadge's special org, so some Prompt Builder features are unavailable."
+   },
+   {
+    "term": "Tranquil Trails Wellness Co.",
+    "definition": "The fictional wellness provider in the superbadge use case."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three assessment objectives.",
+   "List the three recommended learning items.",
+   "Explain why a special Developer Edition org is needed and that it lacks Data 360.",
+   "Remember to set the language to English in My Personal Information.",
+   "Know the steps to connect the org to Trailhead.",
+   "Remember the 30-day login rule for the org.",
+   "Review the Trailhead Challenge Help article, including its accessibility section, before starting.",
+   "Summarize the Tranquil Trails use case."
+  ],
+  "quiz": [
+   {
+    "question": "Which are assessment objectives of this superbadge? (Select all that apply.)",
+    "options": [
+     "Configure Flex, Field Generation, and Sales Email prompt template types in the Prompt Template Workspace",
+     "Adjust an existing flow to incorporate a prompt template",
+     "Send an email using an email prompt template",
+     "Build a custom LLM from scratch"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The three stated objectives are configuring the three template types, adjusting an existing flow to use a prompt template, and sending an email with an email prompt template. Building a custom LLM is not an objective."
+   },
+   {
+    "question": "What kind of org do you need for this superbadge?",
+    "options": [
+     "Any production org",
+     "A free Developer Edition org with special configuration and sample data",
+     "A sandbox of your company org",
+     "Any existing Trailhead Playground"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenges depend on specific configuration and sample data found only in the special Developer Edition org."
+   },
+   {
+    "question": "What language setting is required in My Personal Information for the challenges to pass?",
+    "options": [
+     "Any language",
+     "Spanish",
+     "English",
+     "The language of your LLM"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Translation abilities aren't available in all LLMs or languages, so the language must be English or the challenges will not pass."
+   },
+   {
+    "question": "Which statement about the special org is true?",
+    "options": [
+     "Data 360 is provisioned",
+     "Data 360 is not provisioned, so not all Prompt Builder features are available",
+     "It expires after 24 hours",
+     "It can't be connected to Trailhead"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The special org doesn't have Data 360 provisioned, which limits some Prompt Builder features."
+   },
+   {
+    "question": "What may happen if you don't log into your Developer Edition org for 30 days?",
+    "options": [
+     "The org is deleted at once",
+     "You may be asked to reconnect it to Trailhead",
+     "Your badges are removed",
+     "Nothing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "After 30 days of inactivity you may have to reconnect the org to Trailhead before continuing."
+   },
+   {
+    "question": "Which is the correct step order when connecting the org?",
+    "options": [
+     "Click Connect org, enter the org's credentials, click Allow, click Yes! Save it",
+     "Click Allow, click Connect org, enter credentials",
+     "Enter credentials, click Yes! Save it, click Connect org",
+     "Click Yes! Save it, then Allow"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You choose Connect org, log in with the Developer Edition credentials, click Allow on Allow Access?, then click Yes! Save it."
+   },
+   {
+    "question": "Which recommended learning covers integrating a flow with a Flex prompt template to generate a custom newsletter?",
+    "options": [
+     "Prompt Builder Basics",
+     "Quick Start: Create a Sales Email Prompt Template",
+     "Quick Start: Create a Prompt Builder Flex Template",
+     "Trailhead Basics"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Flex Template quick start integrates a flow and a Flex prompt template to generate a custom newsletter."
+   },
+   {
+    "question": "What is the business goal in the Tranquil Trails use case?",
+    "options": [
+     "Reduce the number of wellness coaches",
+     "Use AI-driven features so coaches can personalize client engagement at scale using client feedback",
+     "Replace Salesforce with another platform",
+     "Sell fitness equipment"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Tranquil Trails wants AI features that help coaches engage clients in a personalized way at scale. The features rely on feedback about clients' goals and recent activities."
+   },
+   {
+    "question": "How does a superbadge differ from regular Trailhead modules?",
+    "options": [
+     "It gives detailed step-by-step instructions",
+     "It is a hands-on assessment of business requirements without step-by-step guidance",
+     "It has no hands-on component",
+     "It is only multiple choice"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Superbadges are complex assessments where you apply your own skills. Resources are provided, but not step-by-step instructions."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

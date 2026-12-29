@@ -1,0 +1,212 @@
+{
+ "guide": {
+  "overview": "This unit covers the build phase of the Agent Development Lifecycle (ADLC). The agent builder turns the strategic blueprint into a working agent. Instead of coaxing a large language model (LLM) with clever wording, the builder uses deterministic logic written in Agent Script. This produces the deterministic sandwich architecture. The builder also uses context engineering: subagents, actions and instructions, grounded in Salesforce metadata and RAG. These give the agent precise boundaries. The unit ends by pointing to the next phase, where the agent tester looks for failures before customers use the agent.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Explain how the agent builder uses Agent Script to implement the deterministic sandwich architecture.",
+     "Describe how context engineering replaces prompt engineering to give agents precise boundaries without starting from scratch."
+    ]
+   },
+   {
+    "heading": "Construct the agentic brain with deterministic logic",
+    "points": [
+     "The build phase is where the strategic blueprint becomes a working reality.",
+     "The agent builder implements the agent's core functionality and ensures high technical quality.",
+     "The builder uses deterministic logic to define exactly how the agent behaves. It does not coax a model with clever wording.",
+     "The agent therefore follows a predictable path. It does not rely on the probabilistic nature of a standalone LLM.",
+     "This shift from coaxing to engineering turns a basic chatbot into a system that can run complex business processes with precision."
+    ]
+   },
+   {
+    "heading": "The deterministic sandwich and Agent Script",
+    "points": [
+     "Agent Script is a standardized, open-sourced language for defining the agent's brain. It moves builders beyond vibe-coding.",
+     "In the deterministic sandwich, hard-coded Agent Script rails are the bread. They surround and control the probabilistic reasoning of the LLM, which is the filling.",
+     "The architecture makes the agent follow a strict path for high-stakes business logic."
+    ]
+   },
+   {
+    "heading": "Guardrails through subagents, actions and context engineering",
+    "points": [
+     "The builder configures subagents, actions and instructions to give the agent precise boundaries.",
+     "Context engineering is the technical successor to prompt engineering.",
+     "It is grounded by Salesforce metadata and by unstructured data through RAG. The agent understands business intent and does not start as a blank-slate experiment.",
+     "This prevents the agent from wandering into irrelevant tasks or accessing unauthorized data.",
+     "Connecting the agent to business systems through flows and APIs lets it do real work, such as updating a shipping address or processing a return with total accuracy.",
+     "These configurations are the agent's rules of engagement. They keep every interaction within the company's safety and compliance standards.",
+     "A built agent is not necessarily a reliable one. The agent tester examines potential failures next, before any customer interacts with the agent."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Build phase",
+    "definition": "The ADLC phase where the strategic blueprint becomes a working agent. The agent builder implements the core functionality."
+   },
+   {
+    "term": "Agent builder",
+    "definition": "The role responsible for implementing the agent's core functionality and ensuring high technical quality."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "A standardized, open-sourced language for defining the agent's brain with deterministic logic."
+   },
+   {
+    "term": "Deterministic sandwich",
+    "definition": "An architecture where hard-coded Agent Script rails (the bread) surround and control the LLM's probabilistic reasoning (the filling)."
+   },
+   {
+    "term": "Context engineering",
+    "definition": "The technical successor to prompt engineering. It designs subagents, instructions and actions grounded in Salesforce metadata and RAG to give the agent precise boundaries."
+   },
+   {
+    "term": "RAG",
+    "definition": "Retrieval-augmented generation. It grounds the agent in unstructured data."
+   },
+   {
+    "term": "Subagents",
+    "definition": "Configured units that, with actions and instructions, set the agent's boundaries."
+   },
+   {
+    "term": "Vibe-coding",
+    "definition": "Coaxing a model with clever wording and hoping for the right behavior. Agent Script replaces it."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define the deterministic sandwich: Agent Script rails are the bread and LLM reasoning is the filling.",
+   "I can explain what Agent Script is and why it replaces vibe-coding.",
+   "I can say how context engineering differs from prompt engineering.",
+   "I know context is grounded in Salesforce metadata and RAG over unstructured data.",
+   "I can explain the role of subagents, actions and instructions as guardrails.",
+   "I know flows and APIs connect the agent to business systems.",
+   "I know the agent tester comes next to find failures before customers use the agent."
+  ],
+  "quiz": [
+   {
+    "question": "What’s the deterministic sandwich architecture, and why is it used during the build phase?",
+    "options": [
+     "A two-layer model where the LLM handles the outer logic and inner reasoning to maximize conversational flexibility",
+     "A deployment pattern where the agent alternates between deterministic and probabilistic outputs based on user sentiment",
+     "An architecture where hard-coded Agent Script rails surround and control the LLM’s probabilistic reasoning, ensuring predictable outcomes for high-stakes business logic",
+     "A testing framework where the agent QA lead sandwiches manual reviews between two rounds of AI-assisted test generation"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The hard-coded Agent Script rails are the bread. They surround and control the LLM's probabilistic reasoning, which is the filling. This keeps high-stakes logic predictable. The other options describe things that don't exist in the unit: LLM-controlled outer logic, sentiment-based alternation, or a testing framework."
+   },
+   {
+    "question": "How does context engineering differ from prompt engineering in the build phase of the ADLC?",
+    "options": [
+     "Prompt engineering configures subagents and API connections; context engineering writes natural language instructions for the LLM.",
+     "Context engineering focuses on shortening conversation turns; prompt engineering focuses on expanding the LLM's topic coverage.",
+     "Context engineering designs a system of subagents, instructions, rules, and actions grounded in Salesforce metadata and RAG, giving the agent precise boundaries rather than relying on clever wording.",
+     "Prompt engineering uses the Salesforce catalog to map metadata; context engineering replaces the catalog with unstructured data from external sources."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Context engineering is the successor to prompt engineering. It builds a grounded system of subagents, instructions and actions with precise boundaries. The first option swaps the two definitions. The other two invent differences."
+   },
+   {
+    "question": "In the deterministic sandwich, what does the 'filling' represent?",
+    "options": [
+     "The hard-coded Agent Script rails",
+     "The probabilistic reasoning of the LLM",
+     "The Salesforce metadata",
+     "The agent tester's test cases"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The LLM's probabilistic reasoning is the filling. The Agent Script rails are the bread that surrounds and controls it."
+   },
+   {
+    "question": "What is Agent Script?",
+    "options": [
+     "A proprietary, closed testing tool",
+     "A standardized, open-sourced language for defining the agent's brain",
+     "A prompt template library for coaxing the LLM",
+     "A reporting dashboard for agent performance"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agent Script is a standardized, open-sourced language that lets builders define the agent's behavior deterministically."
+   },
+   {
+    "question": "Which are benefits of building with deterministic logic instead of relying on a standalone LLM? (Select all that apply.)",
+    "options": [
+     "The agent follows a predictable path",
+     "High-stakes business logic follows a strict path",
+     "The agent can be steered by clever wording alone",
+     "A basic chatbot becomes a system that executes complex business processes with precision"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Deterministic logic gives predictability, strict paths for high-stakes logic and precise execution of business processes. Relying on clever wording alone is the coaxing approach that the build phase moves away from."
+   },
+   {
+    "question": "Context engineering is grounded by which of the following? (Select all that apply.)",
+    "options": [
+     "Salesforce metadata",
+     "Unstructured data through RAG",
+     "Random web content with no controls",
+     "A blank-slate experiment"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Context engineering is grounded by Salesforce metadata and by unstructured data through RAG. This means the agent doesn't start from a blank slate."
+   },
+   {
+    "question": "How does the agent builder give the agent the ability to do real work, such as updating a shipping address or processing a return?",
+    "options": [
+     "By connecting it to business systems through flows and APIs",
+     "By lengthening the prompt",
+     "By letting the LLM improvise the steps",
+     "By removing all subagents"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Connecting the agent to business systems through flows and APIs lets it complete tasks accurately. Prompt length and improvisation don't provide that capability."
+   },
+   {
+    "question": "What do subagents, actions and instructions achieve together?",
+    "options": [
+     "They prevent the agent from wandering into irrelevant tasks or accessing unauthorized data, keeping it within safety and compliance standards",
+     "They replace the need for testing",
+     "They make the LLM fully probabilistic",
+     "They remove the need for Agent Script"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "These configurations are the agent's rules of engagement and set its boundaries. They don't replace testing. The agent tester still checks for failures next."
+   },
+   {
+    "question": "Why is a built agent not necessarily a reliable agent, according to the unit?",
+    "options": [
+     "Because the agent tester must still identify potential failures before any customer interacts with the system",
+     "Because Agent Script is unreliable",
+     "Because deterministic logic cannot be tested",
+     "Because RAG is optional"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Building is a milestone, but reliability under pressure has to be checked. The agent tester does this next, before customers interact with the agent."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

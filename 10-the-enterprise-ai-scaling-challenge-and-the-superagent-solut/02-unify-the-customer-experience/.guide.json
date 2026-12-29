@@ -1,0 +1,199 @@
+{
+ "guide": {
+  "overview": "This unit explains how Agentforce multi-agent orchestration removes agent sprawl by putting one superagent in front of a team of specialized agents. You learn why fragmented agents frustrate users (multiple sites, multiple logins), how the single front-door provides shared context and a single authentication, how the two roles (superagent and specialized agent) split responsibilities, and the win-win-win value for end-users, businesses and IT. The running example is a shopper returning a jacket ordered online.",
+  "key_learnings": [
+   {
+    "heading": "Stop the Agent Sprawl",
+    "points": [
+     "Agent sprawl is a fragmented maze of separate agents and portals where value is trapped and customers are frustrated.",
+     "Example: a shopper returning a jacket must look up the order on the shop site, re-authenticate on a returns portal, and log in again to a loyalty and rewards hub to protect their points. Three sites, three logins, one frustrated customer who may just call.",
+     "Agentforce multi-agent orchestration solves this by deploying one agent across all channels that orchestrates a team of specialized agents behind the scenes.",
+     "The multi-agent architecture sits on the back end, so the customer never has to navigate to find the right agent and gets accurate, relevant responses."
+    ]
+   },
+   {
+    "heading": "The Single Front-Door",
+    "points": [
+     "The single front-door is the primary point of contact for the user and knows how to best accomplish complex tasks across the enterprise.",
+     "Shared context: the primary agent retains user history and context, so customers never repeat themselves when working across channels.",
+     "No more re-authentication: because there is one interface, users don't need to log in multiple times to talk to different departments.",
+     "Relevant and accurate responses: superagents coordinate specialized agents that deliver better domain-specific answers."
+    ]
+   },
+   {
+    "heading": "The Roles in a Unified Architecture",
+    "points": [
+     "Superagent (primary): the central intelligence and single point of contact. It maintains context and delegates sub-tasks. Example: a website agent that fields a shopper's request to return a jacket.",
+     "Specialized agent (delegate): a domain-specific expert that receives tasks from the superagent to execute distinct workflows.",
+     "In the jacket example, a returns agent initiates the exchange, a shopping agent looks up the original order, and a loyalty agent ensures points are protected. The superagent triggers each one without the customer re-authenticating."
+    ]
+   },
+   {
+    "heading": "The Win-Win-Win",
+    "points": [
+     "For the user: faster resolutions. They never repeat themselves or juggle different chat windows for different departments.",
+     "The learning objectives also name businesses and IT as beneficiaries of the unified interface, alongside end-users.",
+     "The next unit covers how to make sure the agent doesn't forget who the customer is halfway through a conversation."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agent sprawl",
+    "definition": "A fragmented set of separate agents and portals that forces users to navigate and re-authenticate repeatedly, trapping value and frustrating customers."
+   },
+   {
+    "term": "Agentforce multi-agent orchestration",
+    "definition": "An approach that deploys one agent across all channels and orchestrates a team of specialized agents behind the scenes."
+   },
+   {
+    "term": "Single front-door",
+    "definition": "The one primary point of contact for the user, which knows how to accomplish complex tasks across the enterprise."
+   },
+   {
+    "term": "Superagent (primary)",
+    "definition": "The central intelligence and single point of contact; maintains context and delegates sub-tasks."
+   },
+   {
+    "term": "Specialized agent (delegate)",
+    "definition": "A domain-specific expert that receives tasks from the superagent and executes distinct workflows."
+   },
+   {
+    "term": "Shared context",
+    "definition": "User history and context retained by the primary agent so customers don't repeat themselves across channels."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define agent sprawl and give the jacket-return example.",
+   "I can explain how a single front-door removes repeated authentication.",
+   "I can describe shared context and why it matters.",
+   "I can distinguish the superagent (primary) from a specialized agent (delegate).",
+   "I can name the agents in the jacket example and their tasks.",
+   "I can articulate the win-win-win value for users, businesses and IT."
+  ],
+  "quiz": [
+   {
+    "question": "A customer contacts a retailer’s website agent to return a jacket. The website agent silently coordinates with a returns agent, a shopping agent, and a loyalty agent—all without the customer re-authenticating. Which role does the website agent fulfill in this architecture?",
+    "options": [
+     "A specialized agent, executing the specific return workflow on behalf of the user",
+     "An agent delegate, receiving a task from a higher-level orchestrator and processing it independently",
+     "A superagent (primary orchestrator), maintaining context and delegating sub-tasks to domain specialists",
+     "An agent QA lead, verifying that each subagent response meets quality thresholds before delivery."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The website agent is the single point of contact that keeps context and delegates sub-tasks, which defines the superagent (primary). Specialized agents and delegates receive tasks rather than issuing them. A QA lead role isn't one of the two roles in the architecture."
+   },
+   {
+    "question": "What’s the primary reason a unified front-door interface eliminates the need for multiple re-authentications in a multi-agent architecture?",
+    "options": [
+     "Each specialized agent stores its own encrypted copy of the user’s credentials for faster access.",
+     "The LLM predicts the user’s identity based on their conversation history and auto-fills login fields.",
+     "There’s a single interface that serves as the point of contact, so the user only authenticates once.",
+     "Specialized agents bypass authentication entirely when they receive a delegated task from the orchestrator."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Because there is one interface acting as the point of contact, the user authenticates only once. The other options describe credential copies, identity prediction or bypassing authentication, none of which the unit describes."
+   },
+   {
+    "question": "What is agent sprawl?",
+    "options": [
+     "A fragmented maze of separate agents where value is trapped and customers are frustrated",
+     "Adding specialized agents behind a single superagent",
+     "Deploying one agent across all channels",
+     "A method of retaining user context across channels"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agent sprawl is the fragmented maze of separate agents and portals. The other options describe the solution (orchestration, single front-door, shared context)."
+   },
+   {
+    "question": "Which are responsibilities of the superagent? (Select all that apply.)",
+    "options": [
+     "Acting as the single point of contact",
+     "Maintaining context",
+     "Delegating sub-tasks",
+     "Executing distinct domain-specific workflows as a delegate"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The superagent is the central intelligence that is the single contact point, maintains context and delegates. Executing distinct workflows is the specialized agent's job."
+   },
+   {
+    "question": "In the jacket-return example, which agent looks up the original order?",
+    "options": [
+     "Returns agent",
+     "Shopping agent",
+     "Loyalty agent",
+     "Website agent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The shopping agent looks up the original order. The returns agent initiates the exchange, the loyalty agent protects points, and the website agent is the superagent."
+   },
+   {
+    "question": "What does the loyalty agent do in the example?",
+    "options": [
+     "Initiates the exchange",
+     "Fields the shopper's request on the website",
+     "Ensures the shopper's points are protected",
+     "Looks up the original order"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The loyalty agent ensures the shopper's points are protected; other tasks belong to the returns agent, the superagent and the shopping agent respectively."
+   },
+   {
+    "question": "Which benefit does the unit give for the end user of the unified interface?",
+    "options": [
+     "Faster resolutions without repeating themselves or juggling chat windows",
+     "Needing to choose the right department agent first",
+     "Separate logins for greater security per department",
+     "Manually transferring context between agents"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Users get faster resolutions and never repeat themselves or juggle different chat windows. The other options reintroduce the friction the front-door removes."
+   },
+   {
+    "question": "Why does the primary agent retain user history and context?",
+    "options": [
+     "So customers never repeat themselves when working across channels",
+     "So specialized agents can store the user's credentials",
+     "So the customer can choose which specialized agent to contact",
+     "So separate portals can be kept for each department"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Shared context means customers don't need to repeat themselves across channels. The other options are not described in the unit and contradict the unified approach."
+   },
+   {
+    "question": "Where does the multi-agent architecture sit relative to the customer?",
+    "options": [
+     "On the back end, so the customer never has to find the right agent",
+     "On the front end, where the customer picks a specialist",
+     "In a separate returns portal",
+     "In the loyalty hub only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says the multi-agent architecture is created on the back end so customers never navigate to find the right agent."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

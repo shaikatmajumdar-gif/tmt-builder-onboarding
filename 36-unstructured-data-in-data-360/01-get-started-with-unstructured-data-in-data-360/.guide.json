@@ -1,0 +1,223 @@
+{
+ "guide": {
+  "overview": "This unit introduces unstructured data in Data 360 (formerly Data Cloud, rebranded on October 14, 2025). It explains what unstructured data is, how it improves AI, automation and analytics, and how Data 360 references unstructured files that live in external blob stores such as Amazon S3, Azure Blob Storage and Google Cloud Storage. You connect the blob store, create an unstructured data lake object (UDLO), and map it to an unstructured data model object (UDMO). Data 360 does not import the files. The unit ends with creating a custom Data 360 Playground and a 100-point challenge.",
+  "key_learnings": [
+   {
+    "heading": "What's unstructured data?",
+    "points": [
+     "Organizations collect structured, semistructured and unstructured data. They harness only a small portion of the unstructured data.",
+     "Unstructured data has no specific, consistent format and can't easily be stored in a typical relational database. This makes it hard to search or analyze.",
+     "AI technologies such as large language models (LLMs) can process unstructured data effectively.",
+     "Common forms: chat transcripts, audio and video files, emails, legal documents, and large texts such as books.",
+     "Salesforce examples: Knowledge articles and sales call transcripts."
+    ]
+   },
+   {
+    "heading": "Using unstructured data to enhance AI and automation",
+    "points": [
+     "Once connected in Data 360, unstructured data supports customer-centric results in generative AI (Prompt Builder and Agentforce), automation (Flow Builder), and analytics (Tableau and CRM Analytics).",
+     "Example: generate service reply recommendations from Knowledge article data.",
+     "Example: build prompt templates that use prior emails to generate personalized messages.",
+     "Example: use Flow Builder and Agentforce to show service agents similar case data to help resolve cases or when logging new cases."
+    ]
+   },
+   {
+    "heading": "Connecting unstructured data from external blob stores",
+    "points": [
+     "Data 360 can reference unstructured data in formats such as HTML, TXT and PDF.",
+     "Supported blob store connections: Amazon S3, Azure Blob Storage and Google Cloud Storage. If these connections already exist, bringing in unstructured data takes only a few configuration clicks.",
+     "After you create the connection, create a UDLO (unstructured data lake object) and map it to a UDMO (unstructured data model object).",
+     "Field-level mappings between a UDLO and a UDMO are created automatically because their schemas are identical.",
+     "The relationship is 1:1 or N:1. Each UDLO maps to at most one UDMO, but multiple UDLOs can map to a single UDMO.",
+     "Example: the UDLOs CaseRecordingsFromAWSBucket1, CaseRecordingsFromAWSBucket2 and CaseRecordingsfromGCS all map to one UDMO, CaseRecordings.",
+     "Data 360 doesn't import unstructured data. UDMOs reference it from the external blob store."
+    ]
+   },
+   {
+    "heading": "Playground and challenge",
+    "points": [
+     "This badge needs a new custom Data 360 Playground that includes sample data. Click Create Playground and the org is attached to your Trailhead account automatically.",
+     "Note the org's expiration date and finish before it. If the org expires you lose your work and must start over.",
+     "The custom playground may not work for other badges.",
+     "Click Verify step to earn 100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Unstructured data",
+    "definition": "Data with no specific, consistent format that can't easily be stored in a typical relational database, such as emails, transcripts, audio, video and PDFs."
+   },
+   {
+    "term": "UDLO",
+    "definition": "Unstructured data lake object. It references unstructured data in an external blob store."
+   },
+   {
+    "term": "UDMO",
+    "definition": "Unstructured data model object. A UDLO is mapped to it, and it references the data in the blob store without importing it."
+   },
+   {
+    "term": "Blob store",
+    "definition": "External cloud object storage, such as Amazon S3, Azure Blob Storage or Google Cloud Storage, where unstructured files live."
+   },
+   {
+    "term": "LLM",
+    "definition": "Large language model. An AI technology that can process unstructured data effectively."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The new name for Data Cloud as of October 14, 2025."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Define unstructured data and give three examples.",
+   "Explain why LLMs make unstructured data useful.",
+   "Name the three supported blob stores.",
+   "Explain the UDLO and UDMO and the 1:1 or N:1 relationship.",
+   "Remember that Data 360 references the data and doesn't import it.",
+   "List the AI, automation and analytics tools that use unstructured data.",
+   "Note your playground expiration date and complete the challenge."
+  ],
+  "quiz": [
+   {
+    "question": "Which of the following is an example of unstructured data?",
+    "options": [
+     "Rows in a relational database table",
+     "Sales call transcripts",
+     "A numeric Opportunity Amount field",
+     "A picklist value"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sales call transcripts, chat transcripts, emails, audio and video have no consistent format. Tabular fields and picklist values are structured."
+   },
+   {
+    "question": "Which external blob stores does Data 360 support connections from for unstructured data?",
+    "options": [
+     "Amazon S3",
+     "Azure Blob Storage",
+     "Google Cloud Storage",
+     "Microsoft Excel desktop files"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit names Amazon S3, Azure Blob Storage and Google Cloud Storage. Desktop Excel files are not listed."
+   },
+   {
+    "question": "What do you create and map to reference unstructured data from a blob store?",
+    "options": [
+     "A UDLO mapped to a UDMO",
+     "A DLO mapped to a Contact",
+     "A Flow mapped to a Prompt",
+     "A UDMO mapped to a Knowledge article"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "After the connection exists, you create an unstructured data lake object (UDLO) and map it to an unstructured data model object (UDMO)."
+   },
+   {
+    "question": "Does Data 360 import unstructured data from the external blob store?",
+    "options": [
+     "Yes, it copies all files into Salesforce storage",
+     "No, UDMOs reference the data in the blob store",
+     "Only PDF files are imported",
+     "Only when using Amazon S3"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 doesn't import unstructured data. The UDMOs reference it from the external blob store."
+   },
+   {
+    "question": "Which statement about the UDLO-to-UDMO relationship is correct?",
+    "options": [
+     "Each UDLO can map to many UDMOs",
+     "Each UDLO maps to at most one UDMO, and multiple UDLOs can map to one UDMO",
+     "Only 1:1 mappings are allowed",
+     "UDMOs can't have more than one UDLO"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The relationship is 1:1 or N:1. Each UDLO maps to at most one UDMO, and several UDLOs can map to the same UDMO."
+   },
+   {
+    "question": "Why does Data 360 create field-level mappings between a UDLO and a UDMO automatically?",
+    "options": [
+     "The schemas of the two objects are identical",
+     "Admins must always approve them",
+     "The files are converted to CSV",
+     "The objects are in different clouds"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Because the UDLO and UDMO schemas are identical, the field-level mappings are created automatically."
+   },
+   {
+    "question": "Which are applications where unstructured data in Data 360 can drive results?",
+    "options": [
+     "Prompt Builder and Agentforce",
+     "Flow Builder",
+     "Tableau and CRM Analytics",
+     "Only Marketing Cloud emails"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists generative AI (Prompt Builder, Agentforce), automation (Flow Builder), and analytics (Tableau, CRM Analytics)."
+   },
+   {
+    "question": "Three UDLOs reference case recordings from two AWS buckets and one GCS bucket. How should they be mapped?",
+    "options": [
+     "To three separate UDMOs only",
+     "To one UDMO, CaseRecordings",
+     "They can't be mapped",
+     "To one UDMO per cloud provider only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The sources are logically the same object, so the UDLOs map N:1 to the single UDMO CaseRecordings."
+   },
+   {
+    "question": "Which file formats can Data 360 reference as unstructured data?",
+    "options": [
+     "HTML",
+     "TXT",
+     "PDF",
+     "Only video"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists HTML, TXT and PDF formats."
+   },
+   {
+    "question": "What happens if your custom Data 360 Playground expires before you finish the badge?",
+    "options": [
+     "You keep your work indefinitely",
+     "You lose access to your work and must start over",
+     "Points are doubled",
+     "The org is extended automatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "If you don't complete all units before the org expires, you lose access to your work and must start over."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

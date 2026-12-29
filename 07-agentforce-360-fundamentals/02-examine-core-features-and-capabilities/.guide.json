@@ -1,0 +1,222 @@
+{
+ "guide": {
+  "overview": "This unit translates the technical features of Agentforce into customer benefits, which is how you position it in sales conversations. It covers six areas: conversational AI, expanded model choice, any channel deployment, autonomous task execution and integration, seamless handoffs and orchestration, and Agentforce Coworker. For each area, learn the feature (what it does) and the benefit (why a customer cares). Prospects buy solutions to their problems, not features.",
+  "key_learnings": [
+   {
+    "heading": "Conversational AI Excellence",
+    "points": [
+     "Feature: advanced conversational AI interprets intent and goes beyond simple keyword matching.",
+     "Benefit: clear understanding. Customers don't get frustrated and shout 'Representative!' into the phone.",
+     "Different phrasings get the same understanding. 'Where is my order?' and 'Hey, did my stuff ship yet?' are both understood.",
+     "It maintains context across languages, which breaks down linguistic barriers globally."
+    ]
+   },
+   {
+    "heading": "Expanded Model Choice",
+    "points": [
+     "Feature: as of FY27 Q3, Agentforce supports an expanded model roster. It includes Claude Sonnet 5 (GA), GPT-5.5 and GPT-5.6 (GA), and Gemini 3.5 Flash (GA).",
+     "Benefit: more model choice. Customers can pick the model that best balances cost, latency, and reasoning depth for their use case.",
+     "They can do this without changing agent configuration."
+    ]
+   },
+   {
+    "heading": "Any Channel Deployment",
+    "points": [
+     "Feature: deploy the same intelligent agent across web, mobile, social, SMS, and voice.",
+     "Benefit: context continuity. A customer can start a chat on the web and finish it by text without repeating a single word.",
+     "This removes the friction that erodes customer loyalty."
+    ]
+   },
+   {
+    "heading": "Autonomous Task Execution and Integration",
+    "points": [
+     "Feature: native integration with the Salesforce ecosystem triggers workflows.",
+     "Benefit: fast action. Agents don't just talk. They process orders, update records, and schedule appointments directly in the system.",
+     "No complex middleware is required.",
+     "The agent acts as a natural extension of the customer's existing Salesforce investment."
+    ]
+   },
+   {
+    "heading": "Seamless Handoffs and Orchestration (The Safety Net)",
+    "points": [
+     "Feature: Agentforce analyzes conversation complexity and sentiment to determine routing strategies.",
+     "Benefit: smooth transfers. When a human is needed, Agentforce passes the baton with the full conversation history and suggested next steps.",
+     "The customer never feels like they're starting over."
+    ]
+   },
+   {
+    "heading": "Agentforce Coworker",
+    "points": [
+     "Feature: an autonomous AI teammate built into Salesforce Global Search (the 'Ask' button).",
+     "Employees converse with their CRM in plain language. They ask questions, get summaries, and get work done without navigating records manually.",
+     "Benefit: it goes beyond customer-facing agents to help employees.",
+     "Generally Available for Max Edition, Agentforce for Sales/Service/Industries, and Flex Credit customers.",
+     "Available to any user through the Agentforce Coworker PUPM SKU at $50/user/month.",
+     "Extended to Starter and Pro Suite on Nov 23, 2026."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Feature vs. benefit",
+    "definition": "A feature is what the product does. A benefit is the customer outcome it delivers. Sales conversations should lead with benefits."
+   },
+   {
+    "term": "Context continuity",
+    "definition": "The ability to keep a conversation's context when a customer switches channels, so they never repeat themselves."
+   },
+   {
+    "term": "Any channel deployment",
+    "definition": "Deploying the same agent across web, mobile, social, SMS, and voice."
+   },
+   {
+    "term": "Agentforce Coworker",
+    "definition": "An autonomous AI teammate in Salesforce Global Search (the 'Ask' button) that lets employees work with their CRM in plain language."
+   },
+   {
+    "term": "Handoff",
+    "definition": "The transfer of a conversation to a human, with full history and suggested next steps."
+   },
+   {
+    "term": "Model choice",
+    "definition": "The ability to select a model that balances cost, latency, and reasoning depth, without changing agent configuration."
+   },
+   {
+    "term": "Agentforce Coworker PUPM SKU",
+    "definition": "The per-user-per-month option, at $50/user/month, that makes Agentforce Coworker available to any user."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain the feature and the benefit for each of the six capability areas.",
+   "I can give examples of intent understanding beyond keyword matching.",
+   "I can name the models in the expanded roster and the three tradeoffs customers balance: cost, latency, and reasoning depth.",
+   "I can list the channels: web, mobile, social, SMS, and voice.",
+   "I can explain what a handoff includes: full history and suggested next steps.",
+   "I can describe Agentforce Coworker, who gets it, the $50/user/month PUPM SKU, and the Nov 23, 2026 Starter and Pro Suite extension."
+  ],
+  "quiz": [
+   {
+    "question": "How does Agentforce's any channel deployment capability benefit customers when they switch between communication platforms?",
+    "options": [
+     "It requires customers to verify their identity each time they change channels to maintain security protocols.",
+     "It creates separate case records for each channel to ensure proper documentation and tracking.",
+     "It maintains context continuity so customers can switch from web to text without repeating information.",
+     "It automatically escalates multi-channel conversations to human agents for better service quality."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Any channel deployment keeps context continuity, so a chat that starts on the web can finish by text without repetition. The other options add friction or escalation that the unit doesn't describe."
+   },
+   {
+    "question": "Which statement best describes the benefit of Agentforce's conversational AI?",
+    "options": [
+     "It matches exact keywords in customer messages.",
+     "It interprets intent, so different phrasings like 'Where is my order?' and 'Did my stuff ship yet?' are understood.",
+     "It only supports a single language.",
+     "It replaces the need for any human agents."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The feature interprets intent and goes beyond simple keyword matching. It also maintains context across languages."
+   },
+   {
+    "question": "What is the benefit of the expanded model roster?",
+    "options": [
+     "Customers must reconfigure agents for each model.",
+     "Customers can choose the model that balances cost, latency, and reasoning depth without changing agent configuration.",
+     "Only one model can be used at a time across the company.",
+     "Models are limited to a single vendor."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The benefit is more model choice, and agent configuration doesn't need to change. The roster includes Claude, GPT, and Gemini models."
+   },
+   {
+    "question": "Which channels can the same Agentforce agent be deployed across?",
+    "options": [
+     "Web and email only",
+     "Web, mobile, social, SMS, and voice",
+     "Voice only",
+     "SMS only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit lists web, mobile, social, SMS, and voice."
+   },
+   {
+    "question": "What does autonomous task execution let Agentforce agents do?",
+    "options": [
+     "Only answer questions",
+     "Process orders, update records, and schedule appointments directly in the system",
+     "Require complex middleware to act",
+     "Replace the Salesforce ecosystem"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Native integration triggers workflows, so agents act directly in the system with no complex middleware."
+   },
+   {
+    "question": "What does Agentforce pass to a human during a handoff?",
+    "options": [
+     "Nothing, so the human starts fresh",
+     "Only the customer's name",
+     "The full conversation history and suggested next steps",
+     "A summary of sentiment only"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Agentforce passes the baton with the full history and suggested next steps, so the customer never starts over."
+   },
+   {
+    "question": "Which factors does Agentforce analyze to determine routing strategies?",
+    "options": [
+     "Conversation complexity and sentiment",
+     "Time of day and weather",
+     "Customer's device type",
+     "Agent seniority"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says it analyzes conversation complexity and sentiment."
+   },
+   {
+    "question": "Where is Agentforce Coworker built in, and what does it do?",
+    "options": [
+     "In Setup, to configure permission sets",
+     "In Global Search (the 'Ask' button), letting employees converse with their CRM in plain language",
+     "In email only, to send campaigns",
+     "In the mobile app's camera"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce Coworker is an AI teammate in Global Search (the 'Ask' button) that helps employees with questions, summaries, and tasks."
+   },
+   {
+    "question": "Which are ways to get Agentforce Coworker? (Select all that apply.)",
+    "options": [
+     "Generally Available for Max Edition customers",
+     "Through the Agentforce Coworker PUPM SKU at $50/user/month",
+     "Generally Available for Flex Credit customers",
+     "Only through a free trial"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists Max Edition, Agentforce for Sales/Service/Industries, Flex Credit, and the PUPM SKU. It doesn't mention a free-trial-only route."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

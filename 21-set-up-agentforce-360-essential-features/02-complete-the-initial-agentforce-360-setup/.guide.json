@@ -1,0 +1,273 @@
+{
+ "guide": {
+  "overview": "This unit gives a five-phase roadmap for the initial Agentforce setup. The phases run in order: Foundation (editions and licenses), Data 360, Einstein and the Einstein Trust Layer, Permissions, and the Build in Agentforce Studio. The message for customers is to follow a sequence, not a feature dump. If you skip a step or change the order, the implementation will fail. The unit also has an \"Oh No\" troubleshooting checklist and takeaways for sellers guiding customers. Note: from April 2026, agent topics are called subagents. Functionality is the same, and you may see both terms in the docs.",
+  "key_learnings": [
+   {
+    "heading": "Phase 1: Foundation (Licenses and Editions)",
+    "points": [
+     "Check the right keys are in place before you configure anything.",
+     "Edition check: Agentforce requires Enterprise Edition, Unlimited Edition, or Performance Edition.",
+     "License verification: confirm the Agentforce Service/Sales Agent license (the core license).",
+     "Also confirm Agentforce for Service/Sales, which is required for specific capability sets.",
+     "Salesforce Foundations: verify the Entitlements SKU is provisioned. It includes 1K conversations and 200K Einstein requests."
+    ]
+   },
+   {
+    "heading": "Phase 2: Data 360 (Critical Dependency)",
+    "points": [
+     "Agentforce works hand-in-glove with Data 360. This is the most common point of failure.",
+     "Provisioning check: in Setup go to Salesforce Foundations, find the prompt 'Turn on Data 360...', and select Go to Data 360 Setup. Do not skip this.",
+     "Data 360 is required for Agentforce's knowledge management, analytics, and external data connections.",
+     "Multi-org trap: with a single org, proceed as normal. With multiple orgs, stop and decide whether this org needs its own Data 360 instance or should be a companion to another.",
+     "If it is a companion org, provision the Data 360 One Companion SKU before Agentforce to prevent accidental provisioning.",
+     "Sandbox testing needs credits. A Flex Credits Pack (100K credits) is about $500, and data storage is included at no extra cost under the current provisioning SKU.",
+     "The legacy Data Cloud Provisioning SKU goes end-of-sale for net new accounts on August 1, 2026."
+    ]
+   },
+   {
+    "heading": "Phase 3: Einstein and Trust Layer",
+    "points": [
+     "Activate Einstein: in Setup, search for Einstein Setup, toggle Turn on Einstein to On, then refresh the browser.",
+     "Configure the Trust Layer: in Setup, search for Einstein Trust Layer. Ensure AES-256 encryption and TLS 1.2+ compliance. Configure Zero Data Retention (ZDR), Toxicity Detection, and Secure Data Retrieval.",
+     "Enable Agentforce: in Setup, search for Agentforce Agents and toggle it On."
+    ]
+   },
+   {
+    "heading": "Phase 4: Permissions (Gatekeeper)",
+    "points": [
+     "This is where users get locked out. Also pay attention to the permission sets assigned to agents, so agents can reach the data, flows, and prompts they need.",
+     "Admin setup: create an Agentforce Default Admin Permission Set containing API Enabled, Customize Application, and Manage Permission Sets and Profiles.",
+     "User profile rule: users must be assigned the Agent User Profile. Standard profiles with added permissions often fail.",
+     "Assign these user permission sets: Agentforce Service Agent User, Agentforce Service Agent Object Access, and Data 360 User.",
+     "Agent access: in Setup, search for Permission Sets, select Agent Access, and choose which agents a user can view."
+    ]
+   },
+   {
+    "heading": "Phase 5: The Build (Agentforce Builder)",
+    "points": [
+     "Launch: from the App Launcher, search for and select Agentforce Studio.",
+     "Create: select the type of agent.",
+     "Subagents (Expertise) define what the agent knows, for example Order Management.",
+     "Instructions (Guide) give specific rules on how the agent behaves.",
+     "Actions (Tasks) give real capabilities, such as Answer with Knowledge or Update Record.",
+     "Finish by activating the agent."
+    ]
+   },
+   {
+    "heading": "Troubleshooting: Oh No Checklist",
+    "points": [
+     "Is the user assigned the Agent User Profile?",
+     "Is Data 360 actually turned on?",
+     "Does the user have 'Customize Application' or 'Manage Bots'?",
+     "Is 'Agentforce for Sales' licensed and enabled?",
+     "Is Data 360 provisioned? Without it you lose RAG (knowledge retrieval) and grounding."
+    ]
+   },
+   {
+    "heading": "Seller Takeaways: How to Guide the Customer",
+    "points": [
+     "Respect the sequence. Don't let customers build an agent (Phase 5) before configuring the Trust Layer (Phase 3).",
+     "Strategize Data 360. The multi-org conversation must happen before provisioning.",
+     "Permissions matter. 90% of access issues get resolved when customers use the appropriate Agent User Profile.",
+     "Validate by testing at the end of every phase. Don't build on a cracked foundation."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data 360",
+    "definition": "The data foundation Agentforce depends on for knowledge management, analytics, and external data connections. It is the most common point of failure if not provisioned."
+   },
+   {
+    "term": "Data 360 One Companion SKU",
+    "definition": "The SKU to provision in a companion org before Agentforce, to prevent accidental provisioning of a separate Data 360 instance."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "The security layer configured in Setup. It covers AES-256 encryption, TLS 1.2+ compliance, Zero Data Retention, Toxicity Detection, and Secure Data Retrieval."
+   },
+   {
+    "term": "Zero Data Retention (ZDR)",
+    "definition": "A Trust Layer setting configured in Phase 3."
+   },
+   {
+    "term": "Agent User Profile",
+    "definition": "The profile users must be assigned for agent access. Standard profiles with added permissions often fail."
+   },
+   {
+    "term": "Agentforce Studio",
+    "definition": "The place, reached from the App Launcher, where you build agents with subagents, instructions, and actions."
+   },
+   {
+    "term": "Subagents",
+    "definition": "The expertise of an agent, such as Order Management. They were previously called topics (renamed from April 2026)."
+   },
+   {
+    "term": "Actions",
+    "definition": "The tasks an agent can perform, such as Answer with Knowledge or Update Record."
+   },
+   {
+    "term": "RAG",
+    "definition": "Retrieval-augmented generation (knowledge retrieval). Without Data 360 provisioned, you lose RAG and grounding."
+   },
+   {
+    "term": "Flex Credits Pack",
+    "definition": "A pack of 100K credits, about $500, needed for sandbox testing. Data storage is included."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the 5 phases in order.",
+   "List the 3 eligible editions.",
+   "Explain why Data 360 is the critical dependency and what the multi-org question is.",
+   "Know when to provision the Data 360 One Companion SKU (before Agentforce, for companion orgs).",
+   "Recall the Setup steps: Einstein Setup, Einstein Trust Layer, Agentforce Agents.",
+   "List the Trust Layer settings: AES-256, TLS 1.2+, ZDR, Toxicity Detection, Secure Data Retrieval.",
+   "Recall the admin permission set contents and the three user permission sets.",
+   "Remember the Agent User Profile rule and Agent Access in Permission Sets.",
+   "Describe the build: Agentforce Studio, then subagents, instructions, actions, and activate.",
+   "Run through the Oh No checklist.",
+   "Remember to validate at the end of every phase."
+  ],
+  "quiz": [
+   {
+    "question": "A customer has successfully enabled Einstein and configured the Einstein Trust Layer. What is the next critical step they must complete before building their agent in Agentforce Studio?",
+    "options": [
+     "Create custom Subagents and Instructions in Agentforce Studio to define what the agent knows and how it should behave during customer interactions.",
+     "Assign users the Agent User Profile and configure permission sets including Agentforce Service Agent User and Data 360 User permissions.",
+     "Navigate to Setup, toggle on Agentforce Agents, and verify that the Salesforce Foundations entitlement includes 1K conversations and 200K Einstein requests.",
+     "Launch the App Launcher, select Agentforce Studio, and begin defining Actions that specify the tasks the agent will perform for end users."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "After Einstein and the Trust Layer (Phase 3), the roadmap moves to Phase 4: Permissions. Users need the Agent User Profile plus the Agentforce Service Agent User, Agentforce Service Agent Object Access, and Data 360 User permission sets. Options A and D are Phase 5 build activities, which come after permissions. Option C mixes in the entitlement check, which is a Phase 1 task. The Agentforce Agents toggle is only the last step of Phase 3, not the permissions step that prevents lockouts."
+   },
+   {
+    "question": "Which editions does Agentforce require?",
+    "options": [
+     "Professional, Enterprise, or Unlimited",
+     "Enterprise, Unlimited, or Performance",
+     "Essentials, Professional, or Enterprise",
+     "Developer, Enterprise, or Performance"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit lists Enterprise, Unlimited, and Performance Editions. Professional and Essentials are not listed."
+   },
+   {
+    "question": "Which phase order is correct for the initial setup roadmap?",
+    "options": [
+     "Foundation, Data 360, Einstein and Trust Layer, Permissions, Build",
+     "Foundation, Einstein and Trust Layer, Data 360, Build, Permissions",
+     "Data 360, Foundation, Permissions, Einstein and Trust Layer, Build",
+     "Foundation, Permissions, Data 360, Build, Einstein and Trust Layer"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The roadmap runs licenses and editions, then Data 360, then Einstein and the Trust Layer, then permissions, then the build. Changing the order causes the implementation to fail."
+   },
+   {
+    "question": "A customer has several Salesforce orgs and one is a companion org to another. What should you do before Agentforce is provisioned there?",
+    "options": [
+     "Provision the Data 360 One Companion SKU before Agentforce",
+     "Skip Data 360 because the companion org doesn't need it",
+     "Provision a separate Flex Credits Pack",
+     "Assign the Agent User Profile to all users"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "For a companion org you provision the Data 360 One Companion SKU first. This prevents accidental provisioning of another Data 360 instance. Strategize the multi-org question before provisioning."
+   },
+   {
+    "question": "A user with a standard profile plus added permissions can't access agents. What is the most likely fix?",
+    "options": [
+     "Assign the Agent User Profile",
+     "Turn off the Trust Layer",
+     "Add more API calls to the org",
+     "Switch the org to Professional Edition"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Users must be assigned the Agent User Profile. Standard profiles with added permissions often fail. The unit says 90% of access issues are resolved this way."
+   },
+   {
+    "question": "Which permissions belong in the Agentforce Default Admin Permission Set?",
+    "options": [
+     "API Enabled",
+     "Customize Application",
+     "Manage Permission Sets and Profiles",
+     "Modify All Data"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The admin permission set contains API Enabled, Customize Application, and Manage Permission Sets and Profiles. Modify All Data is not listed."
+   },
+   {
+    "question": "Which of these are Trust Layer items to configure in Phase 3?",
+    "options": [
+     "Zero Data Retention (ZDR)",
+     "Toxicity Detection",
+     "Secure Data Retrieval",
+     "Data 360 One Companion SKU"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The Trust Layer covers AES-256 encryption and TLS 1.2+ compliance, plus ZDR, Toxicity Detection, and Secure Data Retrieval. The Companion SKU is a Phase 2 Data 360 provisioning matter."
+   },
+   {
+    "question": "What do you lose if Data 360 isn't provisioned?",
+    "options": [
+     "RAG (knowledge retrieval) and grounding",
+     "The ability to create profiles",
+     "The App Launcher",
+     "Einstein Setup toggle visibility only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The troubleshooting checklist says that without Data 360 you lose RAG (knowledge retrieval) and grounding. Data 360 is the most common point of failure."
+   },
+   {
+    "question": "In Agentforce Studio, which component defines the specific rules for how an agent should behave?",
+    "options": [
+     "Subagents",
+     "Instructions",
+     "Actions",
+     "Agent Access"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Instructions are the Guide, meaning rules on behavior. Subagents define expertise (what the agent knows). Actions are tasks like Answer with Knowledge or Update Record. Agent Access controls which agents a user can view."
+   },
+   {
+    "question": "Which statements about sandbox testing costs are accurate according to this unit?",
+    "options": [
+     "A Flex Credits Pack of 100K credits is about $500",
+     "Data storage is included at no extra cost under the current provisioning SKU",
+     "Sandbox testing needs no credits",
+     "The legacy Data Cloud Provisioning SKU goes end-of-sale for net new accounts on August 1, 2026"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Sandbox testing needs credits, so option C is false. The other three statements come directly from the unit."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,229 @@
+{
+ "guide": {
+  "overview": "This unit introduces the business scenario behind the Data 360 Foundations hands-on lab (Participant Guide v2.5, FY27). Contact data lives in Salesforce CRM, while extra contact information and Order data sit in a disconnected third-party eCommerce system. Because the two systems are separate, it is hard to understand a customer and their orders. The lab solves this by (1) building a unified view of each Contact, specifically Name and Email Address, and (2) making Order information available in CRM for each contact. The unit also covers the Pre Work you must finish before the activity: request a new CDO (Clean Demo Org), provision Data 360, and modify the existing Contact email addresses.",
+  "key_learnings": [
+   {
+    "heading": "The business scenario",
+    "points": [
+     "Contact data is maintained in Salesforce CRM.",
+     "Additional information about Contacts is held in a third-party eCommerce system that is disconnected from Salesforce CRM.",
+     "Because the data is spread across two disconnected systems, it is very difficult to understand the Customer and their Orders.",
+     "The lab uses this common problem to work through many key concepts of Data 360."
+    ]
+   },
+   {
+    "heading": "Problems to solve",
+    "points": [
+     "A unified view of each Contact, specifically the Name and Email Address.",
+     "Make Order information available in CRM for each contact."
+    ]
+   },
+   {
+    "heading": "Pre Work overview",
+    "points": [
+     "Complete the Pre Work before the activity (the lab is the following day).",
+     "Step 1: Request a new CDO (about 4 minutes hands-on plus about 1 minute waiting).",
+     "Step 2: Provision Data 360 (about 1 minute hands-on plus 20-30 minutes waiting).",
+     "Step 3: Modify existing Contacts (about 5 minutes hands-on).",
+     "Once Data 360 provisioning has completed, the Pre Work is finalized."
+    ]
+   },
+   {
+    "heading": "Provisioning the demo environment (CDO)",
+    "points": [
+     "Request a new CDO (The Clean Demo Org) via Solutions Workspace; the estimated wait is 1 minute.",
+     "Change your email address to your Salesforce domain and look out for an email verification.",
+     "Navigate back to your Solutions workspace demo org and reset your password."
+    ]
+   },
+   {
+    "heading": "Provision Data 360",
+    "points": [
+     "Click the Setup icon and select Data Cloud Setup.",
+     "Click Get Started in the lower left of the screen (you may need to scroll down). Estimated wait is about 30 minutes.",
+     "While you wait, continue the Pre Work by modifying the Contact data."
+    ]
+   },
+   {
+    "heading": "Modify existing Contact data",
+    "points": [
+     "Use the App Launcher to select Sales, which launches the Sales app. If you do not see the Sales app, follow the additional steps in the guide before proceeding.",
+     "Click Contacts and change the view to List View. If no Contacts are visible, change the view to All Contacts.",
+     "Update all email addresses to the values given (tip: copy and paste).",
+     "Marc Benioff: mbenioff@salesforce.demo.",
+     "Acme contacts: Leanne Tomlin ltomlin@acme.demo, Howard Jones hjones@acme.demo, Edward Stamos estamos@acme.demo.",
+     "Global Media contacts: Jon Amos jamos@globalmedia.demo, Carole White cwhite@globalmedia.demo, Geoff Minor gminor@globalmedia.demo."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data 360",
+    "definition": "The Salesforce platform (set up via Data Cloud Setup in this lab) used to unify data from CRM and external systems such as eCommerce."
+   },
+   {
+    "term": "CDO (Clean Demo Org)",
+    "definition": "A fresh demo org requested via Solutions Workspace and used as the lab environment."
+   },
+   {
+    "term": "Solutions Workspace",
+    "definition": "The place from which you request the CDO and return to reset your password."
+   },
+   {
+    "term": "Unified view",
+    "definition": "A single combined view of each Contact, here the Name and Email Address, drawn from CRM and the eCommerce system."
+   },
+   {
+    "term": "Sales app",
+    "definition": "The Salesforce app launched from the App Launcher where you edit Contacts for the Pre Work."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain the scenario: CRM contacts plus a disconnected eCommerce system.",
+   "State the two problems: unified Contact view (Name, Email) and Orders in CRM.",
+   "List the three Pre Work steps and their timings.",
+   "Know how to request a CDO and reset the password after changing email.",
+   "Know the path Setup > Data Cloud Setup > Get Started and the 20-30 minute wait.",
+   "Recall the Sales app and All Contacts list view steps.",
+   "Remember the email domains: salesforce.demo, acme.demo, globalmedia.demo."
+  ],
+  "quiz": [
+   {
+    "question": "Why is it difficult to understand a customer and their orders in the scenario?",
+    "options": [
+     "Contact data is missing from Salesforce CRM",
+     "Contact and order information is spread across two disconnected systems",
+     "The eCommerce system has no order data",
+     "Data 360 is not yet licensed"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "CRM holds contact data while a disconnected third-party eCommerce system holds additional contact info and orders, so there is no single view."
+   },
+   {
+    "question": "Which are the two problems the lab solves?",
+    "options": [
+     "A unified view of each Contact (Name and Email Address)",
+     "Make Order information available in CRM for each contact",
+     "Migrate all CRM data to eCommerce",
+     "Delete duplicate Accounts"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The stated problems are a unified Contact view (Name and Email) and making Order information available in CRM. The other options are not part of the scenario."
+   },
+   {
+    "question": "What are the three Pre Work steps?",
+    "options": [
+     "Request a CDO, provision Data 360, modify existing Contacts",
+     "Install a package, create Leads, build a report",
+     "Request a CDO, create Opportunities, delete Contacts",
+     "Provision Data 360, import Orders, build a flow"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Pre Work consists of requesting a new CDO, provisioning Data 360, and modifying existing Contact emails."
+   },
+   {
+    "question": "Which step has the longest waiting time?",
+    "options": [
+     "Request a new CDO",
+     "Provision Data 360",
+     "Modify existing Contacts",
+     "Reset your password"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Provisioning Data 360 takes about 20-30 minutes of waiting, versus about 1 minute for the CDO."
+   },
+   {
+    "question": "Where do you request the CDO?",
+    "options": [
+     "Via Solutions Workspace",
+     "From the AppExchange",
+     "From Setup in an existing org",
+     "Via Trailhead Playground"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The guide says to request a new CDO (The Clean Demo Org) via Solutions Workspace."
+   },
+   {
+    "question": "How do you start Data 360 provisioning?",
+    "options": [
+     "App Launcher > Data 360 > Install",
+     "Setup icon > Data Cloud Setup > Get Started",
+     "Setup > Users > New",
+     "Contacts > List View > Provision"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Click the Setup icon, select Data Cloud Setup, then click Get Started in the lower left (scroll down if needed)."
+   },
+   {
+    "question": "What should you do while waiting for Data 360 to be provisioned?",
+    "options": [
+     "Nothing; wait idle",
+     "Modify the Contact data",
+     "Request another CDO",
+     "Reset the org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The guide says to continue Pre Work by modifying the Contact data during provisioning."
+   },
+   {
+    "question": "What email is set for Leanne Tomlin?",
+    "options": [
+     "ltomlin@acme.demo",
+     "ltomlin@globalmedia.demo",
+     "leanne@acme.demo",
+     "ltomlin@salesforce.demo"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Leanne Tomlin is an Acme contact with ltomlin@acme.demo."
+   },
+   {
+    "question": "If no Contacts are visible in the Contacts list, what should you do?",
+    "options": [
+     "Create new Contacts",
+     "Change the view to All Contacts",
+     "Re-provision Data 360",
+     "Log out and in"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The guide says to change the view to All Contacts if none are visible."
+   },
+   {
+    "question": "Which contacts use the globalmedia.demo domain?",
+    "options": [
+     "Jon Amos",
+     "Carole White",
+     "Geoff Minor",
+     "Howard Jones"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Jon Amos, Carole White and Geoff Minor are Global Media; Howard Jones is Acme (hjones@acme.demo)."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

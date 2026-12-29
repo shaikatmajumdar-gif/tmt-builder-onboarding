@@ -1,0 +1,240 @@
+{
+ "guide": {
+  "overview": "This unit covers Zero Copy data federation in Data 360. Zero Copy lets Data 360 read data from external systems without moving or duplicating the raw data. It is the opposite of Data Shares, which push insights out. The unit explains the two federation methods (query federation and file federation), what federated data can and cannot do, and how to use Acceleration (caching) to improve performance and reduce credit consumption. A worked Cumulus Financial scenario shows the cost difference between live queries and a cached approach.",
+  "key_learnings": [
+   {
+    "heading": "Zero Copy data federation basics",
+    "points": [
+     "Zero Copy federation lets Data 360 read massive datasets from external systems without moving or duplicating the raw data. Data Shares do the opposite and push data out.",
+     "Traditional ingestion physically copies data into a standard Data Lake Object (DLO).",
+     "A zero-copy connector creates an external DLO (also called a virtual DLO). It is only a reference pointer to the physical data in the external source and holds no data itself.",
+     "The legacy name Bring Your Own Lake (BYOL) may still appear in older diagrams and interfaces. The architecture and functionality are the same as zero copy."
+    ]
+   },
+   {
+    "heading": "Query Federation vs File Federation",
+    "points": [
+     "Query Federation (compute): Data 360 sends SQL queries to the external system's compute engine. The external system runs the query and returns only the relevant records. Those records are not retained after the workflow completes.",
+     "File Federation (storage): Data 360 uses its own native compute engine to query external cloud object stores or cloud data lakes directly.",
+     "File Federation needs the external data in supported open table and file formats: Apache Iceberg or Parquet.",
+     "Compressed Parquet is recommended for enterprise workloads. It is splittable and supports parallel processing, with file sizes up to 100 GB per file.",
+     "Scenario: Cumulus Financial keeps a petabyte-scale transaction log in Amazon S3 in Apache Iceberg format. It uses File Federation to query the tables in place instead of ingesting 50 PB. Only the needed aggregate insights come into the Customer 360 Data Model to drive segments."
+    ]
+   },
+   {
+    "heading": "Supportability and limits",
+    "points": [
+     "Supported: external DLOs can be mapped to DMOs. This powers Identity Resolution, Batch Calculated Insights, Segmentation and Activation.",
+     "Supported: Search Indexes can be built on federated data, but only if the external DLO has caching enabled.",
+     "Not supported: high-speed streaming capabilities. That rules out rapid segmentation, streaming data transforms, near real-time identity resolution and streaming predictions.",
+     "Not supported: extending the schema with formula fields, or changing data types once the data is federated.",
+     "If a source column has a data type Data 360 does not support, the entire column is ignored.",
+     "Not supported: re-sharing federated data. Data Shares cannot expose external DLOs or DMOs back out to an external data lake."
+    ]
+   },
+   {
+    "heading": "Optimizing with Acceleration (caching)",
+    "points": [
+     "With live query federation, Data 360 contacts the external source every time a dashboard loads or a segment runs. For data that is read often but changes rarely, this adds latency and uses many credits under the Data Federation or Sharing Rows Accessed usage type.",
+     "Enabling Acceleration when creating a data stream turns on caching. The cache is a temporary local data lake object in Data 360 that holds data retrieved from the external source.",
+     "The cache can refresh incrementally as often as every 15 minutes to pull in new or changed records.",
+     "Cache updates consume credits under the Batch Data Pipeline usage type. Queries against the local cache are fast and consume standard Data Queries credits.",
+     "Scenario: a Tableau Next dashboard uses 1,000,000 external records. Each query touches about 100,000 records, about 10,000 records change daily, and the dashboard is viewed 20 times a day. Live queries are billed on 2,000,000 rows a day (100,000 x 20). With a daily incremental refresh, only the 10,000 changed rows are updated in the cache, and the 20 views hit the local cache."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Zero Copy data federation",
+    "definition": "Letting Data 360 read data from external systems without moving or duplicating the raw data."
+   },
+   {
+    "term": "External DLO (virtual DLO)",
+    "definition": "A DLO created by a zero-copy connector. It is a reference pointer to data in the external source and contains no data itself."
+   },
+   {
+    "term": "Query Federation",
+    "definition": "Data 360 sends SQL queries to the external system's compute engine. Only the relevant records are returned, and they are not retained after the workflow completes."
+   },
+   {
+    "term": "File Federation",
+    "definition": "Data 360 uses its own compute engine to query external cloud object stores or data lakes directly. It requires Apache Iceberg or Parquet."
+   },
+   {
+    "term": "Apache Iceberg",
+    "definition": "An open table format supported for File Federation."
+   },
+   {
+    "term": "Parquet",
+    "definition": "A columnar file format supported for File Federation. Compressed Parquet is splittable and supports parallel processing, with files up to 100 GB."
+   },
+   {
+    "term": "Acceleration",
+    "definition": "A data stream option that turns on caching of federated data in a local data lake object. It can refresh incrementally as often as every 15 minutes."
+   },
+   {
+    "term": "Bring Your Own Lake (BYOL)",
+    "definition": "Legacy name for the zero-copy federation capability."
+   },
+   {
+    "term": "Batch Data Pipeline usage type",
+    "definition": "The credit usage type consumed when the acceleration cache is updated."
+   },
+   {
+    "term": "Data Federation or Sharing Rows Accessed",
+    "definition": "The usage type consumed by live federated queries."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how Zero Copy federation differs from ingestion and from Data Shares.",
+   "Describe an external DLO as a reference pointer with no data.",
+   "Contrast Query Federation (external compute) with File Federation (Data 360 compute).",
+   "Name the supported file formats for File Federation: Apache Iceberg and Parquet.",
+   "Recall that compressed Parquet is recommended, with files up to 100 GB.",
+   "List the supported batch features: Identity Resolution, Batch Calculated Insights, Segmentation, Activation.",
+   "List the unsupported features: streaming transforms, rapid segmentation, near real-time identity resolution, streaming predictions, formula fields, data type changes, and re-sharing.",
+   "Remember that unsupported data types cause the whole column to be ignored.",
+   "Explain that Search Indexes require caching on the external DLO.",
+   "Describe how Acceleration works, including the 15-minute refresh and the credit usage types involved.",
+   "Know that BYOL is the legacy term for zero copy."
+  ],
+  "quiz": [
+   {
+    "question": "What open table formats does Data 360 support when configuring File Federation to directly query external cloud storage?",
+    "options": [
+     "Proprietary closed-source XML files.",
+     "Relational SQL Server backup files.",
+     "Only standard Comma Separated Values (CSV).",
+     "Apache Iceberg and Parquet."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "File Federation requires open table and file formats, specifically Apache Iceberg or Parquet. XML, SQL Server backups and CSV-only are not the supported formats."
+   },
+   {
+    "question": "Which Data 360 feature is not supported when using Zero Copy federated data?",
+    "options": [
+     "Batch Calculated Insights.",
+     "Identity Resolution.",
+     "Streaming data transforms and near real-time identity resolution.",
+     "Batch Segmentation and Activation."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Zero copy does not support high-speed streaming capabilities such as streaming transforms and near real-time identity resolution. Batch Calculated Insights, Identity Resolution, and batch Segmentation and Activation are supported."
+   },
+   {
+    "question": "Why would an architect enable Acceleration on a federated data stream?",
+    "options": [
+     "To physically move all data from Data 360 into an external AWS S3 bucket permanently.",
+     "To bypass row-level security policies during real-time activation.",
+     "To temporarily store external data in a local cache, which improves query performance for frequently accessed data while optimizing credit consumption.",
+     "To automatically upgrade an external Databricks account to a higher hyperscaler tier."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Acceleration turns on caching. Data is temporarily stored in a local data lake object, so queries are faster and cheaper than repeated live queries. The other options describe things Acceleration does not do."
+   },
+   {
+    "question": "Which statements correctly describe Query Federation and File Federation?",
+    "options": [
+     "Query Federation sends SQL to the external system's compute engine.",
+     "File Federation uses Data 360's native compute engine to query external storage.",
+     "Query Federation requires Apache Iceberg files.",
+     "File Federation runs on the external system's compute engine."
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Query Federation uses the external system's compute. File Federation uses Data 360's own compute against Iceberg or Parquet files. The file format requirement belongs to File Federation, not Query Federation."
+   },
+   {
+    "question": "What is an external DLO?",
+    "options": [
+     "A full physical copy of the external data stored in Data 360.",
+     "A reference pointer to data in the external source that holds no data itself.",
+     "A Data Share that sends data to a lake.",
+     "A formula field added to a DMO."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A zero-copy connector creates an external (virtual) DLO that only points to the physical data in the external source."
+   },
+   {
+    "question": "Which of the following are limitations of federated data in Data 360? (Select all that apply.)",
+    "options": [
+     "You cannot add formula fields or change data types.",
+     "You cannot re-share federated data through Data Shares.",
+     "You cannot map external DLOs to DMOs.",
+     "Columns with unsupported data types are ignored entirely."
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Schema extension and type changes are not allowed, re-sharing is not supported, and unsupported-type columns are ignored. External DLOs can be mapped to DMOs."
+   },
+   {
+    "question": "A Search Index is needed on federated data. What condition must be met?",
+    "options": [
+     "The external DLO must have caching enabled.",
+     "The data must be streamed in real time.",
+     "The data must be re-shared through a Data Share.",
+     "The data must be CSV."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Search Indexes on federated data are supported only if the external DLO has caching enabled."
+   },
+   {
+    "question": "A dashboard queries about 100,000 external rows and is viewed 20 times a day. About 10,000 rows change daily. How many rows are billed daily under live querying, and what does acceleration with a daily incremental refresh update?",
+    "options": [
+     "2,000,000 rows live; 10,000 changed rows updated in the cache.",
+     "100,000 rows live; 1,000,000 rows updated in the cache.",
+     "2,000,000 rows live; 1,000,000 rows updated in the cache.",
+     "20 rows live; 10,000 rows updated in the cache."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Live querying is 100,000 x 20 = 2,000,000 rows a day. With acceleration only the 10,000 changed rows are refreshed, and the views query the local cache."
+   },
+   {
+    "question": "Which usage type is consumed when the acceleration cache is updated?",
+    "options": [
+     "Batch Data Pipeline.",
+     "Data Federation or Sharing Rows Accessed.",
+     "Streaming Data Pipeline.",
+     "Data Share Egress."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Cache updates consume Batch Data Pipeline credits. Cache queries use standard Data Queries credits. Live federated queries use Data Federation or Sharing Rows Accessed."
+   },
+   {
+    "question": "What is the most frequent incremental cache refresh interval mentioned for acceleration?",
+    "options": [
+     "Every 15 minutes.",
+     "Every second.",
+     "Every 5 minutes.",
+     "Once a week only."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The cache can incrementally refresh as often as every 15 minutes."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

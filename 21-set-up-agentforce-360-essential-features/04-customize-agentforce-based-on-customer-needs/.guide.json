@@ -1,0 +1,265 @@
+{
+ "guide": {
+  "overview": "This unit explains how to move from the standard Agentforce top 10 use cases to solutions tailored to a customer's data, processes and culture. It covers five areas. First, a discovery framework that goes beyond requirements gathering. Second, the data and integration architecture that customization depends on. Third, examples of turning standard patterns into specific ones. Fourth, an agile three-phase lifecycle for building and rolling out customizations. Fifth, how to troubleshoot common traps. It closes with a seller's decision matrix for answering \"Can it do X?\" and a list of common pitfalls. The reading takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Why customize",
+    "points": [
+     "Standard implementations get standard results. Tailoring Agentforce to a customer's data, processes and culture is what drives transformation.",
+     "The top 10 use cases are a starting point. You adapt those patterns to solve specific, high-value challenges."
+    ]
+   },
+   {
+    "heading": "Discovery Framework",
+    "points": [
+     "Discovery must go beyond requirements gathering to uncover the business context. You can't customize what you don't understand.",
+     "Industry-specific requirements: Nebraska Medicine (20% call reduction via Epic integration) and Hero Fincorp (straight-through loan processing) are the patterns cited. For manufacturing, focus on ERP data, IoT signals and supply chain visibility.",
+     "Business process analysis asks three things. Volume: when are the peaks (seasonal or daily)? Friction: where do humans get stuck today? Tech stack: which third-party systems hold the critical data?"
+    ]
+   },
+   {
+    "heading": "Technical Architecture: Data Foundation",
+    "points": [
+     "Customization fails if the data foundation is weak.",
+     "Single Org: use standard objects. It is simple and fast.",
+     "MuleSoft: for complex APIs. The example is DIRECTV pulling from three billing systems.",
+     "Zero Copy Federation: view external data in Data 360 without moving it.",
+     "Bring Your Own Model (BYOM): connect custom models from AWS or Azure for specialized reasoning.",
+     "Agent-to-Agent (A2A): one agent delegates a complex task to a specialized agent.",
+     "MuleSoft AI chain: securely connects agents to legacy systems such as SAP and Oracle."
+    ]
+   },
+   {
+    "heading": "Customizing the Top 10 Use Cases",
+    "points": [
+     "Take a standard pattern and make it specific.",
+     "Appointment scheduling (standard) becomes resource optimization routing based on technician skill level and service vehicle inventory.",
+     "Account research (standard) becomes a pre-meeting digest that pulls news, stock performance and recent support tickets for a specific strategic account."
+    ]
+   },
+   {
+    "heading": "Customization Lifecycle (Agile Approach)",
+    "points": [
+     "Don't try to build the perfect agent on day one.",
+     "Phase 1, Discovery and Design (Weeks 1-2): map the business process, define the North Star metrics, and assess risks such as data quality and compliance.",
+     "Phase 2, Iterative Build (Weeks 3-6): Sprint 1 is core configuration with standard actions. Sprint 2 is custom actions (Apex/Flows). Sprint 3 is UX and channel optimization. Sprint 4 is testing and security validation.",
+     "Phase 3, Deploy and Optimize (Weeks 7+): pilot with a friendly user group, monitor Thumbs Up/Thumbs Down feedback, then expand to the enterprise.",
+     "Channel optimization (Sprint 3) means tailoring the experience to the channel. On a messaging channel such as WhatsApp, that means short, punchy responses and avoiding long paragraphs."
+    ]
+   },
+   {
+    "heading": "Troubleshooting Customization",
+    "points": [
+     "'It Works in Testing' trap: agents behave differently in Production than in Sandbox. The fix is to ensure data parity. If Production has dirty data, the agent will fail there even if it worked in the clean Sandbox.",
+     "Performance trap: custom actions become a bottleneck. The fix is to move long-running processes to asynchronous (background) execution. Don't make the user wait 30 seconds for a spinner."
+    ]
+   },
+   {
+    "heading": "Seller's Consultation Framework",
+    "points": [
+     "When a customer asks 'Can it do X?', use a decision matrix based on impact and complexity.",
+     "High Impact / Low Complexity (the sweet spot): standard features applied to high-value data. Do this first.",
+     "High Impact / High Complexity (strategic): multi-system integration. Plan it for Phase 2.",
+     "Low Impact / High Complexity: avoid. It is over-engineering."
+    ]
+   },
+   {
+    "heading": "Common Pitfalls to Avoid",
+    "points": [
+     "Over-engineering: building custom code when a standard Flow would work.",
+     "Ignoring change management: building a great tool that no one is trained to use.",
+     "Underestimating data quality: building a smart agent on poor data."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Zero Copy Federation",
+    "definition": "A data strategy that lets you view external data in Data 360 without moving it."
+   },
+   {
+    "term": "Bring Your Own Model (BYOM)",
+    "definition": "Connecting custom models from AWS or Azure to Agentforce for specialized reasoning."
+   },
+   {
+    "term": "Agent-to-Agent (A2A)",
+    "definition": "An integration pattern where one agent delegates a complex task to a specialized agent."
+   },
+   {
+    "term": "MuleSoft AI chain",
+    "definition": "An integration pattern that securely connects agents to legacy systems such as SAP and Oracle."
+   },
+   {
+    "term": "North Star metrics",
+    "definition": "The key success metrics defined in Phase 1 (Discovery and Design) of the customization lifecycle."
+   },
+   {
+    "term": "Data parity",
+    "definition": "Keeping Sandbox and Production data comparable, so an agent that works in testing also works in Production."
+   },
+   {
+    "term": "Asynchronous execution",
+    "definition": "Background processing of long-running custom actions, so users don't wait on a spinner."
+   },
+   {
+    "term": "Sweet Spot",
+    "definition": "High Impact / Low Complexity work in the decision matrix: standard features on high-value data, done first."
+   },
+   {
+    "term": "Over-engineering",
+    "definition": "Building custom code or complex solutions when a standard feature, such as a standard Flow, would work."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why discovery must go beyond requirements gathering, and name the three business process questions (volume, friction, tech stack).",
+   "Match each data strategy to its use: Single Org, MuleSoft, Zero Copy Federation, BYOM.",
+   "Distinguish A2A from MuleSoft AI chain.",
+   "Give an example of customizing a standard use case (appointment scheduling, account research).",
+   "Recall the three lifecycle phases with timings and the four build sprints in order.",
+   "Explain the 'It Works in Testing' trap and its fix (data parity).",
+   "Explain the performance trap and its fix (asynchronous execution).",
+   "Place a request in the impact/complexity matrix and say what to do with it.",
+   "List the three common pitfalls.",
+   "Describe the best practice for messaging channels such as WhatsApp (short, punchy responses)."
+  ],
+  "quiz": [
+   {
+    "question": "When tailoring the Agentforce user experience for a deployment on WhatsApp, which configuration strategy aligns with best practices for that specific channel?",
+    "options": [
+     "Replicating the exact rich media elements and long-form paragraphs used in the web chat deployment to ensure total brand consistency.",
+     "Configuring the agent to use short, punchy responses and avoiding long paragraphs.",
+     "Implementing complex custom Lightning Web Components to handle intricate data entry tasks directly within the messaging interface.",
+     "Configuring the agent to default to voice-only interactions to bypass the visual limitations of text-based messaging on small screens."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "UX and channel optimization (Sprint 3) means adapting the agent to the channel. On a mobile messaging channel like WhatsApp, short, punchy responses without long paragraphs work best. Copying web chat's long-form content ignores the channel. Complex LWCs for data entry don't fit a messaging interface. Defaulting to voice-only discards the text channel the customer chose."
+   },
+   {
+    "question": "Which set of questions belongs to the Business Process Analysis part of discovery?",
+    "options": [
+     "Volume (peaks), Friction (where humans get stuck), Tech Stack (third-party systems holding critical data)",
+     "Cost, Timeline, Headcount",
+     "Sandbox, Production, Developer org",
+     "Standard, Custom, Strategic"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Business process analysis looks at volume (seasonal or daily peaks), friction (where humans get stuck today) and the tech stack (third-party systems holding critical data). The other options are not part of that framework."
+   },
+   {
+    "question": "A customer's critical data sits in an external system and they don't want to move it, but they want to see it in Data 360. Which approach fits?",
+    "options": [
+     "Zero Copy Federation",
+     "Bring Your Own Model",
+     "Single Org standard objects only",
+     "Agent-to-Agent delegation"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Zero Copy Federation lets you view external data in Data 360 without moving it. BYOM connects custom AI models, Single Org uses standard objects, and A2A delegates tasks between agents."
+   },
+   {
+    "question": "Which scenario is the source's example for using MuleSoft in the data strategy?",
+    "options": [
+     "A single org using only standard objects",
+     "DIRECTV pulling from three billing systems",
+     "Connecting a custom model from Azure",
+     "Viewing external data without copying it"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "MuleSoft is for complex APIs, with DIRECTV pulling from three billing systems as the example. Standard objects are Single Org, a custom Azure model is BYOM, and viewing data without copying is Zero Copy."
+   },
+   {
+    "question": "In the agile customization lifecycle, what is built in Sprint 2?",
+    "options": [
+     "Core configuration with standard actions",
+     "Custom actions (Apex/Flows)",
+     "UX and channel optimization",
+     "Testing and security validation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sprint 1 is core configuration (standard actions). Sprint 2 is custom actions (Apex/Flows). Sprint 3 is UX and channel optimization. Sprint 4 is testing and security validation."
+   },
+   {
+    "question": "An agent works well in Sandbox but fails in Production. According to the unit, what is the most likely cause and fix?",
+    "options": [
+     "Production has dirty data. Ensure data parity between environments.",
+     "Sandbox has too little storage. Increase the limits.",
+     "The agent has too many standard actions. Remove them.",
+     "The channel is wrong. Switch to voice."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "This is the 'It Works in Testing' trap. If Production has dirty data, the agent fails there even though it worked in the clean Sandbox. The fix is data parity."
+   },
+   {
+    "question": "A custom action takes about 30 seconds and users stare at a spinner. What is the recommended fix?",
+    "options": [
+     "Add more standard actions",
+     "Move the long-running process to asynchronous (background) execution",
+     "Pilot with a friendlier user group",
+     "Replace the action with Zero Copy Federation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "This is the performance trap. Long-running custom actions should run asynchronously in the background so users don't wait."
+   },
+   {
+    "question": "Using the Seller's Consultation Framework, how should you treat a request that is High Impact / High Complexity, such as a multi-system integration?",
+    "options": [
+     "Do it first as the sweet spot",
+     "Avoid it as over-engineering",
+     "Treat it as strategic and plan it for Phase 2",
+     "Ignore it until after enterprise rollout"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "High Impact / High Complexity work is strategic and is planned for Phase 2. The sweet spot is High Impact / Low Complexity (do first), and Low Impact / High Complexity is avoided."
+   },
+   {
+    "question": "Which are listed as common pitfalls to avoid when customizing Agentforce? (Select all that apply.)",
+    "options": [
+     "Over-engineering with custom code when a standard Flow would work",
+     "Ignoring change management",
+     "Underestimating data quality",
+     "Piloting with a friendly user group"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The three pitfalls are over-engineering, ignoring change management and underestimating data quality. Piloting with a friendly user group is a recommended Phase 3 practice, not a pitfall."
+   },
+   {
+    "question": "Which activities belong to Phase 1: Discovery and Design (Weeks 1-2)? (Select all that apply.)",
+    "options": [
+     "Map the business process",
+     "Define the North Star metrics",
+     "Assess risks such as data quality and compliance",
+     "Expand to the enterprise"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Phase 1 covers mapping the process, defining North Star metrics and assessing risks. Expanding to the enterprise happens in Phase 3 (Weeks 7+)."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

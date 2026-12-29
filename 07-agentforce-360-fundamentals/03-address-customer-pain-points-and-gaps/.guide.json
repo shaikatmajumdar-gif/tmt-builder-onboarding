@@ -1,0 +1,181 @@
+{
+ "guide": {
+  "overview": "This unit frames three customer pain points that start great sales conversations, and shows how Agentforce addresses each one. The pain points are the high cost of human-only support, inconsistent experiences, and \"the closed sign\" (limited availability). For each one, remember the pattern Reality, Fix, Result. The unit takes about 5 minutes and ends with a short quiz and a +100 point challenge.",
+  "key_learnings": [
+   {
+    "heading": "High Cost of Human-Only Support",
+    "points": [
+     "Reality: customer expectations are skyrocketing while budgets remain flat.",
+     "Fix: Agentforce autonomously handles routine work such as password resets, status checks and FAQs.",
+     "Result: support costs drop significantly and response times vanish.",
+     "Positioning: you aren't replacing the customer's team. You make their people more valuable by freeing them to focus on revenue-driving activity."
+    ]
+   },
+   {
+    "heading": "Inconsistent Experiences",
+    "points": [
+     "Reality: different human agents give different answers, and knowledge gaps damage brand reputation.",
+     "Fix: Agentforce delivers accuracy every time by drawing from a centralized knowledge hub that updates instantly.",
+     "Result: the customer gets the same high-quality, on-brand experience at 3 AM on a Sunday or during a Black Friday peak."
+    ]
+   },
+   {
+    "heading": "The Closed Sign",
+    "points": [
+     "Reality: customer needs don't follow business hours, but traditional staffing does.",
+     "Fix: Agentforce doesn't sleep, take breaks or go on vacation.",
+     "Result: immediate assistance regardless of time zones or volume spikes. Competitors leave customers waiting, while Agentforce captures opportunities in real time."
+    ]
+   },
+   {
+    "heading": "Matching pain point to benefit",
+    "points": [
+     "Cost pressure maps to autonomous handling of routine tasks, which lowers cost and frees people for higher-value work.",
+     "Inconsistency maps to a centralized, instantly updated knowledge hub.",
+     "Availability gaps map to always-on service that scales through volume spikes."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce",
+    "definition": "Salesforce's autonomous AI agent offering that handles customer tasks and inquiries."
+   },
+   {
+    "term": "Centralized knowledge hub",
+    "definition": "A single source of knowledge that Agentforce draws from. It updates instantly, so answers stay accurate and consistent."
+   },
+   {
+    "term": "Routine inquiries",
+    "definition": "Repetitive requests such as password resets, status checks and FAQs that Agentforce handles autonomously."
+   },
+   {
+    "term": "The Closed Sign",
+    "definition": "The pain point where staffing follows business hours while customer needs don't, leaving customers waiting."
+   },
+   {
+    "term": "Inconsistent experiences",
+    "definition": "The pain point where different agents give different answers, which damages brand reputation."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three customer pain points.",
+   "Recite the Reality, Fix, Result pattern for each pain point.",
+   "List examples of routine tasks Agentforce handles autonomously.",
+   "Explain why Agentforce doesn't replace the customer's team.",
+   "Link the centralized knowledge hub to inconsistent experiences.",
+   "Explain how Agentforce answers the Closed Sign problem."
+  ],
+  "quiz": [
+   {
+    "question": "What customer problem does Agentforce address by drawing from a centralized knowledge hub that updates instantly?",
+    "options": [
+     "High support costs caused by routine inquiries consuming valuable human resources and budget",
+     "Inconsistent customer experiences resulting from different agents providing varying answers",
+     "Limited availability when customer needs extend beyond traditional business hours and time zones",
+     "Slow response times during peak periods when customer inquiry volumes spike dramatically"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The centralized, instantly updating knowledge hub makes answers accurate and consistent, which fixes inconsistent experiences. Cost and availability are addressed by autonomous handling of routine work and by always-on service."
+   },
+   {
+    "question": "Which tasks does the unit give as examples of routine work Agentforce handles autonomously?",
+    "options": [
+     "Password resets, status checks and FAQs",
+     "Contract negotiation and pricing approvals",
+     "Hiring and onboarding support staff",
+     "Designing marketing campaigns"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names password resets, status checks and FAQs as routine tasks."
+   },
+   {
+    "question": "How does the unit position Agentforce relative to the customer's human support team?",
+    "options": [
+     "It replaces the team entirely",
+     "It makes people more valuable by freeing them to focus on revenue-driving activity",
+     "It only monitors the team's performance",
+     "It is used only outside business hours"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says you aren't replacing their team. You free people to do revenue-driving work."
+   },
+   {
+    "question": "Which pain point is described by 'customer needs don't follow business hours, but traditional staffing does'?",
+    "options": [
+     "High cost of human-only support",
+     "Inconsistent experiences",
+     "The Closed Sign",
+     "Knowledge base migration"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "This is the Closed Sign pain point, which is about availability. Agentforce doesn't sleep, take breaks or go on vacation."
+   },
+   {
+    "question": "What is the reality behind the high cost of human-only support?",
+    "options": [
+     "Budgets are growing faster than expectations",
+     "Customer expectations are skyrocketing while budgets remain flat",
+     "Customers no longer want support",
+     "Support agents refuse to use knowledge articles"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states that expectations are skyrocketing while budgets stay flat."
+   },
+   {
+    "question": "Which result is promised for the inconsistent experiences pain point?",
+    "options": [
+     "Customers get the same on-brand experience at 3 AM on a Sunday or during a Black Friday peak",
+     "Every customer is routed to a human",
+     "Knowledge articles must be updated manually each night",
+     "Support hours are extended to 9 to 5"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Because Agentforce draws on a centralized hub, quality is the same at any time and at any volume."
+   },
+   {
+    "question": "Which are benefits of addressing the Closed Sign gap? (Select all that apply.)",
+    "options": [
+     "Immediate assistance regardless of time zones",
+     "Handling volume spikes",
+     "Capturing opportunities in real time",
+     "Requiring customers to wait until business hours"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Always-on Agentforce gives immediate help across time zones, copes with spikes and captures opportunities in real time. Making customers wait is what competitors do."
+   },
+   {
+    "question": "A customer says their agents give different answers to the same question and the brand is suffering. Which Agentforce value point fits best?",
+    "options": [
+     "Autonomous handling of password resets",
+     "Accuracy every time from a centralized knowledge hub",
+     "24/7 availability",
+     "Lower licensing fees"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Different answers and knowledge gaps are the inconsistency problem, and a centralized knowledge hub that updates instantly is the fix."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

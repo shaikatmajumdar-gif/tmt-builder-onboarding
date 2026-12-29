@@ -1,0 +1,199 @@
+{
+ "guide": {
+  "overview": "This unit explains how Data 360 protects data in transit at the network layer. It covers allowlists, how Private Connect for Data 360 uses AWS PrivateLink to build point-to-point connections that avoid the public internet, which sources it supports, and how Amazon S3 differs. S3 uses a bucket policy and the AWS backbone, not a dedicated Private Connect route. Read it to prepare for conversations with Enterprise Architects and IT stakeholders about how their data travels.",
+  "key_learnings": [
+   {
+    "heading": "Security at the network layer",
+    "points": [
+     "Enterprise Architects and IT stakeholders always ask how data travels, so network security is a top priority when pitching Data 360.",
+     "An allowlist defines the things a system trusts. It controls allowed traffic and rejects undefined traffic.",
+     "Allowlists can be applied at different layers of the Open Systems Interconnection (OSI) model, including the application and network layers."
+    ]
+   },
+   {
+    "heading": "Private Connect for Data 360 and point-to-point integrations",
+    "points": [
+     "Private Connect for Data 360 prevents public internet access and secures data transfers at the network layer.",
+     "It uses AWS PrivateLink to create a point-to-point network integration between your AWS virtual private cloud (VPC) and your Data 360 tenant.",
+     "The result is a direct connection from Data 360 to external data sources, with no exposure of network traffic to the public internet.",
+     "It supports dedicated private network routes for Snowflake (on AWS and Azure), Databricks (on Azure), Amazon Redshift, and Amazon MSK.",
+     "This includes Salesforce-managed cross-cloud connections through Private Connect Multicloud for Data 360.",
+     "Pitch: compliance teams cannot allow sensitive customer data to cross public internet routes. Private Connect gives a secure point-to-point tunnel between the external data platform and Data 360, so traffic stays off the public internet."
+    ]
+   },
+   {
+    "heading": "Connecting with Amazon S3",
+    "points": [
+     "Data 360 supports private network connectivity with S3 without a dedicated Private Connect network route.",
+     "If the S3 bucket and the Data 360 instance are in the same AWS region, update the bucket policy to include the AWS VPC endpoint for Data 360 in that region.",
+     "In that case, traffic uses a public IP but is guaranteed to stay on the AWS backbone and never traverse the public internet.",
+     "If the S3 bucket is in a different region from the Data 360 tenant, access must occur via public IP."
+    ]
+   },
+   {
+    "heading": "Summary: contrasting the methods",
+    "points": [
+     "Snowflake, Redshift and similar platforms use Private Connect, which creates AWS PrivateLink point-to-point tunnels.",
+     "S3 in the same region uses a bucket policy with the Data 360 VPC endpoint and native AWS backbone routing, with no Private Connect route needed.",
+     "S3 across regions uses public IP access.",
+     "The next unit moves from network security to data ethics, covering privacy and consent workflows."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Allowlist",
+    "definition": "A list defining what a system trusts. It permits defined traffic and rejects undefined traffic, and can be applied at different OSI layers."
+   },
+   {
+    "term": "OSI model",
+    "definition": "The Open Systems Interconnection model, a layered framework for network communication. Allowlists can be applied at its different layers."
+   },
+   {
+    "term": "Private Connect for Data 360",
+    "definition": "A feature that uses AWS PrivateLink to create point-to-point private network routes between your VPC and your Data 360 tenant, avoiding the public internet."
+   },
+   {
+    "term": "AWS PrivateLink",
+    "definition": "The AWS technology that Private Connect uses to establish private point-to-point connectivity."
+   },
+   {
+    "term": "Virtual private cloud (VPC)",
+    "definition": "A private, isolated network in AWS that is connected to your Data 360 tenant through Private Connect."
+   },
+   {
+    "term": "Private Connect Multicloud for Data 360",
+    "definition": "Salesforce-managed cross-cloud connections supported by Private Connect."
+   },
+   {
+    "term": "VPC endpoint for Data 360",
+    "definition": "The regional AWS endpoint you add to an S3 bucket policy so same-region traffic stays on the AWS backbone."
+   },
+   {
+    "term": "AWS backbone",
+    "definition": "AWS's internal network. Same-region S3 traffic with Data 360 stays on it and never traverses the public internet."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define an allowlist and say that it can be applied at different OSI layers.",
+   "I can explain that Private Connect uses AWS PrivateLink for point-to-point connections between a VPC and a Data 360 tenant.",
+   "I can list the supported sources: Snowflake (AWS and Azure), Databricks (Azure), Amazon Redshift and Amazon MSK.",
+   "I can mention Private Connect Multicloud for Data 360 for cross-cloud connections.",
+   "I can describe the same-region S3 setup: update the bucket policy with the Data 360 VPC endpoint, and traffic stays on the AWS backbone.",
+   "I know that cross-region S3 access uses public IP.",
+   "I can pitch Private Connect to a compliance-focused stakeholder."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary function of an allowlist in a data architecture?",
+    "options": [
+     "To format unstructured data into rows and columns.",
+     "To compress data files for faster ingestion.",
+     "To automatically generate unique primary keys for new records.",
+     "To define what a system trusts in order to control allowed traffic and reject undefined traffic."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "An allowlist defines what a system trusts, permitting defined traffic and rejecting everything else. The other options describe data formatting, compression and key generation, which are unrelated to network security."
+   },
+   {
+    "question": "How does Private Connect for Data 360 increase data security during ingestion?",
+    "options": [
+     "It provides a connection from Data 360 to your data source without exposing network traffic to the public internet.",
+     "It temporarily masks all PII fields before transfer.",
+     "It requires users to manually encrypt files using Platform Encryption.",
+     "It converts all data into unstructured PDF files."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Private Connect uses AWS PrivateLink for a point-to-point connection that keeps traffic off the public internet. It does not mask PII, require manual encryption or convert file formats."
+   },
+   {
+    "question": "Which AWS technology does Private Connect for Data 360 use to establish point-to-point network integration?",
+    "options": [
+     "AWS PrivateLink",
+     "AWS Glue",
+     "Amazon CloudFront",
+     "AWS Lambda"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Private Connect uses AWS PrivateLink between your AWS VPC and your Data 360 tenant."
+   },
+   {
+    "question": "Which sources does Private Connect for Data 360 support with dedicated private network routes?",
+    "options": [
+     "Snowflake (on AWS and Azure)",
+     "Databricks (on Azure)",
+     "Amazon Redshift",
+     "Amazon MSK"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four are listed as supported, including Salesforce-managed cross-cloud connections through Private Connect Multicloud."
+   },
+   {
+    "question": "A customer's S3 bucket and Data 360 instance are in the same AWS region. What do you do to secure the connection?",
+    "options": [
+     "Create a dedicated Private Connect network route.",
+     "Update the bucket policy to include the AWS VPC endpoint for Data 360 in that region.",
+     "Convert the bucket to Azure storage.",
+     "Nothing. Traffic always traverses the public internet."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "S3 does not need a dedicated Private Connect route. Adding the regional Data 360 VPC endpoint to the bucket policy keeps traffic on the AWS backbone."
+   },
+   {
+    "question": "How does network traffic travel between Data 360 and an S3 bucket in the same region?",
+    "options": [
+     "Over the public internet, unencrypted.",
+     "Via a public IP, but guaranteed to stay on the AWS backbone and never traverse the public internet.",
+     "Through an Azure PrivateLink tunnel.",
+     "Through a dedicated Private Connect route."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Same-region S3 traffic uses a public IP but stays on the AWS backbone. No dedicated Private Connect route is involved."
+   },
+   {
+    "question": "What happens if the S3 bucket is in a different region from the Data 360 tenant?",
+    "options": [
+     "Access occurs via public IP.",
+     "Access occurs through PrivateLink automatically.",
+     "Connection is impossible.",
+     "The VPC endpoint is used as normal."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Cross-region S3 access must occur via public IP. The AWS backbone guarantee applies only within the same region."
+   },
+   {
+    "question": "Which statement best contrasts Snowflake and S3 private connectivity?",
+    "options": [
+     "Both require a dedicated Private Connect route.",
+     "Snowflake uses a Private Connect route (PrivateLink). Same-region S3 uses a bucket policy with the VPC endpoint and AWS backbone routing.",
+     "Snowflake uses public IP. S3 uses PrivateLink.",
+     "Neither offers private connectivity."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Snowflake, Redshift and similar sources use Private Connect routes. S3 in the same region relies on a bucket policy and the AWS backbone."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,247 @@
+{
+ "guide": {
+  "overview": "This unit covers stage three of the Data 360 journey: analyze and act. After the first two stages build the data foundation (unified and harmonized into the Customer 360 Data Model), this stage is where the customer realizes business value. It moves an organization from passive, static reporting on past data to an active state. In that state it can calculate complex metrics, detect real-time behavior, predict future needs and trigger immediate, personalized actions. The functionality falls into three groups: insight generation (Analyze), AI and prediction (Predict), and activation and automation (Act). The unit also explains why this matters to the customer: it solves the \"last-mile problem\" so data doesn't just sit in a warehouse.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and big picture",
+    "points": [
+     "Describe how to use unified data to generate insights and predictions.",
+     "Explain how to activate data for personalization and automation.",
+     "Stage three (analyze and act) is where the customer realizes business value; the first two stages build the data foundation.",
+     "Unified data, stored and harmonized into the Customer 360 Data Model, drives intelligent decision-making, personalization and automation across the customer experience.",
+     "The shift is from a passive state (static reporting on past data) to an active state (predict needs and trigger immediate, personalized actions across the enterprise)."
+    ]
+   },
+   {
+    "heading": "Analyze: deep insight generation",
+    "points": [
+     "Calculated Insights help you understand the past and the present. They calculate complex metrics on historical data, such as customer lifetime value (CLV), most viewed categories or engagement scores. Example uses: identify the top 10% of high-value customers for exclusive VIP offers, and identify dormant customers to exclude from costly ad campaigns.",
+     "Streaming Insights help you understand the now. They analyze data in near real time as it flows in, such as a customer browsing a specific product category or hitting a geofence. They let you trigger an immediate action (for example a discount push notification or service alert) while the customer is still engaged. This helps save a sale or resolve an issue before it escalates.",
+     "Visual Analytics: Data 360 works natively with Tableau and CRM Analytics. Teams can visualize unified data, discover hidden patterns and make fast strategic decisions without moving data back and forth. Leaders can spot performance dips or regional opportunities and trust they are viewing a live, trusted view of enterprise data."
+    ]
+   },
+   {
+    "heading": "Predict: AI and predictions",
+    "points": [
+     "Data 360 is the fuel that makes AI work for the enterprise. It turns the unified profile from a static record into a predictive engine, supercharging tools like Agentforce to drive revenue and retention.",
+     "Grounding AI: the biggest barrier to AI adoption is trust, because businesses worry AI will make things up. Data 360 grounds AI in your actual data by retrieving relevant unstructured data (contracts, emails, knowledge articles) and structured history. AI agents then give accurate, company-specific answers, which prevents hallucinations and keeps automated interactions safe, relevant and trusted.",
+     "AI Models (formerly Einstein Studio) support Bring Your Own Model (BYOM). Customers can bring models built in external platforms such as Databricks or Amazon SageMaker directly into Salesforce without moving data. This unlocks trapped value, for example existing fraud detection or pricing models, and puts the insights in front of salespeople and service agents where they work.",
+     "Propensity Models use AI to score customers on their likelihood to take an action, such as likelihood to purchase or to churn. Marketing can stop wasting budget on customers who won't buy. Sales can be alerted to at-risk accounts before they leave and proactively save the relationship."
+    ]
+   },
+   {
+    "heading": "Act: activation and automation",
+    "points": [
+     "Insights are only valuable if you use them. The act stage puts the right information in the right systems automatically and turns abstract data into business outcomes.",
+     "Segmentation and Activation: build hyper-precise audience segments (for example high LTV customers in California) and activate them directly to engagement platforms like Marketing Cloud or advertising platforms like Google and Meta. This maximizes return on ad spend (ROAS). You can target high-value prospects with specific offers and suppress current customers from seeing expensive acquisition ads.",
+     "Clean Rooms: a secure environment where multiple parties (for example a retailer and a CPG brand) collaborate on collective datasets without ever revealing underlying raw data or PII. They let organizations find mutual customers and co-marketing opportunities while keeping compliance teams happy.",
+     "Data Actions and Flows: bridge the gap between knowing and doing. Data actions trigger operational flows or webhooks instantly based on streaming insights or data changes. Example: if a high-value customer logs a severe issue, the system automatically creates a high-priority Service Cloud case and alerts the account manager via Slack, cutting response times from hours to milliseconds and removing manual bottlenecks."
+    ]
+   },
+   {
+    "heading": "Why this matters to the customer",
+    "points": [
+     "Analyze and act solves the last-mile problem of data: it doesn't just sit in a warehouse.",
+     "Personalization: marketers personalize campaigns with precise segmentation based on unified data and calculated scores.",
+     "Real-time automation: service and sales teams get automated alerts based on real-time behavior, rather than waiting for nightly batch reports.",
+     "Trusted AI: it powers Agentforce with grounded, accurate data so automated interactions are safe and relevant.",
+     "Summary: Data 360 is an integrated platform that unifies all structured and unstructured data, including zero-copy external sources, into a single actionable profile. It powers AI and drives real-time personalized experiences, automation and smarter decisions across Customer 360 and beyond."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Calculated Insights",
+    "definition": "Metrics calculated on historical unified data, such as CLV, most viewed categories or engagement scores, to understand the past and present."
+   },
+   {
+    "term": "Streaming Insights",
+    "definition": "Near-real-time analysis of data as it flows in, used to detect events like browsing behavior or geofence hits and trigger immediate engagement."
+   },
+   {
+    "term": "Visual Analytics",
+    "definition": "Native use of Tableau and CRM Analytics with Data 360 to visualize unified data without moving it back and forth."
+   },
+   {
+    "term": "Grounding",
+    "definition": "Retrieving relevant structured and unstructured company data so AI gives accurate, company-specific answers and avoids hallucinations."
+   },
+   {
+    "term": "AI Models (BYOM)",
+    "definition": "Formerly Einstein Studio; lets customers bring models built in platforms like Databricks or Amazon SageMaker into Salesforce without moving data."
+   },
+   {
+    "term": "Propensity Model",
+    "definition": "An AI model that scores customers on their likelihood to take an action, such as purchase or churn."
+   },
+   {
+    "term": "Segmentation and Activation",
+    "definition": "Building precise audience segments and sending them to engagement or advertising platforms such as Marketing Cloud, Google and Meta."
+   },
+   {
+    "term": "Clean Room",
+    "definition": "Secure environment where multiple parties collaborate on collective datasets without revealing raw data or PII."
+   },
+   {
+    "term": "Data Actions",
+    "definition": "Triggers for operational flows or webhooks based on streaming insights or data changes."
+   },
+   {
+    "term": "ROAS",
+    "definition": "Return on ad spend, which precise segmentation and suppression aim to maximize."
+   },
+   {
+    "term": "Last-mile problem",
+    "definition": "The challenge that data sits unused in a warehouse rather than driving action; analyze and act addresses it."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain how the analyze and act stage shifts a business from passive reporting to active engagement.",
+   "I can distinguish Calculated Insights (past and present, historical metrics) from Streaming Insights (now, near real time).",
+   "I can name the tools Visual Analytics works with natively: Tableau and CRM Analytics.",
+   "I can explain how grounding prevents AI hallucinations.",
+   "I can describe BYOM in AI Models (formerly Einstein Studio) and the platforms it mentions: Databricks and Amazon SageMaker.",
+   "I can describe what propensity models score (likelihood to purchase or churn).",
+   "I can describe segmentation and activation, Clean Rooms, and data actions and flows, with an example of each.",
+   "I can explain the last-mile problem and the three customer benefits: personalization, real-time automation and trusted AI."
+  ],
+  "quiz": [
+   {
+    "question": "Which feature within Data 360 allows you to calculate complex historical metrics, such as customer lifetime value (CLV)?",
+    "options": [
+     "Streaming insights",
+     "Zero-copy",
+     "Calculated insights",
+     "Data actions"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Calculated insights compute complex metrics like CLV on historical data. Streaming insights analyze data in near real time, zero-copy is about accessing external data without moving it, and data actions trigger flows or webhooks."
+   },
+   {
+    "question": "Which feature allows marketers to build precise audiences and send that data directly to engagement platforms for personalized campaigns?",
+    "options": [
+     "Segmentation and activation",
+     "Identity resolution",
+     "Zero-copy",
+     "Streaming data transforms"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Segmentation and activation builds hyper-precise segments and activates them to platforms like Marketing Cloud, Google and Meta. The other options don't build and send audiences."
+   },
+   {
+    "question": "A retailer wants to send a discount push notification while a customer is browsing a product category. Which capability fits best?",
+    "options": [
+     "Calculated Insights",
+     "Streaming Insights",
+     "Propensity Models",
+     "Clean Rooms"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Streaming insights analyze data in near real time, so they can detect browsing behavior and enable immediate engagement. Calculated insights work on historical data."
+   },
+   {
+    "question": "What does grounding AI in Data 360 achieve?",
+    "options": [
+     "It moves all data into an external model platform",
+     "It retrieves structured and unstructured company data so AI gives accurate answers and avoids hallucinations",
+     "It replaces the Customer 360 Data Model",
+     "It schedules nightly batch reports"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Grounding retrieves relevant data such as contracts, emails, knowledge articles and structured history to make AI responses accurate and trusted. It doesn't move data out or replace the data model."
+   },
+   {
+    "question": "How does AI Models (formerly Einstein Studio) BYOM help customers who built models in Databricks or Amazon SageMaker?",
+    "options": [
+     "They must rebuild the models in Salesforce",
+     "They can bring the models into Salesforce without moving data",
+     "It only works with Tableau",
+     "It replaces Agentforce"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "BYOM lets customers use existing models, such as fraud detection or pricing, directly in Salesforce without moving data. This unlocks trapped value."
+   },
+   {
+    "question": "Which are examples of what propensity models score? (Select all that apply.)",
+    "options": [
+     "Likelihood to purchase",
+     "Likelihood to churn",
+     "Likelihood a webhook will fail",
+     "Likelihood of a geofence hit being valid"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Propensity models score customers on their likelihood to take an action, such as purchase or churn. The other options aren't described as propensity model uses."
+   },
+   {
+    "question": "What is the main benefit of Data 360 Clean Rooms?",
+    "options": [
+     "Collaborating with partners on collective datasets without revealing raw data or PII",
+     "Creating Service Cloud cases automatically",
+     "Visualizing data in Tableau",
+     "Calculating CLV"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Clean Rooms give a secure environment where parties, such as a retailer and a CPG brand, collaborate without exposing underlying raw data or PII."
+   },
+   {
+    "question": "A high-value customer logs a severe issue and the system automatically creates a high-priority Service Cloud case and alerts the account manager in Slack. Which capability enables this?",
+    "options": [
+     "Data actions and flows",
+     "Visual Analytics",
+     "Calculated Insights",
+     "Segmentation only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data actions trigger operational flows or webhooks based on streaming insights or data changes, which removes manual bottlenecks."
+   },
+   {
+    "question": "Why does Visual Analytics with Tableau and CRM Analytics build trust in the data?",
+    "options": [
+     "It copies data to a separate warehouse nightly",
+     "Data isn't moved back and forth, so leaders see a live, trusted view",
+     "It only shows static reports",
+     "It disables real-time data"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 works natively with Tableau and CRM Analytics, so teams visualize unified data without moving it back and forth and see a live view."
+   },
+   {
+    "question": "Which are benefits of precise segmentation and activation? (Select all that apply.)",
+    "options": [
+     "Maximizing return on ad spend",
+     "Suppressing current customers from expensive acquisition ads",
+     "Targeting high-value prospects with specific offers",
+     "Revealing raw PII to ad partners"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Segmentation maximizes ROAS, lets you target high-value prospects and suppresses existing customers from acquisition ads. Revealing raw PII isn't a benefit; Clean Rooms exist to avoid that."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

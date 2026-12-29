@@ -1,0 +1,237 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agent Fabric, MuleSoft's unified agent control plane. It lets enterprises discover, govern, orchestrate, and observe any AI agent, wherever it is built or hosted. Agent Fabric extends MuleSoft's integration platform to manage AI agents. It turns agent sprawl (disconnected AI tools on different platforms) into a governed agent network. The unit covers the four capabilities (Discover, Govern, Orchestrate, Observe), the Enterprise Actionability foundation, customer signals that point to Agent Fabric opportunities, and the business value to use when positioning it with customers.",
+  "key_learnings": [
+   {
+    "heading": "What Agent Fabric is",
+    "points": [
+     "Agent Fabric is a unified agent control plane. It brings all your agents into one place so they are easy to discover.",
+     "It supports complex processes that need multiple agents and tools, with reliability, security and governance at the forefront.",
+     "It gives a holistic view of all agent interactions, no matter where the agent was built or hosted.",
+     "It extends MuleSoft's integration platform and existing infrastructure to manage AI agents.",
+     "It launched in September 2025 and has managed thousands of agentic instances, from MCP servers to automatically discovered agents and governed, orchestrated AI assets."
+    ]
+   },
+   {
+    "heading": "Four capabilities (pillars)",
+    "points": [
+     "Discover: a central registry with automated discovery, so every agent and MCP server can be cataloged, found and reused. This reduces duplication. Products: Agent Registry (central catalog and trusted source of truth) and Agent Scanners (automatically find and register agents across ecosystems).",
+     "Govern: enterprise-grade guardrails keep every agent, MCP server and LLM interaction secure, compliant and consistent. Products: Omni Gateway (applies consistent policies, compliance and security controls) and Trusted Agent Identity (agents act with a specific user's identity and proper authentication, so actions are secure and auditable).",
+     "Orchestrate: coordinate agents and tools across ecosystems with guided determinism so multi-step processes run smoothly. Product: Agent Broker (agents reason and act with greater control and deterministic outcomes).",
+     "Observe: end-to-end visibility into how agents decide and perform, turning black-box AI into transparent, accountable systems. Product: Agent Visualizer (a visual map of the agent network with key performance metrics)."
+    ]
+   },
+   {
+    "heading": "Enterprise Actionability",
+    "points": [
+     "Enterprise Actionability underpins all four capabilities. It is MuleSoft's ability to make any existing asset immediately usable in an agentic workflow.",
+     "MCP Connector and MCP Bridge convert existing APIs into MCP servers in minutes, so legacy and modern systems can join agent workflows.",
+     "A2A Connector makes any agent A2A-compliant so it can interact with other agents.",
+     "AI Connectors unlock LLMs, embeddings and vector databases to enrich agent reasoning and context.",
+     "Intelligent Document Processing and Partner Integration turn documents and partner workflows into components agents can use."
+    ]
+   },
+   {
+    "heading": "Identifying opportunities (customer signals)",
+    "points": [
+     "'We don't have visibility into agents built across different platforms (AWS, Azure, etc.)' signals Discovery: use Agent Scanners to find and register agents in Agent Registry.",
+     "'How do I manage LLM costs and enforce security across different AI systems?' signals Governance: use Omni Gateway to enforce consistent security guardrails.",
+     "'We want agents from different platforms to work together seamlessly' signals Orchestration: coordinate multi-agent workflows through Agent Broker.",
+     "'We need an audit trail of agent decisions for compliance and troubleshooting' signals Observation: monitor agent interactions with Agent Visualizer.",
+     "'I want to make my existing systems usable in agentic workflows' signals Enterprise Actionability: connect systems using MCP Connector and/or MCP Bridge."
+    ]
+   },
+   {
+    "heading": "Business value: closing the deal",
+    "points": [
+     "From risk to trust: universal governance policies apply to any agent, MCP server and LLM. Features include token management, semantic routing, PII masking and data redaction.",
+     "From fragmented to visible: agents and tools built across platforms are automatically found and registered in a centralized catalog so they can be managed and governed.",
+     "From siloed to connected: open protocols such as A2A and MCP let agents and tools built on different platforms (for example Google or AWS) communicate. Agents can collaborate across departments.",
+     "From complexity to clarity: Agent Visualizer gives IT leaders a real-time map of the agent network and a visual trace of the logic and reasoning behind agent decisions, for trust, audit and optimization.",
+     "Positioning goal: help customers move from AI experiments to AI at scale. You are providing the control plane to lead confidently into the agentic era, not just selling a tool."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agent Fabric",
+    "definition": "A unified agent control plane to discover, govern, orchestrate and observe any agent, regardless of where it is built or hosted."
+   },
+   {
+    "term": "Agent sprawl",
+    "definition": "A disconnected mess of AI tools and agents built on different platforms, with little visibility or control."
+   },
+   {
+    "term": "Agent Registry",
+    "definition": "A central catalog of agents and MCP servers that serves as a trusted source of truth."
+   },
+   {
+    "term": "Agent Scanners",
+    "definition": "Tools that automatically find and register agents across ecosystems."
+   },
+   {
+    "term": "Omni Gateway",
+    "definition": "The Govern component that enforces consistent policies, compliance and security controls across agents, MCP servers and LLM interactions."
+   },
+   {
+    "term": "Trusted Agent Identity",
+    "definition": "Ensures agents act with a specific user's identity and proper authentication, keeping actions secure and auditable."
+   },
+   {
+    "term": "Agent Broker",
+    "definition": "The Orchestrate component that lets agents reason and act across the business with greater control and deterministic outcomes."
+   },
+   {
+    "term": "Agent Visualizer",
+    "definition": "A visual map of the agent network used to monitor performance and trace agent decisions."
+   },
+   {
+    "term": "Enterprise Actionability",
+    "definition": "MuleSoft's ability to make any existing asset immediately usable in an agentic workflow."
+   },
+   {
+    "term": "MCP Connector and MCP Bridge",
+    "definition": "Tools that convert existing APIs into MCP servers in minutes."
+   },
+   {
+    "term": "A2A Connector",
+    "definition": "Makes any agent A2A-compliant so it can interact with other agents."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Define Agent Fabric as a control plane to discover, govern, orchestrate and observe any agent.",
+   "Name the four pillars and the product behind each: Agent Registry and Agent Scanners, Omni Gateway and Trusted Agent Identity, Agent Broker, Agent Visualizer.",
+   "Explain Enterprise Actionability and list MCP Connector/Bridge, A2A Connector, AI Connectors, and Intelligent Document Processing and Partner Integration.",
+   "Match customer challenges to capabilities.",
+   "Recall the four value shifts: risk to trust, fragmented to visible, siloed to connected, complexity to clarity.",
+   "Explain how agent sprawl becomes a governed agent network."
+  ],
+  "quiz": [
+   {
+    "question": "Which of these is the best definition of Agent Fabric?",
+    "options": [
+     "It’s the agent control plane to discover, govern, orchestrate, and observe any AI agent, regardless of where it’s built or operating.",
+     "It’s a hardware infrastructure that replaces traditional API management.",
+     "It’s an automated tool designed to replace human sales professionals.",
+     "It’s a standalone database for storing large language models (LLMs)."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agent Fabric is a unified agent control plane for discovering, governing, orchestrating and observing agents anywhere. It is not hardware, a sales replacement or an LLM database."
+   },
+   {
+    "question": "How does Agent Fabric provide business value to a company facing agent sprawl?",
+    "options": [
+     "It focuses on point-to-point connections to make agents work faster.",
+     "It limits AI usage to only one department to reduce complexity.",
+     "It provides a central solution to discover, govern, and coordinate agents across the enterprise.",
+     "It requires the company to delete all third-party agents and start over."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Agent Fabric turns sprawl into a governed network through central discovery, governance and orchestration. It works with agents wherever they are built, so nothing needs deleting, and it does not restrict AI usage to one department."
+   },
+   {
+    "question": "A customer says, 'We don't have visibility into agents being built across AWS and Azure.' Which capability and tool fit best?",
+    "options": [
+     "Discover, using Agent Scanners and Agent Registry",
+     "Govern, using Omni Gateway",
+     "Observe, using Agent Visualizer",
+     "Orchestrate, using Agent Broker"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Lack of visibility into agents across platforms signals Discovery. Agent Scanners automatically find and register agents in Agent Registry."
+   },
+   {
+    "question": "Which component enforces consistent security and compliance policies across agents, MCP servers and LLM interactions?",
+    "options": [
+     "Agent Broker",
+     "Omni Gateway",
+     "Agent Scanners",
+     "Agent Visualizer"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Omni Gateway is the Govern component that applies consistent policies, compliance and security controls. Agent Broker orchestrates, Agent Scanners discover and Agent Visualizer observes."
+   },
+   {
+    "question": "Which are the four main capabilities of Agent Fabric?",
+    "options": [
+     "Discover",
+     "Govern",
+     "Orchestrate",
+     "Observe",
+     "Replace"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "Agent Fabric is built on Discover, Govern, Orchestrate and Observe. 'Replace' is not a capability."
+   },
+   {
+    "question": "What does Enterprise Actionability mean?",
+    "options": [
+     "Replacing existing systems with new agent-native ones",
+     "Making any existing asset immediately usable in an agentic workflow",
+     "Limiting agents to actions approved by sales teams",
+     "Storing agent logs for later audit only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Enterprise Actionability underpins all four capabilities. It makes existing assets usable in agentic workflows, for example by turning APIs into MCP servers."
+   },
+   {
+    "question": "A customer wants to make existing APIs usable by agents. Which tools help?",
+    "options": [
+     "MCP Connector",
+     "MCP Bridge",
+     "Agent Visualizer",
+     "Omni Gateway"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "MCP Connector and MCP Bridge convert existing APIs into MCP servers in minutes. Agent Visualizer and Omni Gateway observe and govern but do not convert APIs."
+   },
+   {
+    "question": "A customer needs an audit trail of agent decisions for compliance and troubleshooting. Which fits best?",
+    "options": [
+     "Observation with Agent Visualizer",
+     "Discovery with Agent Registry",
+     "Orchestration with Agent Broker",
+     "Enterprise Actionability with A2A Connector"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Audit and troubleshooting needs signal Observation. Agent Visualizer provides a map and visual trace of agent decisions and interactions."
+   },
+   {
+    "question": "Which capability ensures agents act with a specific user's identity and proper authentication?",
+    "options": [
+     "Trusted Agent Identity",
+     "Agent Registry",
+     "A2A Connector",
+     "Agent Scanners"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Trusted Agent Identity, part of Govern, keeps every agent action secure and auditable by tying it to a user's identity."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

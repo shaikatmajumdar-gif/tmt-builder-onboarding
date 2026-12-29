@@ -1,0 +1,202 @@
+{
+ "guide": {
+  "overview": "This unit covers the test phase of the Agent Development Lifecycle (ADLC) and the role of the agent tester. The tester acts like a simulator instructor: they go beyond simple happy-path conversations to create the edge cases and messy scenarios where a subagent might lose its way. Doing this before real-world contact confirms the agent follows its instructions and actions, avoids hallucinations, and keeps the deterministic logic the builder implemented intact under pressure. Because Agentforce runs on a unified platform, the tester can check how different subagents interact without stitching together fragmented tools. The unit takes about 5 minutes and ends by pointing to the next step, where the agent QA lead diagnoses subtle quality flaws that automated tests might miss.",
+  "key_learnings": [
+   {
+    "heading": "Role of the agent tester",
+    "points": [
+     "The agent tester is like a simulator instructor. A pilot shouldn't meet a storm for the first time with passengers aboard, and an agent shouldn't meet unexpected behavior for the first time with real customers.",
+     "The tester creates the specific scenarios where a subagent might lose its way.",
+     "The goal is for the agent's responses to stay accurate even when faced with complex or unexpected human behavior."
+    ]
+   },
+   {
+    "heading": "Moving beyond simple conversations",
+    "points": [
+     "In the test phase the team goes beyond simple conversations to find the boundaries of the system.",
+     "The tester looks for messy edge cases, which usually make a vibe-coded prototype fall apart.",
+     "Tests confirm the agent adheres to its instructions and actions even when a customer gives conflicting information."
+    ]
+   },
+   {
+    "heading": "Risk avoided by rigorous scenario mapping",
+    "points": [
+     "Catching issues early helps the organization avoid the reputational risk of a hallucinating AI in a live environment.",
+     "Scenario mapping is a systematic approach to failure prevention, not ad hoc chatting with the agent."
+    ]
+   },
+   {
+    "heading": "Reliability on the unified platform",
+    "points": [
+     "Agentforce operates on a unified platform, so the tester can validate how different subagents interact without stitching together fragmented tools.",
+     "Systematic scenario testing confirms that the deterministic logic implemented by the builder holds up under pressure.",
+     "This turns a risky experiment into a predictable business asset that leadership can trust, and it separates a flashy demo from a reliable member of the digital workforce."
+    ]
+   },
+   {
+    "heading": "What comes next",
+    "points": [
+     "Scenario validation is the first safety net.",
+     "An agent can give a technically correct answer that is still poor quality. The agent QA lead diagnoses these subtle flaws that automated tests might miss before go-live."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agent tester",
+    "definition": "The ADLC role that stress-tests the agent with edge cases and scenarios before it reaches real users, like a simulator instructor."
+   },
+   {
+    "term": "Edge case",
+    "definition": "A messy or unexpected situation, such as a customer giving conflicting information, that simple conversations don't reveal."
+   },
+   {
+    "term": "Vibe-coded prototype",
+    "definition": "A prototype that seems to work in simple conversations but falls apart on messy edge cases."
+   },
+   {
+    "term": "Deterministic logic",
+    "definition": "Logic implemented by the builder that must behave predictably and hold up under pressure during testing."
+   },
+   {
+    "term": "Unified platform",
+    "definition": "Agentforce's single platform, which lets the tester validate subagent interactions without stitching together fragmented tools."
+   },
+   {
+    "term": "Hallucination",
+    "definition": "An AI giving made-up or incorrect output, which creates reputational risk if it happens in a live environment."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain the agent tester as a simulator instructor.",
+   "I can say why edge cases and conflicting customer information matter.",
+   "I can name the risk avoided: a hallucinating AI creating reputational risk in a live environment.",
+   "I can explain how the unified platform helps validate subagent interactions.",
+   "I know testing confirms the builder's deterministic logic holds up under pressure.",
+   "I know the agent QA lead covers subtle quality flaws next."
+  ],
+  "quiz": [
+   {
+    "question": "During the test phase, how is the agent tester similar to a simulator instructor?",
+    "options": [
+     "The agent tester trains the LLM on new data by simulating thousands of customer conversations automatically.",
+     "The agent tester uses a flight simulator metaphor to explain the A/B testing API to executive stakeholders.",
+     "The agent tester creates challenging edge cases before the agent reaches real users.",
+     "The agent tester pilots the agent through the first 100 live customer sessions before handing it off to the agent supervisor."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Like a simulator instructor, the tester creates challenging scenarios and edge cases before the agent meets real users. The tester doesn't train the LLM, explain APIs, or run live sessions."
+   },
+   {
+    "question": "What specific risk does rigorous scenario testing during the test phase help an organization avoid in a live environment?",
+    "options": [
+     "Over-spending on API calls when the agent handles too many simultaneous customer requests at scale",
+     "The chief AI officer setting unrealistic success criteria that the agent cannot meet under normal operating conditions",
+     "A hallucinating or instruction-violating AI reaching real customers and creating reputational risk for the business",
+     "The agent builder inadvertently writing Agent Script rails that are too restrictive for probabilistic reasoning to function"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Catching issues early avoids the reputational risk of a hallucinating AI, or one that violates its instructions, in a live environment. The other options describe cost, goal-setting, or builder concerns that the unit doesn't tie to this risk."
+   },
+   {
+    "question": "Which kind of problem is the agent tester MOST focused on finding?",
+    "options": [
+     "Messy edge cases that make a vibe-coded prototype fall apart",
+     "Only the simplest happy-path conversations",
+     "Marketing cookie settings",
+     "Billing errors in the org"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The tester moves beyond simple conversations to find edge cases and messy failure modes."
+   },
+   {
+    "question": "Why does the unified platform help the tester?",
+    "options": [
+     "It removes the need for any testing",
+     "It lets the tester validate how different subagents interact without stitching together fragmented tools",
+     "It guarantees the agent never hallucinates",
+     "It replaces the builder's deterministic logic"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce's unified platform lets the tester check subagent interactions in one place. It doesn't remove the need for testing or guarantee no hallucinations."
+   },
+   {
+    "question": "What does systematic scenario testing confirm about the builder's work?",
+    "options": [
+     "That deterministic logic holds up under pressure",
+     "That the agent has the largest possible knowledge base",
+     "That the agent can ignore instructions when customers disagree",
+     "That the prototype is a flashy demo"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Testing confirms the deterministic logic the builder implemented holds up under pressure."
+   },
+   {
+    "question": "A customer gives conflicting information during a test. What should the agent do?",
+    "options": [
+     "Adhere to its instructions and actions",
+     "Abandon its instructions to please the customer",
+     "Invent an answer",
+     "End every conversation"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Scenario testing checks that the agent adheres to its instructions and actions even when the customer provides conflicting information."
+   },
+   {
+    "question": "What separates a flashy demo from a permanent, reliable member of the digital workforce?",
+    "options": [
+     "A more impressive voice",
+     "Rigorous, systematic testing",
+     "Fewer subagents",
+     "Skipping the test phase"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The rigor of testing turns a risky experiment into a predictable business asset leadership can trust."
+   },
+   {
+    "question": "Which are true of the test phase? Select all that apply.",
+    "options": [
+     "It explores the boundaries of the system beyond simple conversations.",
+     "It helps ensure responses stay accurate with unexpected human behavior.",
+     "It replaces the agent QA lead's need to find subtle quality flaws.",
+     "It exposes the agent to real customers first so failures can be found live."
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Testing explores boundaries and keeps responses accurate under unexpected behavior. It is only the first safety net. The QA lead still diagnoses subtle flaws, and testing happens before real-world contact."
+   },
+   {
+    "question": "What does the next unit's agent QA lead address?",
+    "options": [
+     "Technically correct answers that are still poor quality, which automated tests might miss",
+     "Writing the initial agent prompts",
+     "Setting up cookies",
+     "Deploying the agent to production"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit closes by noting that the agent QA lead diagnoses subtle flaws, such as poor-quality but technically correct answers, that automated tests might miss."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,258 @@
+{
+ "guide": {
+  "overview": "This unit explains why testing is the foundation of trust for Agentforce agents and how the Agentforce Testing Center helps you test them. It covers the challenges of testing generative AI (nondeterminism, lack of scalability in manual testing, safety and ethics, and no standards), the difference between manual testing in Agentforce Builder and automated batch testing in the Agentforce Testing Center, how to deploy tested agents to production, and the cost, security and limit considerations to keep in mind. The unit takes about 5 minutes. It notes that the new agent builder became generally available in February 2026, and that this badge uses the legacy builder for the second unit and the new builder for the third and fourth.",
+  "key_learnings": [
+   {
+    "heading": "Why testing matters for trust",
+    "points": [
+     "Trust is Salesforce's number one value, and testing is one of the best ways to ensure it. Apex tests run automatically with every deployment, unit tests check that each unit works as expected, and flows are tested too.",
+     "Admins should make testing a cornerstone of their work. They can test new processes in a dedicated sandbox, run user acceptance tests (UAT) with large groups of users, deploy to production once verified, and then monitor.",
+     "Agents built with Agentforce need the same testing discipline as the rest of the org."
+    ]
+   },
+   {
+    "heading": "Challenges of testing agentic AI",
+    "points": [
+     "Gen AI is nondeterministic. It can produce different outputs for the same input on different runs, so there may be no single right answer to test against.",
+     "Manual testing is not scalable, because Gen AI output is subjective and has to be reviewed by hand.",
+     "Safety and ethical concerns: generative AI can produce harmful or unintended outputs.",
+     "Lack of standards: generative AI is new and there are no existing standards to follow.",
+     "The Agentforce Testing Center is designed to help overcome these challenges."
+    ]
+   },
+   {
+    "heading": "Agentforce Testing Center",
+    "points": [
+     "It helps you roll out trusted AI agents in a secure, repeatable way, and testing in it is a critical step in building trust.",
+     "It offers no-code testing tools.",
+     "Testing takes place in properly configured sandboxes, which isolate testing from the production environment. Sandboxes now have access to Data 360 and Agentforce so agentic testing can happen there.",
+     "You can add more tests over time as agents are updated or given more actions, so agents keep working as the business changes and grows."
+    ]
+   },
+   {
+    "heading": "Manual testing",
+    "points": [
+     "Agentforce Builder supports manual testing and troubleshooting while you build and update an agent.",
+     "Use the Conversation Preview in the builder to ask the agent a question, view the response, and see how it was created.",
+     "It is good for troubleshooting and for verifying that the correct processes are called for the questions asked.",
+     "Its drawbacks: it takes a long time, it is hard to cover every possible scenario, and tests are difficult and time-consuming to repeat."
+    ]
+   },
+   {
+    "heading": "Automated testing",
+    "points": [
+     "The Agentforce Testing Center runs automated batch testing, which reduces testing time and lets you test large numbers of user inputs.",
+     "An utterance is a user input or question, such as 'Show me all the open opportunities for the ACME account.' There is one utterance per test execution.",
+     "Combining multiple utterances with expected responses builds a batch of tests. You can reuse the tests and add to them as needed.",
+     "It supports performance testing by running a large series of tests at one time in a test environment.",
+     "It can use AI to generate hundreds of dynamic interactions.",
+     "Tests run automatically and in parallel, to show which subagents and actions the agent chooses.",
+     "After reviewing the results, you manually test and troubleshoot in Agentforce Builder to adjust instructions and guardrails as needed."
+    ]
+   },
+   {
+    "heading": "Deploying with confidence",
+    "points": [
+     "Once testing is done, you can deploy the agent to production without disrupting your business or corrupting customer data.",
+     "Migrate changes with the tool you already use, such as Change Sets, DevOps Center, or the Salesforce CLI, which now supports Data 360 and Agentforce."
+    ]
+   },
+   {
+    "heading": "Concerns and limits",
+    "points": [
+     "Cost: manual or automated tests consume requests and credits just as customers using the agent do, even in a sandbox. The cost of not testing can be much higher.",
+     "Security: testing agents can modify CRM data, so use the Agentforce Testing Center and Agentforce Builder tests only in a sandbox.",
+     "Limits: you can currently run up to 10 test jobs at once in a 10-hour time frame, with up to 1000 test cases per test."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Testing Center",
+    "definition": "A no-code tool for automated batch testing of Agentforce agents in sandboxes, so agents can be rolled out in a secure, repeatable way."
+   },
+   {
+    "term": "Agentforce Builder",
+    "definition": "The tool used to build agents. It supports manual testing and troubleshooting through the Conversation Preview."
+   },
+   {
+    "term": "Conversation Preview",
+    "definition": "A feature in Agentforce Builder where you ask the agent questions and see the response and how it was produced."
+   },
+   {
+    "term": "Utterance",
+    "definition": "A user input or question sent to an agent, for example 'Show me all the open opportunities for the ACME account.' There is one per test execution."
+   },
+   {
+    "term": "Batch testing",
+    "definition": "Running many utterances with expected responses together, automatically and in parallel, and reusing them over time."
+   },
+   {
+    "term": "Performance testing",
+    "definition": "Running a large series of tests at one time in a test environment."
+   },
+   {
+    "term": "Nondeterministic",
+    "definition": "Producing different outputs for the same input on different runs, as generative AI does."
+   },
+   {
+    "term": "User acceptance testing (UAT)",
+    "definition": "Testing with large groups of users to confirm a new process works before deploying to production."
+   },
+   {
+    "term": "Sandbox",
+    "definition": "An environment isolated from production where agents can be tested safely. Sandboxes now have access to Data 360 and Agentforce."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why testing underpins trust at Salesforce.",
+   "I can list the four challenges of testing agentic AI.",
+   "I can describe what the Agentforce Testing Center does and why it uses sandboxes.",
+   "I can compare manual testing in Agentforce Builder with automated batch testing.",
+   "I can define an utterance and explain how batches of tests are built.",
+   "I can describe performance testing.",
+   "I can name the tools for deploying tested agents to production.",
+   "I can state the cost, security and limit considerations, including 10 test jobs in 10 hours and 1000 test cases per test."
+  ],
+  "quiz": [
+   {
+    "question": "Which option best describes performance testing?",
+    "options": [
+     "Its tests cover only a specific unit of functionality.",
+     "It runs the same test over and over again.",
+     "It runs many tests at one time.",
+     "It takes longer than manual testing."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Performance testing in the Agentforce Testing Center runs a large series of tests at one time in a test environment. Testing only one unit of functionality describes unit tests. Repeating one test is not its purpose. It is faster than manual testing, not slower."
+   },
+   {
+    "question": "Which tool is best when manual testing and troubleshooting an agent?",
+    "options": [
+     "Agentforce Builder",
+     "Agentforce Testing Center",
+     "Test Builder",
+     "Acceptance Test Center"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce Builder has the Conversation Preview, where you ask the agent questions and see how responses are created. The Agentforce Testing Center is for automated batch testing. Test Builder and Acceptance Test Center are not tools described in this unit."
+   },
+   {
+    "question": "Which of the following are challenges of testing agentic AI named in this unit? (Select all that apply.)",
+    "options": [
+     "Gen AI is nondeterministic",
+     "Manual testing is not scalable",
+     "Safety and ethical concerns",
+     "Lack of standards"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four are listed challenges: nondeterministic output, non-scalable manual testing, possible harmful or unintended outputs, and no existing standards."
+   },
+   {
+    "question": "What is an utterance in the Agentforce Testing Center?",
+    "options": [
+     "A user input or question sent to the agent, with one per test execution",
+     "A sandbox configuration",
+     "A guardrail applied to an action",
+     "A report of test results"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "An utterance is a user input or question, such as 'Show me all the open opportunities for the ACME account.' Each test execution uses one."
+   },
+   {
+    "question": "Why should agent testing be done in a sandbox?",
+    "options": [
+     "Sandboxes are free of credit consumption",
+     "Testing agents can modify CRM data, and sandboxes isolate testing from production",
+     "Agentforce does not run in production",
+     "Sandboxes remove test job limits"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Testing can modify CRM data, so tests belong in an isolated sandbox. Tests still consume requests and credits there, and limits still apply."
+   },
+   {
+    "question": "Which are the current limits for the Agentforce Testing Center?",
+    "options": [
+     "Up to 10 test jobs at once in a 10-hour time frame, and up to 1000 test cases per test",
+     "Up to 100 test jobs per day and 10 test cases per test",
+     "Unlimited test jobs and up to 1000 test cases per test",
+     "Up to 1 test job per hour and 500 test cases per test"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit states you can run up to 10 test jobs at once in a 10-hour time frame and have up to 1000 test cases per test."
+   },
+   {
+    "question": "Which are drawbacks of manual testing in Agentforce Builder? (Select all that apply.)",
+    "options": [
+     "It takes a long time",
+     "It is hard to cover all possible scenarios",
+     "It is hard and time-consuming to repeat tests",
+     "It cannot show how a response was created"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Manual testing is slow, cannot easily cover every scenario, and is hard to repeat. It can show how a response was created through the Conversation Preview, so the last option is wrong."
+   },
+   {
+    "question": "Do tests run in a sandbox consume requests and credits?",
+    "options": [
+     "No, sandbox tests are free",
+     "Only automated tests consume credits",
+     "Yes, manual or automated tests consume them the same as customers using the agent",
+     "Only tests run in production consume them"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Running tests, manually or automatically, consumes requests and credits the same as customers using the agent, even in a sandbox. The cost of not testing can be much higher."
+   },
+   {
+    "question": "Which tools can you use to migrate tested agent changes to production?",
+    "options": [
+     "Change Sets",
+     "DevOps Center",
+     "Salesforce CLI",
+     "All of the above"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "You can use whatever tool you already use, such as Change Sets, DevOps Center, or the Salesforce CLI, which now supports Data 360 and Agentforce."
+   },
+   {
+    "question": "What do you do after reviewing automated test results from the Agentforce Testing Center?",
+    "options": [
+     "Deploy immediately without changes",
+     "Manually test and troubleshoot in Agentforce Builder to adjust instructions and guardrails as needed",
+     "Delete the tests",
+     "Rerun tests in production"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Automated results show which subagents and actions the agent chose. You then troubleshoot manually in Agentforce Builder and adjust instructions and guardrails."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,253 @@
+{
+ "guide": {
+  "overview": "This unit explains how Agentforce 360 works under the hood, so you can move from the value pitch (the why) to the technical conversation (the how). It covers the five attributes of an agent, the tech stack (conversational AI, LLMs, RAG and the Agentforce Reasoning Engine), the iceberg effect that explains why DIY AI projects fail, and the action loop an agent runs on every request. It also touches on implementation pathways (employee-facing vs customer-facing agents), the security-first approach, and the Salesforce advantage of being pre-wired into the ecosystem. Learning objectives: describe the key components and architecture of Agentforce, explain how it works and its core functions, capture and analyze customer requirements through technical discovery, and map customer needs to Agentforce technical capabilities.",
+  "key_learnings": [
+   {
+    "heading": "Why architecture matters",
+    "points": [
+     "Level 1 (Learn How to Sell Agentforce 360) is the why: value proposition, ROI, objection handling. Level 2 (this unit) is the how: architecture.",
+     "Technical buyers need to understand the five attributes, the reasoning engine, and the cross-cloud dependencies that make Agentforce enterprise-ready.",
+     "Strategic advantages to position: seamless integration across platforms (CRM, Slack, Tableau, partners); actionable intelligence (agents act using existing workflows, code and APIs); data-driven precision (connect agents to any enterprise data without training AI models); reliable and accurate outcomes (powered by the Reasoning Engine, grounded in trusted data and logical reasoning).",
+     "Agentforce is described as a digital teammate: software that can reason and act, not just generate text."
+    ]
+   },
+   {
+    "heading": "5 attributes of an agent",
+    "points": [
+     "Role: what is the agent responsible for?",
+     "Data: what does it know?",
+     "Actions: what can it do?",
+     "Guardrails: how does it stay safe and trusted?",
+     "Channels: where does it work?"
+    ]
+   },
+   {
+    "heading": "Tech stack under the hood",
+    "points": [
+     "Conversational AI: understands plain English; no coding required to tell it what to do.",
+     "Large Language Models (LLMs): the engine that generates human-like responses and handles diverse tasks flexibly.",
+     "Retrieval augmented generation (RAG): pulls relevant, trusted information from your proprietary data (structured and unstructured) to ensure accuracy.",
+     "Agentforce Reasoning Engine: the brain. It classifies intent, plans steps, chooses actions, and improves over time."
+    ]
+   },
+   {
+    "heading": "Strategic edge: the iceberg effect",
+    "points": [
+     "Most companies obsess over the LLM, which is only the visible tip of the iceberg.",
+     "The real power is hidden beneath the surface: data unification, security, governance, and execution architecture.",
+     "DIY AI projects have a reported 95% failure rate because they lack the complete platform foundation Salesforce provides out of the box."
+    ]
+   },
+   {
+    "heading": "Action loop: how it thinks",
+    "points": [
+     "Listen: conversational AI interprets the request.",
+     "Reason: with Agent Script, agents can execute a deliberate, rule-based first step upfront, configured by the builder and not improvised by the LLM. This enhances the Reasoning Engine and doesn't bypass it. The ReAct loop (Reason, Act, Observe) remains the engine behind every action that follows.",
+     "Plan: the system maps the best sequence of actions.",
+     "Act: automation executes the plan across connected systems.",
+     "Respond: the agent provides intelligent feedback.",
+     "Learn: the system captures insights that can be analyzed to make improvements."
+    ]
+   },
+   {
+    "heading": "Implementation, security and Salesforce advantage",
+    "points": [
+     "Employee-facing agents: internal workforce automation, productivity tools, process automation and internal knowledge management.",
+     "Customer-facing agents: service automation, customer engagement and public-facing interactions. Salesforce provides dedicated guides for each path.",
+     "Security-first approach: the security best practices guide covers data access controls, prompt injection prevention and compliance frameworks.",
+     "Unlike standalone AI tools that sit on an island, Agentforce is pre-wired into the Salesforce ecosystem, accessing data and triggering workflows without complex custom coding.",
+     "Further resources: Agentforce Builder and Agent Script 201 slides, Road to Dreamforce Episode 7 video, ProServ Agentforce Readiness Guide, Agentforce Library."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce",
+    "definition": "Salesforce's digital teammate platform: software that can reason and act, not just generate text."
+   },
+   {
+    "term": "Role",
+    "definition": "Agent attribute describing what the agent is responsible for."
+   },
+   {
+    "term": "Guardrails",
+    "definition": "Agent attribute describing how the agent stays safe and trusted."
+   },
+   {
+    "term": "Channels",
+    "definition": "Agent attribute describing where the agent works."
+   },
+   {
+    "term": "LLM",
+    "definition": "Large language model; generates human-like responses and handles diverse tasks flexibly."
+   },
+   {
+    "term": "RAG",
+    "definition": "Retrieval augmented generation; pulls relevant, trusted structured and unstructured proprietary data to ground responses."
+   },
+   {
+    "term": "Agentforce Reasoning Engine",
+    "definition": "The brain of Agentforce; classifies intent, plans steps, chooses actions and improves over time."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "Lets builders configure a deliberate, rule-based first step that runs upfront rather than being improvised by the LLM; it enhances the Reasoning Engine."
+   },
+   {
+    "term": "ReAct loop",
+    "definition": "Reason, Act, Observe; the engine behind every action following the Agent Script step."
+   },
+   {
+    "term": "Iceberg effect",
+    "definition": "The idea that the LLM is only the visible tip; the real value lies in data unification, security, governance and execution architecture."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the five attributes of an agent: Role, Data, Actions, Guardrails, Channels.",
+   "I can describe the four tech stack components: Conversational AI, LLMs, RAG and the Reasoning Engine.",
+   "I can explain the iceberg effect and the reported 95% DIY AI failure rate.",
+   "I can list the action loop in order: Listen, Reason, Plan, Act, Respond, Learn.",
+   "I can explain how Agent Script relates to the Reasoning Engine and the ReAct loop.",
+   "I can distinguish employee-facing from customer-facing implementation pathways.",
+   "I can name the security topics: data access controls, prompt injection prevention and compliance frameworks.",
+   "I can explain the Salesforce advantage of being pre-wired into the ecosystem."
+  ],
+  "quiz": [
+   {
+    "question": "What represents the majority of value in an agentic AI system?",
+    "options": [
+     "The large language model selection",
+     "The user interface and prompt design",
+     "The platform foundation—data unification, security, governance, and execution architecture",
+     "The number of AI models deployed"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The iceberg effect: the LLM is only the visible tip. The real power is the platform foundation beneath it: data unification, security, governance and execution architecture. The other options focus on visible or superficial elements."
+   },
+   {
+    "question": "Which are the five attributes of an agent?",
+    "options": [
+     "Role, Data, Actions, Guardrails, Channels",
+     "Role, Prompts, Models, Reports, Channels",
+     "Data, Actions, Dashboards, Guardrails, Licenses",
+     "Role, Data, Triggers, Flows, Channels"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "An agent needs a Role (responsibility), Data (what it knows), Actions (what it can do), Guardrails (safety and trust) and Channels (where it works)."
+   },
+   {
+    "question": "Which attribute answers the question 'How does it stay safe and trusted?'",
+    "options": [
+     "Role",
+     "Data",
+     "Guardrails",
+     "Channels"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Guardrails keep the agent safe and trusted. Role is responsibility, Data is knowledge, Channels is where it works."
+   },
+   {
+    "question": "What does RAG do in the Agentforce tech stack?",
+    "options": [
+     "Pulls relevant, trusted information from proprietary structured and unstructured data to ensure accuracy",
+     "Generates human-like responses on its own",
+     "Classifies intent and plans steps",
+     "Translates plain English into code for the user"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Retrieval augmented generation grounds responses in your trusted data. Generating text is the LLM's job, and intent classification and planning belong to the Reasoning Engine."
+   },
+   {
+    "question": "Which component is described as the 'brain' that classifies intent, plans steps, chooses actions and improves over time?",
+    "options": [
+     "Conversational AI",
+     "Agentforce Reasoning Engine",
+     "RAG",
+     "The LLM"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Agentforce Reasoning Engine is the brain. Conversational AI understands plain English, RAG retrieves data and the LLM generates responses."
+   },
+   {
+    "question": "What is the order of the Agentforce action loop?",
+    "options": [
+     "Listen, Reason, Plan, Act, Respond, Learn",
+     "Plan, Listen, Act, Reason, Learn, Respond",
+     "Listen, Plan, Reason, Respond, Act, Learn",
+     "Reason, Listen, Act, Plan, Respond, Learn"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The loop is Listen, Reason, Plan, Act, Respond, Learn."
+   },
+   {
+    "question": "How does Agent Script relate to the Agentforce Reasoning Engine?",
+    "options": [
+     "It replaces and bypasses the Reasoning Engine",
+     "It enables a deliberate, rule-based first step configured by the builder and enhances the Reasoning Engine",
+     "It is only used to train the LLM",
+     "It removes the need for the ReAct loop"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agent Script lets builders configure a rule-based first step rather than leaving it to the LLM. It enhances but doesn't bypass the Reasoning Engine, and the ReAct loop (Reason, Act, Observe) remains behind every action that follows."
+   },
+   {
+    "question": "Which statements about the iceberg effect and DIY AI are correct? (Select all that apply.)",
+    "options": [
+     "The LLM is the visible tip of the iceberg",
+     "Hidden beneath are data unification, security, governance and execution architecture",
+     "DIY AI projects have a reported 95% failure rate because they lack the full platform foundation",
+     "Choosing the biggest LLM guarantees success"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three statements come directly from the unit. The last is wrong because the LLM alone isn't what drives value."
+   },
+   {
+    "question": "Which topics does the security best practices guide cover?",
+    "options": [
+     "Data access controls, prompt injection prevention and compliance frameworks",
+     "Pricing and licensing only",
+     "UI color themes",
+     "Logo design"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The security-first approach covers data access controls, prompt injection prevention and compliance frameworks."
+   },
+   {
+    "question": "Why is Agentforce described as different from standalone AI tools?",
+    "options": [
+     "It is pre-wired into the Salesforce ecosystem and speaks CRM fluently, accessing data and triggering workflows without complex custom coding",
+     "It requires custom coding for every integration",
+     "It runs only on the LLM with no data grounding",
+     "It sits on an island for security"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Standalone AI tools sit on an island; Agentforce is pre-wired into Salesforce, so it can access data and trigger workflows without complex custom code."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

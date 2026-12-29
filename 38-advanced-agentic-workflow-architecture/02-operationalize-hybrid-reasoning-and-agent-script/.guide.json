@@ -1,0 +1,286 @@
+{
+ "guide": {
+  "overview": "This unit explains how to move from fragile, prompt-only agents (\"doom-prompting\") to a compiled agent graph that combines LLM reasoning with deterministic business rules, using Agent Script in Agentforce 360. You learn where to use non-deterministic versus deterministic logic, how to manage state with variables, how to prevent parameter drift by binding action outputs to inputs, how to gate transitions, how to hydrate reasoning by running actions first, how to keep business logic in actions, how to test with simulation mode and tracing, and how to avoid common pitfalls such as variable scope, latency and missing context.",
+  "key_learnings": [
+   {
+    "heading": "Beyond the prompt: the agent graph",
+    "points": [
+     "Relying only on natural language instructions leads to doom-prompting: a cycle of constant instruction tweaking for consistency that never arrives.",
+     "Advanced value comes from a compiled, customized graph that marries LLM intelligence with deterministic execution of business rules.",
+     "Operationalizing hybrid reasoning is how you move from a reactive chat to autonomous action."
+    ]
+   },
+   {
+    "heading": "Deterministic vs. non-deterministic logic",
+    "points": [
+     "Hybrid reasoning means controlling what the agent knows and is allowed to decide.",
+     "Non-deterministic logic is text sent to the LLM: interpreting varied user intent, summarizing messy history, creative generation.",
+     "Deterministic logic is mandatory for identity verification, multi-step compliance and actions with serious side effects such as payment processing.",
+     "Deterministic logic in Agent Script is managed by the Atlas Reasoning Engine, not the LLM."
+    ]
+   },
+   {
+    "heading": "Agent Script syntax and state",
+    "points": [
+     "Agent Script is the expression language giving programmatic control over a digital workforce. It bridges the natural language Canvas view (business users) and the Script view (developers).",
+     "Patterns are reusable architectural blueprints or techniques for common challenges; see the Agentforce Agent Script Patterns Developer Guide.",
+     "Use variables to store the agent's current state instead of relying on the LLM context window. Example: `set @variables.LoyaltyTier = \"Pronto One\"` keeps the tier known even if conversation context is refreshed."
+    ]
+   },
+   {
+    "heading": "Parameter drift and explicit context variables",
+    "points": [
+     "Parameter drift is a statistical error where, with several similar values (such as three order IDs), the Atlas Reasoning Engine picks the wrong one, e.g. refunding the wrong order.",
+     "Fix: define a context variable (e.g. `Session_Current_Order_ID`), have upstream Action A save its result to it, and require that variable as the input of downstream Action B.",
+     "Hard-wiring output to input removes the agent's freedom to guess.",
+     "Automatic guardrail: if a downstream action runs before the required variable is populated, the action fails.",
+     "Security: this protects against prompt injection, because the system only accepts the data in the locked variable even if the user says to use a different ID."
+    ]
+   },
+   {
+    "heading": "Deterministic transitions and gating",
+    "points": [
+     "Using a transition to `@subagent.escalate` inside an if block bypasses the classification engine, reducing latency and giving high-value users immediate human support.",
+     "Wire transfer example: a global bank processing over 10,000 daily transfers sets a variable to true when a wire transfer is necessary, then a deterministic gate transitions the agent.",
+     "Pattern: `if @variables.wire_transfer == True:` then `transition to @subagent.escalate`.",
+     "The agent can reason and adapt without violating core business rules."
+    ]
+   },
+   {
+    "heading": "Hydrate reasoning with actions inside",
+    "points": [
+     "Run actions before the reasoning instructions execute, fetch critical data (such as an order summary) and inject it into the instructions.",
+     "This context engineering gives the Atlas Reasoning Engine the exact facts so it decides correctly on the first turn.",
+     "The Planner Service (the planner) is part of the Atlas Reasoning Engine; it supports reasoning and orchestration, generates and executes multi-step plans, and maintains contextual information."
+    ]
+   },
+   {
+    "heading": "Bind, don't guess; the action owns the decision",
+    "points": [
+     "Never rely on the LLM to remember an output from one step and type it into the next; bind steps with context variables.",
+     "The Anchor (the ID) is strictly bound to a context variable (e.g. `Session_Current_Id`) so the planner never chooses.",
+     "The Context (the record) is provided as an SObject or JSON string so the LLM can answer questions (e.g. the case status is new).",
+     "Business logic should live in the action, not the agent. Code (Apex or Flow) is deterministic (input A always gives output B); an LLM is probabilistic.",
+     "Best practice: send a customer ID to an action that queries data, applies logic and returns one result (e.g. `IsOverdue: true`) rather than having the agent read 50 raw invoices. This enables unit tests as proof and simpler compliance audits."
+    ]
+   },
+   {
+    "heading": "Troubleshooting: simulate vs. live test",
+    "points": [
+     "Simulation mode previews conversations using LLM-generated mock data for actions (flows, Apex, APIs), so it tests the Agent Graph without changing real org data.",
+     "Tracing gives granular trace data to visualize reasoning steps in real time for debugging and performance tuning before customers use the agent.",
+     "Simulation handles about 80% of validation but cannot fully simulate external API responses needing live authentication (OAuth), complex Apex governor limits, or real-time MuleSoft orchestrations.",
+     "Test those in a sandbox with data parity to production."
+    ]
+   },
+   {
+    "heading": "Common Agent Script pitfalls",
+    "points": [
+     "Variable scope: if an agent forgets a customer tier between topics, declare variables at the agent level; topic-level variables reset when the user leaves the topic.",
+     "Performance bottlenecks: if users see delays of 10 seconds or more, move complex Apex or Flow logic to asynchronous execution.",
+     "Reasoning without context: if the agent asks clarifying questions for data already in Salesforce, use the Fetch Data Before Reasoning pattern to pre-fetch context."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Doom-prompting",
+    "definition": "A cycle of constantly tweaking natural language instructions to get consistency that never arrives."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "The expression language giving programmatic control over agents, spanning the Canvas view and the Script view."
+   },
+   {
+    "term": "Atlas Reasoning Engine",
+    "definition": "The engine that manages deterministic logic in Agent Script and orchestrates reasoning; includes the Planner Service."
+   },
+   {
+    "term": "Planner Service",
+    "definition": "Part of the Atlas Reasoning Engine that generates and executes multi-step plans and maintains context."
+   },
+   {
+    "term": "Parameter drift",
+    "definition": "A statistical error where the engine picks the wrong one of several similar values, causing actions to run with incorrect data."
+   },
+   {
+    "term": "Context variable",
+    "definition": "A variable storing data (such as an order ID) that binds one action's output to another's input."
+   },
+   {
+    "term": "Pattern",
+    "definition": "A reusable architectural blueprint or technique for solving common agent-building challenges."
+   },
+   {
+    "term": "Deterministic gate",
+    "definition": "A strict logic check in Agent Script (such as an if block) controlling transitions regardless of LLM judgment."
+   },
+   {
+    "term": "Simulation mode",
+    "definition": "A preview mode using LLM-generated mock data for actions, without changing real org data."
+   },
+   {
+    "term": "Tracing",
+    "definition": "Granular trace data that visualizes reasoning steps in real time."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Deterministic gate for wire transfers",
+    "language": "text",
+    "code": "if @variables.wire_transfer == True:\n    transition to @subagent.escalate"
+   },
+   {
+    "title": "Storing state in a variable",
+    "language": "text",
+    "code": "set @variables.LoyaltyTier = \"Pronto One\""
+   }
+  ],
+  "revision_checklist": [
+   "Explain doom-prompting and why a compiled agent graph is preferred.",
+   "Distinguish deterministic from non-deterministic logic and give examples of each.",
+   "Describe parameter drift and the context-variable fix.",
+   "Write the wire transfer gate with `transition to @subagent.escalate`.",
+   "Explain hydrating reasoning by running actions before instructions.",
+   "Explain why the action owns the decision.",
+   "Contrast Simulation mode and tracing, and list simulation limitations.",
+   "Recall the pitfalls: variable scope, 10-second delays, reasoning without context."
+  ],
+  "quiz": [
+   {
+    "question": "A company needs an agent to process bank transfers only after verifying a one-time password (OTP). Which configuration ensures this rule is strictly followed?",
+    "options": [
+     "Adding “Please check OTP first” to the natural language instructions",
+     "Using Agent Script to create a deterministic gate that prevents transition until a verification variable is set",
+     "Increasing the LLM’s creativity settings to handle various OTP formats",
+     "Relying on the ReAct loop to ask for the OTP when it feels necessary"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Identity verification and actions with serious side effects need deterministic logic. A gate in Agent Script blocks the transition until the variable is set. The other options leave the decision to the probabilistic LLM."
+   },
+   {
+    "question": "An architect is designing an agent that must handle multiple similar values, such as various order IDs, within a single conversation. To prevent parameter drift and ensure the agent does not process an action using the incorrect ID, which architectural best practice should be implemented?",
+    "options": [
+     "Increase the LLM context window limit to ensure the agent maintains a complete history of all mentioned order IDs.",
+     "Bind the output of an upstream action to a specific context variable and require that variable as the input for the downstream action.",
+     "Use natural language instructions within the Canvas view to instruct the agent to always prioritize the most recently mentioned ID.",
+     "Use Simulation Mode to allow the Atlas Reasoning Engine to statistically determine the correct ID based on mock organizational data."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Hard-wiring upstream output to downstream input via a context variable removes guessing. A larger context window, instructions, or simulation with mock data still leave the choice statistical."
+   },
+   {
+    "question": "Which logic is managed by the Atlas Reasoning Engine rather than the LLM?",
+    "options": [
+     "Summarizing messy conversation history",
+     "Deterministic logic in Agent Script",
+     "Creative generation of replies",
+     "Interpreting varied user intent"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states deterministic logic in Agent Script is managed by the Atlas Reasoning Engine. The other tasks are non-deterministic LLM work."
+   },
+   {
+    "question": "An agent forgets a customer's tier when moving between topics. What is the likely fix?",
+    "options": [
+     "Declare the variable at the agent level",
+     "Declare the variable inside each topic",
+     "Move the logic to asynchronous execution",
+     "Switch to Simulation mode"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Topic-level variables reset when the user leaves the topic, so variables must be declared at the agent level."
+   },
+   {
+    "question": "Which are benefits of binding an upstream action's output to a context variable required by a downstream action? (Select all that apply.)",
+    "options": [
+     "The downstream action fails if the variable is not yet populated",
+     "It protects against prompt injection asking to use a different ID",
+     "It lets the LLM pick the best of several IDs",
+     "It removes the agent's freedom to guess"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Binding creates an automatic guardrail, resists prompt injection and removes guessing. It does not let the LLM choose; it removes that choice."
+   },
+   {
+    "question": "Why should an agent send a customer ID to an action returning `IsOverdue: true` rather than retrieve 50 raw invoices for the prompt to check?",
+    "options": [
+     "LLMs cannot read invoices",
+     "The action applies deterministic logic, enabling unit tests and simpler compliance audits",
+     "Flows cannot return multiple records",
+     "It increases the context window"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The action owns the decision: Apex or Flow is deterministic, can be unit tested, and returns a single result."
+   },
+   {
+    "question": "Which limitation applies to Simulation mode?",
+    "options": [
+     "It changes real org data",
+     "It cannot fully simulate OAuth-authenticated external APIs, complex Apex governor limits or real-time MuleSoft orchestrations",
+     "It cannot test the Agent Graph",
+     "It provides no trace data"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Simulation uses LLM-generated mock data and does not change org data; those complex integrations should be tested in a sandbox with production data parity."
+   },
+   {
+    "question": "Users experience delays of 10 seconds or more caused by complex Apex or Flow logic. What does the unit recommend?",
+    "options": [
+     "Move the logic to asynchronous execution",
+     "Add more natural language instructions",
+     "Declare variables at topic level",
+     "Remove all variables"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "For performance bottlenecks, complex Apex or Flow logic should be moved to asynchronous execution."
+   },
+   {
+    "question": "An agent keeps asking clarifying questions for data that already exists in Salesforce. Which pattern helps?",
+    "options": [
+     "Fetch Data Before Reasoning",
+     "Topic Transitions",
+     "Doom-prompting",
+     "Parameter drift"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Fetch Data Before Reasoning pre-fetches context and injects it into the reasoning instructions so the agent has the facts on the first turn."
+   },
+   {
+    "question": "What does `transition to @subagent.escalate` inside an if block achieve?",
+    "options": [
+     "It bypasses the classification engine, reducing latency and giving immediate human support",
+     "It asks the LLM to classify the request",
+     "It resets all variables",
+     "It runs Simulation mode"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A deterministic transition bypasses the classification engine rather than letting the LLM guess."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

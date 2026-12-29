@@ -1,0 +1,264 @@
+{
+ "guide": {
+  "overview": "This unit teaches you how to bulkify Apex triggers. Triggers can fire for one record (for example, from the UI) or for many records (from bulk DML or the API), so you should always assume the trigger works on a collection. You learn to loop over all of `Trigger.new`, run SOQL once outside the loop instead of inside it, and run DML once on a collection instead of once per record. You then apply these patterns to the `AddRelatedRecord` trigger, which adds a default opportunity to accounts that don't have one. Bulk patterns improve performance, use fewer server resources and keep you within governor limits on the multitenant platform. The SOQL and DML advice applies to any Apex, including classes.",
+  "key_learnings": [
+   {
+    "heading": "Why bulkify",
+    "points": [
+     "Apex triggers are optimized to operate in bulk. Bulk design patterns give better performance, use fewer server resources and are less likely to exceed platform limits.",
+     "Governor limits exist so that runaway code doesn't monopolize resources on the multitenant platform.",
+     "The main ways to bulkify: operate on all records in the trigger, and perform SOQL and DML on collections of sObjects instead of single sObjects.",
+     "The SOQL and DML best practices apply to any Apex code, including classes. The examples use the `Trigger.new` context variable."
+    ]
+   },
+   {
+    "heading": "Operating on record sets",
+    "points": [
+     "A trigger usually operates on one record when the action comes from the UI. If the action comes from bulk DML or the API (for example, importing many records), the trigger operates on a record set.",
+     "Always assume the trigger operates on a collection so it works in all circumstances.",
+     "Not bulk: `Account a = Trigger.new[0];` only handles the first record.",
+     "Bulk: `for(Account a : Trigger.new) { a.Description = 'New description'; }` works whether `Trigger.new` has one record or many."
+    ]
+   },
+   {
+    "heading": "Performing bulk SOQL",
+    "points": [
+     "Fewer queries help you avoid the query limits: 100 SOQL queries for synchronous Apex and 200 for asynchronous Apex.",
+     "Anti-pattern: a SOQL query inside a `for` loop over `Trigger.new` runs once per record and can hit the limit.",
+     "Best practice: run the query once, outside the loop.",
+     "Use an inner (subquery) such as `(SELECT Id FROM Opportunities)` to get related child records along with the parent accounts.",
+     "Connect the query to the trigger records with `WHERE Id IN :Trigger.new`, which filters to the accounts that fired the trigger.",
+     "Then iterate over the query result collection (for example `acctsWithOpps`). Related records are already retrieved, so no queries are needed in the loop.",
+     "If you don't need the parent accounts, query the child directly with `WHERE AccountId IN :Trigger.new`. The results cover all accounts in the trigger context, not one specific account.",
+     "A SOQL `for` loop combines the query and the loop in one statement: `for(Opportunity opp : [SELECT ... WHERE AccountId IN :Trigger.new])`.",
+     "Triggers execute on batches of 200 records. If 400 records fire a trigger, it fires twice. So you get no extra benefit from SOQL `for` loop batching in triggers, although the SOQL `for` loop is more elegant."
+    ]
+   },
+   {
+    "heading": "Performing bulk DML",
+    "points": [
+     "Perform DML on a collection of sObjects when possible. DML on each sObject individually uses resources inefficiently.",
+     "The Apex runtime allows up to 150 DML calls in one transaction.",
+     "Anti-pattern: calling `update` inside a `for` loop, so one DML statement runs per opportunity. With many accounts this easily exceeds 150.",
+     "Best practice: add the records to update to a list (for example `oppsToUpdate`) inside the loop, then call `update as user oppsToUpdate;` once outside the loop.",
+     "This pattern uses one DML call regardless of how many sObjects are updated."
+    ]
+   },
+   {
+    "heading": "Bulk design pattern in action: AddRelatedRecord",
+    "points": [
+     "Requirements: the trigger fires after accounts are inserted or updated and adds a default opportunity for every account that doesn't already have one.",
+     "Newly inserted accounts never have an opportunity, so all of them need one. For updated accounts, you must check which have no related opportunity.",
+     "Use `switch on Trigger.operationType` with `when AFTER_INSERT` and `when AFTER_UPDATE` to handle the two cases, and a `toProcess` list to track the accounts to process.",
+     "For `AFTER_INSERT`: `toProcess = Trigger.New;` with no query needed.",
+     "For `AFTER_UPDATE`: query accounts `WHERE Id IN :Trigger.New AND Id NOT IN (SELECT AccountId FROM Opportunity WHERE AccountId IN :Trigger.New)`. This works because it is an after trigger, so you can query the affected records from the database.",
+     "Loop over `toProcess`, building new `Opportunity` records (Name, `StageName='Prospecting'`, `CloseDate=System.today().addMonths(1)`, `AccountId`) and add them to `oppList`.",
+     "After the loop, insert once: `if (oppList.size() > 0) { insert as user oppList; }`.",
+     "To test, create an account named Lions and Cats and check its Opportunities related list for the new opportunity."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Bulkification",
+    "definition": "Writing Apex so it efficiently processes many records at once and stays within governor limits."
+   },
+   {
+    "term": "Trigger.new",
+    "definition": "Context variable holding the list of new sObject records that fired the trigger."
+   },
+   {
+    "term": "Trigger.operationType",
+    "definition": "Context variable of the `System.TriggerOperation` enum, used in a `switch` statement to tell which operation fired the trigger (for example `AFTER_INSERT`, `AFTER_UPDATE`)."
+   },
+   {
+    "term": "SOQL for loop",
+    "definition": "A loop that combines the SOQL query and the iteration in one statement, such as `for(Opportunity o : [SELECT ...])`."
+   },
+   {
+    "term": "Governor limits",
+    "definition": "Runtime limits that stop runaway code from monopolizing shared resources on the multitenant platform."
+   },
+   {
+    "term": "Inner query (subquery)",
+    "definition": "A query nested in a SOQL query, such as `(SELECT Id FROM Opportunities)`, to retrieve related child records with the parent."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Non-bulk trigger (avoid)",
+    "language": "apex",
+    "code": "trigger MyTriggerNotBulk on Account(before insert) {\n    Account a = Trigger.new[0];\n    a.Description = 'New description';\n}"
+   },
+   {
+    "title": "Bulk trigger looping over Trigger.new",
+    "language": "apex",
+    "code": "trigger MyTriggerBulk on Account(before insert) {\n    for(Account a : Trigger.new) {\n        a.Description = 'New description';\n    }\n}"
+   },
+   {
+    "title": "Bulk SOQL with subquery",
+    "language": "apex",
+    "code": "trigger SoqlTriggerBulk on Account(after update) {\n    List<Account> acctsWithOpps =\n        [SELECT Id,(SELECT Id,Name,CloseDate FROM Opportunities)\n         FROM Account WHERE Id IN :Trigger.new\n         WITH USER_MODE];\n    for(Account a : acctsWithOpps) {\n        Opportunity[] relatedOpps = a.Opportunities;\n        // Do some other processing\n    }\n}"
+   },
+   {
+    "title": "SOQL for loop",
+    "language": "apex",
+    "code": "trigger SoqlTriggerBulk on Account(after update) {\n    for(Opportunity opp : [SELECT Id,Name,CloseDate FROM Opportunity\n                           WHERE AccountId IN :Trigger.new\n                           WITH USER_MODE]) {\n        // Do some other processing\n    }\n}"
+   },
+   {
+    "title": "Bulk DML on a collection",
+    "language": "apex",
+    "code": "trigger DmlTriggerBulk on Account(after update) {\n    List<Opportunity> relatedOpps = [SELECT Id,Name,Probability FROM Opportunity\n        WHERE AccountId IN :Trigger.new\n        WITH USER_MODE];\n    List<Opportunity> oppsToUpdate = new List<Opportunity>();\n    for(Opportunity opp : relatedOpps) {\n        if ((opp.Probability >= 50) && (opp.Probability < 100)) {\n            opp.Description = 'New description for opportunity.';\n            oppsToUpdate.add(opp);\n        }\n    }\n    update as user oppsToUpdate;\n}"
+   },
+   {
+    "title": "AddRelatedRecord trigger",
+    "language": "apex",
+    "code": "trigger AddRelatedRecord on Account(after insert, after update) {\n    List<Opportunity> oppList = new List<Opportunity>();\n    List<Account> toProcess = null;\n    switch on Trigger.operationType {\n        when AFTER_INSERT {\n            toProcess = Trigger.New;\n        }\n        when AFTER_UPDATE {\n            toProcess = [SELECT Id,Name FROM Account\n                         WHERE Id IN :Trigger.New AND\n                         Id NOT IN (SELECT AccountId FROM Opportunity\n                                    WHERE AccountId IN :Trigger.New)\n                         WITH USER_MODE];\n        }\n    }\n    for (Account a : toProcess) {\n        oppList.add(new Opportunity(Name=a.Name + ' Opportunity',\n                                    StageName='Prospecting',\n                                    CloseDate=System.today().addMonths(1),\n                                    AccountId=a.Id));\n    }\n    if (oppList.size() > 0) {\n        insert as user oppList;\n    }\n}"
+   }
+  ],
+  "revision_checklist": [
+   "Always assume a trigger gets a collection of records and loop over `Trigger.new`.",
+   "Never put SOQL queries inside a loop. Query once, using `WHERE Id IN :Trigger.new` or `WHERE AccountId IN :Trigger.new`.",
+   "Know the limits: 100 SOQL queries (sync) and 200 (async), and 150 DML calls per transaction.",
+   "Collect records in a list and perform DML once outside the loop.",
+   "Know the SOQL for loop syntax and that triggers run in batches of 200 records.",
+   "Be able to explain how `AddRelatedRecord` handles `AFTER_INSERT` and `AFTER_UPDATE` with `Trigger.operationType`.",
+   "Remember that the SOQL and DML best practices apply to any Apex, not just triggers."
+  ],
+  "quiz": [
+   {
+    "question": "What is the main problem with `Account a = Trigger.new[0];` in a trigger?",
+    "options": [
+     "It only processes the first record when multiple records fire the trigger",
+     "It causes a compile error",
+     "It exceeds the DML limit",
+     "It cannot be used in before triggers"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Triggers can receive many records from bulk DML or the API. Accessing only index 0 ignores the rest. Loop over `Trigger.new` instead."
+   },
+   {
+    "question": "When does a trigger typically operate on a record set rather than one record?",
+    "options": [
+     "When a user edits a record in the UI",
+     "When the action originates from bulk DML or the API",
+     "Only in before triggers",
+     "Only in asynchronous Apex"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "UI actions usually involve one record. Bulk DML and API imports pass many records to the trigger."
+   },
+   {
+    "question": "What are the SOQL query limits per transaction?",
+    "options": [
+     "50 synchronous, 100 asynchronous",
+     "100 synchronous, 200 asynchronous",
+     "150 synchronous, 300 asynchronous",
+     "200 for both"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The limit is 100 SOQL queries for synchronous Apex and 200 for asynchronous Apex."
+   },
+   {
+    "question": "What is the DML statement limit in one transaction?",
+    "options": [
+     "50",
+     "100",
+     "150",
+     "200"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Apex runtime allows up to 150 DML calls in one transaction."
+   },
+   {
+    "question": "Which are good bulk practices for triggers? Select all that apply.",
+    "options": [
+     "Run SOQL queries inside a `for` loop over `Trigger.new`",
+     "Run a single SOQL query outside the loop using `WHERE Id IN :Trigger.new`",
+     "Add records to a list in the loop and run DML once after the loop",
+     "Call `update` on every record individually inside the loop"
+    ],
+    "correct": [
+     1,
+     2
+    ],
+    "explanation": "Querying once and doing DML once on a collection keeps you within limits. Queries and DML inside loops run once per record and can exceed limits."
+   },
+   {
+    "question": "How many times does a trigger fire if 400 records cause it to fire?",
+    "options": [
+     "Once",
+     "Twice, once per 200 records",
+     "Four times",
+     "400 times"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Triggers execute on batches of 200 records, so 400 records fire the trigger twice."
+   },
+   {
+    "question": "In `AddRelatedRecord`, why can all `Trigger.New` accounts be assigned directly to `toProcess` for `AFTER_INSERT`?",
+    "options": [
+     "Because inserted accounts can't have opportunities yet, so all need a default one",
+     "Because after insert triggers can't run queries",
+     "Because `Trigger.New` is empty on insert",
+     "Because opportunities are created automatically"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Newly inserted accounts never have a default opportunity, so no query is needed. For updates, the trigger must find accounts without opportunities."
+   },
+   {
+    "question": "What does `WHERE AccountId IN :Trigger.new` return when querying Opportunity?",
+    "options": [
+     "Opportunities for one specific account",
+     "All opportunities in the org",
+     "Opportunities related to all accounts in this trigger context",
+     "Only closed opportunities"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The results cover all accounts in the trigger context and are not tied to one specific account."
+   },
+   {
+    "question": "Why does the `AddRelatedRecord` trigger check `if (oppList.size() > 0)` before the DML?",
+    "options": [
+     "To avoid a DML call when there is nothing to insert",
+     "Because `insert` requires at least 200 records",
+     "To avoid the SOQL limit",
+     "To make it a before trigger"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "If no opportunities were added, the `insert` is unnecessary, so the check avoids a pointless DML call. It performs one `insert` on the whole list."
+   },
+   {
+    "question": "Which context variable does the trigger use in a `switch` statement to separate inserts from updates?",
+    "options": [
+     "`Trigger.isInsert`",
+     "`Trigger.operationType`",
+     "`Trigger.old`",
+     "`Trigger.size`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The example uses `switch on Trigger.operationType` with `when AFTER_INSERT` and `when AFTER_UPDATE`."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

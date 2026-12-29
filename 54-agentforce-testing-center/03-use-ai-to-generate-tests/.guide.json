@@ -1,0 +1,203 @@
+{
+ "guide": {
+  "overview": "This unit shows how to use AI in Agentforce Studio Tests to generate synthetic test cases (interactions) from an agent's subagents and actions, then run them as a batch to see which subagents and actions the agent chooses. You learn what makes a good test dataset (volume, diversity, quality), the steps to create a generated test suite, and the cautions about credits and CRM data. The unit ends with a hands-on challenge worth 500 points in your Developer Edition org.",
+  "key_learnings": [
+   {
+    "heading": "Why generate tests with AI",
+    "points": [
+     "Manually creating a diverse, scalable set of test scenarios is time-consuming and complex.",
+     "Agentforce Studio Tests can use AI to generate hundreds of synthetic interactions based on the agent's subagents and actions, which are used as test cases.",
+     "The tests run automatically in parallel, so you can see what subagents and actions the agent chooses.",
+     "You then iterate by adjusting agent instructions and guardrails. This saves time compared with manually testing many conversation variations and gets you to a more trusted agent faster."
+    ]
+   },
+   {
+    "heading": "Three quality attributes of a good test dataset",
+    "points": [
+     "Volume: enough test cases to give comprehensive coverage of different scenarios and edge cases.",
+     "Diversity: a wide range of inputs, contexts and variations, to test the agent's adaptability across real-world use cases.",
+     "Quality: well-defined, accurate and relevant test cases that align with the agent's objectives."
+    ]
+   },
+   {
+    "heading": "Important cautions",
+    "points": [
+     "Running tests consumes requests and credits (see Considerations for Testing Center).",
+     "Testing agents can modify CRM data, so use the Agentforce Testing Center only in a sandbox environment.",
+     "For the challenge, use the special Developer Edition org created in the previous unit."
+    ]
+   },
+   {
+    "heading": "Steps for batch testing with generated cases",
+    "points": [
+     "From the App Launcher, search for and select Agentforce Studio, then click Tests.",
+     "Click New Test Suite and select Agent, then choose Einstein Copilot or Agentforce (Default).",
+     "Test Name: `Generated Test Agentforce v1`. Description: `Test cases for Agentforce to verify account summaries and details`. Click Next.",
+     "Select Generate Test Cases.",
+     "Test Focus: describe realistic customer inquiries about their user account, orders and general product questions. This is also where you can define how many cases are positive and negative to create diversity.",
+     "Number of Test Cases: leave at 3. Generate Test Cases From: leave all checked. Customer Personas: select Default Persona. Click Next.",
+     "Click Generate Test Cases and wait. You may need to refresh the browser because generation can take a while.",
+     "Click Run Test.",
+     "After the tests are created, you can download them to check the agent is doing what you want and fine-tune the agent as needed. The next unit covers results and troubleshooting in Agentforce Builder."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Studio Tests",
+    "definition": "The area in Agentforce Studio where you create test suites, generate test cases with AI and run them."
+   },
+   {
+    "term": "Synthetic interactions",
+    "definition": "AI-generated sample customer conversations, based on the agent's subagents and actions, used as test cases."
+   },
+   {
+    "term": "Batch testing",
+    "definition": "Running many test cases automatically, in parallel, to see which subagents and actions the agent selects."
+   },
+   {
+    "term": "Test Focus",
+    "definition": "A field where you describe the kind of inquiries to generate, including the mix of positive and negative cases."
+   },
+   {
+    "term": "Customer persona",
+    "definition": "A profile (for example Default Persona) used when generating test cases to represent the customer asking."
+   },
+   {
+    "term": "Volume, diversity, quality",
+    "definition": "The three attributes of a good test case dataset."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why AI-generated tests save time over manual testing",
+   "Recall volume, diversity and quality",
+   "List the steps from App Launcher to Run Test",
+   "Know where to set positive/negative mix (Test Focus)",
+   "Remember tests use credits and can change CRM data, so use a sandbox",
+   "Know that the challenge uses the Developer Edition org from the previous unit and is worth 500 points"
+  ],
+  "quiz": [
+   {
+    "question": "Which are the three quality attributes of a good test case dataset?",
+    "options": [
+     "Volume, Diversity, Quality",
+     "Speed, Cost, Security",
+     "Volume, Latency, Persona",
+     "Diversity, Governance, Cost"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names volume (coverage), diversity (varied inputs and contexts) and quality (accurate, relevant cases aligned with objectives)."
+   },
+   {
+    "question": "What are AI-generated test cases based on in Agentforce Studio Tests?",
+    "options": [
+     "The agent's subagents and actions",
+     "Only the org's Apex classes",
+     "Only past customer cases",
+     "Only the agent's name and description"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The AI generates synthetic interactions based on the agent's subagents and actions."
+   },
+   {
+    "question": "Where would you define the ratio of positive to negative test cases?",
+    "options": [
+     "Test Name",
+     "Test Focus",
+     "Customer Personas",
+     "Description"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Test Focus field is where you can also define how many cases are positive and negative to add diversity."
+   },
+   {
+    "question": "Which precautions apply when running agent tests? (Select all that apply.)",
+    "options": [
+     "Running tests consumes requests and credits",
+     "Testing agents can modify CRM data, so use a sandbox",
+     "Tests never affect data",
+     "Tests run for free"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit warns that tests consume requests and credits and can modify CRM data, so use a sandbox."
+   },
+   {
+    "question": "How do the generated tests run?",
+    "options": [
+     "One at a time manually",
+     "Automatically in parallel",
+     "Only overnight",
+     "Only through Apex"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The tests run automatically in parallel to show which subagents and actions the agent chooses."
+   },
+   {
+    "question": "In the hands-on steps, what is the default Number of Test Cases you leave in place?",
+    "options": [
+     "1",
+     "3",
+     "10",
+     "100"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The instructions say to leave Number of Test Cases at 3."
+   },
+   {
+    "question": "What is the correct order of the final steps?",
+    "options": [
+     "Run Test, then Generate Test Cases",
+     "Generate Test Cases, wait (refresh if needed), then Run Test",
+     "Select Persona, then Run Test, then Generate",
+     "Download results, then Generate"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You click Generate Test Cases, wait for generation (possibly refreshing the browser), and then click Run Test."
+   },
+   {
+    "question": "After test results show problems, what does the unit suggest you do?",
+    "options": [
+     "Delete the agent",
+     "Iterate by adjusting agent instructions and guardrails",
+     "Disable all subagents",
+     "Ignore it until deployment"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You iterate by adjusting instructions and guardrails, and fine-tune the agent as needed."
+   },
+   {
+    "question": "Where do you start to create a generated test suite?",
+    "options": [
+     "Setup > Flows",
+     "App Launcher > Agentforce Studio > Tests > New Test Suite",
+     "Developer Console",
+     "Data Loader"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Open Agentforce Studio from the App Launcher, click Tests, then New Test Suite and select Agent."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

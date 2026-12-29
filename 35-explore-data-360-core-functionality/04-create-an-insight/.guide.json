@@ -1,0 +1,268 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in a Data Cloud (Data 360) Playground. You confirm that the identity resolution ruleset from the previous project has finished, then use the Visual Insights Builder to create a calculated insight named `Unified Individual Case Counts`. The insight joins `Unified Individual` to `Case`, counts case IDs, and groups the results by unified individual, case status and last name. You then run the insight, view it in Data Explorer and verify your work in Trailhead. Calculated insights are used to evaluate performance, understand customer behavior, speed up queries and simplify segmentation.",
+  "key_learnings": [
+   {
+    "heading": "About Data 360 Insights",
+    "points": [
+     "Once data is unified and harmonized, Data 360 offers tools for analysis, insight generation and prediction.",
+     "This project focuses on calculated insights.",
+     "Calculated insights are used to evaluate performance, understand customer behavior, speed up queries and simplify segmentation.",
+     "Calculated insights can define segment criteria and personalization attributes for activation, using metrics, dimensions and filters.",
+     "You can use them to build segments, to clean data before you segment, and to add attributes to activations. Those attributes support journey decisions and message personalization in Marketing Cloud Engagement.",
+     "The related module Insights Builder in Data 360 covers the builder in more depth."
+    ]
+   },
+   {
+    "heading": "Verify Unification",
+    "points": [
+     "Before you build the insight, confirm the identity resolution ruleset from the previous project has completed.",
+     "Go to Data Cloud, then Connect & Unify, then Identity Resolution, and select your ruleset.",
+     "The ruleset is done when data shows in the Resolution Summary section. This can take some time.",
+     "A warning in the Last Job Status field saying some records were skipped is expected in this scenario."
+    ]
+   },
+   {
+    "heading": "Create the calculated insight: setup and join",
+    "points": [
+     "The goal is to calculate the number of cases for each unified individual. This is most useful when cases come from several service systems, such as Zendesk.",
+     "Go to Analyze & Predict, then Calculated Insights, then click New.",
+     "With the default data space preselected, choose Calculated Insight and Use Visual Builder, then click Next.",
+     "In the Select Input Data modal, search for and select `Unified Individual` as the first object. This is the DMO created after identity resolution rulesets run and unify individual data. Click Next.",
+     "In the Visual Insights Builder, click the + next to Unified Individual and select Join. Select `Case` and click Next.",
+     "The builder automatically adds and joins the intermediate objects needed to link Unified Individual to Case.",
+     "Click Apply (1) to confirm the join. Nothing visibly changes, but Apply saves your work."
+    ]
+   },
+   {
+    "heading": "Add the aggregate (measure)",
+    "points": [
+     "Click the + on the last Join. If it doesn't work, click the ellipses. Select Aggregate.",
+     "Under Measures, click +. In the Count section, search for and select `Case Id`, then click Next.",
+     "Set Metric Name to `Count Case ID`. The Metric API Name auto-populates as `Count_Case_ID`. Click Apply.",
+     "Enter or copy the values in advance. If you click out of the builder window, it closes and you must start again."
+    ]
+   },
+   {
+    "heading": "Add dimensions",
+    "points": [
+     "Dimensions group the data in the insight.",
+     "Under Dimensions, click + and add `Unified Individual Id` from the Unified Individual source. This is the first one listed, and it doesn't have Link in the API name. Name it `Unified Individual`.",
+     "Add `Case Status` as a dimension named `Case Status`.",
+     "Add `Last Name` from the Unified Individual source, named `Last Name`.",
+     "Click Apply for the Aggregate selections."
+    ]
+   },
+   {
+    "heading": "Save, run and view",
+    "points": [
+     "Select Save and Run and name the insight `Unified Individual Case Counts`. Click Next.",
+     "Leave the schedule at the default, Not Scheduled, and click Enable.",
+     "On the Calculated Insights tab, choose Run Now from the dropdown. If you don't see Run Now, refresh the browser and use the dropdown on the Insights home page.",
+     "The insight is ready when Status is Active and Last Run Status is Success.",
+     "To view results, go to Explore & Optimize, then Data Explorer. Choose Calculated Insights from the dropdown and select `Unified Individual Case Counts`. Results can take a few minutes to appear even after the insight is active.",
+     "Click Verify in Trailhead to check the insight was set up correctly. The next project builds a segment and a report. The challenge is worth 100 points.",
+     "This badge requires a new custom Data Cloud Playground. If the org expires before you finish, you lose your work and must start over."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Calculated insight",
+    "definition": "A metric defined from your unified and harmonized data, built with SQL or the Visual Builder. It is used to evaluate performance, speed up queries and support segmentation and personalization."
+   },
+   {
+    "term": "Unified Individual",
+    "definition": "The DMO created after identity resolution rulesets run and unify individual data. It is the first object in this insight."
+   },
+   {
+    "term": "Join",
+    "definition": "A builder step that links two objects. Here it links Unified Individual to Case."
+   },
+   {
+    "term": "Aggregate",
+    "definition": "A builder step that defines measures (such as a count) and dimensions."
+   },
+   {
+    "term": "Measure",
+    "definition": "The calculated metric, here a count of `Case Id` named `Count Case ID`."
+   },
+   {
+    "term": "Dimension",
+    "definition": "A field used to group the metric. Here they are Unified Individual, Case Status and Last Name."
+   },
+   {
+    "term": "Data Explorer",
+    "definition": "The tool under Explore & Optimize used to view data, including calculated insight results."
+   },
+   {
+    "term": "Resolution Summary",
+    "definition": "The section of an identity resolution ruleset page that shows results. Data appearing here means the ruleset has finished."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Confirm identity resolution is complete (Resolution Summary shows data).",
+   "Know the path: Analyze & Predict > Calculated Insights > New > Visual Builder.",
+   "Start from the Unified Individual DMO and join to Case.",
+   "Click Apply after the join to save your work.",
+   "Add the Count of Case Id measure named Count Case ID (API name Count_Case_ID).",
+   "Add three dimensions: Unified Individual, Case Status and Last Name.",
+   "Save and Run as Unified Individual Case Counts, with schedule Not Scheduled, then Enable and Run Now.",
+   "Wait for Status Active and Last Run Status Success.",
+   "View results in Explore & Optimize > Data Explorer > Calculated Insights.",
+   "Click Verify to finish the challenge (+100 points)."
+  ],
+  "quiz": [
+   {
+    "question": "How do you know the identity resolution ruleset from the previous project has completed?",
+    "options": [
+     "Data appears in the Resolution Summary section",
+     "The ruleset name turns green in the list",
+     "You receive an email from Salesforce",
+     "The Unified Individual DMO is deleted"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The project says the ruleset is done when data shows in the Resolution Summary section. The other options are not mentioned as indicators."
+   },
+   {
+    "question": "A warning in Last Job Status says some records were skipped. What should you do?",
+    "options": [
+     "Delete the ruleset and recreate it",
+     "Nothing. This is expected behavior in this scenario",
+     "Re-ingest all data streams",
+     "Stop the project"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project states that the warning about skipped records is expected for this scenario."
+   },
+   {
+    "question": "Which object do you select as the first input object for the calculated insight?",
+    "options": [
+     "Case",
+     "Individual",
+     "Unified Individual",
+     "Account Contact"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Unified Individual is the DMO created after identity resolution unifies individual data. You then join it to Case."
+   },
+   {
+    "question": "Which option do you choose when starting a new calculated insight in this project?",
+    "options": [
+     "Streaming Insight with SQL",
+     "Calculated Insight and Use Visual Builder",
+     "Data Transform",
+     "Segment"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You select Calculated Insight and Use Visual Builder, then click Next."
+   },
+   {
+    "question": "What does the measure in this insight calculate, and what are its name and API name?",
+    "options": [
+     "Sum of case amounts, Sum_Case",
+     "Count of Case Id, named Count Case ID with API name Count_Case_ID",
+     "Average case age, Avg_Case",
+     "Count of individuals, Count_Individual"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You add a Count measure on Case Id. The Metric Name is Count Case ID and the API name auto-populates as Count_Case_ID."
+   },
+   {
+    "question": "Which fields are added as dimensions? Select all that apply.",
+    "options": [
+     "Unified Individual Id (named Unified Individual)",
+     "Case Status",
+     "Last Name from Unified Individual",
+     "Case Id"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The dimensions are Unified Individual Id, Case Status and Last Name. Case Id is used as the measure, not a dimension."
+   },
+   {
+    "question": "Which schedule setting do you use when enabling the insight?",
+    "options": [
+     "Hourly",
+     "Daily",
+     "Not Scheduled (default), then run it manually with Run Now",
+     "Weekly"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "You leave the schedule at the default, Not Scheduled, click Enable, then choose Run Now."
+   },
+   {
+    "question": "When is the calculated insight ready to use?",
+    "options": [
+     "As soon as you click Save and Run",
+     "When Status is Active and Last Run Status is Success",
+     "When Status is Draft",
+     "After the next scheduled run at midnight"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The insight is ready when Status is Active and Last Run Status changes to Success."
+   },
+   {
+    "question": "Where do you view the results of the calculated insight?",
+    "options": [
+     "Connect & Unify > Identity Resolution",
+     "Explore & Optimize > Data Explorer, choosing Calculated Insights",
+     "Analyze & Predict > Segments",
+     "Setup > Debug Logs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You view results in Data Explorer under Explore & Optimize by selecting Calculated Insights and then your insight. It may take a few minutes to return results."
+   },
+   {
+    "question": "Which are valid uses of calculated insights mentioned in the project? Select all that apply.",
+    "options": [
+     "Defining segment criteria",
+     "Defining personalization attributes for activation",
+     "Speeding up queries",
+     "Replacing identity resolution rulesets"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Calculated insights support segment criteria, personalization attributes and faster queries. They do not replace identity resolution, which creates the unified data they depend on."
+   },
+   {
+    "question": "While adding the aggregate you click outside the builder window. What happens?",
+    "options": [
+     "Your work is auto-saved to a draft",
+     "The window closes and you must start again",
+     "The insight is published",
+     "Nothing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project warns that clicking out of the window closes it and you need to start again. It advises entering or copying values in advance."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

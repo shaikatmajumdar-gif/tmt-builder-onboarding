@@ -1,0 +1,198 @@
+{
+ "guide": {
+  "overview": "This unit gives you four short customer examples to use when a prospect asks, \"Who else is doing this?\" Each one pairs an industry with a named company and a specific Agentforce use case: Prudential (financial services), Capita (recruitment), WeWork (real estate) and Asymbl (staffing). Learn which company belongs to which industry, what the agent does, and what outcome or model it shows. The unit takes about 5 minutes and ends with a knowledge check.",
+  "key_learnings": [
+   {
+    "heading": "When to use these stories",
+    "points": [
+     "Use them when a prospect asks, \"Who else is doing this?\" They are proof points that other companies already get value from Agentforce.",
+     "Match the story to the prospect's industry or pain point: compliance and sales conversations, candidate matching, lead capture from emails, or coverage without extra headcount."
+    ]
+   },
+   {
+    "heading": "Financial Services: Prudential",
+    "points": [
+     "Prudential uses a wholesaler agent to augment one-to-one sales conversations.",
+     "The agent creates follow-up tasks.",
+     "It works in an industry-compliant, human-in-the-loop model. This makes it a good story for regulated industries that need human oversight."
+    ]
+   },
+   {
+    "heading": "Recruitment: Capita",
+    "points": [
+     "Capita creates agents that capture candidate skills and salary expectations.",
+     "The agents use that information to recommend relevant roles.",
+     "Capita packages this as a recruitment-as-a-service solution."
+    ]
+   },
+   {
+    "heading": "Real Estate: WeWork",
+    "points": [
+     "WeWork automates broker lead acquisition.",
+     "The agent structures unstructured emails and autonomously creates Salesforce leads."
+    ]
+   },
+   {
+    "heading": "Staffing: Asymbl",
+    "points": [
+     "Asymbl used a single SDR supported by Agentforce to manage hundreds of leads.",
+     "This closed the coverage gap. One SDR could do the work of a team 5x their size, without increasing headcount.",
+     "It is the best example for a prospect who wants to scale lead coverage without hiring."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Human-in-the-loop",
+    "definition": "A model where a person stays involved alongside the agent. Prudential uses it to stay industry-compliant."
+   },
+   {
+    "term": "Wholesaler agent",
+    "definition": "Prudential's agent that augments one-to-one sales conversations and creates follow-up tasks."
+   },
+   {
+    "term": "Recruitment-as-a-service",
+    "definition": "How Capita packages its agents, which capture candidate skills and salary expectations and recommend relevant roles."
+   },
+   {
+    "term": "SDR",
+    "definition": "Sales development representative. At Asymbl, one SDR supported by Agentforce manages hundreds of leads."
+   },
+   {
+    "term": "Coverage gap",
+    "definition": "The shortfall in how many leads can be worked. Asymbl closed it without increasing headcount."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Match each company to its industry: Prudential (financial services), Capita (recruitment), WeWork (real estate), Asymbl (staffing).",
+   "Recall what each agent does.",
+   "Remember Prudential's human-in-the-loop, industry-compliant model.",
+   "Remember Capita's recruitment-as-a-service packaging.",
+   "Remember WeWork's structuring of unstructured emails into leads.",
+   "Remember Asymbl's result: one SDR doing the work of a team 5x their size without added headcount."
+  ],
+  "quiz": [
+   {
+    "question": "A staffing company wants to expand lead coverage without increasing headcount. Which Agentforce customer example best demonstrates this capability?",
+    "options": [
+     "Prudential using a wholesaler agent with a human-in-the-loop model to create follow-up tasks for sales conversations",
+     "Capita capturing candidate skills and salary expectations to recommend relevant roles as a recruitment service",
+     "Asymbl enabling a single SDR to manage hundreds of leads and close coverage gaps with work output 5x their size",
+     "WeWork structuring unstructured broker emails to autonomously create Salesforce leads for acquisition"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Asymbl is the staffing example. One SDR supported by Agentforce managed hundreds of leads and did the work of a team 5x their size without added headcount. The other options cover compliance-focused sales follow-up, candidate matching, and email-to-lead automation."
+   },
+   {
+    "question": "Which company uses a wholesaler agent in financial services?",
+    "options": [
+     "Prudential",
+     "Capita",
+     "WeWork",
+     "Asymbl"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Prudential uses a wholesaler agent to augment one-to-one sales conversations. The other companies are in recruitment, real estate and staffing."
+   },
+   {
+    "question": "What model does Prudential's agent use to stay industry-compliant?",
+    "options": [
+     "Fully autonomous with no oversight",
+     "Human-in-the-loop",
+     "Recruitment-as-a-service",
+     "Single-SDR coverage"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Prudential's agent creates follow-up tasks within an industry-compliant, human-in-the-loop model."
+   },
+   {
+    "question": "Which customer packages its agents as a recruitment-as-a-service solution?",
+    "options": [
+     "WeWork",
+     "Prudential",
+     "Capita",
+     "Asymbl"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Capita's agents capture candidate skills and salary expectations to recommend relevant roles, and it packages this as recruitment-as-a-service."
+   },
+   {
+    "question": "A real estate prospect receives many unstructured broker emails and wants leads created automatically. Which story fits best?",
+    "options": [
+     "WeWork",
+     "Capita",
+     "Prudential",
+     "Asymbl"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "WeWork structures unstructured emails and autonomously creates Salesforce leads to automate broker lead acquisition."
+   },
+   {
+    "question": "What information do Capita's agents capture?",
+    "options": [
+     "Broker email addresses",
+     "Candidate skills and salary expectations",
+     "Follow-up tasks for wholesalers",
+     "SDR headcount"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Capita's agents capture candidate skills and salary expectations to recommend relevant roles."
+   },
+   {
+    "question": "What result did Asymbl achieve?",
+    "options": [
+     "A single SDR did the work of a team 5x their size",
+     "Headcount grew 5x",
+     "Leads were handled only by humans",
+     "Emails were converted to tasks"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "With Agentforce, a single SDR managed hundreds of leads and closed the coverage gap, with no increase in headcount."
+   },
+   {
+    "question": "When is it best to use these success stories?",
+    "options": [
+     "When a prospect asks \"Who else is doing this?\"",
+     "Only after the contract is signed",
+     "Only for internal training",
+     "When configuring permission sets"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "They are proof points for prospects who want to know who else is already getting value from Agentforce."
+   },
+   {
+    "question": "Which TWO examples involve creating something in or for Salesforce workflows, such as tasks or leads?",
+    "options": [
+     "Prudential creating follow-up tasks",
+     "WeWork creating Salesforce leads",
+     "Capita recommending roles",
+     "Asymbl hiring a bigger team"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Prudential's agent creates follow-up tasks, and WeWork's agent autonomously creates Salesforce leads. Capita recommends roles, and Asymbl did not add headcount."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

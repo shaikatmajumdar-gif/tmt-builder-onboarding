@@ -1,0 +1,233 @@
+{
+ "guide": {
+  "overview": "This unit shows how to create reusable test data for Apex tests by using a test utility class. You build a `TestDataFactory` class with a method that creates accounts and related opportunities. You then refactor the `TestAccountDeletion` test class to call it. You also add tests for different conditions (an account with no opportunities, and bulk operations on 200 records). Finally, you run all test methods in the class from the Testing side panel and check that all four pass.",
+  "key_learnings": [
+   {
+    "heading": "Test utility classes",
+    "points": [
+     "A test utility class holds methods that test methods call to do useful tasks, such as setting up test data.",
+     "`TestDataFactory` is a `public` class annotated with `@IsTest`, so it can be accessed only from a running test.",
+     "Test utility classes are excluded from the org's code size limit.",
+     "Putting data setup in a utility class makes it reusable across many test classes and keeps test methods short."
+    ]
+   },
+   {
+    "heading": "Creating the TestDataFactory class",
+    "points": [
+     "In the Web Console, open the Command Palette with Ctrl+Shift+P (Windows) or Cmd+Shift+P (macOS) and run `SFDX: Create Apex Class`.",
+     "Choose the `DefaultApexClass` template, name the class `TestDataFactory`, and save it in `force-app/main/default/classes`.",
+     "The class declares `public with sharing class TestDataFactory` with the `@IsTest` annotation.",
+     "The static method `createAccountsWithOpps(Integer numAccts, Integer numOppsPerAcct)` creates `numAccts` accounts named `TestAccount0`, `TestAccount1`, and so on. It inserts them with `insert as user`.",
+     "For each account it builds `numOppsPerAcct` opportunities with `Name`, `StageName='Prospecting'`, `CloseDate=System.today().addMonths(1)` and `AccountId` set to the parent account. A nested loop creates them.",
+     "The total number of opportunities is `numOppsPerAcct * numAccts`.",
+     "DML is done outside the loops: one insert for all accounts and one insert for all opportunities. This is the bulk-safe pattern.",
+     "The method returns the list of new accounts, not the opportunities. You can still get the opportunities with a SOQL query that uses the Account-Opportunity relationship."
+    ]
+   },
+   {
+    "heading": "Calling utility methods from a test",
+    "points": [
+     "Replace inline data creation with `Account[] accts = TestDataFactory.createAccountsWithOpps(1,1);`, which returns one account with one opportunity.",
+     "Wrap the action under test in `Test.startTest()` and `Test.stopTest()`.",
+     "`Database.delete(accts[0], false, AccessLevel.USER_MODE)` returns a `Database.DeleteResult`. The `false` value (`allOrNone`) means a failure doesn't throw an exception.",
+     "Verify the outcome with `Assert.isFalse(result.isSuccess())`, `Assert.isTrue(result.getErrors().size() > 0)` and `Assert.areEqual('Cannot delete account with related opportunities.', result.getErrors()[0].getMessage())`."
+    ]
+   },
+   {
+    "heading": "Testing different conditions",
+    "points": [
+     "One test method isn't enough. Test positive and negative cases, and single and bulk records.",
+     "`TestDeleteAccountWithOneOpportunity` uses `createAccountsWithOpps(1,1)` and expects the deletion to fail.",
+     "`TestDeleteAccountWithNoOpportunities` uses `createAccountsWithOpps(1,0)` and expects the deletion to succeed.",
+     "`TestDeleteBulkAccountsWithOneOpportunity` uses `createAccountsWithOpps(200,1)`, deletes the whole list, and loops over the `Database.DeleteResult[]` to check that every deletion failed with the error message.",
+     "`TestDeleteBulkAccountsWithNoOpportunities` uses `createAccountsWithOpps(200,0)` and checks that every deletion succeeded.",
+     "200 is the batch size a trigger processes at once, so it is a good bulk test size."
+    ]
+   },
+   {
+    "heading": "Running all test methods",
+    "points": [
+     "In the Web Console, click the Testing icon in the Activity Bar to open the Testing side panel.",
+     "Search for `TestAccountDeletion`, hover over the class line, and click the run icon to run all of its test methods.",
+     "Check the Test Results panel. All four tests should pass.",
+     "The unit's challenge is worth 500 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Test utility class",
+    "definition": "An `@IsTest` class whose methods are called by test methods to perform tasks such as creating test data. It is excluded from the org's code size limit."
+   },
+   {
+    "term": "`TestDataFactory`",
+    "definition": "The name of the test utility class built in this unit. It contains `createAccountsWithOpps()`."
+   },
+   {
+    "term": "`@IsTest`",
+    "definition": "Annotation that marks a class or method as test code. A class marked with it can be accessed only from a running test."
+   },
+   {
+    "term": "`Database.DeleteResult`",
+    "definition": "The result of a `Database.delete` call. It offers `isSuccess()` and `getErrors()`."
+   },
+   {
+    "term": "`Test.startTest()` / `Test.stopTest()`",
+    "definition": "Methods that mark the section of the test where the code under test runs. That code gets a fresh set of governor limits."
+   },
+   {
+    "term": "Bulk testing",
+    "definition": "Testing with many records (such as 200) to check that code handles batches correctly."
+   },
+   {
+    "term": "`AccessLevel.USER_MODE`",
+    "definition": "Runs the operation with the current user's permissions, field-level security and sharing."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "TestDataFactory utility class",
+    "language": "apex",
+    "code": "@IsTest\npublic with sharing class TestDataFactory {\n  public static List<Account> createAccountsWithOpps(Integer numAccts, Integer numOppsPerAcct) {\n    List<Account> accts = new List<Account>();\n    for(Integer i=0;i<numAccts;i++) {\n      accts.add(new Account(Name='TestAccount' + i));\n    }\n    insert as user accts;\n    List<Opportunity> opps = new List<Opportunity>();\n    for(Integer j=0;j<numAccts;j++) {\n      Account acct = accts[j];\n      for(Integer k=0;k<numOppsPerAcct;k++) {\n        opps.add(new Opportunity(Name=acct.Name + ' Opportunity ' + k,\n          StageName='Prospecting',\n          CloseDate=System.today().addMonths(1),\n          AccountId=acct.Id));\n      }\n    }\n    insert as user opps;\n    return accts;\n  }\n}"
+   },
+   {
+    "title": "Single-record test using the factory",
+    "language": "apex",
+    "code": "@IsTest\nstatic void TestDeleteAccountWithOneOpportunity() {\n  Account[] accts = TestDataFactory.createAccountsWithOpps(1,1);\n  Test.startTest();\n    Database.DeleteResult result = Database.delete(accts[0], false, AccessLevel.USER_MODE);\n  Test.stopTest();\n  Assert.isFalse(result.isSuccess());\n  Assert.isTrue(result.getErrors().size() > 0);\n  Assert.areEqual('Cannot delete account with related opportunities.',\n    result.getErrors()[0].getMessage());\n}"
+   }
+  ],
+  "revision_checklist": [
+   "I can explain what a test utility class is and why it is annotated `@IsTest`.",
+   "I know test utility classes are excluded from the org's code size limit.",
+   "I can describe the parameters and return value of `createAccountsWithOpps()`.",
+   "I know why DML is called outside loops.",
+   "I can write a test that uses the factory, `Test.startTest()`/`Test.stopTest()` and `Assert` methods.",
+   "I can list the four test scenarios (single or bulk, with or without opportunities).",
+   "I know how to run all tests in a class from the Testing side panel."
+  ],
+  "quiz": [
+   {
+    "question": "What are the characteristics of the `TestDataFactory` class in this unit?",
+    "options": [
+     "It is a public class annotated with `@IsTest` that can be accessed only from a running test",
+     "It is a global class that runs in production triggers",
+     "It counts against the org's code size limit",
+     "It must be created in the Setup UI only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The class is `public` and annotated `@IsTest`, so only running tests can access it. Test utility classes are excluded from the org's code size limit, so the third option is wrong."
+   },
+   {
+    "question": "What does `TestDataFactory.createAccountsWithOpps(1,0)` do?",
+    "options": [
+     "Creates one account with no opportunities",
+     "Creates no accounts and one opportunity",
+     "Creates one account with one opportunity",
+     "Throws an exception"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The first parameter is the number of accounts and the second is the number of opportunities per account, so (1,0) gives one account and no opportunities."
+   },
+   {
+    "question": "How many opportunities does `createAccountsWithOpps(200,1)` create in total?",
+    "options": [
+     "1",
+     "200",
+     "201",
+     "40,000"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The total is `numOppsPerAcct * numAccts`, which is 1 * 200 = 200."
+   },
+   {
+    "question": "Why are the `insert` statements placed outside the loops in the factory method?",
+    "options": [
+     "To insert all records in one DML call and avoid governor limit problems",
+     "Because DML can't run inside loops in test classes",
+     "So the records are not committed",
+     "To make the method return opportunities"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Collecting records in a list and calling DML once is efficient and bulk-safe. Calling DML inside a loop risks hitting the DML statement limit."
+   },
+   {
+    "question": "What does `createAccountsWithOpps` return?",
+    "options": [
+     "A list of the new accounts",
+     "A list of the new opportunities",
+     "A map of accounts to opportunities",
+     "Nothing (void)"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "It returns the list of new accounts. You can query the related opportunities with SOQL."
+   },
+   {
+    "question": "Which test methods does the final `TestAccountDeletion` class contain?",
+    "options": [
+     "Single account with one opportunity",
+     "Single account with no opportunities",
+     "Bulk accounts (200) with one opportunity each",
+     "Bulk accounts (200) with no opportunities"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The updated class has four methods, one for each combination of single or bulk records, with or without opportunities."
+   },
+   {
+    "question": "In the bulk test where each account has an opportunity, what should each `Database.DeleteResult` show?",
+    "options": [
+     "`isSuccess()` is false and the error message is 'Cannot delete account with related opportunities.'",
+     "`isSuccess()` is true",
+     "No errors",
+     "An empty result list"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The trigger blocks deletion of accounts that have opportunities. Every result in the loop should therefore fail with that message."
+   },
+   {
+    "question": "Why is `false` passed as the second argument in `Database.delete(accts[0], false, AccessLevel.USER_MODE)`?",
+    "options": [
+     "It allows partial success, so failures come back as results and don't throw exceptions",
+     "It disables the trigger",
+     "It runs the delete in system mode",
+     "It skips assertions"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The `allOrNone` parameter set to false means errors are reported in the `DeleteResult` objects instead of throwing an exception. `AccessLevel.USER_MODE` is what sets user mode, and the trigger still runs."
+   },
+   {
+    "question": "How do you run all test methods in `TestAccountDeletion` in the Web Console?",
+    "options": [
+     "Open the Testing panel from the Activity Bar, search for the class, and click the run icon on the class line",
+     "Run `SFDX: Create Apex Class`",
+     "Deploy to production",
+     "Call `Test.runAll()`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Testing side panel lists test classes. Clicking the run icon next to the class runs all of its methods, and the results appear in the Test Results panel."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

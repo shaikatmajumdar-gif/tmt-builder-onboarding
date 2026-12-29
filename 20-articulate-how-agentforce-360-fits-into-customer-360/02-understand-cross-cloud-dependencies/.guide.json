@@ -1,0 +1,291 @@
+{
+ "guide": {
+  "overview": "This unit explains the dependencies you must understand before you scope or sell Agentforce. Agentforce is like a conductor orchestrating an ecosystem of Salesforce apps and data sources, so it works best when it is integrated. This unit covers six things. First, Data 360 is the recommended architectural foundation. Second, Agentforce must be anchored in a core cloud (Service, Sales or an Industry Cloud). Third, the consumption model is credit-based, with three tiers. Fourth, MuleSoft supplies connectivity while Agentforce supplies reasoning. Fifth, specialized environments (Government Cloud and sandboxes) change how you provision and budget. Sixth, the Einstein Trust Layer provides security. It ends with a seller checklist and common pitfalls, so you can scope deals that work at scale.",
+  "key_learnings": [
+   {
+    "heading": "Recommended Foundation: Data 360",
+    "points": [
+     "Data 360 is the recommended architectural foundation of Agentforce, not an optional add-on. The setup screen says: \"Turn on Data 360 before adding certain apps and features.\"",
+     "Standard path: most Agentforce deployments require Data 360 to be provisioned.",
+     "Exception: advanced pro-code paths that use Apex-based custom retrievers can connect to third-party data libraries for RAG without Data 360. This adds implementation complexity.",
+     "Knowledge RAG: Data 360 is the recommended no-code/low-code path for grounding agents in a knowledge base. Pro-code alternatives are supported for customers who prefer not to use Data 360 for RAG.",
+     "Agent Analytics: the dashboards that prove ROI (deflection rates, success metrics) use Data 360.",
+     "Data Libraries: these are required for mapping objects and creating search indexes."
+    ]
+   },
+   {
+    "heading": "Business Logic Layer: Core Clouds",
+    "points": [
+     "Agentforce sits on top of the specific cloud it serves. You can't sell a floating agent, because it must be anchored in a business process.",
+     "Service agents require Service Cloud (or Sales + Service). Sales agents require Sales Cloud. Industry agents often require the corresponding Industry Cloud.",
+     "Why it matters: Agentforce embedded on a website needs the Agentforce Service engine to create cases and schedule field technicians."
+    ]
+   },
+   {
+    "heading": "Consumption Model: Credits",
+    "points": [
+     "Agentforce uses a consumption model tied to Data 360. Structure deals with a three-tier approach.",
+     "Tier 1 (Foundation): the Salesforce Foundations entitlement includes 1,000 conversations and 200,000 Einstein Requests.",
+     "Tier 2 (Standard): Flex Credits Pack at $500 per 100,000 Flex Credits.",
+     "Per-action cost: one action is 20 Flex Credits ($0.10) in Production and 16 Flex Credits ($0.08) in Sandbox. Voice actions are 30 Flex Credits ($0.15).",
+     "For agents connecting through Salesforce MCP and the Headless Toolkit, eligible editions include a pooled monthly allowance of personal-agent actions (200 to 12,500 per user, depending on edition).",
+     "Enterprise agents are metered on Flex Credits: a Standard action is 2 credits ($0.01) and an Advanced action is 20 credits ($0.10).",
+     "Tier 3 (Enterprise): custom scoping with Data 360 specialists for high-volume implementations.",
+     "Legacy Data Cloud Provisioning and Starter SKUs go end-of-sale for net new accounts on August 1, 2026. Existing customers can continue to buy. Check the current AFD360 price book or Digital Wallet for the latest Flex Credit pricing before each customer conversation.",
+     "Real-world consumption: service replies consume credits for data ingestion and real-time AI generation. Pipeline management consumes credits via Einstein Activity Capture."
+    ]
+   },
+   {
+    "heading": "MuleSoft Factor: Brains vs. Nerves",
+    "points": [
+     "Distinguish cognitive orchestration from connectivity orchestration.",
+     "Agentforce is the brain. It handles reasoning, planning and deciding what to do, and it delegates tasks.",
+     "MuleSoft is the nervous system. It handles secure connectivity to external systems such as SAP, Oracle and AWS. It manages the API lifecycle and data transformation so the agent can understand the data."
+    ]
+   },
+   {
+    "heading": "Specialized Environments",
+    "points": [
+     "Government Cloud and compliance: for public sector customers, Agentforce runs on Hyperforce to meet data residency and FedRAMP requirements.",
+     "Provisioning for public sector: use the Public Sector Solutions Add-on (recommended) or a Flex Credits approach.",
+     "Sandbox trap: Agentforce works in Sandbox, but development costs must be budgeted. Sandbox actions cost 16 Flex Credits ($0.08).",
+     "Under the new Flex Credits model (effective February 23, 2026), a Flex Credits Pack of 100K credits is about $500. Data storage is included at no extra cost, so no separate storage SKU is required.",
+     "Data 360 Sandbox SKUs have been consolidated into Production SKUs. Confirm provisioning SKU status with Deal Desk before quoting. Check the internal price book or Digital Wallet (Setup) for current rates, or ask in #help-digital-wallet.",
+     "Customer examples: Williams-Sonoma (customer service automation across eight brands, 60% autonomous chat resolution), Disney Experiences (Baymax AI Service Agent with 5/5 CSAT that investigates complex guest account issues and merges duplicate accounts), Engine (travel platform that cut average handle time by 15%, saved $2M annually and supports 900,000+ travelers)."
+    ]
+   },
+   {
+    "heading": "Security: The Trust Layer",
+    "points": [
+     "Security is the final dependency. The Einstein Trust Layer flows through Data 360.",
+     "Zero Data Retention (ZDR): your data isn't stored by the LLM provider.",
+     "Toxicity Detection: scans inputs and outputs for safety.",
+     "Audit Trail: every interaction is logged in Data 360 for compliance."
+    ]
+   },
+   {
+    "heading": "Seller Takeaways: How to Scope the Deal",
+    "points": [
+     "Identify footprint: which products does the customer already own, and do they have the prerequisites?",
+     "Gap analysis: do they need to upgrade to Hyperforce, or have Data 360 provisioned?",
+     "Usage estimation: don't guess. For enterprise deals, bring in a Data 360 specialist to scope consumption.",
+     "Pitfall: selling Agentforce without provisioning Data 360, because the agent won't work.",
+     "Pitfall: underestimating consumption costs for high-volume use cases.",
+     "Pitfall: ignoring sandbox costs in the implementation budget.",
+     "Bottom line: articulating these dependencies means you are architecting a digital transformation that will function at scale, not just selling a license."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data 360",
+    "definition": "The recommended architectural foundation of Agentforce. It supports Knowledge RAG, Agent Analytics, Data Libraries, the Trust Layer audit trail, and consumption tied to credits."
+   },
+   {
+    "term": "RAG (Retrieval-Augmented Generation)",
+    "definition": "Grounding an agent's responses in a knowledge base. Data 360 is the recommended no-code/low-code path. Apex-based custom retrievers are the pro-code alternative."
+   },
+   {
+    "term": "Data Library",
+    "definition": "A Data 360 construct required for mapping objects and creating search indexes."
+   },
+   {
+    "term": "Flex Credits",
+    "definition": "The consumption currency for Agentforce actions. A Flex Credits Pack costs $500 per 100,000 credits."
+   },
+   {
+    "term": "Salesforce Foundations entitlement",
+    "definition": "Tier 1 of the consumption model. It includes 1,000 conversations and 200,000 Einstein Requests."
+   },
+   {
+    "term": "MuleSoft",
+    "definition": "The nervous system. It handles secure connectivity to external systems, API lifecycle and data transformation."
+   },
+   {
+    "term": "Hyperforce",
+    "definition": "The infrastructure on which Agentforce runs for public sector customers, to meet data residency and FedRAMP requirements."
+   },
+   {
+    "term": "Public Sector Solutions Add-on",
+    "definition": "The recommended provisioning option for public sector Agentforce, alongside a Flex Credits approach."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "The security layer, flowing through Data 360, that provides Zero Data Retention, Toxicity Detection and an Audit Trail."
+   },
+   {
+    "term": "Zero Data Retention (ZDR)",
+    "definition": "A guarantee that customer data isn't stored by the LLM provider."
+   },
+   {
+    "term": "Agentforce Service engine",
+    "definition": "The engine an agent embedded on a website needs in order to create cases and schedule field technicians."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why Data 360 is the recommended foundation and name the pro-code RAG exception.",
+   "List three reasons to need Data 360: Knowledge RAG, Agent Analytics, Data Libraries.",
+   "Match Agentforce agent types to their required core clouds.",
+   "Recite the three consumption tiers and the Tier 1 entitlement (1,000 conversations, 200,000 Einstein Requests).",
+   "Remember the action costs: 20 credits ($0.10) in Production, 16 ($0.08) in Sandbox, 30 ($0.15) for voice, and $500 per 100,000 credits.",
+   "Know that legacy Data Cloud Provisioning and Starter SKUs go end-of-sale for net new accounts on August 1, 2026.",
+   "Distinguish Agentforce (brain) from MuleSoft (nervous system).",
+   "Explain the public sector setup: Hyperforce, FedRAMP, Public Sector Solutions Add-on.",
+   "Explain the sandbox trap: sandbox costs, included storage, consolidated SKUs.",
+   "Name the three Trust Layer features: ZDR, Toxicity Detection, Audit Trail.",
+   "Apply the seller checklist (footprint, gap analysis, usage estimation) and name the three pitfalls."
+  ],
+  "quiz": [
+   {
+    "question": "Why is Data 360 considered the recommended architectural foundation for most Agentforce deployments?",
+    "options": [
+     "It provides the security framework and audit trails required for compliance, ensuring all agent interactions are logged and monitored across the enterprise.",
+     "It enables the recommended no-code/low-code path for Knowledge RAG, powers Agent Analytics dashboards for ROI metrics, and provides Data Libraries for object mapping and search indexes — while pro-code Apex alternatives exist for RAG without Data 360.",
+     "It manages the consumption credit allocation across all Salesforce apps, allowing agents to scale automatically based on usage patterns and business demand.",
+     "It handles API connectivity to external systems like SAP and Oracle, transforming data formats so agents can understand and act on information from multiple sources."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 is recommended because it supports Knowledge RAG (no-code/low-code), Agent Analytics and Data Libraries, and Apex custom retrievers are a pro-code alternative for RAG. The audit trail is only one Trust Layer aspect. Credit allocation is not Data 360's defining role. External API connectivity and data transformation belong to MuleSoft."
+   },
+   {
+    "question": "Which statement correctly describes the split between Agentforce and MuleSoft?",
+    "options": [
+     "Agentforce handles API lifecycle and data transformation, and MuleSoft handles reasoning and planning.",
+     "Agentforce is the brain for reasoning, planning and delegating, and MuleSoft is the nervous system for secure connectivity to external systems.",
+     "Both provide only cognitive orchestration.",
+     "MuleSoft replaces the need for Data 360 in all deployments."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce does cognitive orchestration (decides what to do). MuleSoft does connectivity orchestration (secure connections to SAP, Oracle, AWS, API lifecycle and data transformation). The first option reverses the roles."
+   },
+   {
+    "question": "What does the Tier 1 (Foundation) Salesforce Foundations entitlement include?",
+    "options": [
+     "100,000 Flex Credits and unlimited voice actions",
+     "1,000 conversations and 200,000 Einstein Requests",
+     "A free Flex Credits Pack for each sandbox",
+     "Custom scoped consumption with Data 360 specialists"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Tier 1 includes 1,000 conversations and 200,000 Einstein Requests. The Flex Credits Pack is Tier 2, and custom scoping is Tier 3."
+   },
+   {
+    "question": "In Production, what does one standard Agentforce action cost under the Flex Credits model, and how does that compare with Sandbox and voice?",
+    "options": [
+     "20 Flex Credits ($0.10) in Production; 16 ($0.08) in Sandbox; 30 ($0.15) for voice",
+     "16 Flex Credits in Production; 20 in Sandbox; 30 for voice",
+     "20 Flex Credits in both Production and Sandbox; voice is free",
+     "2 Flex Credits in Production; 16 in Sandbox; 20 for voice"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "One action is 20 Flex Credits ($0.10) in Production and 16 ($0.08) in Sandbox. Voice actions are 30 ($0.15). The 2-credit figure applies only to a Standard action for enterprise agents."
+   },
+   {
+    "question": "Which are provided by the Einstein Trust Layer through Data 360? Select all that apply.",
+    "options": [
+     "Zero Data Retention with the LLM provider",
+     "Toxicity Detection on inputs and outputs",
+     "An audit trail of every interaction logged in Data 360",
+     "Automatic migration of the org to Hyperforce"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The Trust Layer provides ZDR, Toxicity Detection and an Audit Trail logged in Data 360. Hyperforce migration is not a Trust Layer feature."
+   },
+   {
+    "question": "Which are common pitfalls when scoping an Agentforce deal? Select all that apply.",
+    "options": [
+     "Selling Agentforce without provisioning Data 360",
+     "Underestimating consumption costs for high-volume use cases",
+     "Ignoring sandbox costs in the implementation budget",
+     "Bringing in a Data 360 specialist to scope enterprise consumption"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three are the listed pitfalls. Involving a Data 360 specialist is the recommended practice for estimating usage on enterprise deals, not a pitfall."
+   },
+   {
+    "question": "A public sector customer needs Agentforce with data residency and FedRAMP compliance. What applies?",
+    "options": [
+     "Agentforce runs on Hyperforce, and the recommended provisioning is the Public Sector Solutions Add-on (or a Flex Credits approach).",
+     "Agentforce is not supported for public sector customers.",
+     "Only a legacy Starter SKU can be used.",
+     "Agentforce runs outside Hyperforce to avoid residency rules."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "For Government Cloud and compliance, Agentforce runs on Hyperforce to meet data residency and FedRAMP requirements. Provisioning uses the Public Sector Solutions Add-on (recommended) or Flex Credits."
+   },
+   {
+    "question": "Under the Flex Credits model effective February 23, 2026, which statement about sandbox and data storage is correct?",
+    "options": [
+     "A separate data storage SKU is always required.",
+     "Data storage is included at no extra cost, and Data 360 Sandbox SKUs are consolidated into Production SKUs.",
+     "Sandbox usage is always free.",
+     "Sandbox SKUs are the only option for Production."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data storage is included at no extra cost, with no separate storage SKU. Data 360 Sandbox SKUs have been consolidated into Production SKUs. Sandbox actions still consume credits (16 per action), so sandbox costs must be budgeted."
+   },
+   {
+    "question": "A customer wants an Agentforce agent on their website that creates cases and schedules field technicians. What does this depend on?",
+    "options": [
+     "Only Data 360, with no core cloud",
+     "The Agentforce Service engine, anchored in Service Cloud (or Sales + Service)",
+     "Only MuleSoft",
+     "Sales Cloud alone"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce must be anchored in the business process cloud it serves. Creating cases and scheduling technicians needs the Agentforce Service engine on Service Cloud (or Sales + Service)."
+   },
+   {
+    "question": "What is the recommended way to estimate consumption for an enterprise, high-volume Agentforce deal?",
+    "options": [
+     "Guess based on the number of users",
+     "Use only the Tier 1 entitlement numbers",
+     "Bring in a Data 360 specialist to scope consumption (Tier 3 custom scoping)",
+     "Assume sandbox rates apply to Production"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The usage estimation guidance is: don't guess. For enterprise deals, bring in a Data 360 specialist, which corresponds to Tier 3 custom scoping."
+   },
+   {
+    "question": "Which approach lets a customer ground an agent in third-party data libraries for RAG without Data 360?",
+    "options": [
+     "A no-code Data Library only",
+     "Apex-based custom retrievers (a pro-code path), which add implementation complexity",
+     "MuleSoft replacing the LLM",
+     "Enabling Zero Data Retention"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Advanced pro-code paths with Apex-based custom retrievers can connect to third-party data libraries for RAG without Data 360, though this adds complexity."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

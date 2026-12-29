@@ -1,0 +1,263 @@
+{
+ "guide": {
+  "overview": "This unit introduces the building blocks of an Agentforce 360 agent. It covers the five essential ingredients (Role, Data, Actions, Guardrails, Channels), how subagents and instructions organize an agent's expertise, how Agentforce Builder in Agentforce Studio lets you build agents with low code, how the Agentforce Reasoning Engine decides what to do, the two kinds of actions (Standard and Custom), and the built-in guardrails that keep agents safe and controllable. It takes about 5 minutes and leads into technical discovery.",
+  "key_learnings": [
+   {
+    "heading": "5 Essential Ingredients",
+    "points": [
+     "Every functional agent needs five core components. If one is missing, you have a script, not an agent.",
+     "Role: the agent's job description.",
+     "Data: what the agent knows. A trusted knowledge foundation gives it context.",
+     "Actions: what the agent can actually do, meaning the tasks it performs.",
+     "Guardrails: how the agent stays safe. Boundaries keep it operating safely and accurately.",
+     "Channels: where the agent lives. You choose Slack, web, mobile, or CRM."
+    ]
+   },
+   {
+    "heading": "Organizing Intelligence: Subagents and Instructions",
+    "points": [
+     "Subagents are the expertise. A subagent is a container of specialized knowledge, actions and logic that keeps the agent focused. Example: a Case Management subagent holds everything needed to solve a support ticket.",
+     "Instructions are the playbook. They are natural language guidelines that tell the agent how to behave.",
+     "Instructions can include conditional logic written in plain English, such as 'If the customer is a VIP, escalate immediately.'"
+    ]
+   },
+   {
+    "heading": "Agent Builder: The Low-Code Studio",
+    "points": [
+     "Agentforce Builder is a visual, conversational interface in Agentforce Studio. You describe what you want and the builder configures it. The pitch for non-technical buyers is: if you can write a document, you can build an agent.",
+     "To open it, search for Agentforce Studio in the App Launcher.",
+     "Canvas experience: you write instructions naturally. AI helps structure the logic and insert variables, using shortcuts like @ and /.",
+     "Dual views: you can toggle between Canvas view (natural language authoring) and Script view (technical precision). Both work on the same underlying Agent Script, which bridges business users and developers."
+    ]
+   },
+   {
+    "heading": "The Brain: Agentforce Reasoning Engine",
+    "points": [
+     "The Reasoning Engine is the differentiator. It doesn't just match keywords. It is the decision-making system that plans sequences of actions.",
+     "Topic Classification asks what the user is actually asking for.",
+     "Action Planning asks what logical sequence of steps will solve the request.",
+     "Context Management asks what information the agent already has and what it still needs.",
+     "Bring Your Own LLM is available for specific prompt-based actions. The Reasoning Agent relies on the trusted OpenAI engine protected by the Trust Layer."
+    ]
+   },
+   {
+    "heading": "Actions: Standard vs Custom",
+    "points": [
+     "An agent is defined by what it can execute. There are two paths.",
+     "Standard Actions (speed) are prebuilt and cover common CRM operations: get record details, update records, summarize data.",
+     "Custom Actions (power) let you reuse your existing Salesforce investment. They can connect to Flows, Apex, APIs (external systems), and Prompt Templates.",
+     "Custom Actions can also be registered as Model Context Protocol (MCP) tools. This is Generally Available with a first-party MCP server and headless registration, so any external agent or IDE can call Agentforce actions directly without a UI."
+    ]
+   },
+   {
+    "heading": "Safety First: Built-In Guardrails",
+    "points": [
+     "Enterprise customers care most about control. Every component operates within Salesforce's safety system.",
+     "Einstein Trust Layer protects data privacy and security.",
+     "Prompt Defense prevents injection attacks and manipulation.",
+     "Boundaries define clearly what an agent can't do.",
+     "Audit Trail provides a complete log of every decision and action."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Role",
+    "definition": "The agent's job description, one of the five essential ingredients."
+   },
+   {
+    "term": "Subagent",
+    "definition": "A container of specialized knowledge, actions and logic for one area of expertise, such as Case Management."
+   },
+   {
+    "term": "Instructions",
+    "definition": "Natural language guidelines, including conditional logic, that tell the agent how to behave."
+   },
+   {
+    "term": "Agentforce Builder",
+    "definition": "A visual, conversational low-code interface in Agentforce Studio for building agents."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "The underlying definition shared by Canvas view and Script view in Agentforce Builder."
+   },
+   {
+    "term": "Reasoning Engine",
+    "definition": "The decision-making system that classifies topics, plans actions and manages context."
+   },
+   {
+    "term": "Standard Actions",
+    "definition": "Prebuilt actions for common CRM operations such as getting record details, updating records and summarizing data."
+   },
+   {
+    "term": "Custom Actions",
+    "definition": "Actions that connect agents to Flows, Apex, APIs, Prompt Templates or MCP tools."
+   },
+   {
+    "term": "Model Context Protocol (MCP)",
+    "definition": "A protocol through which agent actions are registered as tools so external agents or IDEs can call them."
+   },
+   {
+    "term": "Einstein Trust Layer",
+    "definition": "Safety layer that protects data privacy and security."
+   },
+   {
+    "term": "Prompt Defense",
+    "definition": "Protection against injection attacks and manipulation."
+   },
+   {
+    "term": "Audit Trail",
+    "definition": "A complete log of every decision and action."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "List the five essential ingredients: Role, Data, Actions, Guardrails, Channels.",
+   "Explain subagents (expertise) versus instructions (playbook).",
+   "Say how to reach Agentforce Builder and describe Canvas versus Script view.",
+   "Name the three Reasoning Engine capabilities.",
+   "Contrast Standard Actions (speed) with Custom Actions (power) and list Custom Action targets.",
+   "Describe MCP tool registration.",
+   "List the four built-in guardrails: Einstein Trust Layer, Prompt Defense, Boundaries, Audit Trail."
+  ],
+  "quiz": [
+   {
+    "question": "What are the two distinct paths for defining what an agent can execute in Agentforce?",
+    "options": [
+     "Standard Actions that are prebuilt for common CRM operations, and Custom Actions that connect to Flows, Apex, APIs, and Prompt Templates",
+     "Topic-based Actions that organize knowledge containers, and Instruction-based Actions that provide behavioral guidelines",
+     "Canvas Actions that use natural language authoring, and Script Actions that require technical coding expertise",
+     "Reasoning Actions that plan sequences of steps, and Classification Actions that interpret user requests"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce offers Standard Actions (prebuilt, for common CRM operations) and Custom Actions (Flows, Apex, APIs, Prompt Templates). The other options mix up subagents, instructions, builder views and Reasoning Engine functions, which are not action types."
+   },
+   {
+    "question": "Which of the following are the five essential ingredients of an agent?",
+    "options": [
+     "Role, Data, Actions, Guardrails, Channels",
+     "Role, Topics, Flows, Apex, Channels",
+     "Data, Prompts, Reports, Guardrails, Dashboards",
+     "Subagents, Instructions, Actions, Audit Trail, Canvas"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The five ingredients are Role, Data, Actions, Guardrails and Channels. The others are real concepts but not the five ingredients."
+   },
+   {
+    "question": "What is a subagent?",
+    "options": [
+     "A container of specialized knowledge, actions and logic that keeps the agent focused",
+     "A log of every decision the agent makes",
+     "A prebuilt CRM action",
+     "A channel such as Slack"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A subagent is a container of specialized expertise, such as Case Management. The audit trail is the log, and Slack is a channel."
+   },
+   {
+    "question": "Which statement best describes instructions?",
+    "options": [
+     "Natural language guidelines that tell the agent how to behave and can include conditional logic",
+     "Compiled Apex classes that run agent logic",
+     "Prebuilt actions for updating records",
+     "Encryption rules for data"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Instructions are the playbook, written in natural language, e.g. 'If the customer is a VIP, escalate immediately.'"
+   },
+   {
+    "question": "How do you access Agentforce Builder?",
+    "options": [
+     "Search for Agentforce Studio in the App Launcher",
+     "Open Flow Builder and choose Agents",
+     "Use Setup > Apex Classes",
+     "Install it from AppExchange"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce Builder is in Agentforce Studio, which you find by searching the App Launcher."
+   },
+   {
+    "question": "Which are true about Canvas view and Script view in Agentforce Builder?",
+    "options": [
+     "Canvas view is for natural language authoring",
+     "Script view is for technical precision",
+     "Both work on the same underlying Agent Script",
+     "They are separate agents that must be synchronized manually"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The two views are toggles over the same Agent Script, bridging business users and developers. They are not separate agents."
+   },
+   {
+    "question": "Which three capabilities make up what the Reasoning Engine does?",
+    "options": [
+     "Topic Classification, Action Planning, Context Management",
+     "Keyword Matching, Data Deletion, Reporting",
+     "Prompt Defense, Audit Trail, Boundaries",
+     "Canvas, Script, Variables"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Reasoning Engine classifies topics, plans action sequences and manages context. It does not just match keywords. The third option lists guardrails."
+   },
+   {
+    "question": "Which of the following can Custom Actions connect to?",
+    "options": [
+     "Flows",
+     "Apex",
+     "External systems via APIs",
+     "Prompt Templates"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "Custom Actions reuse existing investment through Flows, Apex, APIs and Prompt Templates. Agent actions can also be registered as MCP tools."
+   },
+   {
+    "question": "What does the Audit Trail provide?",
+    "options": [
+     "A complete log of every decision and action",
+     "Protection against injection attacks",
+     "A definition of what the agent can't do",
+     "Encryption of data in transit only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The Audit Trail logs every decision and action. Prompt Defense handles injection attacks, and Boundaries define what the agent can't do."
+   },
+   {
+    "question": "What does registering agent actions as MCP tools allow?",
+    "options": [
+     "Any external agent or IDE can call Agentforce actions directly without a UI",
+     "Agents can only be used inside Slack",
+     "Actions are limited to standard CRM operations",
+     "The Trust Layer is disabled"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "MCP is Generally Available with a first-party MCP server and headless registration, letting external agents or IDEs call Agentforce actions directly."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

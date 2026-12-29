@@ -1,0 +1,145 @@
+{
+ "guide": {
+  "overview": "Configure Data Lake Objects (module) has 1 unit(s): Configure Data Lake Objects. A standard data lake object (DLO) for ingested data is a container where data is physically copied and stored within Data 360.",
+  "key_learnings": [
+   {
+    "heading": "Configure Data Lake Objects",
+    "points": [
+     "When a Data Stream connects to a source, it does not immediately map data to the Customer 360 Data Model.",
+     "Data Lake Object (DLO): The storage container for the raw data.",
+     "Once a connection to source data has been made with a Data Stream, Data 360 creates a DLO to represent it regardless of whether data is physically ingested or federated (Zero Copy).",
+     "A standard data lake object (DLO) for ingested data is a container where data is physically copied and stored within Data 360.",
+     "The DLO exists in Data 360 to store the schema and metadata, but the actual data rows remain in the external data lake."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data Lake Object (DLO)",
+    "definition": "The storage container for the raw data."
+   },
+   {
+    "term": "Transform",
+    "definition": "The logic to reshape the data."
+   },
+   {
+    "term": "Salesforce Help",
+    "definition": "Data Objects in Data 360"
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain the key ideas of Configure Data Lake Objects."
+  ],
+  "quiz": [
+   {
+    "question": "When you configure a Data Stream in Data 360, what object is immediately created to serve as the staging table for the raw data?",
+    "options": [
+     "Data Model Object (DMO)",
+     "Calculated Insight Object (CIO)",
+     "Data Lake Object (DLO)",
+     "Data Graph"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Offline best-effort pick: this option's wording best matches the badge text. Supporting passage: “This container is the Data Lake Object (DLO), a staging table that mirrors the schema of the source system.”"
+   },
+   {
+    "question": "Which type of Data Lake Object acts as a reference pointer to data remaining physically stored in an external platform, such as Snowflake or Databricks?",
+    "options": [
+     "External Data Lake Object",
+     "Standard Data Lake Object",
+     "Unstructured Data Lake Object",
+     "System Data Lake Object"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Offline best-effort pick: this option's wording best matches the badge text. Supporting passage: “An external data lake object is a storage container that acts as a reference pointer to data that remains physically stored in an external platform (e.g., Snowflake, Databricks).”"
+   },
+   {
+    "question": "Fill in the blank: Did this _____ help you with this unit?",
+    "options": [
+     "profile",
+     "object",
+     "audio",
+     "cookies"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The badge text states: “Did this audio help you with this unit?”"
+   },
+   {
+    "question": "Fill in the blank: Standard Data Lake _____ (Ingested)",
+    "options": [
+     "files",
+     "profile",
+     "object",
+     "stored"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The badge text states: “Standard Data Lake Object (Ingested)”"
+   },
+   {
+    "question": "Fill in the blank: Unstructured Data Lake _____ (UDLO)",
+    "options": [
+     "storage",
+     "object",
+     "understand",
+     "stored"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The badge text states: “Unstructured Data Lake Object (UDLO)”"
+   },
+   {
+    "question": "Fill in the blank: External Data Lake _____ (Virtual DLO)",
+    "options": [
+     "examples",
+     "object",
+     "cookies",
+     "advertising"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The badge text states: “External Data Lake Object (Virtual DLO)”"
+   },
+   {
+    "question": "Fill in the blank: After _____ this unit, you’ll be able to:",
+    "options": [
+     "understand",
+     "salesforce",
+     "completing",
+     "physically"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The badge text states: “After completing this unit, you’ll be able to:”"
+   },
+   {
+    "question": "Fill in the blank: Define the relationship between Data Streams and Data Lake _____ (DLOs).",
+    "options": [
+     "objects",
+     "examples",
+     "unstructured",
+     "functional"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The badge text states: “Define the relationship between Data Streams and Data Lake Objects (DLOs).”"
+   }
+  ]
+ },
+ "generator": "Offline extractive summariser",
+ "notes": [
+  "Quiz answers were chosen offline by comparing each option with the badge text (Trailhead does not publish them); verify against the module or re-run with a Claude backend for authoritative explanations."
+ ]
+}

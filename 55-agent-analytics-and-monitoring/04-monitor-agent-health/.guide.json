@@ -1,0 +1,262 @@
+{
+ "guide": {
+  "overview": "This unit covers proactive Agent Health Monitoring for Agentforce agents. Using the story of Alex Wu and the Excursion Booking agent at Coral Cloud Resorts, it shows how to set up alerts on standard and custom metrics, choose thresholds from historical baselines, investigate notifications by drilling into sessions and conversations, and turn findings into targeted fixes. It supports the monitor phase of the agent development lifecycle (ADLC): observe, investigate, improve, then monitor again.",
+  "key_learnings": [
+   {
+    "heading": "Why monitor agent health proactively",
+    "points": [
+     "Point-in-time analysis is not enough as usage grows. Proactive monitoring moves teams from reactive troubleshooting to an early-warning system.",
+     "Failures can spread quickly. A latency spike at peak booking hours can raise abandonment within minutes, and a jump in errors can affect several subagents before anyone opens a dashboard.",
+     "Agent Health Monitoring detects silent failures in near real time.",
+     "Benefits: catch issues before they become guest-facing incidents, reduce mean time to detection with automated notifications, focus investigations on the exact sessions that triggered concern, prioritize fixes with measurable signals, and build confidence that the agent stays within acceptable service levels.",
+     "It supports the monitor phase of the ADLC: observe, investigate, improve, then monitor again."
+    ]
+   },
+   {
+    "heading": "Setting up alerts",
+    "points": [
+     "Configure alerts in Agentforce Studio under Observe & Optimize.",
+     "You can monitor standard metrics, such as error rate and interaction duration (latency).",
+     "You can also monitor custom metrics, such as a guest satisfaction rate based on a custom user sentiment score.",
+     "Each alert is tied to a selected standard or custom metric, a specific AI agent, a threshold condition (for example at or above, or at or below), and a threshold value that marks the boundary of acceptable performance.",
+     "When monitored data breaches the threshold, the system sends a notification."
+    ]
+   },
+   {
+    "heading": "Baselines, then thresholds",
+    "points": [
+     "Review at least 30 days of historical data for the metric.",
+     "Identify the normal operating range.",
+     "Define what is acceptable for guest experience together with business stakeholders.",
+     "Set the threshold where normal variation ends and action should begin.",
+     "Revisit and tune the threshold as agent behavior changes.",
+     "Example: interaction duration normally ranges from 1.8 to 4.6 seconds, and guest services says delays above 5 seconds feel disruptive. Alex sets the threshold at 5 seconds, at or above.",
+     "Alex's two starter alerts are Agent Interaction Duration (speed) and Elevated Error Rate (reliability). Together they cover speed and reliability while reducing noise."
+    ]
+   },
+   {
+    "heading": "Investigating a notification",
+    "points": [
+     "Step 1, open the notification: in Observe & Optimize | Alerts, open the notification list (it arrives by email or in-app notification) and filter by Metric, for example Agent Interaction Duration. Each notification shows the alert name, the metric or score involved, the agent, and the trigger timestamp. Selecting a triggered alert narrows the scope to the interactions linked to the alert condition.",
+     "Step 2, drill into associated sessions: look for repeated subagent involvement, similar user intents, shared session outcomes (such as abandonment or escalation), and time clustering that suggests incident windows.",
+     "Step 3, open individual conversations: on each session page, check the turn-by-turn exchange, agent response timing, trace details showing where processing slowed or failed, and subagent routing and Agent action execution patterns. This separates symptoms from causes."
+    ]
+   },
+   {
+    "heading": "From alert to action",
+    "points": [
+     "In the example, the latency alert was concentrated in sessions with the Water Activities Booking subagent, especially during weekend spikes.",
+     "Conversations and traces showed a repeatable pattern. Guests asked for availability and pricing in one request, the subagent invoked several Agent actions in sequence, one retrieval step often timed out, and the delay led to drop-offs.",
+     "Fixes: simplify the subagent's decision path for combined availability-plus-pricing requests, update instructions so the subagent asks one clarifying question before triggering multiple actions, and add fallback behavior when retrieval latency crosses an internal limit.",
+     "Then retest in Agentforce Testing Center, deploy, and keep monitoring the same alerts.",
+     "Result: fewer notifications, stabilized response times, and better weekend booking completion."
+    ]
+   },
+   {
+    "heading": "Best practices",
+    "points": [
+     "Start with a small, high-value alert set and expand gradually.",
+     "Use historical data plus business thresholds, not guesses.",
+     "Review alert signal quality often and tune thresholds to reduce noisy notifications.",
+     "Pair each alert with a clear owner and a response playbook.",
+     "Investigate sessions and conversations before changing Prompt templates, subagents, or Agent actions.",
+     "Track post-fix metrics to validate that changes improved outcomes."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agent Health Monitoring",
+    "definition": "Proactive, automated detection of agent performance problems (such as latency and error spikes) in near real time through alerts and notifications."
+   },
+   {
+    "term": "Alert",
+    "definition": "A rule tied to a standard or custom metric, a specific agent, a threshold condition, and a threshold value. It sends a notification when the threshold is breached."
+   },
+   {
+    "term": "Threshold",
+    "definition": "The boundary of acceptable performance, where normal variation ends and action should begin."
+   },
+   {
+    "term": "Standard metric",
+    "definition": "A built-in measure such as error rate or interaction duration (latency)."
+   },
+   {
+    "term": "Custom metric",
+    "definition": "A measure based on a custom score, such as a guest satisfaction rate derived from a custom user sentiment score."
+   },
+   {
+    "term": "Observe & Optimize",
+    "definition": "The area of Agentforce Studio where alerts are configured and notifications are reviewed."
+   },
+   {
+    "term": "Baseline",
+    "definition": "The normal operating range of a metric, found by reviewing at least 30 days of historical data."
+   },
+   {
+    "term": "Mean time to detection",
+    "definition": "How long it takes to notice an issue. Automated notifications reduce it."
+   },
+   {
+    "term": "ADLC",
+    "definition": "Agent development lifecycle. Monitoring is its phase of observe, investigate, improve, and monitor again."
+   },
+   {
+    "term": "Agentforce Testing Center",
+    "definition": "The tool used to retest updated agent behavior before deployment."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why proactive monitoring beats point-in-time analysis.",
+   "Name where alerts are configured (Agentforce Studio, Observe & Optimize).",
+   "List the four parts of an alert: metric, agent, threshold condition, threshold value.",
+   "Give examples of standard and custom metrics.",
+   "Recall the baseline process, including at least 30 days of history.",
+   "Describe the three investigation steps: notification, sessions, conversations.",
+   "Say what a notification contains.",
+   "Describe how the Water Activities Booking issue was diagnosed and fixed.",
+   "List the best practices for health monitoring."
+  ],
+  "quiz": [
+   {
+    "question": "What can proactive Agent Health Monitoring enable you to do?",
+    "options": [
+     "Review one dashboard at the end of each month.",
+     "Detect error and latency spikes quickly before impact spreads.",
+     "Replace all testing activities in the ADLC.",
+     "Eliminate the need for session-level analysis."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Automated alerts detect error and latency spikes in near real time, so you can act before the impact spreads. Monthly review is the opposite of proactive. Monitoring doesn't replace testing, and session-level analysis is still needed to find root cause."
+   },
+   {
+    "question": "What’s the most effective reason to drill into associated sessions from a notification?",
+    "options": [
+     "To compare all historical traffic equally",
+     "To isolate interactions tied to the alert breach window",
+     "To skip trace analysis and save time",
+     "To prioritize only sessions with high volume"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Drilling into associated sessions narrows the investigation to the interactions linked to the alert condition. Trace analysis is still used afterward, and the goal is not to compare all traffic or to pick sessions by volume."
+   },
+   {
+    "question": "Which items does each alert include? Select all that apply.",
+    "options": [
+     "A selected standard or custom metric",
+     "A specific AI agent",
+     "A threshold condition and threshold value",
+     "A required Apex trigger"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "An alert is tied to a metric, an agent, a threshold condition (such as at or above) and a threshold value. No Apex trigger is required."
+   },
+   {
+    "question": "How much historical data should you review at minimum before setting a threshold?",
+    "options": [
+     "24 hours",
+     "7 days",
+     "At least 30 days",
+     "At least 1 year"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The recommended process is to review at least 30 days of historical data to find the normal operating range."
+   },
+   {
+    "question": "Interaction duration normally ranges from 1.8 to 4.6 seconds, and stakeholders say delays above 5 seconds are disruptive. What threshold fits best?",
+    "options": [
+     "5 seconds, at or above",
+     "1.8 seconds, at or below",
+     "4.6 seconds, at or below",
+     "0 seconds, at or above"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The threshold goes where normal variation ends and the business says action is needed. That is 5 seconds, using at or above. The other options would either fire constantly or not match the problem."
+   },
+   {
+    "question": "Which are examples of standard metrics you can monitor? Select all that apply.",
+    "options": [
+     "Error rate",
+     "Interaction duration (latency)",
+     "Guest satisfaction rate based on a custom sentiment score",
+     "Number of Apex classes"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Error rate and interaction duration are standard metrics. A satisfaction rate based on a custom sentiment score is a custom metric. Apex class count is not an agent health metric."
+   },
+   {
+    "question": "Which details does an alert notification provide?",
+    "options": [
+     "Alert name, metric or score, agent, and trigger timestamp",
+     "Only the agent's name",
+     "The full fix for the issue",
+     "Billing details for the agent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Notifications give the alert name, the metric or score involved, the agent, and the trigger timestamp."
+   },
+   {
+    "question": "While reviewing sessions from a latency alert, what patterns should you look for? Select all that apply.",
+    "options": [
+     "Repeated subagent involvement",
+     "Similar user intents",
+     "Shared outcomes such as abandonment or escalation",
+     "Time clustering that suggests incident windows"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four help reveal the common cause across the sessions that triggered the alert."
+   },
+   {
+    "question": "What should you do before changing Prompt templates, subagents, or Agent actions in response to an alert?",
+    "options": [
+     "Investigate sessions and conversations first",
+     "Delete the alert",
+     "Raise the threshold",
+     "Redeploy immediately"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Best practice is to investigate sessions and conversations first so changes target the real cause, rather than guessing."
+   },
+   {
+    "question": "After fixing the Water Activities Booking subagent, what should Alex do next?",
+    "options": [
+     "Retest in Agentforce Testing Center, deploy, and keep monitoring the same alerts",
+     "Remove all alerts",
+     "Stop monitoring because the problem is fixed",
+     "Skip testing and deploy to production"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The lifecycle is a loop: retest, deploy, then keep monitoring to confirm the fix improved outcomes."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

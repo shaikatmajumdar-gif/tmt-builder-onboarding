@@ -1,0 +1,203 @@
+{
+ "guide": {
+  "overview": "This unit teaches you how to position Agentforce 360 by identifying the four stakeholders on a buying committee and tailoring your message to each one. For each persona you need to know their focus, their pain points, the winning message, and the discovery questions to ask. The unit also lists learning objectives: identify target personas, explain key use cases, analyze the competitive landscape, and develop strategies to communicate Agentforce's unique selling points. The content you are given covers the four personas in detail: Revenue Driver (VP of Sales), Efficiency Optimizer (Head of Customer Service), Technology Enabler (CTO), and Operations Leader (Director of Operations). To win major deals you must influence the whole buying committee, not just one person.",
+  "key_learnings": [
+   {
+    "heading": "Why personas matter",
+    "points": [
+     "To win major deals, you must influence an entire buying committee, so tailor your message to each of the four key stakeholders.",
+     "Learning objectives: identify target personas, explain key use cases, analyze the competitive landscape and position Agentforce effectively, and develop strategies to communicate unique selling points to different personas."
+    ]
+   },
+   {
+    "heading": "Revenue Driver (VP of Sales)",
+    "points": [
+     "Focus: strategic outcomes, revenue, and growth.",
+     "Pain points: missing aggressive targets because of poor pipeline visibility and inefficient lead nurturing; manual sales processes reduce team productivity.",
+     "Winning message: Agentforce boosts rep productivity and forecast accuracy, giving clear visibility to drive revenue growth and expand market share. Customers have seen a 30% increase in sales productivity.",
+     "Discovery question: How are you currently tracking and nurturing leads after business hours?",
+     "Discovery question: What percentage of your sales team's time is spent on administrative tasks versus selling?"
+    ]
+   },
+   {
+    "heading": "Efficiency Optimizer (Head of Customer Service)",
+    "points": [
+     "Focus: operational efficiency and scalability.",
+     "Pain points: overwhelmed by high volumes of inquiries; back-and-forth interactions slow resolution times.",
+     "Winning message: Agentforce resolves common cases like password resets autonomously and improves how complex issues are triaged, which significantly reduces resolution times and enhances customer experience.",
+     "Discovery question: What's your average case resolution time for common inquiries?",
+     "Discovery question: What percentage of cases require human escalation?"
+    ]
+   },
+   {
+    "heading": "Technology Enabler (CTO)",
+    "points": [
+     "Focus: security, integration, and architecture.",
+     "Pain points: fear of data privacy risks, compliance gaps, and the difficulty of integrating new AI into legacy systems.",
+     "Winning message: Highly regulated industries choose Agentforce for its secure, deeply unified platform and zero-copy architecture, with enterprise-grade security that protects sensitive data and ensures compliance through thoughtful guardrails.",
+     "Discovery question: How do you ensure AI solutions meet your compliance requirements?",
+     "Discovery question: How do you evaluate the security posture of AI platforms?"
+    ]
+   },
+   {
+    "heading": "Operations Leader (Director of Operations)",
+    "points": [
+     "Focus: cost reduction and process optimization.",
+     "Pain points: poor coordination between automated systems and human teams, leading to resource-intensive manual processes.",
+     "Winning message: Agentforce automates routine tasks so internal teams can focus on strategic initiatives that drive loyalty. One organization saved $575K annually while delivering 5x more coverage.",
+     "Discovery question: Where do you see the biggest bottlenecks in your current processes?",
+     "Discovery question: What would it look like to scale your operations by 50% without adding headcount?"
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Revenue Driver",
+    "definition": "Persona for the VP of Sales, focused on revenue, growth and strategic outcomes."
+   },
+   {
+    "term": "Efficiency Optimizer",
+    "definition": "Persona for the Head of Customer Service, focused on operational efficiency and scalability."
+   },
+   {
+    "term": "Technology Enabler",
+    "definition": "Persona for the CTO, focused on security, integration and architecture."
+   },
+   {
+    "term": "Operations Leader",
+    "definition": "Persona for the Director of Operations, focused on cost reduction and process optimization."
+   },
+   {
+    "term": "Zero-copy architecture",
+    "definition": "Platform approach highlighted for the CTO persona as part of Agentforce's secure, deeply unified platform."
+   },
+   {
+    "term": "Buying committee",
+    "definition": "The group of stakeholders you must influence to win major deals."
+   },
+   {
+    "term": "Guardrails",
+    "definition": "Controls in Agentforce that help ensure compliance and protect sensitive data."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the four personas and their job titles.",
+   "State each persona's focus and pain points.",
+   "Recall each winning message and its proof points (30% sales productivity, $575K saved, 5x coverage).",
+   "Remember the zero-copy architecture and guardrails message for the CTO.",
+   "Recall at least one discovery question per persona.",
+   "Explain why you must influence a whole buying committee."
+  ],
+  "quiz": [
+   {
+    "question": "A VP of Sales is struggling with team productivity and pipeline visibility. Which key pain point does Agentforce address for this Revenue Driver persona?",
+    "options": [
+     "High volumes of customer inquiries that slow down resolution times and require frequent escalations",
+     "Manual sales processes that reduce productivity and make it difficult to meet aggressive revenue targets",
+     "Poor coordination between automated systems and human teams leading to resource-intensive workflows without relying on pre-built templates",
+     "Data privacy risks and compliance gaps when integrating AI solutions into existing infrastructure"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Revenue Driver (VP of Sales) suffers from manual sales processes, poor pipeline visibility and inefficient lead nurturing, which hurt productivity and targets. The first option describes the Efficiency Optimizer, the third the Operations Leader, and the fourth the Technology Enabler."
+   },
+   {
+    "question": "Which persona is focused on security, integration, and architecture?",
+    "options": [
+     "Revenue Driver",
+     "Efficiency Optimizer",
+     "Technology Enabler",
+     "Operations Leader"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Technology Enabler (CTO) cares about security, integration and architecture."
+   },
+   {
+    "question": "Which message best fits the Head of Customer Service (Efficiency Optimizer)?",
+    "options": [
+     "Agentforce resolves common cases like password resets autonomously and improves triage of complex issues.",
+     "Agentforce uses zero-copy architecture to protect sensitive data.",
+     "Agentforce saved one organization $575K annually.",
+     "Agentforce increased sales productivity by 30%."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Autonomous resolution of common cases and better triage address high inquiry volumes and slow resolution times. The other options target the CTO, Operations Leader and VP of Sales."
+   },
+   {
+    "question": "Which proof point is used in the winning message for the VP of Sales?",
+    "options": [
+     "5x more coverage",
+     "30% increase in sales productivity",
+     "$575K annual savings",
+     "Zero-copy architecture"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Revenue Driver message cites a 30% increase in sales productivity. $575K and 5x coverage are for the Operations Leader."
+   },
+   {
+    "question": "Which question would you ask a Director of Operations?",
+    "options": [
+     "What percentage of cases require human escalation?",
+     "How do you evaluate the security posture of AI platforms?",
+     "What would it look like to scale your operations by 50% without adding headcount?",
+     "How are you tracking leads after business hours?"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Scaling operations without adding headcount ties to cost reduction and process optimization. The other questions are for the Head of Customer Service, CTO and VP of Sales."
+   },
+   {
+    "question": "What are the main pain points of the Technology Enabler? (Select all that apply.)",
+    "options": [
+     "Data privacy risks",
+     "Compliance gaps",
+     "Integrating new AI into legacy systems",
+     "Poor lead nurturing"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The CTO fears privacy risks, compliance gaps and legacy integration. Poor lead nurturing is a VP of Sales pain point."
+   },
+   {
+    "question": "Why does the unit stress four personas rather than one?",
+    "options": [
+     "Only the CTO signs deals",
+     "To win major deals you must influence an entire buying committee",
+     "Each persona buys a different product",
+     "Personas are only used for marketing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Major deals involve a buying committee, so the message must be tailored to each stakeholder."
+   },
+   {
+    "question": "Which persona's pain is poor coordination between automated systems and human teams, causing resource-intensive manual processes?",
+    "options": [
+     "Operations Leader",
+     "Revenue Driver",
+     "Technology Enabler",
+     "Efficiency Optimizer"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "This is the Director of Operations' pain, whose focus is cost reduction and process optimization."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

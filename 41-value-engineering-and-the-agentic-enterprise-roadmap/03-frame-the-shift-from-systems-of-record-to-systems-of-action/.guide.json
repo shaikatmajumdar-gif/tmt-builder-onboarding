@@ -1,0 +1,269 @@
+{
+ "guide": {
+  "overview": "This unit explains the shift from systems of record (SoR), which passively store data and wait for humans to act, to systems of action (SoA), where Agentforce 360 reasons over unified Data 360 data and executes workflows autonomously. It covers a global insurer example, the three-stage AI maturity curve (Assisted, Augmented, Autonomous), a six-step narrative for presenting the shift to a CEO or board, and responses to five common executive objections. It takes about 10 minutes and sets up the next unit, where you build an agent in a sandbox, calculate customer consumed revenue (CCR) and hand off to implementation teams.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Distinguish the architectural requirements of a system of record (SoR) from those of a system of action (SoA).",
+     "Explain how the Agentforce Reasoning Engine turns passive metadata into autonomous execution.",
+     "Identify the technical triggers that move an enterprise toward an agentic model."
+    ]
+   },
+   {
+    "heading": "Systems of record vs. systems of action",
+    "points": [
+     "System of record (the old world): stores, organizes and occasionally retrieves data. It is passive. A human must log in, find the data, interpret it and act, so humans are the bottleneck.",
+     "SoR example: a warehouse manager checks stock levels in an ERP, sees a shortage and manually creates a purchase order.",
+     "System of action (the new world): proactively monitors data, makes decisions and executes workflows. Software works for you.",
+     "SoA example: an Agentforce 360 agent monitors inventory in Data 360 in real time. When stock drops below a threshold, it creates a purchase order and notifies the manager automatically.",
+     "The Agentic Enterprise combines a unified data foundation in Data 360 with an autonomous reasoning engine (Agentforce 360)."
+    ]
+   },
+   {
+    "heading": "Real-world pattern: global insurer claims",
+    "points": [
+     "Before: 2 million claims a year, each taking 14 days and eight human touchpoints (fraud checks to payout approvals). This meant high labor costs and low customer satisfaction.",
+     "After: an Agentforce 360 agent handles straightforward claims autonomously.",
+     "The agent queries Data 360 for policy details and coverage limits, then runs a fraud detection check using a custom action.",
+     "If the claim is clear, the agent pays out in seconds. If fraud risk is high, it escalates to a human investigator with a full reasoning trace.",
+     "Result: processing time fell from 14 days to 24 hours, saving $30 million per year."
+    ]
+   },
+   {
+    "heading": "AI maturity curve",
+    "points": [
+     "Stage 1, Assisted: AI helps humans find data faster. Strategy: ground agents in Knowledge and CRM records for Q&A support.",
+     "Stage 2, Augmented: AI suggests the next best action for human approval. Strategy: use Prompt Builder to generate summaries and draft responses.",
+     "Stage 3, Autonomous: AI reasons through goals and executes workflows. Strategy: combine Agentforce 360, Data 360 and MuleSoft for end-to-end processing."
+    ]
+   },
+   {
+    "heading": "Six-step Systems of Action narrative",
+    "points": [
+     "Step 1, Audit current systems of record: describe the current reality. Data is plentiful but passive, and humans bottleneck every decision. Get stakeholder agreement on the problem.",
+     "Step 2, Identify manual handoff points: ask where work waits for a person (for example, how long a high-priority case waits to be seen, or how long before a manager notices low inventory). Quantify the cost in wasted hours and lost opportunities.",
+     "Step 3, Paint a vision of autonomous action: the CRM schedules meetings and drafts outreach, and the ERP negotiates with suppliers and optimizes stock. Frame agents as digital teammates who work 24/7 and scale infinitely.",
+     "Step 4, Quantify the impact: efficiency (for example, agents handle 80% of routine interactions so humans focus on complex escalations), speed (a 10-minute human wait versus a 2-second agent response) and cost (lower labor costs plus revenue uplift from better customer satisfaction).",
+     "Step 5, Show the roadmap: a phased plan with ROI in year 1 from a single-department pilot, then full multi-cloud orchestration across the enterprise in years 2 and 3.",
+     "Step 6, Position the CEO as a visionary: present the shift as a competitive necessity. Competitors still manage passive records while you lead in autonomous execution."
+    ]
+   },
+   {
+    "heading": "Handling CEO and board objections",
+    "points": [
+     "Will this eliminate jobs? Reply that people are redeployed to higher-value work. Human agents move from basic questions to complex escalations that need empathy, and early workforce augmentation brings a cost advantage.",
+     "We tried automation before and it failed. Reply that traditional automation is brittle and breaks when things change. Agentforce 360 uses reasoning-based logic, reasons through a goal and adapts to new phrasing.",
+     "Our competitors aren't doing this yet. Reply that first movers gain a significant operational advantage. By the time followers catch up, early adopters have optimized workflows and captured market share.",
+     "Is this just another IT initiative? Reply that this is why you invested in Data 360. Data 360 is the nervous system (unified data) and Agentforce 360 is the brain. Together they turn data into autonomous action.",
+     "We need to see a financial model first. Present the three-year Flex Credits ROI model. The real risk is the cost of not deploying. If a competitor gets a 5x productivity gain from agents, you face a long-term strategic disadvantage."
+    ]
+   },
+   {
+    "heading": "Agentforce Coworker note and what comes next",
+    "points": [
+     "Per the August 2026 note in the unit, Agentforce Coworker is auto-enabled for all customers with Agentforce for Sales/Service/Industries (A4X) or Agentforce 1 Edition. It delivers an AI coworker to every employee as a standard capability.",
+     "Coworker is unmetered for AI usage, while Data 360 remains metered. The unit presents this as the most concrete example of the shift: agents are default capabilities in the employee workflow, not opt-in experiences.",
+     "Next unit: build a functional agent in a sandbox, calculate customer consumed revenue (CCR) and hand off to implementation teams."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "System of record (SoR)",
+    "definition": "Enterprise software that stores, organizes and retrieves data passively. A human must find, interpret and act on the data."
+   },
+   {
+    "term": "System of action (SoA)",
+    "definition": "A system that proactively monitors data, makes decisions and executes workflows autonomously."
+   },
+   {
+    "term": "Agentic Enterprise",
+    "definition": "An organization that has moved from passive systems of record to systems of action, combining a unified data foundation with an autonomous reasoning engine."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The unified data foundation that Agentforce 360 reasons over. The unit calls it the nervous system."
+   },
+   {
+    "term": "Agentforce 360",
+    "definition": "The autonomous reasoning layer that uses data to solve problems and execute workflows. The unit calls it the brain."
+   },
+   {
+    "term": "AI maturity curve",
+    "definition": "Three stages: Assisted, Augmented and Autonomous."
+   },
+   {
+    "term": "Prompt Builder",
+    "definition": "The tool used at the Augmented stage to generate summaries and draft responses."
+   },
+   {
+    "term": "MuleSoft",
+    "definition": "Combined with Agentforce 360 and Data 360 for end-to-end processing at the Autonomous stage."
+   },
+   {
+    "term": "Custom action",
+    "definition": "An action an agent runs, such as the insurer's fraud detection check."
+   },
+   {
+    "term": "Reasoning trace",
+    "definition": "The full explanation of an agent's reasoning, given to a human investigator when a case is escalated."
+   },
+   {
+    "term": "Flex Credits ROI model",
+    "definition": "The three-year financial model presented to executives who want to see numbers first."
+   },
+   {
+    "term": "Customer consumed revenue (CCR)",
+    "definition": "A metric the next unit teaches you to calculate."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can contrast an SoR (passive, human bottleneck) with an SoA (proactive, autonomous) using the inventory example.",
+   "I can recount the insurer example: 14 days to 24 hours, $30M saved, fraud escalation with a reasoning trace.",
+   "I can name the three maturity stages and the architectural strategy for each.",
+   "I can list the six steps of the Systems of Action narrative.",
+   "I can answer the five CEO and board objections.",
+   "I know Data 360 is the nervous system and Agentforce 360 is the brain.",
+   "I know the Agentforce Coworker note: auto-enabled for A4X and Agentforce 1 Edition customers, with AI usage unmetered while Data 360 stays metered.",
+   "I know the next unit covers building a sandbox agent, calculating CCR and handoff."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary difference between a system of record and a system of action?",
+    "options": [
+     "A system of record is designed only for compliance and reporting, making it inherently more secure and much faster at data retrieval than a system of action.",
+     "A system of record is passive and requires human intervention, while a system of action uses data to autonomously reason and execute tasks.",
+     "A system of action is limited to generating summaries and drafting responses, while a system of record is responsible for all end-to-end processing and execution of complex workflows.",
+     "Only systems of record are able to connect to legacy systems like SAP or MuleSoft because a system of action relies exclusively on the public training data of the LLM."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "An SoR stores data and waits for humans to query and act on it. An SoA monitors data, reasons and executes workflows. The other options invert the roles or make unsupported claims about security, speed and connectivity."
+   },
+   {
+    "question": "A leadership team is skeptical about the ROI of Agentforce 360, noting that their current system of record already organizes their data effectively. Which narrative best explains the strategic value of moving to a system of action?",
+    "options": [
+     "It eliminates the black box nature of AI by allowing the CEO to manually approve every individual reasoning step the agent takes in real-time.",
+     "It transforms passive data into proactive outcomes by using an autonomous reasoning engine to monitor data and execute workflows without being limited by human bottlenecks.",
+     "It reduces total cost of ownership by replacing the unified metadata framework with a series of siloed, department-specific large language models (LLMs).",
+     "It ensures 100% accuracy by relying solely on the LLM's public training data rather than the organization's internal Data 360 foundation."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The value is turning passive data into autonomous action and removing the human bottleneck. The other options contradict the approach: manual approval of every step defeats autonomy, siloed LLMs replace the unified foundation, and relying on public training data ignores Data 360."
+   },
+   {
+    "question": "In the insurer example, what does the agent do when it detects a high fraud risk?",
+    "options": [
+     "It denies the claim automatically.",
+     "It escalates the case to a human investigator and provides a full reasoning trace.",
+     "It processes the payout and flags it later.",
+     "It waits 14 days for a manual review queue."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Clear claims are paid in seconds. High-risk claims are escalated to a human investigator with a full reasoning trace."
+   },
+   {
+    "question": "Which result did the global insurer achieve with Agentforce 360?",
+    "options": [
+     "Processing time fell from 14 days to 24 hours, saving $30 million per year.",
+     "Processing time fell from 24 hours to 14 days, saving $2 million per year.",
+     "Eight touchpoints rose to 14, saving $30 million.",
+     "Claims fell from 2 million to 24 per year."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit states that processing dropped from 14 days to 24 hours and saved $30 million per year."
+   },
+   {
+    "question": "Match the maturity stage to its architectural strategy. Which pairing is correct?",
+    "options": [
+     "Assisted: combine Agentforce 360, Data 360 and MuleSoft for end-to-end processing.",
+     "Augmented: use Prompt Builder to generate summaries and draft responses.",
+     "Autonomous: ground agents in Knowledge and CRM records for Q&A.",
+     "Augmented: AI executes workflows with no human approval."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Augmented AI suggests next best actions for human approval, using Prompt Builder. Assisted grounds agents in Knowledge and CRM records. Autonomous combines Agentforce 360, Data 360 and MuleSoft."
+   },
+   {
+    "question": "Which are steps in the six-step Systems of Action narrative? Select all that apply.",
+    "options": [
+     "Identify manual handoff points",
+     "Show the roadmap",
+     "Position the CEO as a visionary",
+     "Replace the CRM with a new ERP"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The six steps are: audit current systems of record, identify manual handoff points, paint a vision of autonomous action, quantify the impact, show the roadmap and position the CEO as a visionary. Replacing the CRM with an ERP is not a step."
+   },
+   {
+    "question": "A CEO says, \"We tried automation before and it failed.\" What is the best response?",
+    "options": [
+     "Traditional automation is brittle and follows rigid scripts. Agentforce 360 reasons through a goal and adapts when things change.",
+     "Agentforce 360 is simply faster automation of the same scripts.",
+     "The earlier failure was caused by insufficient staff training.",
+     "Automation always fails without a dedicated IT team."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The point is to contrast brittle, rule-based automation with reasoning-based logic that adapts, for example to a question phrased in a new way."
+   },
+   {
+    "question": "How should you answer the objection \"Is this just another IT initiative?\"",
+    "options": [
+     "Yes, but it is cheap.",
+     "Say that Data 360 is the nervous system (unified data) and Agentforce 360 is the brain, so together they turn the data investment into autonomous action.",
+     "Say that Agentforce 360 replaces Data 360.",
+     "Say that only IT benefits."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The recommended response ties the agent layer to the existing Data 360 investment: Data 360 provides unified data and Agentforce 360 provides reasoning and action."
+   },
+   {
+    "question": "What roadmap does the unit recommend presenting in Step 5?",
+    "options": [
+     "Enterprise-wide rollout in month 1 and ROI in year 5.",
+     "A pilot in a single department with ROI in year 1, then full multi-cloud orchestration across the enterprise in years 2 and 3.",
+     "Only a chatbot pilot, with no expansion.",
+     "A rip-and-replace of all systems of record in year 1."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The roadmap is phased: a single-department pilot delivers year-1 ROI, then the rollout expands to multi-cloud orchestration in years 2 and 3."
+   },
+   {
+    "question": "A CEO asks to see a financial model first. What should you present and emphasize?",
+    "options": [
+     "A one-year license quote only.",
+     "The three-year Flex Credits ROI model, stressing that the real risk is the cost of not deploying.",
+     "A list of competitor weaknesses.",
+     "A guarantee of 100% accuracy."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit recommends the three-year Flex Credits ROI model and framing the cost of inaction, for example a competitor gaining a 5x productivity gain."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

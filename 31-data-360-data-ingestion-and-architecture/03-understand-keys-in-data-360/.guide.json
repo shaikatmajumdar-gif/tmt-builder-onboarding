@@ -1,0 +1,219 @@
+{
+ "guide": {
+  "overview": "This unit explains the key types you need to model data correctly in Data 360. It covers three universal relational-database concepts: Primary Key, Foreign Key and Composite Key. It also covers one concept specific to Data 360, the Fully Qualified Key (FQK). You learn what each key does, when to use it and where you configure it. Used correctly, keys give you data uniqueness, integrity and good performance. Primary keys drive upsert logic. Foreign keys enable relationships for segmentation. Composite keys make non-unique source fields unique. Key qualifiers prevent ID collisions between sources.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Differentiate between the key types in Data 360.",
+     "Apply the correct key strategy to ensure data uniqueness, integrity and performance."
+    ]
+   },
+   {
+    "heading": "Primary Key (PK)",
+    "points": [
+     "A Primary Key is a field that uniquely identifies a record within a Data Lake Object (DLO) or Data Model Object (DMO).",
+     "It is the basis for the system's upsert logic. When new data arrives, Data 360 uses the PK to decide whether to create a new record or update an existing one.",
+     "It is a universal RDBMS concept, not specific to Data 360."
+    ]
+   },
+   {
+    "heading": "Foreign Key (FK)",
+    "points": [
+     "A Foreign Key is a field in one object that refers to the Primary Key of another object. It is the standard way to create relationships, such as linking an Order to a Customer.",
+     "Example: the `IndividualId` field in the Sales Order object is an FK pointing to the `IndividualId` PK in the Individual object.",
+     "Without FKs you cannot traverse relationships for segmentation, such as finding all Individuals who bought Product X."
+    ]
+   },
+   {
+    "heading": "Composite Key (formula-based)",
+    "points": [
+     "Use a composite key when no single source field is unique. For example, in an Order Details file `Order_ID` repeats for every line item in an order.",
+     "A composite key combines two or more fields into a new unique value, which can then be used as the Primary Key.",
+     "You create it during Data Stream configuration using a Formula Field.",
+     "Example formula: `CONCAT(sourceField['OrderId'], \"_\", sourceField['SKU'])`. It produces a value such as `1001_Sock`.",
+     "Composite keys are formulas for file-based sources."
+    ]
+   },
+   {
+    "heading": "Fully Qualified Key (FQK)",
+    "points": [
+     "The FQK is the Data 360-specific key type. It prevents key conflicts when different sources share the same ID values. For example, Org A and Org B may both have a contact with ID `001`.",
+     "Without a key qualifier, Data 360 does not merge those records. It stores both with the same ID, so it misinterprets relationships during joins (segmentation, calculated insights and queries).",
+     "Data 360 adds a separate key qualifier field (such as `KQ_Id`) to the DLO and DMO to identify each record's source. It does not modify the source ID itself.",
+     "FQK = Source Key + Key Qualifier. The source key (such as `001`) is the original ID from the source system, for example a CRM contact ID or a Marketing Cloud Engagement subscriber key. It stays in its own field. The key qualifier (such as OrgA or OrgB) is the value you configure to identify the data source.",
+     "You configure key qualifiers on individual DLO fields from the Data Lake Objects tab, not through formulas.",
+     "Configure a key qualifier for every DLO field that contains a primary or foreign key."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Primary Key (PK)",
+    "definition": "A field that uniquely identifies a record in a DLO or DMO and drives upsert logic."
+   },
+   {
+    "term": "Foreign Key (FK)",
+    "definition": "A field in one object that refers to the Primary Key of another object, creating a relationship."
+   },
+   {
+    "term": "Composite Key",
+    "definition": "A new unique value created by combining two or more fields with a formula field in the Data Stream, usable as a Primary Key."
+   },
+   {
+    "term": "Fully Qualified Key (FQK)",
+    "definition": "A Data 360-specific key made of the source key plus a key qualifier, which avoids ID conflicts across sources."
+   },
+   {
+    "term": "Key Qualifier",
+    "definition": "A configured value identifying the data source, stored in a separate field (such as `KQ_Id`) that Data 360 adds to the DLO and DMO."
+   },
+   {
+    "term": "Upsert",
+    "definition": "Logic that creates a new record or updates an existing one, based on the Primary Key."
+   },
+   {
+    "term": "Data Lake Object (DLO)",
+    "definition": "The object that stores ingested data. Key qualifiers are configured on its fields."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Composite key formula for Order Details",
+    "language": "text",
+    "code": "CONCAT(sourceField['OrderId'], \"_\", sourceField['SKU'])\n-- e.g. OrderId 1001 + SKU Sock => \"1001_Sock\" (use as Primary Key)"
+   }
+  ],
+  "revision_checklist": [
+   "I can define Primary Key and explain its role in upsert logic.",
+   "I can explain how a Foreign Key enables relationships and segmentation.",
+   "I know when to use a composite key and can write a CONCAT formula for one.",
+   "I can explain why overlapping IDs from different sources cause problems.",
+   "I know that FQK = Source Key + Key Qualifier.",
+   "I know key qualifiers are configured on DLO fields in the Data Lake Objects tab, for every field holding a primary or foreign key.",
+   "I know composite keys are formulas, while key qualifiers are not."
+  ],
+  "quiz": [
+   {
+    "question": "You are ingesting customer data from both Salesforce CRM (Contacts) and Marketing Cloud Engagement (Subscribers). Because Engagement uses the CRM Contact ID as its primary Subscriber Key, both data streams share the exact same ID values. When mapping both of these data streams to the Individual DMO, which key strategy should you apply to prevent Data 360 from misinterpreting the combined data due to overlapping identifiers?",
+    "options": [
+     "Create a Composite Key using a formula field in the Data Stream",
+     "Configure a Key Qualifier on the Data Lake Object (DLO) fields",
+     "Map the Contact ID to the Party Identifier field.",
+     "Use the Root Key from the Data Graph."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Key qualifiers are configured on DLO fields so each record's source is identified, giving a Fully Qualified Key (source key + key qualifier). A composite key combines fields to make a row unique within one file and does not distinguish sources. Party Identifier and Data Graph Root Key are not the mechanism for resolving ID collisions."
+   },
+   {
+    "question": "You are setting up a Data Stream for a file containing Order Details. In this file, the OrderId column repeats multiple times because each row represents a different product purchased within that single order. How must you configure the keys to ensure the Data Lake Object (DLO) accepts the data?",
+    "options": [
+     "Map the OrderId directly to the Primary Key.",
+     "Map the OrderId to a Foreign Key.",
+     "Create a Composite Key formula combining OrderId and SKU.",
+     "Use the Party Identifier as the Primary Key."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "OrderId is not unique, so it cannot be the Primary Key. Combining OrderId and SKU with a formula field gives a unique value to use as the Primary Key. Mapping OrderId as an FK does not give a unique PK, and Party Identifier is unrelated."
+   },
+   {
+    "question": "What is the Primary Key used for in the system's upsert logic?",
+    "options": [
+     "To encrypt records",
+     "To decide whether to create a new record or update an existing one",
+     "To join data across orgs",
+     "To qualify the source of the data"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "When new data arrives, Data 360 uses the Primary Key to decide whether to insert or update. Key qualifiers, not PKs, identify sources."
+   },
+   {
+    "question": "In the Sales Order object, `IndividualId` points to the `IndividualId` Primary Key in the Individual object. What type of key is it in Sales Order?",
+    "options": [
+     "Primary Key",
+     "Composite Key",
+     "Foreign Key",
+     "Key Qualifier"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A field in one object that refers to the Primary Key of another object is a Foreign Key."
+   },
+   {
+    "question": "Which statements about Fully Qualified Keys are true?",
+    "options": [
+     "FQK = Source Key + Key Qualifier",
+     "Data 360 modifies the original source ID to make it unique",
+     "Data 360 adds a separate key qualifier field such as `KQ_Id` to the DLO and DMO",
+     "FQKs are created with a CONCAT formula in the Data Stream"
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "The FQK is the source key plus a key qualifier, held in a separate field that Data 360 adds. The source ID is not modified, and key qualifiers are configured on DLO fields rather than by formula."
+   },
+   {
+    "question": "Where do you configure key qualifiers?",
+    "options": [
+     "In a Formula Field during Data Stream configuration",
+     "On individual DLO fields from the Data Lake Objects tab",
+     "In the Segment builder",
+     "Only in the source CRM org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Key qualifiers are configured on individual DLO fields from the Data Lake Objects tab. Formulas are used for composite keys."
+   },
+   {
+    "question": "Org A and Org B both have a contact with ID 001, and both are mapped to the Individual DMO with no key qualifier. What happens?",
+    "options": [
+     "Data 360 merges them automatically into one record",
+     "Data 360 rejects the second record",
+     "Data 360 stores both with the same ID, which can cause misinterpreted relationships in joins",
+     "Data 360 renames the IDs automatically"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Without a key qualifier, Data 360 does not merge the records. It stores both with the same ID, which breaks segmentation, calculated insights and queries."
+   },
+   {
+    "question": "For which DLO fields should you configure a key qualifier?",
+    "options": [
+     "Only the Primary Key field",
+     "Only Foreign Key fields",
+     "Every field that contains a primary or foreign key",
+     "Every field in the DLO"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Configure a key qualifier for every DLO field containing a primary or foreign key."
+   },
+   {
+    "question": "Why are Foreign Keys important for segmentation?",
+    "options": [
+     "They let you traverse relationships, e.g. find all Individuals who bought Product X",
+     "They generate unique composite values",
+     "They identify the data source",
+     "They speed up file uploads"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Without FKs you cannot traverse relationships between objects for segmentation."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,213 @@
+{
+ "guide": {
+  "overview": "This unit explains why Data 360 is the prerequisite for trustworthy AI with Agentforce. Without deep context about the customer and the business, an agent can only give generic answers. Data 360 consolidates disparate data sources into unified customer profiles (structured data grounded in the Customer 360 Data Model). It also ingests and indexes unstructured data such as PDFs, HTML, social content, web content and chat logs, so agents can be grounded with Retrieval Augmented Generation (RAG). Combining both kinds of data turns a generic chatbot into a trusted, context-aware agent that gives accurate, personalized answers.",
+  "key_learnings": [
+   {
+    "heading": "The prerequisite for trustworthy AI",
+    "points": [
+     "Customers are excited about generative AI and autonomous agents, but worry about hallucinations and data security.",
+     "Position Data 360 as the prerequisite for trustworthy AI. The most helpful AI is grounded in trusted, accurate and relevant data.",
+     "Without deep contextual awareness of the customer and the business, an agent can only give generic responses.",
+     "Data 360 is the foundation of a strong Agentforce implementation. It provides tools such as zero-copy data federation and the ingestion and indexing of unstructured data."
+    ]
+   },
+   {
+    "heading": "Grounding with unified structured data",
+    "points": [
+     "An agent first needs to know exactly who it is interacting with.",
+     "Data 360 consolidates disparate data sources into unified profiles of customers or accounts that supercharge AI and Agentforce.",
+     "Grounding Agentforce in the Customer 360 Data Model gives the agent a unified view of the customer's structured data. Examples are current loyalty tier, recent purchase history, calculated lifetime value and open support cases.",
+     "This unified structured data is the baseline context the agent uses to make intelligent, customer-specific decisions. It provides the who and the what."
+    ]
+   },
+   {
+    "heading": "The power of unstructured data",
+    "points": [
+     "Enterprises hold large amounts of knowledge trapped in text-heavy files.",
+     "Data 360 can ingest unstructured data such as PDFs, HTML files, social media content, web content and chat logs.",
+     "Once this data is in Data 360, agents can be grounded with Retrieval Augmented Generation (RAG).",
+     "RAG improves AI responses by grounding them in unstructured data, which makes them more relevant and accurate."
+    ]
+   },
+   {
+    "heading": "Business value for the enterprise",
+    "points": [
+     "When pitching Agentforce powered by Data 360, emphasize combining structured and unstructured data.",
+     "Agents can look at unstructured data such as emails, support tickets and knowledge articles to answer customer questions more accurately.",
+     "Example: the agent knows a customer holds an Auto Policy (structured). It can also search and read the 50-page policy PDF (unstructured) to say whether rental car coverage is included in that plan.",
+     "Combining unified profiles with unstructured knowledge turns a generic chatbot into a trusted, context-aware Agentforce agent.",
+     "Organizations can then deploy agents that give accurate, personalized, context-aware resolutions."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data 360",
+    "definition": "The Salesforce platform that unifies disparate data sources into unified profiles and ingests and indexes unstructured data. It is the foundation for trustworthy Agentforce."
+   },
+   {
+    "term": "Grounding",
+    "definition": "Giving an AI agent trusted, relevant business and customer data as context so its responses are accurate rather than generic or hallucinated."
+   },
+   {
+    "term": "Unified profile",
+    "definition": "A consolidated view of a customer or account built from disparate data sources."
+   },
+   {
+    "term": "Customer 360 Data Model",
+    "definition": "The data model that Agentforce is grounded in to get a unified view of a customer's structured data."
+   },
+   {
+    "term": "Structured data",
+    "definition": "Record-style data such as CRM records, loyalty tier, purchase history, lifetime value and open cases."
+   },
+   {
+    "term": "Unstructured data",
+    "definition": "Text-heavy content such as PDFs, HTML files, social media content, web content, chat logs, emails, knowledge articles and call transcripts."
+   },
+   {
+    "term": "Retrieval Augmented Generation (RAG)",
+    "definition": "A technique that grounds AI responses in unstructured data, making them more relevant and accurate."
+   },
+   {
+    "term": "Zero-copy data federation",
+    "definition": "A Data 360 capability for accessing data without copying it. It helps provide the context agents need."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why Data 360 is the prerequisite for trustworthy AI.",
+   "I can describe how unified profiles and the Customer 360 Data Model ground Agentforce.",
+   "I can give examples of structured and unstructured data.",
+   "I can say what RAG does and why it improves responses.",
+   "I can explain the business value of combining structured and unstructured data, using the Auto Policy example."
+  ],
+  "quiz": [
+   {
+    "question": "Why is Data 360 considered a foundational prerequisite for deploying Agentforce?",
+    "options": [
+     "It provides the pre-built prompt templates for the LLM.",
+     "It replaces the need for a CRM by storing all data externally.",
+     "It automatically generates the Python code required to run the agent.",
+     "It consolidates disparate sources into unified profiles to provide trusted, accurate context for the AI."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Data 360 consolidates disparate data sources into unified profiles, which gives the agent trusted, accurate context. The unit does not say it provides prompt templates, replaces the CRM or generates Python code."
+   },
+   {
+    "question": "How does Retrieval Augmented Generation (RAG) utilizing unstructured data improve an AI agent's performance?",
+    "options": [
+     "It improves responses by grounding them in complex files like PDFs and chat logs, making answers more relevant and accurate.",
+     "It allows the agent to execute real-time payment transactions.",
+     "It converts all unstructured PDFs into strictly structured relational database tables.",
+     "It permanently deletes PII from the LLM's training data."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "RAG grounds responses in unstructured data such as PDFs and chat logs, so answers are more relevant and accurate. It does not run payments, convert files into tables or delete PII from training data."
+   },
+   {
+    "question": "What problem does grounding an agent in trusted data primarily address?",
+    "options": [
+     "Generic responses and hallucination concerns",
+     "Slow network speeds",
+     "Lack of user licenses",
+     "Missing page layouts"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Without contextual awareness an agent gives only generic responses. Customers also worry about hallucinations, and grounding in trusted data addresses both."
+   },
+   {
+    "question": "Which are examples of structured data an agent gains access to through the Customer 360 Data Model? (Select all that apply.)",
+    "options": [
+     "Loyalty tier",
+     "Recent purchase history",
+     "A 50-page policy PDF",
+     "Open support cases"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Loyalty tier, purchase history, lifetime value and open cases are structured data. A PDF is unstructured."
+   },
+   {
+    "question": "Which of these unstructured data types can Data 360 ingest? (Select all that apply.)",
+    "options": [
+     "PDFs",
+     "HTML files",
+     "Chat logs",
+     "Web content"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists PDFs, HTML files, social media content, web content and chat logs as unstructured data that Data 360 can ingest."
+   },
+   {
+    "question": "In the Auto Policy example, what does the unstructured data add?",
+    "options": [
+     "It tells the agent that the customer holds an Auto Policy.",
+     "It lets the agent read the specific policy PDF to say whether rental car coverage is included.",
+     "It deletes the policy from the CRM.",
+     "It sets the customer's loyalty tier."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The structured data shows the customer holds the policy. The unstructured 50-page PDF lets the agent answer detailed coverage questions."
+   },
+   {
+    "question": "What does unified structured data provide to an agent?",
+    "options": [
+     "The who and the what, as baseline context for customer-specific decisions",
+     "Only generic answers",
+     "A replacement for the LLM",
+     "Automatic code generation"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Unified structured data tells the agent who the customer is and what they have or have done. That is the baseline context for customer-specific decisions."
+   },
+   {
+    "question": "Which Data 360 capabilities help solve the problem of generic AI responses?",
+    "options": [
+     "Zero-copy data federation",
+     "Ingestion and indexing of unstructured data",
+     "Manual copy-pasting of records into prompts",
+     "Disabling knowledge articles"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit names zero-copy data federation and the ingestion and indexing of unstructured data as the tools Data 360 provides."
+   },
+   {
+    "question": "What transforms a generic chatbot into a trusted, context-aware Agentforce agent?",
+    "options": [
+     "Combining unified profiles with unstructured knowledge",
+     "Using only unstructured data",
+     "Using only a larger model",
+     "Removing CRM data"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says the synthesis of unified profiles and unstructured knowledge makes the agent trusted and context-aware. Either data type alone is not enough."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

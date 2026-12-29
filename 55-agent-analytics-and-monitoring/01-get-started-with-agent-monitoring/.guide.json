@@ -1,0 +1,273 @@
+{
+ "guide": {
+  "overview": "This unit introduces Agentforce Monitoring, the set of tools that gives you visibility into how AI agents behave in production. It explains where monitoring fits in the Agent Development Lifecycle (ADLC), how observability differs between the Test and Monitor phases, which categories of metrics are measured, and how agent data is collected and stored in Data 360. It also introduces the Coral Cloud Resorts Excursion Booking agent, which is the running scenario for the rest of the badge. The next unit covers the Agent Analytics dashboards in detail.",
+  "key_learnings": [
+   {
+    "heading": "Agentforce Monitoring tools",
+    "points": [
+     "Agentforce Monitoring is the suite of tools that gives deep visibility into AI agent interactions.",
+     "Agent Analytics gives a broad view of agent sessions and shows how the agent behaves in production. It reveals interaction latency, usage patterns, and performance metrics such as overall quality scores and success rates. It helps answer 'Is my agent working as expected?' and 'Where and how can I improve it?'",
+     "Sessions & Intents gives intent-level detail. An LLM groups similar user goals across sessions into intents. You can go beyond whole-session summaries to find cases where the agent was inaccurate, misleading, or off-topic, or where configured actions did not run as expected.",
+     "With the collected data you can spot trends and patterns, and filter and drill into sessions, including those with underperforming outcomes. You can also audit and debug agent behavior, uncover and classify reasons for underperformance, and identify action items for the underlying causes.",
+     "After you implement and test improvements, you deploy and monitor the improved agent, aiming for better outcomes and higher user satisfaction."
+    ]
+   },
+   {
+    "heading": "Monitoring in the ADLC",
+    "points": [
+     "The ADLC is an iterative cycle of Ideate, Build, Test, Deploy, and Monitor phases that drives continuous agent improvement.",
+     "In the Ideate phase you set measurable, outcome-based goals (KPIs). Example for a service agent: case deflections above 80%, escalations to humans below 25%, abandonment (users giving up on the agent) below 5%.",
+     "Business goals inform every phase: how you design and build, what and how you test, and how you monitor after launch."
+    ]
+   },
+   {
+    "heading": "Observability: Test vs. Monitor",
+    "points": [
+     "Observability is the practice of measuring and understanding your agent's behavior in action. It applies particularly in the Test and Monitor phases.",
+     "In both phases you observe the agent in action, measure outcomes as defined by your goals, compare results with your goals, and take action to improve the agent as needed.",
+     "Testing observes the agent in the lab, with well-designed test cases and test data. You preview and bulk test at scale to detect, diagnose, and fix issues before release to production.",
+     "Monitoring exposes the agent to real-world conditions that exercise it in diverse and unexpected ways. You observe it over time to detect trends and meaningful patterns, which show where to make it more resilient, reliable, and effective.",
+     "Observability does not replace testing. Both phases are needed."
+    ]
+   },
+   {
+    "heading": "Measurement categories in the Monitor phase",
+    "points": [
+     "Effectiveness: for example, rates (%) of case deflections (also escalation and abandonment rates).",
+     "Usage: for example, the number of unique sessions.",
+     "Quality: for example, knowledge retrieval scores.",
+     "Health: for example, error rates.",
+     "Trust: for example, instruction adherence rates.",
+     "User satisfaction: for example, thumbs up/down (Employee Agent only).",
+     "Voice: for example, interruption rates."
+    ]
+   },
+   {
+    "heading": "How agent data is collected and stored",
+    "points": [
+     "Data collection begins when you turn on Agentforce Session Tracing, Audit and Feedback, and Knowledge/RAG Quality Data and Metrics in your org. You also need to install analytics apps for individual agent types. See Set Up Agent Analytics for prerequisites.",
+     "Activity logs are captured for every turn and event across all agent sessions. Measurements and scoring data are collected, calculated, and aggregated in a unified Data 360 data model.",
+     "Session tracing captures a step-by-step view of a conversation: inputs, decisions, actions taken, and outputs. It shows why the agent behaved a certain way.",
+     "Audit and feedback data includes items such as knowledge retrieval scores.",
+     "Trust Layer scores include toxicity and instruction adherence."
+    ]
+   },
+   {
+    "heading": "Scenario: Coral Cloud Resorts Excursion Booking agent",
+    "points": [
+     "Alex Wu, Director of Business Intelligence at Coral Cloud Resorts, used the ADLC to plan, design, build, test, and deploy an Excursion Booking agent. It handles information requests and manages reservations for excursions such as snorkeling, scuba diving, and cycle and culture tours.",
+     "His goals: deflect information inquiries and booking requests by 50%, and reduce the escalation rate from 100% (no agent) to 50%.",
+     "Now that the agent is in production, he monitors its performance with analytics and combines that with other tools to improve it.",
+     "Recommended prerequisites: Introduction to Agentforce Builder and Agentforce Testing Tools and Strategies."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Monitoring",
+    "definition": "The suite of tools that gives deep visibility into AI agent interactions, including Agent Analytics and Sessions & Intents."
+   },
+   {
+    "term": "Agent Analytics",
+    "definition": "A broad view of agent sessions showing latency, usage patterns, quality scores, and success rates for agents in production."
+   },
+   {
+    "term": "Sessions & Intents",
+    "definition": "Intent-level detail where an LLM groups similar user goals across sessions, so you can find inaccurate, misleading, or off-topic responses and actions that did not run."
+   },
+   {
+    "term": "Agent Development Lifecycle (ADLC)",
+    "definition": "The iterative cycle of Ideate, Build, Test, Deploy, and Monitor phases for continuously improving an agent."
+   },
+   {
+    "term": "Observability",
+    "definition": "The practice of measuring and understanding an agent's behavior in action, mainly in the Test and Monitor phases."
+   },
+   {
+    "term": "KPI",
+    "definition": "A measurable, outcome-based goal set in the Ideate phase, such as deflection, escalation, or abandonment targets."
+   },
+   {
+    "term": "Case deflection",
+    "definition": "A case resolved by the agent without escalating to a human; an effectiveness metric."
+   },
+   {
+    "term": "Abandonment",
+    "definition": "Users giving up on the agent."
+   },
+   {
+    "term": "Session tracing",
+    "definition": "Captures a step-by-step view of a conversation (inputs, decisions, actions, outputs) to show why the agent behaved as it did."
+   },
+   {
+    "term": "Trust Layer scores",
+    "definition": "Scores such as toxicity and instruction adherence."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The platform where agent measurement and scoring data is aggregated in a unified data model."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe Agent Analytics and Sessions & Intents and how they differ.",
+   "I can list the five ADLC phases and say what happens in Ideate.",
+   "I can explain how observability differs in Test and Monitor phases.",
+   "I can name the seven measurement categories with an example of each.",
+   "I can list what must be enabled to collect agent data and where data is stored.",
+   "I can distinguish session tracing, audit and feedback data, and Trust Layer scores.",
+   "I can state the goals for the Coral Cloud Excursion Booking agent."
+  ],
+  "quiz": [
+   {
+    "question": "Which capability does agent observability provide that directly supports continuous improvement?",
+    "options": [
+     "The ability to identify underperforming outcomes and implement targeted improvements based on real agent behavior.",
+     "The ability to automatically fix all agent issues without direct intervention or analysis.",
+     "The ability to eliminate the need for the Test phases of the Agent Development Lifecycle.",
+     "The ability to monitor agents exclusively during business hours to reduce data collection costs."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Observability means observing, measuring, comparing against goals, and acting, so you can find underperformance and make targeted improvements. It does not fix issues automatically, replace testing, or limit monitoring to business hours."
+   },
+   {
+    "question": "When you measure an agent’s rate of deflections, escalations, and abandonment, what kind of metric are you using?",
+    "options": [
+     "Agent health",
+     "Agent quality",
+     "Agent effectiveness",
+     "Agent usage"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Deflection, escalation, and abandonment rates show whether the agent achieves business outcomes, which is effectiveness. Health is about errors, quality about things like knowledge retrieval scores, and usage about things like session counts."
+   },
+   {
+    "question": "Which tool uses an LLM to group similar user goals across sessions?",
+    "options": [
+     "Agent Analytics",
+     "Sessions & Intents",
+     "Session tracing",
+     "Trust Layer"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sessions & Intents groups similar user goals into intents for closer inspection. Agent Analytics gives the broader session view."
+   },
+   {
+    "question": "Which are differences between testing and monitoring? Select all that apply.",
+    "options": [
+     "Testing observes the agent in the lab with designed test cases and data.",
+     "Monitoring exposes the agent to diverse, unexpected real-world conditions.",
+     "Monitoring observes the agent over time to detect trends and patterns.",
+     "Testing happens only after deployment to production."
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Testing is pre-release in a controlled setting; monitoring is production observation over time. Testing happens before release, so the last option is wrong."
+   },
+   {
+    "question": "Which is an example of a Trust measurement?",
+    "options": [
+     "Number of unique sessions",
+     "Instruction adherence rate",
+     "Error rate",
+     "Interruption rate"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Instruction adherence is a Trust metric. Unique sessions is usage, error rate is health, and interruption rate is voice."
+   },
+   {
+    "question": "Which measurement category is thumbs up/down feedback part of, and where does it apply?",
+    "options": [
+     "Health, for all agent types",
+     "User satisfaction, Employee Agent only",
+     "Quality, Service Agent only",
+     "Voice, all agent types"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Thumbs up/down is a user satisfaction metric and applies to Employee Agent only."
+   },
+   {
+    "question": "What must you turn on in your org to begin collecting agent data? Select all that apply.",
+    "options": [
+     "Agentforce Session Tracing",
+     "Audit and Feedback",
+     "Knowledge/RAG Quality Data and Metrics",
+     "Marketing Cloud Journey Builder"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Session Tracing, Audit and Feedback, and Knowledge/RAG Quality Data and Metrics enable data collection. You also install analytics apps for individual agent types. Journey Builder is unrelated."
+   },
+   {
+    "question": "In which phase of the ADLC do you establish measurable, outcome-based goals (KPIs)?",
+    "options": [
+     "Ideate",
+     "Build",
+     "Deploy",
+     "Monitor"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A successful AI solution starts in the Ideate phase with measurable goals, which then inform design, testing, and monitoring."
+   },
+   {
+    "question": "Where are agent measurements and scoring data aggregated?",
+    "options": [
+     "In a unified Data 360 data model",
+     "In Setup audit trail only",
+     "In the Apex debug log",
+     "In a Marketing Cloud data extension"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Measurements and scoring data are collected, calculated, and aggregated in a unified Data 360 data model."
+   },
+   {
+    "question": "What does session tracing capture?",
+    "options": [
+     "Only the final agent response",
+     "A step-by-step view of a conversation: inputs, decisions, actions taken, and outputs",
+     "Only toxicity scores",
+     "Only the number of sessions per day"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Session tracing shows what happened in each conversation step, revealing why the agent behaved a certain way. Toxicity scores come from the Trust Layer."
+   },
+   {
+    "question": "What were Alex Wu's goals for the Excursion Booking agent?",
+    "options": [
+     "Deflect 50% of inquiries and booking requests, and reduce escalation rate from 100% to 50%",
+     "Deflect 80% of cases and keep abandonment below 5%",
+     "Eliminate all human staff",
+     "Raise error rates below 25%"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Alex set a 50% deflection goal and a reduction in escalation from 100% (no agent) to 50%. The 80%, 25%, and 5% figures were generic service agent examples."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

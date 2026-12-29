@@ -1,0 +1,227 @@
+{
+ "guide": {
+  "overview": "This unit introduces Claude Code as used in the Agentforce vibe-coding series. It explains that \"Claude Code\" here means the command line interface (CLI), also called Claude Code CLI or Terminal CLI. It then shows how to choose the right install guide for your part of the company and how to start Claude Code safely for the first time, from a project-specific folder. The unit assumes you finished the Demo Org Configuration for Vibe Coding badge and that you have little software development experience. It takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Understand what Claude Code is.",
+     "Install Claude Code, based on which part of the organization you work in.",
+     "Run Claude Code for the first time."
+    ]
+   },
+   {
+    "heading": "What Claude Code CLI is",
+    "points": [
+     "The name 'Claude Code' can refer to a desktop app, a web app and other instances. In this unit it means the Command Line Interface (CLI), called Claude Code CLI or Terminal CLI.",
+     "Claude Code is a terminal-based AI coding assistant. It helps developers write, edit and test code through conversational interaction.",
+     "It has built-in tools for file operations, search, execution and web access. It can read and edit files, run commands on your PC, search codebases and fetch web content.",
+     "You can extend it in several ways. One example is skills, which add reusable knowledge and invocable workflows.",
+     "The CLI gives direct access to the Claude API from your terminal on a Mac or from PowerShell on a Windows PC.",
+     "In short, Claude Code CLI is a text-based interface to the Claude AI that can help you build solutions.",
+     "The badge assumes you completed the Demo Org Configuration for Vibe Coding badge and are new to Claude Code."
+    ]
+   },
+   {
+    "heading": "Installing Claude Code",
+    "points": [
+     "The install steps are in the announcement from Miguel Milano, 'UNLIMITED Claude Code is now available'. The instructions differ by role and part of the company.",
+     "SEs: use the canvas 'Installing Claude Code for Solutions & Distribution Teams', part of the FY27 Solutions AI Tooling Hub.",
+     "FDEs: use the canvas 'Claude Code for FDEs'.",
+     "T&P: use the canvas 'T&P Claude Code Getting Started Guide'.",
+     "Non-T&P (for example CSG and Marketing): use the canvas 'Installing Claude Code (For Non-T&P)'."
+    ]
+   },
+   {
+    "heading": "Running Claude Code for the first time",
+    "points": [
+     "Claude Code can create and potentially modify files on your local machine. Always run it from a folder that is specific to your project.",
+     "On Windows, open the Start menu and run PowerShell. On a Mac, press Command (⌘) + Space to open Spotlight Search, type Terminal and press Enter.",
+     "On Windows, go to your user profile with `cd \\users\\yourusername`. On a Mac, user folders are in /Users/, so use `cd /Users/yourusername`.",
+     "On both systems, make a projects folder with `mkdir claude-projects` and move into it with `cd claude-projects`.",
+     "Make a folder for the current project with `mkdir pronto-demo-org` and move into it with `cd pronto-demo-org`.",
+     "Start Claude with `claude`.",
+     "The next time you run Claude Code, use the `/resume` command inside Claude Code to pick up a previous conversation."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Claude API Documents: Intro to Claude.",
+     "Developer Site: Salesforce CLI Setup Guide: Quick Start."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Claude Code CLI",
+    "definition": "The terminal-based, text interface to Claude AI that helps you write, edit and test code. Also called Terminal CLI."
+   },
+   {
+    "term": "CLI",
+    "definition": "Command Line Interface, a text-based tool that you run in a terminal on a Mac or in PowerShell on Windows."
+   },
+   {
+    "term": "Skills",
+    "definition": "An extension mechanism for Claude Code that adds reusable knowledge and invocable workflows."
+   },
+   {
+    "term": "`/resume`",
+    "definition": "A command used inside Claude Code to continue a previous conversation."
+   },
+   {
+    "term": "`mkdir`",
+    "definition": "The command that makes a new folder."
+   },
+   {
+    "term": "`cd`",
+    "definition": "The command that changes the current directory."
+   },
+   {
+    "term": "PowerShell",
+    "definition": "The Windows terminal used to run Claude Code CLI."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "First run on Mac or Windows",
+    "language": "bash",
+    "code": "# Mac: cd /Users/yourusername\n# Windows: cd \\users\\yourusername\nmkdir claude-projects\ncd claude-projects\nmkdir pronto-demo-org\ncd pronto-demo-org\nclaude"
+   }
+  ],
+  "revision_checklist": [
+   "Explain that 'Claude Code' in this unit means the CLI (Terminal CLI).",
+   "Describe Claude Code as a terminal AI coding assistant with file, search, execution and web tools.",
+   "Name the four install guides by role (SE, FDE, T&P, Non-T&P).",
+   "Open PowerShell (Windows) or Terminal (Mac).",
+   "Create and change into `claude-projects` and `pronto-demo-org`.",
+   "Start Claude with `claude` and resume a conversation with `/resume`.",
+   "State why you run Claude Code from a project-specific folder."
+  ],
+  "quiz": [
+   {
+    "question": "What is the Claude Code CLI?",
+    "options": [
+     "A specialized Salesforce CLI plugin used for metadata deployment.",
+     "A graphical user interface (GUI) for the Anthropic API.",
+     "A text-based interface to the Claude AI.",
+     "A dedicated code editor for Vibe Coding Agentforce Agents."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Claude Code CLI is a text-based, terminal interface to the Claude AI that helps you build solutions. It is not a Salesforce CLI plugin, a GUI or a code editor."
+   },
+   {
+    "question": "Why should you always run Claude Code from a folder that’s specific to your project?",
+    "options": [
+     "It helps beginners get familiar with the interface.",
+     "It’s safer that way, because Claude Code can create and potentially modify files on your local machine.",
+     "It allows you to harness the power of Claude Code in a focused way.",
+     "Doing it that way helps organize your projects."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit gives safety as the reason: Claude Code can create and potentially modify files on your local machine, so you limit it to a project folder. The other options may sound reasonable, but they aren't the stated reason."
+   },
+   {
+    "question": "Which command starts Claude Code once you are in your project folder?",
+    "options": [
+     "`claude`",
+     "`start claude-code`",
+     "`/resume`",
+     "`mkdir claude`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You start Claude Code by typing `claude`. `/resume` is used inside Claude Code, and `mkdir` makes folders."
+   },
+   {
+    "question": "How do you pick up a previous conversation the next time you run Claude Code?",
+    "options": [
+     "Run `cd claude-projects`",
+     "Use the `/resume` command inside Claude Code",
+     "Reinstall the CLI",
+     "Run `mkdir resume`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The `/resume` command within Claude Code returns you to an earlier conversation."
+   },
+   {
+    "question": "Which tools does Claude Code have built in?",
+    "options": [
+     "File operations",
+     "Search",
+     "Execution",
+     "Web access"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit lists built-in tools for file operations, search, execution and web access. Together they let it read and edit files, run commands, search codebases and fetch web content."
+   },
+   {
+    "question": "How do you open a terminal on a Mac?",
+    "options": [
+     "Open the Start menu and run PowerShell",
+     "Press Command (⌘) + Space, type Terminal and press Enter",
+     "Run `claude` from the Dock",
+     "Open Salesforce Setup"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "On a Mac you use Spotlight Search (Command + Space) and open Terminal. PowerShell is for Windows."
+   },
+   {
+    "question": "Which install guide should a Solutions Engineer (SE) follow?",
+    "options": [
+     "Installing Claude Code for Solutions & Distribution Teams (FY27 Solutions AI Tooling Hub)",
+     "Claude Code for FDEs",
+     "T&P Claude Code Getting Started Guide",
+     "Installing Claude Code (For Non-T&P)"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "SEs use the canvas 'Installing Claude Code for Solutions & Distribution Teams'. The others are for FDEs, T&P and non-T&P roles."
+   },
+   {
+    "question": "Which statements about extending Claude Code are true?",
+    "options": [
+     "Skills add reusable knowledge and invocable workflows.",
+     "Claude Code cannot be extended.",
+     "Claude Code can run commands on your PC.",
+     "Claude Code only works with the desktop app."
+    ],
+    "correct": [
+     0,
+     2
+    ],
+    "explanation": "Skills are an extension mechanism, and Claude Code can run commands on your PC. It can be extended, and in this unit the CLI is the focus, not only the desktop app."
+   },
+   {
+    "question": "In the example in this unit, what is the project-specific folder name?",
+    "options": [
+     "`claude-projects`",
+     "`pronto-demo-org`",
+     "`yourusername`",
+     "`Users`"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "`claude-projects` is the general projects folder. `pronto-demo-org` is created inside it for the current project."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

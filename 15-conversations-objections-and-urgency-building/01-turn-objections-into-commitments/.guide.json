@@ -1,0 +1,197 @@
+{
+ "guide": {
+  "overview": "This unit teaches you to reframe customer objections during the COMMIT phase of an Agentforce deal. An objection is not a rejection. It is a request for reassurance, meaning the customer doesn't yet have enough confidence to say yes. The unit covers the four objections behind most COMMIT-phase stalls: AI trust / data security, ROI / business case, implementation complexity, and change management / adoption. It also shows how to find the need underneath each one and address it directly. It ends with a prompt for preparing for your next call using the Agentforce Objections and Urgency Coach skill. Estimated time: about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "The objection isn't the problem",
+    "points": [
+     "In the COMMIT phase the use case is defined and the executive sponsor is interested. Then the conversation shifts to concerns such as data security, unclear ROI for the CFO, or IT bandwidth.",
+     "Most sellers treat objections as obstacles. The unit says they are signals.",
+     "When a customer raises an objection, they are not saying no. They are saying: I don't have enough confidence to say yes yet.",
+     "This reframe matters more than any objection-handling script.",
+     "A seller who hears rejection walks away or gets defensive. A seller who hears a confidence gap asks a better question, provides a specific proof point, and advances the deal."
+    ]
+   },
+   {
+    "heading": "The four objections that stall Agentforce deals",
+    "points": [
+     "Four objections account for the vast majority of COMMIT-phase deal stalls, and each has a pattern underneath it.",
+     "AI trust / data security: the customer is really saying 'I don't know if I can trust this to behave predictably with our data.' They are asking for architectural specifics, not reassurance.",
+     "ROI / business case: the customer is really saying 'I can't justify this internally without harder numbers.' They are asking for a business case their CFO can approve.",
+     "Implementation complexity: the customer is really saying 'This looks like a big lift that will distract my team.' They are asking for a scope that fits their bandwidth.",
+     "Change management / adoption: the customer is really saying 'My team won't use this even if we buy it.' They are asking for evidence that real teams have actually used this.",
+     "The framework is to identify the underlying need, then address that need directly."
+    ]
+   },
+   {
+    "heading": "Prepare for your next COMMIT-phase call",
+    "points": [
+     "Before a meeting where objections are likely, prompt the Agentforce Objections and Urgency Coach skill with the account name, the likely objection type, the industry, and the buyer's role or title.",
+     "Ask it for the strongest response and the question to ask to advance the deal.",
+     "The skill suggests the response framing, the most relevant proof point, and the question that moves the conversation forward.",
+     "You don't need to build this from scratch. You need to walk in prepared."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "COMMIT phase",
+    "definition": "The late stage of an Agentforce deal. The use case is defined and the executive sponsor is interested, but objections can stall the deal."
+   },
+   {
+    "term": "Objection",
+    "definition": "A signal that the customer lacks confidence to say yes yet. It is a request for reassurance, not a rejection."
+   },
+   {
+    "term": "AI trust / data security objection",
+    "definition": "A concern about whether the AI will behave predictably with the customer's data. It calls for architectural specifics."
+   },
+   {
+    "term": "ROI / business case objection",
+    "definition": "A concern that the value can't be justified internally. It calls for a business case the CFO can approve."
+   },
+   {
+    "term": "Implementation complexity objection",
+    "definition": "A concern that the project is a big lift that will distract the team. It calls for a scope that fits their bandwidth."
+   },
+   {
+    "term": "Change management / adoption objection",
+    "definition": "A concern that the team won't use the product even if it is bought. It calls for evidence that real teams have used it."
+   },
+   {
+    "term": "Agentforce Objections and Urgency Coach skill",
+    "definition": "A skill you prompt to get response framing, the most relevant proof point, and an advancing question for a likely objection."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why an objection is a request for reassurance, not a rejection.",
+   "I can name the four COMMIT-phase objections: AI trust / data security, ROI / business case, implementation complexity, and change management / adoption.",
+   "I can state what the customer is really saying behind each objection.",
+   "I can state what each objection is asking for: architectural specifics, a CFO-approvable business case, a scope that fits bandwidth, and evidence of real team usage.",
+   "I can apply the framework of identifying the underlying need and then addressing it directly.",
+   "I can write a prompt for the Agentforce Objections and Urgency Coach skill."
+  ],
+  "quiz": [
+   {
+    "question": "What fundamental change is required when a seller hears a customer objection during the COMMIT phase?",
+    "options": [
+     "To treat the objection as a sign that the deal is stalling.",
+     "To view the objection as a signal that the customer is not ready to buy.",
+     "To treat the objection as a request for reassurance, not a rejection.",
+     "To immediately provide a specific proof point without asking a question."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit says an objection means the customer lacks confidence to say yes yet, so it is a request for reassurance, not a rejection. The other options still read the objection as a stall or a no. Option 4 skips the better question the seller should ask."
+   },
+   {
+    "question": "Which of the following is one of the four core objections that account for the majority of Agentforce deal stalls in the COMMIT phase?",
+    "options": [
+     "Concerns about product pricing.",
+     "Questions about whether the use case is defined.",
+     "Concerns about change management / adoption.",
+     "Lack of an interested executive sponsor."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The four objections are AI trust / data security, ROI / business case, implementation complexity, and change management / adoption. The use case is already defined and the sponsor interested by the COMMIT phase, and pricing is not one of the four."
+   },
+   {
+    "question": "A customer says, 'The ROI isn't clear enough to take to our CFO.' What are they really asking for?",
+    "options": [
+     "A business case their CFO can approve.",
+     "Architectural specifics about the AI.",
+     "A smaller scope that fits their IT bandwidth.",
+     "Evidence that real teams use the product."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The ROI objection means 'I can't justify this internally without harder numbers', so the need is a CFO-approvable business case. The other options match the other three objections."
+   },
+   {
+    "question": "Which underlying need does the AI trust / data security objection express?",
+    "options": [
+     "Harder numbers for a business case",
+     "Architectural specifics, not reassurance",
+     "A lighter implementation scope",
+     "Proof of adoption by real teams"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The customer doesn't know whether they can trust the AI to behave predictably with their data. They want architectural specifics rather than general reassurance."
+   },
+   {
+    "question": "Which objection is paired with the statement 'This looks like a big lift that will distract my team'?",
+    "options": [
+     "AI trust / data security",
+     "ROI / business case",
+     "Implementation complexity",
+     "Change management / adoption"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A big lift that distracts the team is the implementation complexity objection. It asks for a scope that fits the customer's bandwidth."
+   },
+   {
+    "question": "What does a seller who hears a confidence gap do, according to the unit?",
+    "options": [
+     "Walks away or gets defensive",
+     "Asks a better question, provides a specific proof point, and advances the deal",
+     "Waits for the customer to raise the issue again",
+     "Relies on a standard objection-handling script"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Walking away or getting defensive is what happens when a seller hears rejection. The unit says the reframe matters more than any script."
+   },
+   {
+    "question": "Which objection is best answered with evidence that real teams have actually used the product?",
+    "options": [
+     "Change management / adoption",
+     "ROI / business case",
+     "AI trust / data security",
+     "Implementation complexity"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The adoption objection means 'My team won't use this even if we buy it', so the customer needs evidence of real team usage."
+   },
+   {
+    "question": "What is the framework for handling the four objections?",
+    "options": [
+     "Lower the price, then ask for the close",
+     "Identify the underlying need, then address that need directly",
+     "Escalate to the executive sponsor immediately",
+     "Wait until the customer stops raising objections"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states the framework as identifying the underlying need and then addressing it directly."
+   },
+   {
+    "question": "Which details should you include when prompting the Agentforce Objections and Urgency Coach skill to prepare for a call?",
+    "options": [
+     "Account name, likely objection type, industry, and buyer's role or title",
+     "Only the customer's budget",
+     "Only the product name",
+     "The competitor's pricing"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The prompt template asks for the account name, objection type, industry, and buyer role or title. It asks for the strongest response and a question to advance the deal."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

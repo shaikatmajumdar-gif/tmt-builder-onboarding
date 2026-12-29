@@ -1,0 +1,219 @@
+{
+ "guide": {
+  "overview": "This unit explains how Data Shares let Data 360 expose data to external platforms such as Snowflake, Databricks and Amazon Redshift without copying it. You learn what a Data Share contains, the platform limits to design around (100 data shares, 20 targets, 250 objects per share), how network authentication differs between Snowflake and Redshift, and how external queries are billed. You also learn how to remove the compute cost by keeping the target and Data 360 on the same cloud (AWS) and in the same region.",
+  "key_learnings": [
+   {
+    "heading": "What a Data Share is",
+    "points": [
+     "A Data Share is a secure collection of data lake objects (DLOs), data model objects (DMOs) and calculated insight objects (CIOs).",
+     "External systems query the shared objects without any data being moved out of Data 360. This is zero-copy.",
+     "Example: a marketing audience segment materialized into a DMO can be exposed to Snowflake, Databricks or Amazon Redshift.",
+     "Benefits: no complex or fragile ETL pipelines, and external platforms always query a single source of truth."
+    ]
+   },
+   {
+    "heading": "Scale and volume limits",
+    "points": [
+     "A single Data 360 org supports a maximum of 100 data shares.",
+     "A single org supports a maximum of 20 data share targets. Salesforce Data 360 targets are excluded from this count.",
+     "Each data share can contain a maximum of 250 objects.",
+     "Strategic implication: don't expose raw DLOs 1:1 if you have thousands of source tables. Use the harmonization layer to combine data into refined, normalized DMOs or aggregated Calculated Insights, then share those consolidated objects to stay well under 250."
+    ]
+   },
+   {
+    "heading": "Network authentication by target",
+    "points": [
+     "Snowflake, new implementations: create a Snowflake V2 data share target using the Enrollment ID generated in Snowflake. Migrate any legacy targets to Snowflake V2.",
+     "Legacy Snowflake targets can no longer be created. They used Snowflake Secure Data Sharing (SDS). They required Private Connect for Data 360, or temporarily allowlisting Data 360 public IP addresses so Data 360 could reach the OAuth API endpoints.",
+     "Salesforce Private Connect is a separate product and isn't compatible with Data 360.",
+     "Amazon Redshift: its Data Share implementation does not require Private Connect for Data 360."
+    ]
+   },
+   {
+    "heading": "Billing and cost optimization",
+    "points": [
+     "External queries consume Data Services credits under the Data Federation or Sharing Rows Accessed usage type. Under the Flex Credits model they consume Flex Credits under the Data 360 Zero Copy Sharing-Out usage type. Which applies depends on the customer's licensing model.",
+     "Usage is based on the number of rows returned to fulfill the external query, not the total rows stored. It depends on how the query is structured.",
+     "The Data Federation or Sharing Rows Accessed usage type applies only to cross-cloud and cross-region queries.",
+     "If the Data Share target and Data 360 are on the same cloud (AWS) and in the same region, no credits are consumed for rows accessed.",
+     "For legacy Snowflake targets that used Private Connect for Data 360, about 1 credit was consumed only at initial target creation. No further Private Connect credits were consumed, regardless of data volume."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data Share",
+    "definition": "A secure collection of DLOs, DMOs and CIOs that lets external systems query Data 360 data without moving it."
+   },
+   {
+    "term": "Zero copy",
+    "definition": "Accessing data in place without replicating it or building ETL pipelines."
+   },
+   {
+    "term": "DLO",
+    "definition": "Data lake object, a storage object in Data 360."
+   },
+   {
+    "term": "DMO",
+    "definition": "Data model object, a harmonized object in the Data 360 data model."
+   },
+   {
+    "term": "CIO",
+    "definition": "Calculated insight object, an aggregated or calculated metric object."
+   },
+   {
+    "term": "Data share target",
+    "definition": "The external destination, such as Snowflake or Redshift, that receives access to a Data Share. An org supports up to 20, excluding Salesforce Data 360 targets."
+   },
+   {
+    "term": "Snowflake V2 data share target",
+    "definition": "The target type used for new Snowflake implementations. It is created with the Enrollment ID generated in Snowflake."
+   },
+   {
+    "term": "Private Connect for Data 360",
+    "definition": "The private connectivity option that legacy Snowflake SDS targets required. It is separate from, and not compatible with, Salesforce Private Connect."
+   },
+   {
+    "term": "Data Federation or Sharing Rows Accessed",
+    "definition": "A usage type billed in Data Services credits, based on rows returned for external queries. It applies only to cross-cloud and cross-region queries."
+   },
+   {
+    "term": "Data 360 Zero Copy Sharing-Out",
+    "definition": "The usage type under which Flex Credits are consumed for external data share queries."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three object types a Data Share can contain: DLOs, DMOs and CIOs.",
+   "Recall the limits: 100 data shares, 20 targets (excluding Data 360 targets), 250 objects per share.",
+   "Explain why you consolidate into DMOs or CIOs rather than sharing raw DLOs 1:1.",
+   "Know that new Snowflake targets use Snowflake V2 with an Enrollment ID.",
+   "Know that legacy Snowflake targets needed Private Connect for Data 360 or temporary IP allowlisting.",
+   "Know that Redshift doesn't require Private Connect for Data 360.",
+   "Explain that billing is based on rows returned, not rows stored.",
+   "Know that same cloud (AWS) plus same region means no rows-accessed credits."
+  ],
+  "quiz": [
+   {
+    "question": "Which Data 360 objects can be securely exposed to an external platform via a Data Share?",
+    "options": [
+     "Only standard Data Lake Objects (DLOs).",
+     "Unstructured Data Lake Objects (UDLOs) and Search Indexes.",
+     "Data Lake Objects (DLOs), Data Model Objects (DMOs), and Calculated Insight Objects (CIOs).",
+     "Only Real-Time Data Graphs."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A Data Share is a collection of DLOs, DMOs and CIOs. It is not limited to DLOs, and the source doesn't list UDLOs, Search Indexes or Real-Time Data Graphs."
+   },
+   {
+    "question": "When architecting a Data Share solution, what is the strict platform limit for the number of objects you can expose in a single data share?",
+    "options": [
+     "100 objects",
+     "250 objects",
+     "500 objects",
+     "Unlimited objects"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Each data share supports a maximum of 250 objects. The 100 figure is the maximum number of data shares per org."
+   },
+   {
+    "question": "How can an architect eliminate the credit consumption associated with the Data Federation or Sharing Rows Accessed usage type for an external data share?",
+    "options": [
+     "By limiting the Data Share to a maximum of 250 objects.",
+     "By using a Customer Data Platform license instead of a Data 360 license.",
+     "By ensuring the Data Share is executed using a batch data pipeline during off-peak hours.",
+     "By ensuring the Data Share target and Data 360 are hosted on the same cloud and within the same region."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The usage type applies only to cross-cloud and cross-region queries. With the target and Data 360 on the same cloud (AWS) and in the same region, no rows-accessed credits are consumed. The other options don't affect billing."
+   },
+   {
+    "question": "What is the maximum number of data shares a single Data 360 org supports?",
+    "options": [
+     "20",
+     "100",
+     "250",
+     "1,000"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "An org supports 100 data shares. 20 is the target limit and 250 is the per-share object limit."
+   },
+   {
+    "question": "How do you create a new Snowflake data share target?",
+    "options": [
+     "Create a Snowflake V2 target using the Enrollment ID generated in Snowflake.",
+     "Create a legacy SDS target and allowlist public IPs.",
+     "Use Salesforce Private Connect.",
+     "Export the DMO to CSV and load it into Snowflake."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "New implementations use Snowflake V2 with an Enrollment ID. Legacy targets can no longer be created, and Salesforce Private Connect isn't compatible with Data 360."
+   },
+   {
+    "question": "Which statements about network requirements are true?",
+    "options": [
+     "Redshift data shares don't require Private Connect for Data 360.",
+     "Legacy Snowflake SDS targets required Private Connect for Data 360 or temporary allowlisting of Data 360 public IPs.",
+     "Salesforce Private Connect is compatible with Data 360.",
+     "All targets require allowlisting permanently."
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Redshift doesn't need Private Connect for Data 360. Legacy Snowflake needed it or temporary IP allowlisting. Salesforce Private Connect is a separate product and not compatible with Data 360."
+   },
+   {
+    "question": "What is external-query usage under the Data Federation or Sharing Rows Accessed usage type based on?",
+    "options": [
+     "The total number of rows stored in the source object",
+     "The number of rows returned to fulfill the external request",
+     "The number of objects in the data share",
+     "The number of data share targets"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Usage depends on rows returned for the query, so it is almost never equal to the total stored rows."
+   },
+   {
+    "question": "You have thousands of source tables to share with a partner. What is the recommended approach?",
+    "options": [
+     "Share every raw DLO 1:1 across several shares.",
+     "Harmonize into refined DMOs or aggregated Calculated Insights and share those.",
+     "Increase the 250-object limit through settings.",
+     "Copy the data to the partner with ETL."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Consolidating via the harmonization layer keeps you well below the 250-object limit and avoids ETL. The limit is a hard limit that you can't change."
+   },
+   {
+    "question": "Under which usage type are Flex Credits consumed for external data share queries?",
+    "options": [
+     "Data 360 Zero Copy Sharing-Out",
+     "Data Federation or Sharing Rows Accessed",
+     "Private Connect",
+     "Streaming Data Pipeline"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Flex Credits are consumed under the Data 360 Zero Copy Sharing-Out usage type. Data Services credits apply under the Data Federation or Sharing Rows Accessed usage type."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

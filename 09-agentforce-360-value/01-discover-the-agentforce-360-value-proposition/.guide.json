@@ -1,0 +1,245 @@
+{
+ "guide": {
+  "overview": "This unit teaches you how to position Agentforce as a digital workforce rather than software. It covers the core value proposition (humans with agents drive customer success together), the three pillars of value (speed to market, measurable business impact, enterprise-grade trust), customer proof points (TASC, Asymbl, Salesforce as Customer Zero, Pandora), the platform advantages that differentiate Agentforce, a three-bucket value quantification framework (cost avoidance, revenue enhancement, risk mitigation), and a messaging toolkit with an opener, differentiator and close.",
+  "key_learnings": [
+   {
+    "heading": "Core value proposition",
+    "points": [
+     "You are selling a workforce, not software: Agentforce is a shift from traditional AI assistance to autonomous digital labor.",
+     "Traditional AI waits for a prompt. Agentforce agents perceive, decide, act and learn without constant human oversight.",
+     "Core philosophy: humans with agents drive customer success together. Agents are digital teammates that work 24/7 and augment people. They do not replace them."
+    ]
+   },
+   {
+    "heading": "Three pillars of value",
+    "points": [
+     "Speed to Market: results in weeks, not quarters (competitors need months or years). Stats: 16x faster than DIY AI approaches, 75% more accurate agent deployments, 90% reduction in prompt engineering time.",
+     "Measurable Business Impact: sales velocity of a 30% increase in sales revenue and a 29% increase in pipeline. Service efficiency of a 63% reduction in call volumes. Pandora reached 60% autonomous case deflection.",
+     "Enterprise-Grade Trust: security is the ultimate dealbreaker. Agentforce is built on a zero-copy architecture with thoughtful guardrails and deep compliance capabilities, so it is safe for highly regulated industries."
+    ]
+   },
+   {
+    "heading": "Proof points: real-world transformation",
+    "points": [
+     "When a prospect asks 'Does it work?', answer with facts.",
+     "TASC outsourcing: 6x increase in email response rates and 20% increase in marketing-attributed leads, using Agentforce for lead sourcing.",
+     "Asymbl: $575K annual cost savings, 427% increase in targeted engagement, 5x increase in sales pipeline coverage with just 1 SDR.",
+     "Salesforce (Customer Zero): 2.2 million cases resolved, over $100M in savings and $130M contributed pipeline. Agentforce on Help.Salesforce.com has handled 4.3M+ conversations at a 70% resolution rate. 75,000 employees use Slackbot daily."
+    ]
+   },
+   {
+    "heading": "Platform advantage: why we win",
+    "points": [
+     "Competitors offer fragmented point solutions that create technology debt. Agentforce wins through complete integration.",
+     "Unified data: built on Data 360 with complete Customer 360 access.",
+     "Cross-cloud intelligence: service agents learn from sales data and vice versa.",
+     "Ecosystem: 9,000+ apps on AgentExchange, versus the limited integrations of competitors.",
+     "Market leadership: highest overall score of 90.9 in the Agentic AI Platforms for Enterprise category (Futurum Research)."
+    ]
+   },
+   {
+    "heading": "Value quantification framework",
+    "points": [
+     "Cost avoidance: hours saved, reduced hiring needs, elimination of manual processes.",
+     "Revenue enhancement: faster lead response, improved conversion rates, expanded coverage.",
+     "Risk mitigation: consistent service quality, compliance adherence, reduced human error."
+    ]
+   },
+   {
+    "heading": "Value messaging toolkit",
+    "points": [
+     "Opener: Agentforce transforms your business into an agentic enterprise where digital teammates work alongside humans to deliver customer success and measurable ROI in weeks, not quarters.",
+     "Differentiator: unlike DIY approaches that take months or point solutions that create tech debt, Agentforce delivers enterprise-ready agents backed by the #1 CRM. Agentforce ARR (including AI offerings, Slackbot and Headless 360) exceeded $1.5B in Q2 FY27, growing more than 240% YoY. In Q3 FY27, customers consumed 7.2B Agentic Work Units, and 15.2B have been delivered to date.",
+     "Close: the question isn't whether AI will transform your industry. It's whether you'll lead that transformation with proven technology or follow with untested solutions."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce",
+    "definition": "Salesforce's platform of autonomous digital agents that perceive, decide, act and learn, working alongside humans."
+   },
+   {
+    "term": "Zero-copy architecture",
+    "definition": "The architecture Agentforce is built on that underpins its enterprise-grade security and trust."
+   },
+   {
+    "term": "Customer Zero",
+    "definition": "Salesforce's own use of Agentforce, used as proof of results."
+   },
+   {
+    "term": "AgentExchange",
+    "definition": "Ecosystem with 9,000+ apps available to Agentforce customers."
+   },
+   {
+    "term": "Data 360",
+    "definition": "The unified data foundation on which Agentforce is built, giving complete Customer 360 access."
+   },
+   {
+    "term": "Cost avoidance",
+    "definition": "ROI bucket covering hours saved, reduced hiring needs and eliminated manual processes."
+   },
+   {
+    "term": "Revenue enhancement",
+    "definition": "ROI bucket covering faster lead response, better conversion and expanded coverage."
+   },
+   {
+    "term": "Risk mitigation",
+    "definition": "ROI bucket covering consistent service quality, compliance adherence and reduced human error."
+   },
+   {
+    "term": "Agentic Work Units",
+    "definition": "A measure of work delivered by agents: 7.2B consumed in Q3 FY27 and 15.2B delivered to date."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain 'a workforce, not software' and the humans-with-agents philosophy.",
+   "Recall the three pillars and their key stats.",
+   "Cite TASC, Asymbl, Pandora and Customer Zero results correctly.",
+   "List the platform advantages, including 9,000+ AgentExchange apps and the Futurum score of 90.9.",
+   "Name the three ROI buckets with examples.",
+   "Recall the opener, differentiator and close of the messaging toolkit."
+  ],
+  "quiz": [
+   {
+    "question": "A service organization is evaluating Agentforce to improve their customer support operations. Based on documented customer results, what measurable outcome can they expect?",
+    "options": [
+     "30% increase in sales revenue and 29% increase in pipeline coverage",
+     "16x faster deployment compared to traditional AI implementations",
+     "63% reduction in call volumes with significant autonomous case deflection",
+     "427% increase in targeted engagement with reduced staffing requirements"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The service efficiency results are a 63% reduction in call volumes and autonomous case deflection (Pandora 60%). The 30%/29% figures are sales results, 16x is a speed-to-market stat, and 427% is Asymbl's sales engagement result."
+   },
+   {
+    "question": "Which are the three pillars of value for Agentforce?",
+    "options": [
+     "Speed to Market, Measurable Business Impact, Enterprise-Grade Trust",
+     "Cost avoidance, Revenue enhancement, Risk mitigation",
+     "Unified data, Ecosystem, Market leadership",
+     "Opener, Differentiator, Close"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The three pillars are speed to market, measurable business impact and enterprise-grade trust. The other options are the ROI framework, platform advantages and messaging toolkit."
+   },
+   {
+    "question": "Which three buckets make up the value quantification framework?",
+    "options": [
+     "Cost avoidance, revenue enhancement, risk mitigation",
+     "Speed, accuracy, trust",
+     "Sales, service, marketing",
+     "Data, apps, leadership"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "ROI is categorized as cost avoidance, revenue enhancement and risk mitigation."
+   },
+   {
+    "question": "Which statement best captures the core philosophy of Agentforce?",
+    "options": [
+     "Agents replace human workers",
+     "Humans with agents drive customer success together",
+     "AI should only respond when prompted",
+     "Agents work only during business hours"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce augments people with digital teammates that work 24/7. It does not replace them, and it acts autonomously rather than waiting for prompts."
+   },
+   {
+    "question": "Which results are attributed to Asymbl?",
+    "options": [
+     "$575K annual cost savings",
+     "427% increase in targeted engagement",
+     "6x increase in email response rates",
+     "5x increase in sales pipeline coverage with just 1 SDR"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Asymbl achieved $575K savings, 427% more targeted engagement and 5x pipeline coverage with 1 SDR. The 6x email response rate belongs to TASC."
+   },
+   {
+    "question": "What supports the Enterprise-Grade Trust pillar?",
+    "options": [
+     "Zero-copy architecture with guardrails and compliance capabilities",
+     "Months of custom development",
+     "Limited integrations",
+     "Reliance on manual prompt engineering"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce is built on a zero-copy architecture with guardrails and deep compliance capabilities, making it safe for regulated industries."
+   },
+   {
+    "question": "Which are speed-to-market statistics for Agentforce?",
+    "options": [
+     "16x faster than DIY AI approaches",
+     "75% more accurate agent deployments",
+     "90% reduction in prompt engineering time",
+     "63% reduction in call volumes"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three are speed-to-market stats. The 63% call volume reduction is a service efficiency result under measurable business impact."
+   },
+   {
+    "question": "Which Customer Zero result is correct for Help.Salesforce.com?",
+    "options": [
+     "4.3M+ conversations at a 70% resolution rate",
+     "2.2 million conversations at 90%",
+     "75,000 conversations at 60%",
+     "$130M in savings"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce on Help.Salesforce.com has handled 4.3M+ conversations at a 70% resolution rate. The 2.2 million figure is cases resolved overall, and $130M is pipeline contribution."
+   },
+   {
+    "question": "A customer worries about hiring costs and manual processes. Which ROI bucket applies?",
+    "options": [
+     "Cost avoidance",
+     "Revenue enhancement",
+     "Risk mitigation",
+     "Market leadership"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Cost avoidance covers hours saved, reduced hiring needs and elimination of manual processes."
+   },
+   {
+    "question": "Which are part of the platform advantage that lets Agentforce win against fragmented point solutions?",
+    "options": [
+     "Unified data on Data 360 with Customer 360 access",
+     "Cross-cloud intelligence",
+     "9,000+ apps on AgentExchange",
+     "Technology debt from multiple point tools"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Unified data, cross-cloud intelligence and the AgentExchange ecosystem are advantages. Technology debt is what point solutions create."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

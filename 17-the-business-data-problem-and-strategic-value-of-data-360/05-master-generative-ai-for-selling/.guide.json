@@ -1,0 +1,227 @@
+{
+ "guide": {
+  "overview": "This unit shows how an Account Executive (AE) can use generative AI through Slackbot, described as a \"Digital Chief of Staff\", at every stage of the sales cycle. Slackbot takes on administrative work and data synthesis. That leaves you more time for building relationships and closing deals. The unit gives repeatable prompt templates for four areas: strategic research and account planning, insight-led discovery, objection handling and negotiation, and Data 360 research. The central message is that AI does not replace the human element of selling. It amplifies it by helping you research faster, personalize deeper and handle objections sharper.",
+  "key_learnings": [
+   {
+    "heading": "Why generative AI matters in selling",
+    "points": [
+     "Winning is no longer only about having the best product. It is about providing the most contextual value in the shortest amount of time.",
+     "Slackbot acts as a \"Digital Chief of Staff\". It offloads administrative burdens and data synthesis so you can focus on relationships and closing deals.",
+     "Learning objectives: articulate the value of generative AI in personalizing customer engagement and communication, and apply generative AI prompts to research, discovery and objection handling across the sales cycle."
+    ]
+   },
+   {
+    "heading": "Strategic Research & Account Planning",
+    "points": [
+     "Goal: know the account better than they know themselves before you pick up the phone. Slackbot helps you cut through the noise of annual reports and 10-Ks.",
+     "The prompt template sets your role (an AE at Salesforce) and the target company. It names a source (Earnings Call, Annual Report or News) and asks for the top three business priorities for the fiscal year. It also asks how a CRM transformation could help achieve those specific goals.",
+     "It specifies the output format, a bulleted list for an executive briefing."
+    ]
+   },
+   {
+    "heading": "Insight-Led Discovery",
+    "points": [
+     "The goal of discovery is to uncover the \"pain behind the pain\".",
+     "Use Slackbot to brainstorm questions that challenge the prospect's current way of thinking.",
+     "The template gives the job title of the person you will meet and what they currently use (a competitor tool or spreadsheets). It asks for 5 \"provocative\" discovery questions that highlight risks such as data silos or lack of real-time visibility, and that push the prospect to think about the cost of inaction."
+    ]
+   },
+   {
+    "heading": "Objection Handling & Negotiation",
+    "points": [
+     "Confidence in the final hour comes from practice. Slackbot serves as a sparring partner to prepare for the \"No\".",
+     "The template asks Slackbot to act as a skeptical CFO at a company facing budget cuts, with you proposing a Salesforce expansion.",
+     "You provide your value proposition. Slackbot gives the three hardest objections about ROI and Total Cost of Ownership (TCO). After you respond to each, it gives feedback on how to make your argument more financially compelling.",
+     "This is a low-stakes environment for practice."
+    ]
+   },
+   {
+    "heading": "Data 360 Research",
+    "points": [
+     "Data 360 offers a robust suite of tools. Slackbot can help map these technical features to core business challenges and uncover opportunities.",
+     "The example prompt asks Slackbot to explain the differences between structured and unstructured data. It also asks what challenges an organization faces with data in different structures and different locations."
+    ]
+   },
+   {
+    "heading": "Summary and benefits",
+    "points": [
+     "AI amplifies the human element of sales. It does not replace it.",
+     "Research faster to show up as a strategic advisor.",
+     "Personalize deeper to cut through digital clutter.",
+     "Handle objections sharper by practicing in a low-stakes environment.",
+     "The AEs who lead the pack will be those who leverage AI to work the smartest, not only the hardest.",
+     "Resources: the article \"Meet Slackbot, Your New Agentic Work OS BFF\", the Slack Canvas \"Welcome to Slackbot\" and the Slack Canvas \"The Most Stealable Prompts for Every Team\"."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Slackbot",
+    "definition": "The generative AI assistant used in this unit as a \"Digital Chief of Staff\" across the sales cycle."
+   },
+   {
+    "term": "Digital Chief of Staff",
+    "definition": "The role Slackbot plays. It takes on administrative work and data synthesis so sellers can focus on relationships and closing deals."
+   },
+   {
+    "term": "AE",
+    "definition": "Account Executive, the sales role the prompts are written for."
+   },
+   {
+    "term": "Pain behind the pain",
+    "definition": "The deeper underlying business problem that discovery aims to uncover, beyond the surface issue the prospect states."
+   },
+   {
+    "term": "Cost of inaction",
+    "definition": "The risk or loss a prospect faces by not changing. Provocative discovery questions encourage them to consider it."
+   },
+   {
+    "term": "TCO",
+    "definition": "Total Cost of Ownership. Together with ROI, it is a focus of the hardest CFO objections."
+   },
+   {
+    "term": "Structured vs unstructured data",
+    "definition": "Two data formats that Data 360 research prompts ask Slackbot to compare, including the challenges of data in different structures and locations."
+   },
+   {
+    "term": "10-K",
+    "definition": "An annual report that Slackbot can help you digest during account research."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why Slackbot is called a \"Digital Chief of Staff\".",
+   "I can recall the four prompt areas: research, discovery, objection handling and Data 360 research.",
+   "I can list the parts of a good research prompt: role, company, source, top three priorities, CRM link and output format.",
+   "I can explain \"pain behind the pain\" and \"cost of inaction\".",
+   "I can describe the skeptical CFO roleplay, covering ROI, TCO and feedback.",
+   "I can state the three summary benefits: research faster, personalize deeper and handle objections sharper.",
+   "I know AI amplifies sellers and does not replace them."
+  ],
+  "quiz": [
+   {
+    "question": "In the context of Strategic Research & Account Planning, how should a sales professional use Slackbot to prepare for an executive briefing?",
+    "options": [
+     "By asking it to write a generic cold email to the CEO.",
+     "By having it analyze earnings reports to identify the company's top business priorities.",
+     "By using it to auto-dial the prospect's personal phone number.",
+     "By prompting it to generate a list of 50 random competitors."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The research prompt asks Slackbot to use earnings calls, annual reports or news to identify the top three business priorities and link them to a CRM transformation. A generic email, auto-dialing and random competitor lists do not prepare an executive briefing."
+   },
+   {
+    "question": "How can you use Slackbot to assist with Objection Handling & Negotiation?",
+    "options": [
+     "Use it as a sparring partner to simulate a skeptical stakeholder (like a CFO).",
+     "Use it to generate a generic discount code for every client.",
+     "Use it to record the client without their permission.",
+     "Use it to draft a resignation letter if the deal fails."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit positions Slackbot as a sparring partner. It plays a skeptical CFO, raises hard ROI and TCO objections and gives feedback on your responses. The other options are not part of the unit's approach."
+   },
+   {
+    "question": "What does the unit call Slackbot's role for a seller?",
+    "options": [
+     "Digital Chief of Staff",
+     "Replacement account executive",
+     "Automated billing system",
+     "Customer support agent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Slackbot is described as a \"Digital Chief of Staff\" that offloads administrative work and data synthesis. It amplifies the seller and does not replace them."
+   },
+   {
+    "question": "Which elements does the Strategic Research prompt include? Select all that apply.",
+    "options": [
+     "Your role and the target company",
+     "A source such as an earnings call, annual report or news",
+     "A requested output format, such as a bulleted list for an executive briefing",
+     "A request to bypass the prospect's security"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The template states the role, the company and the source. It asks for the top three priorities and specifies a bulleted executive briefing format. Bypassing security is not part of it."
+   },
+   {
+    "question": "What is the goal of Insight-Led Discovery?",
+    "options": [
+     "To quickly present pricing",
+     "To uncover the \"pain behind the pain\"",
+     "To avoid asking questions",
+     "To list competitor weaknesses only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Discovery aims to uncover the pain behind the pain. Slackbot helps brainstorm provocative questions that challenge the prospect's thinking."
+   },
+   {
+    "question": "Which request fits the discovery prompt template?",
+    "options": [
+     "Five provocative questions highlighting risks like data silos and encouraging thought about the cost of inaction",
+     "A full contract draft",
+     "A list of the prospect's personal contacts",
+     "A script that avoids all questions"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The template asks for 5 provocative discovery questions about risks such as data silos or lack of real-time visibility, and about the cost of inaction."
+   },
+   {
+    "question": "In the objection-handling prompt, which topics does the simulated CFO focus on?",
+    "options": [
+     "Brand colors and logos",
+     "ROI and Total Cost of Ownership (TCO)",
+     "Employee vacation policy",
+     "Social media metrics"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The CFO gives the three hardest objections about ROI and TCO. After each of your responses, it gives feedback to make your argument more financially compelling."
+   },
+   {
+    "question": "What is the purpose of the Data 360 Research prompt in this unit?",
+    "options": [
+     "To map technical features to business challenges, for example by comparing structured and unstructured data and the challenges of data in different locations",
+     "To delete unstructured data",
+     "To replace Data 360 with Slackbot",
+     "To generate invoices"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Slackbot is used to map Data 360 technical features to core business challenges and uncover opportunities. The example asks about structured versus unstructured data and the challenges of different structures and locations."
+   },
+   {
+    "question": "Which are benefits of using Slackbot in selling, according to the summary? Select all that apply.",
+    "options": [
+     "Research faster to show up as a strategic advisor",
+     "Personalize deeper to cut through digital clutter",
+     "Handle objections sharper by practicing in a low-stakes environment",
+     "Remove the human element from sales"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The summary lists these three benefits. The unit says AI amplifies the human element and does not replace it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

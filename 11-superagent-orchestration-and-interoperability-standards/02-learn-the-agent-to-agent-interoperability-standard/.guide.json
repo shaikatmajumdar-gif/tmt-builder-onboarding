@@ -1,0 +1,193 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Agent2Agent (A2A) protocol, an open interoperability standard that lets autonomous AI agents built on different platforms (Salesforce, Google Cloud, AWS Bedrock, OpenAI) discover, authenticate, and collaborate without one-off custom integration logic. You compare the traditional integration approach with the A2A approach across integration, discovery, and agility. You also learn the value pitch for positioning Agentforce as the primary orchestrator of a customer's entire AI workforce, not just the agents built in Salesforce.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Define the A2A protocol and explain how it lets autonomous agents on different platforms discover, authenticate, and collaborate without custom integration logic.",
+     "Compare the traditional approach to cross-platform agent integration with the A2A approach across integration, discovery, and agility.",
+     "Apply the A2A value pitch to position Agentforce as the primary orchestrator of a customer's entire AI workforce."
+    ]
+   },
+   {
+    "heading": "Customer collaboration beyond Salesforce",
+    "points": [
+     "Customers do not only use Salesforce AI. They also have agents built on Google Cloud, AWS Bedrock, and OpenAI.",
+     "In the past, getting these different agents to talk to each other required complex, one-off custom integration logic.",
+     "The Agent2Agent (A2A) protocol changes this."
+    ]
+   },
+   {
+    "heading": "A2A: the universal handshake",
+    "points": [
+     "A2A is an open interoperability standard that enables autonomous AI agents to discover, authenticate, and collaborate across different organizations and platforms.",
+     "Standardized discovery: agents can find and interact with each other without manual, hard-coded connections.",
+     "Vendor agnostic: A2A works as a universal handshake. Agents negotiate tasks and solve problems together, whether they were built on Salesforce, Google, or AWS.",
+     "Secure collaboration: A2A provides the secure framework agents need to share context and execute sub-tasks across platform boundaries."
+    ]
+   },
+   {
+    "heading": "The power of an open ecosystem",
+    "points": [
+     "The Salesforce strategy is to be unified and open.",
+     "Leading on A2A ensures Agentforce superagents can act as the primary orchestrator for the customer's entire AI workforce, not just the parts built in Salesforce.",
+     "Integration: the traditional approach uses custom, brittle APIs for every collection of agents. A2A uses a standardized, open protocol for any agent.",
+     "Discovery: the traditional approach uses manual registration and manual routing. A2A uses automated discovery and a secure handshake.",
+     "Agility: the traditional approach is slow to add new vendor tools. A2A lets you rapidly plug in third-party specialist agents."
+    ]
+   },
+   {
+    "heading": "The value pitch",
+    "points": [
+     "Key message: you are not asking customers to move all their AI to Salesforce. You are offering the protocol that lets their Salesforce agents work seamlessly with their Google and AWS agents.",
+     "With A2A, customers can build a truly global digital workforce."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agent2Agent (A2A) protocol",
+    "definition": "An open interoperability standard that lets autonomous AI agents discover, authenticate, and collaborate across different organizations and platforms."
+   },
+   {
+    "term": "Standardized discovery",
+    "definition": "The ability of agents to find and interact with each other without manual, hard-coded connections."
+   },
+   {
+    "term": "Vendor agnostic",
+    "definition": "Working regardless of which platform (Salesforce, Google, AWS) built the agent."
+   },
+   {
+    "term": "Universal handshake",
+    "definition": "The Trailhead metaphor for A2A: agents negotiate tasks and solve problems together across platforms."
+   },
+   {
+    "term": "Agentforce superagent",
+    "definition": "A Salesforce agent that can act as the primary orchestrator of a customer's entire AI workforce, including non-Salesforce agents."
+   },
+   {
+    "term": "Open ecosystem",
+    "definition": "The Salesforce strategy of being unified and open, so third-party specialist agents can be plugged in rapidly."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define A2A as an open interoperability standard for discovery, authentication, and collaboration across platforms.",
+   "I can name the three A2A pillars: standardized discovery, vendor agnostic, and secure collaboration.",
+   "I can compare traditional vs A2A on integration, discovery, and agility.",
+   "I can explain why Agentforce superagents act as the primary orchestrator of the whole AI workforce.",
+   "I can deliver the value pitch without asking customers to move all their AI to Salesforce."
+  ],
+  "quiz": [
+   {
+    "question": "A company has agents built on Salesforce, Google Cloud, and AWS Bedrock. Rather than building one-off custom APIs to connect them, they adopt a shared open standard. Which of these best describes what the A2A protocol provides in this scenario?",
+    "options": [
+     "The migration tool moves all Google and AWS agent logic into Salesforce automatically.",
+     "This proprietary Salesforce framework replaces third-party agents with native Agentforce subagents.",
+     "The standardized, vendor-agnostic protocol enables agents to discover, authenticate, and collaborate across platforms without custom integration logic.",
+     "This human-review workflow requires IT approval before any cross-platform agent handoff can occur."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A2A is an open, vendor-agnostic standard for discovery, authentication, and collaboration across platforms. It does not migrate agent logic, replace third-party agents, or add a human-approval workflow."
+   },
+   {
+    "question": "How does the A2A approach to agent discovery differ from the traditional approach?",
+    "options": [
+     "Traditional discovery uses open protocols; A2A requires manual hard-coded connections between agents.",
+     "A2A discovery is limited to agents within the same Salesforce org; traditional discovery spans all platforms.",
+     "Traditional discovery requires manual registration and routing; A2A enables automated discovery and a secure handshake.",
+     "A2A discovery requires a dedicated Salesforce admin to register each external agent before collaboration begins."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Traditionally, agents are registered and routed manually. A2A automates discovery and uses a secure handshake. The other options reverse the comparison or add manual registration, which A2A avoids."
+   },
+   {
+    "question": "What is A2A?",
+    "options": [
+     "A proprietary Salesforce API for Agentforce only",
+     "An open interoperability standard for autonomous AI agents across platforms",
+     "A tool that migrates agents to Salesforce",
+     "A Salesforce reporting feature"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A2A (Agent2Agent) is an open interoperability standard, not a proprietary or migration tool."
+   },
+   {
+    "question": "Which are benefits of A2A described in this unit? Select all that apply.",
+    "options": [
+     "Standardized discovery without hard-coded connections",
+     "Vendor-agnostic collaboration",
+     "Secure sharing of context and execution of sub-tasks across platform boundaries",
+     "Requirement that all agents run on Salesforce"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "A2A offers standardized discovery, vendor-agnostic operation, and secure collaboration. It does not require agents to run on Salesforce."
+   },
+   {
+    "question": "In the traditional approach, how is integration between groups of agents typically handled?",
+    "options": [
+     "Standardized open protocol",
+     "Custom, brittle APIs for every collection of agents",
+     "Automated discovery",
+     "Plug-in third-party specialist agents"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The traditional approach relies on custom, brittle APIs. The other options describe the A2A approach."
+   },
+   {
+    "question": "Which describes the agility difference between the traditional approach and A2A?",
+    "options": [
+     "Traditional is rapid; A2A is slow to add vendors",
+     "Traditional is slow to add new vendor tools; A2A lets you rapidly plug in third-party specialist agents",
+     "Both are equally fast",
+     "A2A only works with Salesforce tools"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The traditional approach is slow to add new vendor tools. A2A makes it quick to plug in third-party specialist agents."
+   },
+   {
+    "question": "What role does Salesforce's A2A leadership let Agentforce superagents play?",
+    "options": [
+     "Replacing all non-Salesforce agents",
+     "Primary orchestrator of the customer's entire AI workforce, not just the Salesforce-built parts",
+     "Only monitoring agents within Salesforce",
+     "Only acting as a data store"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce superagents can orchestrate the whole AI workforce, including agents built outside Salesforce."
+   },
+   {
+    "question": "Which statement best matches the A2A value pitch to a customer who uses Google and AWS agents?",
+    "options": [
+     "Move all your AI to Salesforce.",
+     "Your Salesforce agents can work seamlessly with your Google and AWS agents, so you can build a truly global digital workforce.",
+     "Rebuild your agents with custom APIs.",
+     "Stop using third-party agents."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The pitch states that you are not asking customers to move all their AI to Salesforce. Instead, A2A lets Salesforce agents work with Google and AWS agents."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

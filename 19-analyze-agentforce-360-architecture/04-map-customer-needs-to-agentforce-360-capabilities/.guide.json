@@ -1,0 +1,262 @@
+{
+ "guide": {
+  "overview": "This unit covers the translation layer between discovery and design: turning raw customer requirements into a specific Agentforce 360 architecture. You learn a 4-step translation framework (business process to agent role, technical needs to platform architecture, user personas to channel strategy, business goals to measurement framework). You then learn how to sequence the rollout with an Impact vs. Complexity matrix, see three real-world mapping scenarios, and finish with a four-part readiness assessment (technical, organizational, process, cultural). The unit stresses needs-based architecture rather than simple feature matching.",
+  "key_learnings": [
+   {
+    "heading": "4-Step Translation Framework: overview",
+    "points": [
+     "Successful mapping goes beyond feature matching to needs-based architecture.",
+     "The framework bridges the gap between what customers say they want and what they actually need.",
+     "The four steps are: Business Process to Agent Role, Technical Needs to Platform Architecture, User Personas to Channel Strategy, and Business Goals to Measurement Framework."
+    ]
+   },
+   {
+    "heading": "Step 1: Business Process to Agent Role",
+    "points": [
+     "Goal: transform abstract pain points into concrete agent responsibilities.",
+     "Process mapping means visualizing the current workflow. Ask where the bottlenecks are, where the process breaks, and where humans waste time on low-value tasks.",
+     "Example discovery statement: 'Our service team spends 60% of their time on password resets and account lockouts.'",
+     "The matching agent role is Agentforce for Service, which has specific topics for authentication, account management, and escalation protocols."
+    ]
+   },
+   {
+    "heading": "Step 2: Technical Needs to Platform Architecture",
+    "points": [
+     "Goal: convert integration requirements into a secure technical foundation.",
+     "Integration complexity levels: Simple means standard Salesforce objects and REST APIs. Moderate means custom objects and SOAP APIs. Complex means legacy systems and real-time orchestration.",
+     "Key questions on data sources: which systems must the agent access?",
+     "Key questions on authentication: SSO, API keys, or custom flows?",
+     "Key questions on security: which compliance standards, such as HIPAA or GDPR, must be met?"
+    ]
+   },
+   {
+    "heading": "Step 3: User Personas to Channel Strategy",
+    "points": [
+     "Where the agent lives depends entirely on who is using it.",
+     "Internal employees: embed the agent in Slack, Salesforce, or email workflows.",
+     "External customers: deploy through website chat, SMS, or Voice.",
+     "Novice users need guided conversations and clear help menus.",
+     "Expert users need direct commands and advanced shortcuts."
+    ]
+   },
+   {
+    "heading": "Step 4: Business Goals to Measurement Framework",
+    "points": [
+     "Goal: prove success by translating business goals into KPIs.",
+     "Efficiency KPIs: case deflection rates and handle time reduction.",
+     "Quality KPIs: CSAT scores and resolution accuracy.",
+     "Impact KPIs: cost savings and revenue attribution."
+    ]
+   },
+   {
+    "heading": "Strategic Prioritization",
+    "points": [
+     "Not every problem needs an agent right now. Use the Impact vs. Complexity matrix to sequence the rollout.",
+     "High Impact / Low Complexity: start here. These are quick wins, such as an FAQ agent.",
+     "High Impact / High Complexity: Phase 2. These are next strategic initiatives in a phased approach, such as Lead Qualification.",
+     "Low Impact: deprioritize or avoid."
+    ]
+   },
+   {
+    "heading": "Real-World Mapping Examples",
+    "points": [
+     "Service Volume Trap: 70% of tickets are password resets and order status. Solution is Agentforce for Service, with password reset flows and order lookup APIs. Target is a 60% deflection rate.",
+     "Sales Coverage Gap: 50k leads weekly but only 20% followed up during business hours. Solution is Agentforce for Sales, with email outreach, qualification scoring, and calendar booking. Target is a 5x coverage increase.",
+     "Data Silo Nightmare: reps spend 5 minutes gathering data from different systems. Solution is Agentforce supporting employees, with multi-system API calls and data synthesis. Target is a 70% reduction in information gathering time."
+    ]
+   },
+   {
+    "heading": "Readiness Assessment",
+    "points": [
+     "Run a final check on the customer's ability to execute before finalizing the design.",
+     "Technical: do they have the licenses, and is the data clean?",
+     "Organizational: is there executive sponsorship, and who owns this?",
+     "Process: are the workflows actually documented?",
+     "Cultural: is the team ready to adopt AI assistance?",
+     "Up next in the learning path: how Agentforce integrates with the rest of Customer 360, creating a System of Action from the System of Record."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Needs-based architecture",
+    "definition": "Designing the solution from what customers actually need rather than matching their stated wants to features."
+   },
+   {
+    "term": "Process mapping",
+    "definition": "Visualizing the current workflow to find bottlenecks, break points, and low-value human work."
+   },
+   {
+    "term": "Impact vs. Complexity matrix",
+    "definition": "A prioritization tool for sequencing the rollout: quick wins first, high-complexity initiatives later, low-impact items deprioritized."
+   },
+   {
+    "term": "Case deflection rate",
+    "definition": "An efficiency KPI that measures the share of cases resolved without a human."
+   },
+   {
+    "term": "Readiness assessment",
+    "definition": "A final check of technical, organizational, process, and cultural readiness to execute."
+   },
+   {
+    "term": "Reasoning Engine",
+    "definition": "The decision-making system of an agent. It classifies intent and plans sequences of actions."
+   },
+   {
+    "term": "System of Action",
+    "definition": "The outcome of Agentforce being woven into the platform, built on top of the System of Record."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the four steps of the translation framework in order.",
+   "I can explain the difference between feature matching and needs-based architecture.",
+   "I can classify integrations as Simple, Moderate, or Complex.",
+   "I can list the Step 2 questions on data sources, authentication, and security.",
+   "I can pick channels for internal versus external users and for novice versus expert users.",
+   "I can sort KPIs into Efficiency, Quality, and Impact.",
+   "I can place an initiative on the Impact vs. Complexity matrix.",
+   "I can recall the three mapping scenarios and their targets (60%, 5x, 70%).",
+   "I can name the four readiness dimensions: technical, organizational, process, cultural.",
+   "I can describe the Reasoning Engine as the decision-making system that classifies intent and plans sequences of actions."
+  ],
+  "quiz": [
+   {
+    "question": "What specific role does the Reasoning Engine play within the agent's operation that distinguishes it from a standard large language model?",
+    "options": [
+     "It executes the final automation steps directly within connected external systems.",
+     "It acts as the decision-making system that classifies intent and plans sequences of actions.",
+     "It serves as the primary storage location for all structured and unstructured customer data.",
+     "It generates creative text outputs based solely on public internet data training."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Reasoning Engine is the agent's decision-making system. It classifies intent and plans sequences of actions. Executing automation is the job of actions, data storage is the job of the data layer, and generating text from public data describes a plain LLM."
+   },
+   {
+    "question": "A customer says their service team spends 60% of its time on password resets and account lockouts. Which framework step does this belong to, and what is the mapped result?",
+    "options": [
+     "Step 1: Business Process to Agent Role, mapped to Agentforce for Service topics for authentication, account management, and escalation",
+     "Step 2: Technical Needs to Platform Architecture, mapped to SOAP APIs",
+     "Step 3: User Personas to Channel Strategy, mapped to Slack",
+     "Step 4: Business Goals to Measurement Framework, mapped to CSAT"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A pain point about a workflow where humans waste time on low-value tasks is a Step 1 input. It maps to an agent role, here Agentforce for Service."
+   },
+   {
+    "question": "Which integration scenario is classified as Complex in Step 2?",
+    "options": [
+     "Standard Salesforce objects and REST APIs",
+     "Custom objects and SOAP APIs",
+     "Legacy systems and real-time orchestration",
+     "Email workflows in Slack"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Simple means standard objects and REST APIs. Moderate means custom objects and SOAP APIs. Complex means legacy systems and real-time orchestration."
+   },
+   {
+    "question": "Which channels does the unit recommend for external customers?",
+    "options": [
+     "Slack",
+     "Website chat",
+     "SMS",
+     "Voice",
+     "Internal email workflows"
+    ],
+    "correct": [
+     1,
+     2,
+     3
+    ],
+    "explanation": "External customers are reached through website chat, SMS, or Voice. Slack, Salesforce, and email workflows are for internal employees."
+   },
+   {
+    "question": "Which user persona needs guided conversations and clear help menus?",
+    "options": [
+     "Expert users",
+     "Novice users",
+     "Executive sponsors",
+     "Developers only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Novice users need guided conversations and help menus. Expert users prefer direct commands and advanced shortcuts."
+   },
+   {
+    "question": "Which of the following are Efficiency KPIs in Step 4?",
+    "options": [
+     "Case deflection rate",
+     "Handle time reduction",
+     "CSAT scores",
+     "Revenue attribution"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Efficiency KPIs are case deflection and handle time reduction. CSAT is a Quality KPI and revenue attribution is an Impact KPI."
+   },
+   {
+    "question": "According to the Impact vs. Complexity matrix, where should a customer start, and what is an example?",
+    "options": [
+     "High Impact / Low Complexity, such as an FAQ agent",
+     "High Impact / High Complexity, such as Lead Qualification",
+     "Low Impact / Low Complexity, such as any quick idea",
+     "Low Impact / High Complexity, such as legacy integration"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "High Impact / Low Complexity items are the quick wins and come first. High Impact / High Complexity items are Phase 2. Low impact items are deprioritized."
+   },
+   {
+    "question": "A company has 50k leads weekly but follows up with only 20% during business hours. Which solution and actions fit best?",
+    "options": [
+     "Agentforce for Service with password reset flows",
+     "Agentforce for Sales with email outreach, qualification scoring, and calendar booking",
+     "Agentforce supporting employees with multi-system API calls",
+     "Agentforce for Service with order lookup APIs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "This is the Sales Coverage Gap scenario. The solution is Agentforce for Sales, and the target is a 5x coverage increase."
+   },
+   {
+    "question": "Representatives spend 5 minutes gathering data from different systems. Which solution and target does the unit give?",
+    "options": [
+     "Agentforce for Sales, 5x coverage",
+     "Agentforce for Service, 60% deflection",
+     "Agentforce supporting employees, 70% reduction in information gathering time",
+     "Agentforce for Service, 70% CSAT increase"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "This is the Data Silo Nightmare scenario. Multi-system API calls and data synthesis target a 70% reduction in information gathering time."
+   },
+   {
+    "question": "Which question belongs to the Organizational dimension of the readiness assessment?",
+    "options": [
+     "Is the data clean?",
+     "Are the workflows documented?",
+     "Is there executive sponsorship, and who owns this?",
+     "Is the team ready to adopt AI assistance?"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Organizational readiness covers sponsorship and ownership. Data and licenses are Technical, documented workflows are Process, and adoption readiness is Cultural."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,232 @@
+{
+ "guide": {
+  "overview": "This unit explains why Agentforce with Sales Cloud is a sales-specific expression of a larger platform shift called the Agentic Enterprise. You learn how to tell scripted (deterministic) automation from agentic (adaptive) reasoning. You also learn the signs that a company has gone agentic, the Three Waves of AI, and the 4-phase roadmap: Envision, Prepare, Data Foundation and Thinking Processes. The goal is to help you act as a trusted advisor who can explain why Sales Cloud is built the way it is, and position Salesforce as a platform rather than a feature. It takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Why architecture comes first",
+    "points": [
+     "Knowing how Sales Cloud and its agents work, and why they are built that way, matters before you configure anything.",
+     "Answering those under-the-hood questions moves you from sounding like a seller to sounding like a trusted advisor."
+    ]
+   },
+   {
+    "heading": "The shift to agency",
+    "points": [
+     "Agentforce with Sales Cloud is a sales-specific expression of the Agentic Enterprise platform shift.",
+     "In sales, agents autonomously score leads, engage prospects and schedule meetings.",
+     "The shift is philosophical: AI becomes an active teammate that reasons, decides and acts on its own. This frees people to build relationships and close deals.",
+     "Understanding the shift helps you position Salesforce as a platform, not a feature."
+    ]
+   },
+   {
+    "heading": "Indicators of an Agentic Enterprise",
+    "points": [
+     "Proactive Engagement: AI doesn't wait for a prompt. It identifies and resolves issues on its own, for example qualifying leads 24/7.",
+     "Deep Data Integration: The agent is grounded in trusted company data. Without context, AI can't move from calculating to thinking.",
+     "Orchestrated Collaboration: A network of specialized agents (Agentforce) communicates under a central orchestrator, instead of isolated bots.",
+     "Human-in-the-Loop: Employees become agent bosses. They give strategic guidance and make high-stakes decisions while agents handle routine workflows."
+    ]
+   },
+   {
+    "heading": "The Three Waves of AI",
+    "points": [
+     "First Wave (Predictive): Insights, such as Lead Scoring, that required human execution.",
+     "Second Wave (Generative): Content, such as Email Drafting, that lacked reasoning.",
+     "Third Wave (Agentic): Autonomous reasoning and execution.",
+     "Moving to a System of Agency eliminates the Latency of Intent: the gap between an AI identifying a goal and a human (or hard-coded script) performing the task."
+    ]
+   },
+   {
+    "heading": "The 4-phase roadmap",
+    "points": [
+     "Envision: Define your sales strategy and decide which selling motions agents own. For example, map Prospecting, Engagement and Account Management agents to your highest-friction selling moments.",
+     "Prepare: Align people, processes and platform for agentic deployment. For example, clean Leads, Opportunities and Contacts, because agents are only as good as the CRM data they're grounded in.",
+     "Data Foundation: Connect and trust your data across systems. For example, activate Data 360 to unify first-party signals, intent data and CRM records.",
+     "Thinking Processes: Define how agents reason, decide and act within business rules. For example, configure Subagents, Instructions and Actions in Agentforce Builder to match your sales process, personas and guardrails.",
+     "Use the roadmap to find where a customer stands and how Sales Cloud helps them reach the next level."
+    ]
+   },
+   {
+    "heading": "From deterministic to adaptive",
+    "points": [
+     "Traditional Salesforce automation (flows and code) runs rule-based logic. A human must map every path in advance, and the system gets stuck if something unexpected happens.",
+     "Adaptive Sales Cloud reasons: it looks at the situation, decides what needs to happen and finds the best path itself.",
+     "Deterministic vs adaptive: Logic is rule-based vs reasoning. Path is pre-defined vs dynamic. Trigger is manual or event-based vs autonomous/proactive. Scalability is limited vs extensible by agentic skill-sets.",
+     "Agents use the same muscles as your existing Flows and logic, but autonomously decide which to trigger based on the goal.",
+     "The next unit looks at the systems Salesforce built to act, and where Sales Cloud fits within them."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentic Enterprise",
+    "definition": "An organization where AI agents act as active teammates that reason, decide and act autonomously, with humans providing guidance."
+   },
+   {
+    "term": "Latency of Intent",
+    "definition": "The gap between an AI identifying a goal and a human or hard-coded script performing the task. A System of Agency eliminates it."
+   },
+   {
+    "term": "System of Agency",
+    "definition": "The Third Wave model in which AI reasons and executes autonomously."
+   },
+   {
+    "term": "Agent boss",
+    "definition": "An employee who gives strategic guidance and makes high-stakes decisions while agents handle routine workflows."
+   },
+   {
+    "term": "Deterministic automation",
+    "definition": "Rule-based logic (flows and code) where every path is pre-defined by a human."
+   },
+   {
+    "term": "Adaptive reasoning",
+    "definition": "Agent behavior that evaluates the situation and dynamically chooses the best path to a goal."
+   },
+   {
+    "term": "Orchestrator",
+    "definition": "The central coordinator under which a network of specialized agents communicates."
+   },
+   {
+    "term": "Thinking Processes",
+    "definition": "Roadmap phase 4, where you define how agents reason, decide and act within business rules."
+   },
+   {
+    "term": "Data 360",
+    "definition": "Used in the Data Foundation phase to unify first-party signals, intent data and CRM records."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe the shift from task automation to the Agentic Enterprise.",
+   "I can list the four indicators of an agentic enterprise.",
+   "I can name the Three Waves of AI with an example of each.",
+   "I can explain the Latency of Intent.",
+   "I can name the four roadmap phases in order and give a Sales Cloud example for each.",
+   "I can contrast deterministic and adaptive on logic, path, trigger and scalability.",
+   "I can explain how agents use existing Flows and logic."
+  ],
+  "quiz": [
+   {
+    "question": "Which characteristic specifically distinguishes the Third Wave of Agentic AI from the wave of Generative AI?",
+    "options": [
+     "The ability to create personalized email drafts for prospects.",
+     "The integration of lead scoring insights for human execution.",
+     "The capacity for autonomous reasoning and task execution.",
+     "The requirement of rule-based logic to map every possible path."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The Third Wave is defined by autonomous reasoning and execution. Email drafting is the Second (Generative) Wave, which lacked reasoning. Lead scoring insights needing human execution are the First (Predictive) Wave. Mapping every path with rules is deterministic automation."
+   },
+   {
+    "question": "A company is following the Agentic AI roadmap and has reached the Thinking Processes phase. What’s the primary objective during this specific stage?",
+    "options": [
+     "Unifying first-party signals and CRM records within Data 360.",
+     "Configuring agent behavior, subagents, and guardrails in Agentforce Builder.",
+     "Identifying which specific selling motions agents will eventually own.",
+     "Cleaning existing Lead and Opportunity data to ensure grounding accuracy."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Thinking Processes is about defining how agents reason, decide and act, by configuring Subagents, Instructions and Actions in Agentforce Builder. Unifying data is Data Foundation, identifying selling motions is Envision, and cleaning CRM data is Prepare."
+   },
+   {
+    "question": "Which phase of the roadmap involves cleaning Leads, Opportunities and Contacts?",
+    "options": [
+     "Envision",
+     "Prepare",
+     "Data Foundation",
+     "Thinking Processes"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Prepare aligns people, processes and platform, including cleaning CRM data because agents are only as good as the data they're grounded in."
+   },
+   {
+    "question": "What is the Latency of Intent?",
+    "options": [
+     "The time a Flow takes to run",
+     "The gap between an AI identifying a goal and a human or hard-coded script performing the task",
+     "The delay in loading Data 360 records",
+     "The time it takes to train a predictive model"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Latency of Intent is the gap between goal identification and execution. The Third Wave's System of Agency eliminates it."
+   },
+   {
+    "question": "Which are indicators that a company has become an Agentic Enterprise? (Select all that apply.)",
+    "options": [
+     "Proactive Engagement",
+     "Deep Data Integration",
+     "Orchestrated Collaboration",
+     "Every path is manually mapped in advance"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The four indicators are Proactive Engagement, Deep Data Integration, Orchestrated Collaboration and Human-in-the-Loop. Manually mapping every path describes deterministic automation."
+   },
+   {
+    "question": "How does adaptive Sales Cloud differ from deterministic task automation?",
+    "options": [
+     "It uses rule-based logic with pre-defined paths",
+     "It reasons and chooses dynamic paths, acting autonomously or proactively",
+     "It is triggered only manually",
+     "It has limited scalability"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Adaptive logic is reasoning, with dynamic paths and autonomous/proactive triggers. The other options describe the deterministic model."
+   },
+   {
+    "question": "What role do employees take on in an Agentic Enterprise?",
+    "options": [
+     "Agent bosses who provide strategic guidance and high-stakes decisions",
+     "Manual executors of every routine workflow",
+     "Replacements for the central orchestrator",
+     "Observers with no decision-making role"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Human-in-the-Loop means employees become agent bosses while agents handle routine workflows."
+   },
+   {
+    "question": "In the Data Foundation phase, what would a Sales Cloud customer do?",
+    "options": [
+     "Activate Data 360 to unify first-party signals, intent data and CRM records",
+     "Define guardrails in Agentforce Builder",
+     "Decide which selling motions agents own",
+     "Align people and processes for deployment"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data Foundation connects and trusts data across systems, giving agents full customer context. The other options belong to Thinking Processes, Envision and Prepare."
+   },
+   {
+    "question": "How do agents relate to existing Flows and logic in the agentic model?",
+    "options": [
+     "Flows must be discarded completely",
+     "Agents use the same logic but autonomously decide which to trigger based on the goal",
+     "Agents can only run Flows on a schedule",
+     "Flows decide which agent to run"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent uses the same muscles as existing Flows and logic, but autonomously chooses which ones to trigger for the goal at hand."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

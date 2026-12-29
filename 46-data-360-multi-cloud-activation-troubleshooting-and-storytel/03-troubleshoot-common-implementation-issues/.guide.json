@@ -1,0 +1,291 @@
+{
+ "guide": {
+  "overview": "This unit covers how to troubleshoot Data 360 pipelines end to end: ingestion errors and connector limits, zero-copy federation timeouts, silent failures in streaming data transforms, identity resolution ruleset limits and conflicts, sandbox connection and Journey Builder activation context errors, and credit consumption monitoring with Digital Wallet. The aim is to know which limit or behavior causes each symptom and which fix applies. The unit takes about 10 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Ingestion errors and problem records",
+    "points": [
+     "When a data stream hits data quality issues, Data 360 logs the failed rows as problem records in a dedicated problem record Data Lake Object (DLO).",
+     "Query the problem record DLO with Data Explorer or the Query API to see why specific rows failed.",
+     "Problem records are created only for structured ingest connectors, web and mobile app connectors, and ingestion APIs. They are not created for unstructured data connectors or zero-copy federated data."
+    ]
+   },
+   {
+    "heading": "CRM and SFTP connector limits",
+    "points": [
+     "`OPERATION_TOO_LARGE` on the CRM connector: a CRM entity with more than 100,000 records that is related to another entity makes Data 360 check permissions on every related record. If the integration user lacks access, the query expands and overloads the operation. Fix it by granting Read and View All access to all related objects.",
+     "SFTP streams fail with `STREAM_JOB_STATUS_FAILURE` if an individual file exceeds 500 MB or the total manual extract run exceeds 4.5 GB.",
+     "The SFTP error 'Unable to position the current position from -1 to 0' means you've hit the SFTP server's concurrent connection limit. Stagger data stream schedules by about 30 minutes."
+    ]
+   },
+   {
+    "heading": "Zero-copy federation timeouts",
+    "points": [
+     "In Bring Your Own Lake (BYOL) architectures, `EXEC_JOB_EXEC_ERR` and timeout errors occur because zero-copy relies on live querying, which adds network latency. If a query pulls more data than the target can handle in one request, the job fails.",
+     "Keep volumes within these boundaries. Amazon Redshift: 234 GB or 1 billion rows. Databricks: 23 GB or 500 million rows. Snowflake: 20 GB or 750 million rows. Google BigQuery: 10 GB or 100 million rows."
+    ]
+   },
+   {
+    "heading": "Silent transform failures",
+    "points": [
+     "A streaming data transform can drop records without an obvious error, leaving fewer records in the target object than expected.",
+     "The cause is a failed type conversion, for example reading a text source value and writing it to a date target field. The record is dropped.",
+     "Refresh History still reports the record as successfully processed. Validate source data types to prevent silent data loss."
+    ]
+   },
+   {
+    "heading": "Identity resolution ruleset troubleshooting",
+    "points": [
+     "Start with the ruleset's consolidation rate, which shows how successfully the match rules combined profiles.",
+     "50,000 profile limit: identity resolution can't combine more than 50,000 records into one unified profile. Larger clusters are split. This usually comes from poor data quality or overly broad match rules.",
+     "15 KB record limit: the maximum size of an input record (the primary DMO plus all corresponding contact point DMOs). Larger records are dropped during matching.",
+     "500 character limit: the combined characters of all values in all fields in a single match rule can't exceed 500. Longer values are truncated, which causes incorrect mismatches.",
+     "Use Calculated Insights to investigate. A Summary by Source insight shows unique contact points per data source. An Outlier Unified Profiles insight finds profiles that merged too many records."
+    ]
+   },
+   {
+    "heading": "Identity resolution conflicts",
+    "points": [
+     "Identical keys: every contact point record is expected to have a unique combination of record ID, data source ID, data source object ID, and key qualifier. If several records share the same combination, the process arbitrarily picks the first one and skips the rest. Groom data at the source or use data transforms to remove duplicates.",
+     "Null strings: if the literal string 'null' appears in contact point fields such as Email Address, Phone Number, or Advertiser ID, that contact point is skipped during matching.",
+     "If 'null' is entered in a custom field used for match rules, or in any field on the ruleset's primary DMO, it is automatically converted to an empty string."
+    ]
+   },
+   {
+    "heading": "Sandbox and activation errors",
+    "points": [
+     "When a sandbox is created, Data 360 connections copy over from production in an inactive state. You must manually activate all connections in the sandbox before data flows.",
+     "If an audience-based journey uses the Unified Individual portion of the data foundation but a journey decision split looks up a source-specific Individual ID, the lookup can't be resolved and the user exits the journey.",
+     "Make journey lookups use the Individual or Unified Individual context that matches the activated segment."
+    ]
+   },
+   {
+    "heading": "Digital Wallet consumption monitoring",
+    "points": [
+     "Digital Wallet is a free account management tool with near real-time usage data across active contracts.",
+     "Orgs that purchased or renewed their Data 360 license before or after February 24, 2026 are tracked in either Data Services credits or Flex Credits, so first identify which type your org consumes.",
+     "Use Data 360 Reportable Resource References, which are standard usage tags, in custom reports to filter and sort consumption by the feature that generated it. This helps find inefficient transforms or identity resolution rulesets processing unexpectedly high volumes.",
+     "You can't monitor consumption from within a sandbox. Consumption cards are tied to production orgs, so view sandbox consumption on the Digital Wallet Consumption Cards tab in production.",
+     "After making changes, keep reviewing usage over time to confirm the fix worked."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Problem record DLO",
+    "definition": "A Data Lake Object that stores rows that failed ingestion, queryable through Data Explorer or the Query API."
+   },
+   {
+    "term": "OPERATION_TOO_LARGE",
+    "definition": "CRM connector error caused by permission checks on related records for entities over 100,000 records. Fix by granting Read and View All on related objects."
+   },
+   {
+    "term": "STREAM_JOB_STATUS_FAILURE",
+    "definition": "SFTP stream failure raised when a file exceeds 500 MB or a manual extract run exceeds 4.5 GB."
+   },
+   {
+    "term": "EXEC_JOB_EXEC_ERR",
+    "definition": "Error seen in zero-copy (BYOL) federation, often caused by timeouts when a query pulls too much data."
+   },
+   {
+    "term": "Zero-copy federation (BYOL)",
+    "definition": "Bring Your Own Lake approach that queries external data platforms live instead of copying data, which introduces network latency."
+   },
+   {
+    "term": "Streaming data transform",
+    "definition": "A transform that normalizes data after ingestion and before mapping. Type conversion failures can silently drop records."
+   },
+   {
+    "term": "Consolidation rate",
+    "definition": "A measure of how successfully an identity resolution ruleset's match rules combined profiles."
+   },
+   {
+    "term": "Calculated Insight",
+    "definition": "A metric-style query used here to analyze identity resolution results, for example Summary by Source or Outlier Unified Profiles."
+   },
+   {
+    "term": "Key qualifier",
+    "definition": "One of four fields (with record ID, data source ID, data source object ID) that must form a unique combination per contact point record."
+   },
+   {
+    "term": "Digital Wallet",
+    "definition": "A free account management tool giving near real-time credit usage data across active contracts."
+   },
+   {
+    "term": "Reportable Resource References",
+    "definition": "Standard usage tags for building custom reports that filter and sort consumption by feature."
+   },
+   {
+    "term": "Activation context",
+    "definition": "Whether a journey uses the Individual or Unified Individual portion of the data foundation. Lookups must match the activated segment."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name which connectors produce problem records and which don't, and how to query them.",
+   "Recall the CRM `OPERATION_TOO_LARGE` cause (over 100,000 related records) and its fix.",
+   "Recall the SFTP limits (500 MB per file, 4.5 GB per run) and the 30-minute stagger fix for concurrent connections.",
+   "Memorize the zero-copy limits for Redshift, Databricks, Snowflake, and BigQuery.",
+   "Explain why type conversion failures in streaming transforms are silent.",
+   "State the identity resolution limits: 50,000 profiles, 15 KB records, 500 characters per match rule.",
+   "Describe identical keys and 'null' string behavior in identity resolution.",
+   "Use Calculated Insights (Summary by Source, Outlier Unified Profiles) to diagnose rulesets.",
+   "Remember that sandbox connections arrive inactive and must be manually activated.",
+   "Match journey lookup context to the activated segment.",
+   "Explain how Digital Wallet and Reportable Resource References help find consumption drains, and that sandbox usage is viewed in production."
+  ],
+  "quiz": [
+   {
+    "question": "Why might an SFTP data stream throw an “Unable to position the current position from -1 to 0” error?",
+    "options": [
+     "The individual file size exceeded 4.5 GB",
+     "Multiple data streams attempted to connect simultaneously, which exceeded the server's concurrent connection limit",
+     "The data stream attempted to ingest unstructured audio files",
+     "The CRM integration user lacked View All access on a related object"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "This error means the SFTP server's concurrent connection limit was reached. The fix is to stagger stream schedules by about 30 minutes. File size limits (500 MB per file, 4.5 GB per manual run) cause `STREAM_JOB_STATUS_FAILURE` instead, and the CRM permission issue is a different connector's error."
+   },
+   {
+    "question": "What is the maximum data volume boundary an architect must enforce to prevent timeout errors when federating data from Snowflake?",
+    "options": [
+     "234 GB or 1 billion rows",
+     "10 GB or 100 million rows",
+     "20 GB or 750 million rows",
+     "23 GB or 500 million rows"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Snowflake must be kept within 20 GB or 750 million rows. 234 GB/1 billion rows is Amazon Redshift, 10 GB/100 million rows is Google BigQuery, and 23 GB/500 million rows is Databricks."
+   },
+   {
+    "question": "What happens during the identity resolution matching process if a single input record exceeds 15 KB in size?",
+    "options": [
+     "The record is split into two separate 7.5 KB unified profiles.",
+     "The record successfully processes but triggers a warning in the Refresh History.",
+     "The record is physically moved to an external AWS S3 problem record bucket.",
+     "The record is not considered for unification and is dropped during matching."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Input records larger than 15 KB (the primary DMO plus all its contact point DMOs) are dropped during matching and not considered for unification. The other options describe behaviors that don't exist."
+   },
+   {
+    "question": "A streaming data transform reads a text value and writes it to a date field. Fewer records than expected appear in the target, and Refresh History shows success. What is the most likely cause?",
+    "options": [
+     "The problem record DLO is full",
+     "A failed type conversion silently dropped the records",
+     "The SFTP concurrent connection limit was reached",
+     "The sandbox connection is inactive"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Type conversion failures in streaming transforms drop records silently, while Refresh History still reports them as processed. Validate source data types."
+   },
+   {
+    "question": "For which ingestion sources are problem record DLOs created? Select all that apply.",
+    "options": [
+     "Structured ingest connectors",
+     "Web and mobile app connectors",
+     "Ingestion APIs",
+     "Zero-copy federated data",
+     "Unstructured data connectors"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Problem records are generated only for structured ingest connectors, web and mobile app connectors, and ingestion APIs. They are not created for unstructured connectors or zero-copy federated data."
+   },
+   {
+    "question": "A CRM connector stream returns `OPERATION_TOO_LARGE` for an entity with over 100,000 records related to another entity. What should you do?",
+    "options": [
+     "Reduce the SFTP file size to under 500 MB",
+     "Grant the integration user Read and View All access to all related objects",
+     "Stagger the data stream schedules by 30 minutes",
+     "Convert the stream to zero-copy federation"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 checks permissions on every related record. Without proper access the query expands and overloads the operation. Granting Read and View All on all related objects resolves it."
+   },
+   {
+    "question": "Contact point records share the same record ID, data source ID, data source object ID, and key qualifier. What does identity resolution do?",
+    "options": [
+     "Merges them into one record automatically",
+     "Arbitrarily selects the first record found and skips the rest",
+     "Drops the whole cluster",
+     "Converts the key qualifier to an empty string"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "With identical keys, the process picks the first contact point record it finds and skips the others. Groom data at the source or use data transforms to remove duplicates."
+   },
+   {
+    "question": "After a sandbox is created, data isn't flowing from Data 360 connections. What is the most likely reason?",
+    "options": [
+     "Connections copied from production are inactive and must be manually activated",
+     "Connections are deleted when a sandbox is created",
+     "Sandboxes can't use Data 360 connections",
+     "Sandbox consumption has exceeded the Digital Wallet limit"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Connections copy over from production in an inactive state, so you must manually activate them in the sandbox."
+   },
+   {
+    "question": "Users exit an audience-based journey at a decision split. The journey uses the Unified Individual portion of the data foundation, but the split looks up a source-specific Individual ID. What is the fix?",
+    "options": [
+     "Increase the 50,000 profile limit",
+     "Use a lookup whose Individual or Unified Individual context matches the activated segment",
+     "Activate the sandbox connections",
+     "Truncate match rule values to 500 characters"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The system can't resolve a source-specific Individual ID lookup in a Unified Individual context, so users exit. The lookup context must match the activated segment."
+   },
+   {
+    "question": "Where can you view sandbox credit consumption data in Digital Wallet?",
+    "options": [
+     "Inside the sandbox on its own Digital Wallet",
+     "On the Digital Wallet Consumption Cards tab in the production org",
+     "Only through the problem record DLO",
+     "In Journey Builder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Consumption cards are tied to production orgs, so you can't monitor consumption from within a sandbox. Sandbox data appears on the Consumption Cards tab in production."
+   },
+   {
+    "question": "Which are identity resolution limits that cause records to be skipped, split, or truncated? Select all that apply.",
+    "options": [
+     "Clusters over 50,000 records are split",
+     "Input records over 15 KB are dropped",
+     "Combined match rule field values over 500 characters are truncated",
+     "Match rules limited to 10 fields",
+     "Input records must be under 1 KB"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The documented limits are 50,000 records per unified profile, 15 KB per input record, and 500 combined characters per match rule. The other two options are invented."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

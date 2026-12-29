@@ -1,0 +1,251 @@
+{
+ "guide": {
+  "overview": "This unit explains how Model Context Protocol (MCP) gives Agentforce a universal, open-standard way to connect agents to external systems such as ERP, legacy databases and third-party APIs. It covers how MCP reduces the \"integration tax\" and technical debt, how MCP differs from Agent-to-Agent (A2A) protocols, and how to choose between stateless and stateful API invocation patterns. It also walks through a factory-operations example with multi-agent orchestration, governance and security practices (rate limits, MuleSoft, zero-copy), and common MCP troubleshooting issues.",
+  "key_learnings": [
+   {
+    "heading": "Standardize Agent Communications",
+    "points": [
+     "Agents need data from many sources, for example order data in an ERP, customer history in a legacy database, or inventory levels from a third-party API.",
+     "Historically each integration needed a custom connector, which is slow, expensive and hard to maintain as the agent ecosystem grows.",
+     "Model Context Protocol (MCP) is a universal standard for agent-to-system communication. Agentforce uses it to create a consistent integration layer based on open standards.",
+     "Result: reduced technical debt and efficient scaling of the digital workforce."
+    ]
+   },
+   {
+    "heading": "Reduce the Integration Tax",
+    "points": [
+     "The integration tax is the time spent mapping APIs and managing different authentication methods each time a new system is added.",
+     "MCP removes this tax by giving agents and external tools a common language.",
+     "With MCP, agents can discover tools (identify available external functions without manual configuration), access context (external systems provide relevant data in a format the agent understands) and execute actions (trigger processes in external systems with standardized commands).",
+     "This lets Agentforce reason across the whole enterprise, not limited by individual application boundaries."
+    ]
+   },
+   {
+    "heading": "MCP versus Agent-to-Agent (A2A)",
+    "points": [
+     "MCP connects agents to external systems and data sources.",
+     "A2A lets agents communicate and delegate tasks to other agents.",
+     "They are complementary, not interchangeable.",
+     "Example: a Sales Agent uses A2A to ask a Legal Agent to review a contract; the Legal Agent then uses MCP to pull contract terms from an external legacy database."
+    ]
+   },
+   {
+    "heading": "Choose the Right API Invocation Pattern",
+    "points": [
+     "Inbound Automation API (stateless): executes single tasks without keeping history of previous interactions. Best for nightly batch jobs, automated data enrichment and scheduled health checks.",
+     "Conversational API (stateful): maintains full conversation history and context across multiple exchanges. Best for customer-facing chat where the agent must remember details such as an order number."
+    ]
+   },
+   {
+    "heading": "Real-World Pattern: Factory Operations",
+    "points": [
+     "Challenge: production agents need real-time data from SAP ERP (inventory), AWS IoT (machine telemetry) and Slack (shift notes), each with a different authentication method. One hour of downtime costs $50,000.",
+     "Solution: deploy MCP servers. Each server handles authentication internally, so the agent does not manage OAuth for SAP or API keys for AWS and just speaks standardized MCP.",
+     "Examples: check inventory via the SAP ERP MCP Server, monitor schedules via the Oracle Database MCP Server, track machine health via the AWS IoT MCP Server.",
+     "A2A delegation: if a Production Scheduler agent finds inventory too low for the schedule, it hands the task to a Procurement Agent, which uses an MCP tool to create a purchase order in SAP, without manual human intervention."
+    ]
+   },
+   {
+    "heading": "Secure Your AI Workforce with Governance",
+    "points": [
+     "Uncontrolled interoperability can jeopardize the organization, so implement observability and governance to monitor how agents work.",
+     "Manage access and rate limits: use the interoperability layer to set strict limits on how agents access external tools, to manage costs and prevent unauthorized actions.",
+     "MuleSoft manages secure connectivity and data transformation (for systems like SAP or Oracle) and separates connectivity orchestration from the agent's core reasoning.",
+     "Zero-copy architecture accesses sensitive third-party data without moving it from its source, keeping data within the Salesforce trust boundary even when agents interact with external LLMs."
+    ]
+   },
+   {
+    "heading": "Troubleshoot MCP Integrations",
+    "points": [
+     "Timeout errors: usually the MCP server responds too slowly because of network latency or unoptimized queries. Aim for conversational responses within 3–5 seconds.",
+     "Authentication failures: expired OAuth tokens or invalid API keys block access. Use long-lived service accounts rather than individual user credentials for production servers.",
+     "Malformed data: unexpected formats or null values from an MCP server can make the agent return inaccurate information. Implement schema validation so agents can read the data."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Model Context Protocol (MCP)",
+    "definition": "An open, universal standard for agent-to-system communication that lets agents discover tools, access context and execute actions in external systems."
+   },
+   {
+    "term": "Agent-to-Agent (A2A)",
+    "definition": "A protocol that enables agents to communicate and delegate tasks to other agents."
+   },
+   {
+    "term": "Integration tax",
+    "definition": "The development cost of mapping APIs and managing different authentication methods for each new system."
+   },
+   {
+    "term": "MCP server",
+    "definition": "A server that exposes an external system to agents via MCP and handles authentication internally."
+   },
+   {
+    "term": "Inbound Automation API (stateless)",
+    "definition": "An API pattern that executes single tasks without maintaining history of previous interactions."
+   },
+   {
+    "term": "Conversational API (stateful)",
+    "definition": "An API pattern that keeps full conversation history and context across multiple exchanges."
+   },
+   {
+    "term": "Zero-copy architecture",
+    "definition": "An approach that accesses third-party data without moving it from its source, keeping it within the Salesforce trust boundary."
+   },
+   {
+    "term": "MuleSoft",
+    "definition": "Platform used for secure connectivity and data transformation, separating connectivity orchestration from agent reasoning."
+   },
+   {
+    "term": "Schema validation",
+    "definition": "A check that ensures data returned by an MCP server is in a format agents can read, guarding against malformed data."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Define MCP and explain how it reduces technical debt and the integration tax.",
+   "List the three things MCP lets agents do: discover tools, access context, execute actions.",
+   "Distinguish MCP (agent-to-system) from A2A (agent-to-agent) with an example.",
+   "Choose between stateless Inbound Automation API and stateful Conversational API.",
+   "Explain how MCP servers handle authentication in the factory scenario.",
+   "Describe governance controls: access and rate limits, MuleSoft, zero-copy.",
+   "Recall troubleshooting: timeouts (3–5 seconds target), authentication failures (service accounts), malformed data (schema validation)."
+  ],
+  "quiz": [
+   {
+    "question": "What is a primary benefit of using Model Context Protocol for connecting agents to external data sources?",
+    "options": [
+     "It requires copying all data into Salesforce.",
+     "It provides a universal, no-code method to eliminate API complexity and reduce setup time.",
+     "It bypasses the Einstein Trust Layer.",
+     "It only works with internal Salesforce objects."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "MCP is a universal standard that gives a consistent integration layer, reducing API complexity and setup time. It does not require copying data (zero-copy keeps data at source), does not bypass trust controls, and is designed for external systems, not only internal objects."
+   },
+   {
+    "question": "A Maintenance Agent must retrieve real-time telemetry from an external AWS IoT system, then send a repair request to a Scheduling Agent. Which combination of protocols is required for this multi-agent workflow?",
+    "options": [
+     "Use Agent-to-Agent to connect to the AWS IoT system and Model Context Protocol to delegate the repair request to the Scheduling Agent.",
+     "Use the Inbound Automation API for the external telemetry data and Zero-Copy Federation for the communication between the two agents.",
+     "Use Model Context Protocol to connect the Maintenance Agent to the AWS IoT system and Agent-to-Agent to delegate the task to the Scheduling Agent.",
+     "Use a Conversational API to manage the external telemetry connection and a stateful Inbound Automation API for inter-agent delegation."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "MCP connects agents to external systems (AWS IoT) and A2A delegates tasks between agents. The first option reverses the roles; the others misuse API patterns and zero-copy, which are not agent-communication protocols."
+   },
+   {
+    "question": "Which statement best describes the difference between MCP and A2A?",
+    "options": [
+     "MCP connects agents to external systems and data; A2A lets agents delegate tasks to other agents.",
+     "MCP lets agents delegate to other agents; A2A connects agents to databases.",
+     "They are competing standards and only one can be used at a time.",
+     "Both are used only for stateless batch jobs."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The protocols are complementary: MCP is agent-to-system, A2A is agent-to-agent."
+   },
+   {
+    "question": "Which are capabilities MCP gives agents? Select all that apply.",
+    "options": [
+     "Discover tools",
+     "Access context",
+     "Execute actions",
+     "Bypass authentication entirely"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "MCP provides a unified way to discover tools, access context and execute actions. Authentication is not bypassed; MCP servers handle it internally."
+   },
+   {
+    "question": "Which use case best fits the stateful Conversational API pattern?",
+    "options": [
+     "Nightly batch job",
+     "Scheduled health check",
+     "Customer-facing chat where the agent must remember an order number",
+     "Automated data enrichment"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Conversational APIs maintain history and context across exchanges. The other options are stateless Inbound Automation API use cases."
+   },
+   {
+    "question": "In the factory example, why does the agent not need to manage OAuth for SAP or API keys for AWS?",
+    "options": [
+     "Because those systems have no authentication.",
+     "Because each MCP server handles authentication internally.",
+     "Because Slack handles it for all systems.",
+     "Because the agent copies the data into Salesforce first."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Each MCP server handles authentication, so the agent communicates only in standardized MCP language."
+   },
+   {
+    "question": "In the factory example, a Production Scheduler agent finds low inventory. What happens next?",
+    "options": [
+     "It waits for a human to create a purchase order.",
+     "It uses A2A to hand off to a Procurement Agent, which uses an MCP tool to create a purchase order in SAP.",
+     "It uses MCP to delegate to the Procurement Agent, which uses A2A to write to SAP.",
+     "It disables the schedule."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A2A handles agent-to-agent delegation; the Procurement Agent then uses MCP to act in the external SAP system."
+   },
+   {
+    "question": "Which approach keeps sensitive third-party data within the Salesforce trust boundary even when agents interact with external LLMs?",
+    "options": [
+     "Zero-copy architecture",
+     "Copying all data into every agent prompt",
+     "Using individual user credentials",
+     "Disabling rate limits"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Zero-copy architecture accesses data without moving it from its source, keeping it within the trust boundary."
+   },
+   {
+    "question": "An MCP integration fails in production because OAuth tokens expired for the user whose credentials were used. What is the recommended practice?",
+    "options": [
+     "Use long-lived service accounts instead of individual user credentials.",
+     "Ask each user to re-authenticate daily.",
+     "Remove authentication.",
+     "Increase the timeout to 60 seconds."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Authentication failures from expired tokens or invalid keys are mitigated by using long-lived service accounts for production servers."
+   },
+   {
+    "question": "An agent returns inaccurate information because an MCP server returns null values or an unexpected format. What should you implement?",
+    "options": [
+     "Schema validation",
+     "Longer timeouts",
+     "More rate limits",
+     "A stateless API"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Schema validation ensures agents can read the returned data and guards against malformed data."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

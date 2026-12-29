@@ -1,0 +1,265 @@
+{
+ "guide": {
+  "overview": "This unit explains the business problem behind Data 360 and the strategic value it offers. Organizations already own many data lakes, warehouses and systems that were built to coexist, but the data in them is fragmented and hard to activate. That fragmentation blocks a unified customer view, real-time insight and intelligent action, which matters more in the agentic era because AI agents need the right data and context. Data 360 connects, unifies and activates structured and unstructured data. It does this through enterprise integration, federation and harmonization, zero copy federation, and trusted contextual data for Agentforce. The unit takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Articulate the challenges organizations face with fragmented data.",
+     "Describe how Data 360 addresses these challenges to unlock data value."
+    ]
+   },
+   {
+    "heading": "The pervasive data challenge",
+    "points": [
+     "94% of customers expect businesses to use the data they already have to know them, anticipate their needs and deliver connected, personalized experiences at every touchpoint.",
+     "Most organizations have invested in multiple data lakes, warehouses and systems, each built for specific needs. They weren't designed to be replaced. They were built to coexist.",
+     "Despite those investments, data remains fragmented and difficult to activate.",
+     "The unit names three critical issues: data silos, unreliable insights and poor actionability."
+    ]
+   },
+   {
+    "heading": "Three critical issues",
+    "points": [
+     "Data silos: data is spread across systems and held in unstructured formats such as Slack interactions, PDFs, Google documents, videos and support tickets. This makes seamless customer experiences hard to create.",
+     "Unreliable insights: it is hard to turn structured and unstructured data into reliable customer insights and knowledge that can be used safely across the organization. Scattered data and knowledge that can't be integrated and governed leads to disjointed insights.",
+     "Poor actionability: delays and bottlenecks between insight and action stop organizations from responding to market demands and to employee and customer needs in the flow of work."
+    ]
+   },
+   {
+    "heading": "Why it matters: the agentic era and the cost of inaction",
+    "points": [
+     "The challenges block a unified customer view, real-time insights and intelligent actions.",
+     "AI agents need the right data and context to produce actionable insights grounded in customer records.",
+     "The answer isn't to spend all the time moving data. It is to connect and unify it.",
+     "Leading companies unify data across every system and turn it into action. That action powers AI agents that engage customers, analytics that guide decisions, and ad platforms that reach the right audience.",
+     "The cost of doing nothing is declining customer satisfaction, stagnating revenue growth and a loss of competitive edge."
+    ]
+   },
+   {
+    "heading": "What Data 360 is",
+    "points": [
+     "Data 360 connects, unifies and activates structured and unstructured data.",
+     "It provides persistent, trusted context for Customer 360, Agentforce and AIforce, with real-time insights and autonomous action.",
+     "It is the foundational data platform layer of the Salesforce architecture. It powers Customer 360 applications, Agentforce digital agents and live interfaces across AIforce, and it puts 27 years of business logic and data to work.",
+     "This trusted foundation lets organizations grow into an Agentic Enterprise, where humans and agents drive customer success together.",
+     "It amplifies existing investments in data lakes and warehouses rather than replacing them."
+    ]
+   },
+   {
+    "heading": "Three major advantages of Data 360",
+    "points": [
+     "Enterprise integration, federation and harmonization: it brings structured and unstructured data from every enterprise system into a unified metadata framework. It does this without costly migrations or system replacements, and it creates persistent shared context that humans and agents can trust.",
+     "Connect and activate all apps, data and agents with Zero Copy: virtualized access through zero copy data federation lets Salesforce access and query external data lakes and warehouses (Snowflake, Databricks, AWS, Google BigQuery) without physically moving or copying data into Data 360. This ensures real-time data use, prevents duplication and maintains governance across enterprise boundaries.",
+     "Deliver trusted, contextual data for Agentforce: it ingests structured and unstructured data, refined through processes like Retrieval-Augmented Generation (RAG) and Tableau Semantics. This creates augmented prompts for Agentforce and other applications, so agents are grounded in business data with governance, security and compliance."
+    ]
+   },
+   {
+    "heading": "Architecture principles supported",
+    "points": [
+     "Data 360 is integral to a modern data architecture. It supports scalability, resilience, openness, federation, governance, real-time processing and minimized data movement.",
+     "This helps organizations unlock value from data trapped across their platforms."
+    ]
+   },
+   {
+    "heading": "Resources named in the unit",
+    "points": [
+     "Google Slides: Data 360 First Call Deck.",
+     "Salesforce website: Data 360.",
+     "Salesforce blog: Guide to Data Clouds."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data 360",
+    "definition": "The foundational data platform layer of the Salesforce architecture. It connects, unifies and activates structured and unstructured data to power Customer 360, Agentforce and AIforce."
+   },
+   {
+    "term": "Data silos",
+    "definition": "Data distributed across various systems and stored in formats like Slack interactions, PDFs, Google documents, videos and support tickets. This makes seamless customer experiences hard."
+   },
+   {
+    "term": "Unreliable insights",
+    "definition": "Disjointed insights that result from scattered enterprise data and knowledge that can't be integrated and governed."
+   },
+   {
+    "term": "Poor actionability",
+    "definition": "Delays and bottlenecks in moving from insight to action, which stop organizations responding in the flow of work."
+   },
+   {
+    "term": "Zero copy data federation",
+    "definition": "Virtualized access that lets Salesforce query external data lakes and warehouses such as Snowflake, Databricks, AWS and Google BigQuery without physically moving or copying data into Data 360."
+   },
+   {
+    "term": "Unified metadata framework",
+    "definition": "The framework into which Data 360 brings structured and unstructured data from across enterprise systems, giving persistent shared context."
+   },
+   {
+    "term": "Retrieval-Augmented Generation (RAG)",
+    "definition": "A process that refines data to create augmented prompts for Agentforce and other applications."
+   },
+   {
+    "term": "Tableau Semantics",
+    "definition": "A process, alongside RAG, that refines data for augmented prompts that ground Agentforce."
+   },
+   {
+    "term": "Agentic Enterprise",
+    "definition": "An enterprise where humans and agents drive customer success together, built on a trusted data foundation."
+   },
+   {
+    "term": "Agentforce",
+    "definition": "Salesforce digital agents, grounded in business data through Data 360."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the three critical issues: data silos, unreliable insights and poor actionability.",
+   "I can explain why existing lakes and warehouses are connected rather than replaced.",
+   "I can describe why AI agents need trusted data and context.",
+   "I can state what zero copy federation does and name example platforms.",
+   "I can list the three major advantages of Data 360.",
+   "I can explain the roles of RAG and Tableau Semantics.",
+   "I can list the architecture principles Data 360 supports.",
+   "I can describe the cost of doing nothing."
+  ],
+  "quiz": [
+   {
+    "question": "Which of the following is explicitly listed as a \"critical issue\" enterprises struggle with due to fragmented data?",
+    "options": [
+     "Excessive reliance on AI agents for decision-making.",
+     "Stagnating revenue growth due to a loss of competitive edge.",
+     "Unreliable insights from scattered enterprise data that cannot be integrated and governed.",
+     "The necessity for companies to spend all their time moving data between systems."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The three critical issues are data silos, unreliable insights and poor actionability. Unreliable insights come from scattered data that can't be integrated and governed. Stagnating revenue is a cost of doing nothing, not a listed issue. The unit says companies should not spend all their time moving data. Over-reliance on AI agents is never mentioned."
+   },
+   {
+    "question": "Which concept does Data 360 use to facilitate virtualized data access from major data vendors (like Snowflake and AWS) without physically moving the data into Data 360, thereby reducing data duplication?",
+    "options": [
+     "Retrieval-Augmented Generation (RAG)",
+     "Unified Metadata Framework",
+     "Customer 360",
+     "Zero-copy architecture"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Zero copy data federation lets Salesforce query external lakes and warehouses in place, so it prevents duplication. RAG refines data for augmented prompts, the unified metadata framework harmonizes data, and Customer 360 is a set of applications."
+   },
+   {
+    "question": "Which are the three critical data issues named in this unit?",
+    "options": [
+     "Data silos, unreliable insights, poor actionability",
+     "Data silos, high licensing cost, slow networks",
+     "Poor security, unreliable insights, low storage",
+     "Poor actionability, excess copies, too many agents"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names data silos, unreliable insights and poor actionability. The other options include items the unit doesn't list as critical issues."
+   },
+   {
+    "question": "How does the unit describe the existing data lakes, warehouses and systems that organizations have invested in?",
+    "options": [
+     "They should be replaced by one platform.",
+     "They were built to coexist and weren't designed to be replaced.",
+     "They are obsolete in the agentic era.",
+     "They must be migrated into Data 360 before use."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says these systems were built to coexist. Data 360 amplifies those investments and doesn't require costly migrations or replacements."
+   },
+   {
+    "question": "Which are advantages Data 360 delivers, according to the unit? Select all that apply.",
+    "options": [
+     "Enterprise integration, federation and harmonization",
+     "Zero copy connection of apps, data and agents",
+     "Trusted, contextual data for Agentforce",
+     "Mandatory replacement of data warehouses"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The three major advantages are integration/federation/harmonization, zero copy connectivity, and trusted contextual data for Agentforce. Replacing warehouses contradicts the unit."
+   },
+   {
+    "question": "Why does the unit say data matters especially in the agentic era?",
+    "options": [
+     "AI agents need the right data and context to produce actionable insights grounded in customer records.",
+     "AI agents remove the need for governance.",
+     "Agents only work with unstructured data.",
+     "Agents replace customer records."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says AI agents need the right data and context to produce insights grounded in customer records. Governance remains essential."
+   },
+   {
+    "question": "Which external platforms does the unit give as examples for zero copy access?",
+    "options": [
+     "Snowflake, Databricks, AWS, Google BigQuery",
+     "Only Snowflake",
+     "Slack, PDFs, videos",
+     "Tableau and Agentforce"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Snowflake, Databricks, AWS and Google BigQuery are the named data lakes and warehouses. Slack, PDFs and videos are examples of unstructured data, not zero copy sources."
+   },
+   {
+    "question": "Which processes refine data to create augmented prompts for Agentforce?",
+    "options": [
+     "Retrieval-Augmented Generation and Tableau Semantics",
+     "Zero copy and data silos",
+     "Customer 360 and AIforce",
+     "Data migration and replication"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names RAG and Tableau Semantics as the refinement processes behind augmented prompts. The other options are not those processes."
+   },
+   {
+    "question": "What does the unit say is the cost of doing nothing about fragmented data?",
+    "options": [
+     "Declining customer satisfaction, stagnating revenue growth and loss of competitive edge",
+     "Higher storage bills only",
+     "Reduced need for governance",
+     "Faster insights"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit lists declining customer satisfaction, stagnating revenue growth and a loss of competitive edge. It also warns that without unified data and trusted real-time insights, businesses risk being left behind."
+   },
+   {
+    "question": "Which principles does Data 360 support as part of a modern data architecture? Select all that apply.",
+    "options": [
+     "Federation",
+     "Governance",
+     "Real-time processing",
+     "Maximized data movement"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists scalability, resilience, openness, federation, governance, real-time processing and minimized data movement. Maximized data movement is the opposite of the last of these."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,209 @@
+{
+ "guide": {
+  "overview": "This unit is the capstone check of the Data 360 learning journey on multi-cloud activation, troubleshooting and storytelling. It tests whether you can sell the vision: translate complex architectures such as zero-copy federation and real-time data graphs into clear business outcomes for executives. You practise this with the Data 360 Objection Handling Skill in Slackbot, which plays a customer role you choose, pushes back like a skeptical executive and gives feedback on Accuracy, Conciseness and Role Appropriateness. The unit also explains how to add the skill, start and stop sessions, and use it as a learning companion. It closes by noting that you must still be comfortable building in Data 360 through the hands-on workshops and challenges.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Articulate the business value of proposed Data 360 solutions to executive decision-makers.",
+     "Handle executive objections using the Slackbot roleplay."
+    ]
+   },
+   {
+    "heading": "Communicate clear business outcomes",
+    "points": [
+     "Storytelling here means translating complex architectures, such as zero-copy federation and real-time data graphs, into clear business outcomes. It does not mean just creating a dashboard.",
+     "Executives frequently push back on large-scale architectural changes. As a technical sales professional, you must identify problems and clearly communicate the Salesforce solution.",
+     "The Data 360 Objection Handling Skill in Slackbot plays the customer role you choose.",
+     "Treat the roleplay like a conversation. Answer with clarity and brevity. The quality of your answer may determine where Slackbot takes you next.",
+     "Slackbot gives feedback in 3 areas. Accuracy asks whether the answer is factually correct based on the embedded source content. Conciseness asks whether it is tight and focused or rambling. Role Appropriateness asks whether you answered at the right depth for your chosen role.",
+     "The skill is grounded entirely in this learning journey, so keep your responses focused on those concepts and best practices."
+    ]
+   },
+   {
+    "heading": "Set up Slackbot as your AI sparring partner",
+    "points": [
+     "Activation is a one-time setup. After that, Slackbot is your always-on Data 360 objection handling companion.",
+     "To add the skill, open the Slack Canvas the skill is based on. Then select Add to Slackbot in the top right of the canvas.",
+     "To use it now, select Use Skill, then select Send Message to start the session. No prompt is needed. The roleplay starts immediately.",
+     "To use it later, begin a new Slackbot session and select Skills. Search for Data 360 Objection Handling, select Use Skill, then select Send Message to start.",
+     "The skill is powered by generative AI, so it is knowledgeable but not infallible. If an answer doesn't sound right, push back, ask for clarification, or ask it to explain its reasoning. Challenging the skill is part of the learning.",
+     "To end a roleplay at any time, say 'stop this scenario.'"
+    ]
+   },
+   {
+    "heading": "Own the architectural conversation",
+    "points": [
+     "The skill is more than a roleplay engine. It is a learning companion for the whole journey.",
+     "You can drop in objections you have heard in the field to get a second opinion.",
+     "You can ask about concepts you are fuzzy on, such as identity resolution.",
+     "You can explore how a feature would land with different roles, such as a CDO versus a VP of Data & Analytics.",
+     "Completing the journey still requires you to be comfortable building in Data 360. Hands-on workshops and challenges in a sanitized environment have you configure real-world scenarios, such as mapping unstructured data or building flow automations.",
+     "Next up is hands-on work with Data 360."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data 360 Objection Handling Skill",
+    "definition": "A Slackbot skill, grounded in this learning journey's content, that roleplays a customer role you choose so you can practise answering executive objections."
+   },
+   {
+    "term": "Zero-copy federation",
+    "definition": "An architecture the unit cites as an example of something complex that must be translated into clear business outcomes for executives."
+   },
+   {
+    "term": "Real-time data graph",
+    "definition": "A complex architectural capability, named in the unit, that you should explain in terms of business outcomes."
+   },
+   {
+    "term": "Accuracy",
+    "definition": "Slackbot feedback area: is the answer factually correct based on the embedded source content?"
+   },
+   {
+    "term": "Conciseness",
+    "definition": "Slackbot feedback area: is the answer tight and focused rather than rambling?"
+   },
+   {
+    "term": "Role Appropriateness",
+    "definition": "Slackbot feedback area: did you respond at the right level of depth for your chosen role?"
+   },
+   {
+    "term": "Add to Slackbot",
+    "definition": "The option in the top right of the Slack Canvas that adds the skill to Slackbot."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why storytelling means translating architecture such as zero-copy federation and real-time data graphs into business outcomes.",
+   "I can name the three Slackbot feedback areas: Accuracy, Conciseness and Role Appropriateness.",
+   "I can add the skill to Slackbot and start a session now or later.",
+   "I know to say 'stop this scenario.' to end a roleplay.",
+   "I know to challenge the skill when an answer seems wrong.",
+   "I know the hands-on workshops and challenges are still required to prove I can build in Data 360."
+  ],
+  "quiz": [
+   {
+    "question": "How does the Slackbot roleplay help prepare you for real-world implementations?",
+    "options": [
+     "It automatically generates Python scripts for code extensions.",
+     "It physically masks personally identifiable information during a chat.",
+     "It simulates a skeptical executive to test your ability to handle common objections.",
+     "It routes service cases to the correct Agentforce Service Agent."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The roleplay has Slackbot play a customer role who pushes back on architectural changes, so you practise handling objections. It does not generate code, mask PII or route cases."
+   },
+   {
+    "question": "When pitching Data 360 solutions to executive decision-makers, what is the primary goal of your presentation?",
+    "options": [
+     "To provide a step-by-step tutorial on how to configure a zero-copy data share",
+     "To translate complex technical architectures into clear, actionable business outcomes",
+     "To demonstrate how to navigate the Data Explorer interface",
+     "To prove you can write custom SQL queries for batch data transforms"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Executives need business outcomes. The unit says storytelling means translating complex architectures into clear business outcomes. Tutorials, UI tours and SQL are too technical for this audience."
+   },
+   {
+    "question": "Which are the three areas in which Slackbot gives feedback on your roleplay answers?",
+    "options": [
+     "Accuracy, Conciseness, Role Appropriateness",
+     "Speed, Volume, Creativity",
+     "Accuracy, Humor, Length of session",
+     "Cost, Timeline, Risk"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Slackbot evaluates Accuracy, Conciseness and Role Appropriateness. The other options are not feedback areas."
+   },
+   {
+    "question": "What is the Data 360 Objection Handling Slackbot skill grounded in?",
+    "options": [
+     "The open internet",
+     "This learning journey's content",
+     "Your org's customer data",
+     "Any Salesforce release notes"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The skill is grounded entirely in this learning journey, so responses should focus on those concepts and best practices."
+   },
+   {
+    "question": "How do you end a roleplay at any time?",
+    "options": [
+     "Close the Slack Canvas",
+     "Say 'stop this scenario.'",
+     "Select Add to Slackbot again",
+     "Wait for the session to time out"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Saying 'stop this scenario.' ends the roleplay at any time."
+   },
+   {
+    "question": "Which steps correctly start the skill later, after you have already added the canvas?",
+    "options": [
+     "Begin a new Slackbot session, select Skills, search for Data 360 Objection Handling, select Use Skill, then Send Message",
+     "Reopen the canvas and delete the skill",
+     "Email the canvas owner for a prompt",
+     "Type a long custom prompt in a channel"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You find the skill under Skills in a new session, select Use Skill, then select Send Message. No prompt is needed."
+   },
+   {
+    "question": "The Slackbot skill gives an answer that doesn't sound right. What does the unit recommend?",
+    "options": [
+     "Accept it, because the skill is infallible",
+     "Push back, ask for clarification, or ask it to explain its reasoning",
+     "End the journey",
+     "Switch to a different cloud"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The skill is powered by generative AI and is not infallible. Challenging it is part of the learning."
+   },
+   {
+    "question": "Which are valid ways to use the skill beyond the roleplay? (Select all that apply.)",
+    "options": [
+     "Get a second opinion on an objection you heard in the field",
+     "Ask about a concept like identity resolution",
+     "Explore how a feature lands with a CDO versus a VP of Data & Analytics",
+     "Replace the hands-on workshops and challenges"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The skill is a learning companion for questions and role-based exploration. It does not replace the hands-on work, which you still need to complete to show you can build in Data 360."
+   },
+   {
+    "question": "What is the one-time setup step to get the skill into Slackbot?",
+    "options": [
+     "Open the Slack Canvas and select Add to Slackbot",
+     "Install a managed package",
+     "Create a Flow",
+     "Enable Einstein Trust Layer"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "You open the canvas the skill is based on and select Add to Slackbot in the top right."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

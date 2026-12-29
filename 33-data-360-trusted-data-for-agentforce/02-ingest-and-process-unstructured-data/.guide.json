@@ -1,0 +1,211 @@
+{
+ "guide": {
+  "overview": "This unit explains how unstructured data (text documents, PDFs, audio files, emails and other multimedia) is brought into Data 360 so that Agentforce and generative AI can use it. Unstructured data has no consistent format, so it is referenced by Unstructured Data Lake Objects (UDLOs) instead of being copied into tabular rows. You can ingest files in two ways: from external blob storage such as Amazon S3 or Google Cloud Storage, or by uploading files directly into the Agentforce Data Library. Once files are referenced, Document AI uses Large Language Models (LLMs) to extract structured information from complex documents such as invoices, applications and resumes.",
+  "key_learnings": [
+   {
+    "heading": "The unstructured ingestion workflow",
+    "points": [
+     "Standard tabular data (CSVs, CRM records) is ingested into standard Data Lake Objects (DLOs). Unstructured data needs a different approach.",
+     "Data 360 does not copy the raw text of a 50-page PDF into a database row. It uses Unstructured Data Lake Objects (UDLOs).",
+     "A UDLO is a container that references unstructured files such as PDFs, audio files and emails. It does not store tabular rows and columns of the file content.",
+     "When you configure an unstructured data connector, the system creates a UDLO. The UDLO holds metadata such as File Path, Content Type and Size. This metadata points to the actual files in an external blob store such as Amazon S3 or Google Cloud Storage."
+    ]
+   },
+   {
+    "heading": "Two paths to ingestion",
+    "points": [
+     "External Blob Storage (high volume, automated): use connectors to external stores such as Amazon S3 or Google Cloud Storage. The UDLO metadata points to files in those buckets. This path suits enterprise-scale ingestion.",
+     "For external stores, you must configure file notification pipelines so Data 360 knows when new unstructured files arrive.",
+     "Agentforce Data Library (curated, direct): upload local files directly into the Agentforce Data Library. This bypasses external blob stores, so no Amazon S3 bucket is needed.",
+     "The Data Library automatically manages the underlying UDLOs and UDMOs. This speeds up time-to-value for smaller, high-priority AI deployments, curated knowledge bases and proof-of-concept prototyping."
+    ]
+   },
+   {
+    "heading": "Processing files and Document AI",
+    "points": [
+     "After files are referenced in Data 360, they must be processed so AI agents can read and understand them.",
+     "Search indexes handle the chunking of standard text.",
+     "Document AI uses Large Language Models (LLMs) to parse and extract valuable, structured information from complex unstructured documents such as invoices, applications and resumes.",
+     "The extracted data can be used by Agentforce or in downstream analytics. This turns trapped documents into actionable intelligence for AI agents."
+    ]
+   },
+   {
+    "heading": "Resources named in the unit",
+    "points": [
+     "Salesforce Help: Using Unstructured Data in Data 360.",
+     "Salesforce Help: Document AI.",
+     "Salesforce Help: Billing Considerations for Unstructured Data and Search Index."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Unstructured data",
+    "definition": "Data that lacks a consistent format, such as text documents, PDFs, audio files, emails and multimedia."
+   },
+   {
+    "term": "Data Lake Object (DLO)",
+    "definition": "The standard Data 360 storage object for ingested tabular data such as CSVs or CRM records."
+   },
+   {
+    "term": "Unstructured Data Lake Object (UDLO)",
+    "definition": "A container that references unstructured files through metadata (File Path, Content Type, Size) instead of storing tabular rows of file content."
+   },
+   {
+    "term": "External blob store",
+    "definition": "External file storage, such as Amazon S3 or Google Cloud Storage, where the actual unstructured files live and which the UDLO points to."
+   },
+   {
+    "term": "File notification pipeline",
+    "definition": "A configuration for external stores that tells Data 360 when new unstructured files arrive."
+   },
+   {
+    "term": "Agentforce Data Library",
+    "definition": "A place to upload local files directly, bypassing external blob stores. It automatically manages the underlying UDLOs and UDMOs."
+   },
+   {
+    "term": "Document AI",
+    "definition": "A Data 360 capability that uses LLMs to parse and extract structured information from complex documents such as invoices, applications and resumes."
+   },
+   {
+    "term": "Search index",
+    "definition": "The mechanism that handles chunking of standard text so AI can retrieve it."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why unstructured data uses UDLOs instead of standard DLOs.",
+   "I can name the metadata a UDLO holds: File Path, Content Type and Size.",
+   "I can contrast external blob storage ingestion with direct upload to the Agentforce Data Library.",
+   "I know external stores need file notification pipelines.",
+   "I know the Data Library automatically manages the underlying UDLOs and UDMOs.",
+   "I can describe how Document AI uses LLMs to extract structured data from invoices, applications and resumes.",
+   "I can state that search indexes handle chunking of standard text."
+  ],
+  "quiz": [
+   {
+    "question": "How does the Agentforce Data Library accelerate the unstructured data ingestion process?",
+    "options": [
+     "It automatically translates audio files into SQL code.",
+     "It allows users to upload local files directly, bypassing the need to configure an external Amazon S3 or Google Cloud bucket.",
+     "It temporarily disables Role-Based Access Controls to speed up data mapping.",
+     "It converts unstructured PDFs into standard relational database rows."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Data Library lets users upload local files directly, so no external blob store is needed. It also manages the underlying UDLOs and UDMOs. The other options describe behaviors the unit never mentions."
+   },
+   {
+    "question": "What is the primary method Document AI uses to extract information from complex unstructured documents, such as invoices or resumes?",
+    "options": [
+     "It physically copies the raw text of the document directly into standard Data Lake Object (DLO) database rows.",
+     "It relies exclusively on standard keyword-based Search Indexes to highlight relevant terms.",
+     "It utilizes Large Language Models (LLMs) to parse and extract valuable, structured information for downstream use.",
+     "It automatically translates multimedia audio and video files into standard tabular CSV data."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Document AI uses LLMs to parse and extract structured information for Agentforce or downstream analytics. It does not copy raw text into DLO rows, it does not rely only on search indexes, and it is not a media-to-CSV converter."
+   },
+   {
+    "question": "What does a UDLO store?",
+    "options": [
+     "The full raw text of each file as rows and columns",
+     "Metadata such as File Path, Content Type and Size that points to the files",
+     "Only the extracted invoice fields",
+     "Encrypted copies of every file"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A UDLO is a container that references unstructured files through metadata (File Path, Content Type, Size). It does not hold the file content as tabular rows."
+   },
+   {
+    "question": "Which file types can a UDLO reference?",
+    "options": [
+     "PDFs",
+     "Audio files",
+     "Emails",
+     "Only CSV files"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "UDLOs reference unstructured files such as PDFs, audio files and emails. CSV data is tabular and goes into standard DLOs."
+   },
+   {
+    "question": "What must you configure for external blob stores so Data 360 knows when new unstructured files arrive?",
+    "options": [
+     "File notification pipelines",
+     "A Document AI template",
+     "A Data Library upload",
+     "A SQL trigger"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "External stores need file notification pipelines so Data 360 is told when new files arrive."
+   },
+   {
+    "question": "Which scenario best fits uploading directly to the Agentforce Data Library?",
+    "options": [
+     "Enterprise-scale automated ingestion of millions of files from Amazon S3",
+     "A proof of concept using a small, curated knowledge base",
+     "Ingesting CRM account records",
+     "Streaming real-time web events"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Data Library suits curated knowledge bases and rapid prototyping because it needs no external bucket. High-volume automated ingestion uses external blob storage."
+   },
+   {
+    "question": "Which path is intended for high-volume, automated, enterprise-scale ingestion?",
+    "options": [
+     "External blob storage such as Amazon S3 or Google Cloud Storage",
+     "Agentforce Data Library direct upload",
+     "Manual copy-paste into DLO rows",
+     "Document AI alone"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "External blob storage connectors with file notification pipelines are the path for enterprise-scale, automated ingestion."
+   },
+   {
+    "question": "Which are valid uses of Document AI output?",
+    "options": [
+     "Use by Agentforce",
+     "Use in downstream analytics",
+     "Replacing the need for any file reference in Data 360",
+     "Extracting data from invoices, applications or resumes"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Document AI extracts structured data from complex documents like invoices, applications and resumes so Agentforce or downstream analytics can use it. It does not remove the need to reference files in Data 360."
+   },
+   {
+    "question": "Which component handles chunking of standard text for AI retrieval, as opposed to Document AI's structured extraction?",
+    "options": [
+     "Search indexes",
+     "UDLO metadata",
+     "File notification pipelines",
+     "Amazon S3"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says search indexes handle the chunking of standard text. Document AI separately uses LLMs to extract structured information."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

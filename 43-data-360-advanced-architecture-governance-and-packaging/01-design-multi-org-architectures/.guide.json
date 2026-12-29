@@ -1,0 +1,241 @@
+{
+ "guide": {
+  "overview": "This unit explains how to design Data 360 solutions for enterprises that have several Salesforce orgs. You evaluate data residency and processing on Hyperforce (AWS regions only), distinguish a home org (the org with Data 360 provisioned, acting as the central hub) from a companion org (any additional org connected through a companion connection), and position Data Cloud One to centralize data and features. You also learn the licensing constraint across the cluster and how metadata is shared only through shared data spaces.",
+  "key_learnings": [
+   {
+    "heading": "Data residency and tenancy on Hyperforce",
+    "points": [
+     "When designing Data 360 across a complex enterprise, first evaluate data tenancy and residency details.",
+     "Data 360 runs on both Salesforce first-party infrastructure and public cloud infrastructure, and is hosted only on Amazon Web Services (AWS) across multiple AWS regions.",
+     "On Hyperforce, infrastructure-level encryption provides cloud-native disk encryption for data stored at rest.",
+     "You can host a Data 360 org in a specific AWS region, or create one Data 360 instance per region, to help meet data sovereignty and residency requirements.",
+     "Configuring a new companion org does not change where the home org's data is stored.",
+     "Connecting data spaces between a home org and companion orgs causes data to be processed across all connected orgs, which might be in different territories."
+    ]
+   },
+   {
+    "heading": "Home org vs. companion org",
+    "points": [
+     "The home org is the primary Salesforce org that has Data 360 provisioned on it. It acts as the central hub in a Data Cloud One architecture.",
+     "A companion org is any additional Salesforce org that connects to your Data 360 instance through a companion connection."
+    ]
+   },
+   {
+    "heading": "Control versus centralization and provisioning options",
+    "points": [
+     "Where to set up Data 360, and how many instances to provision, depends on the customer's data architecture, residency requirements, and desire for centralized control.",
+     "If a customer needs complete, isolated control over data for different business units, you might provision multiple separate Data 360 orgs.",
+     "To centralize control, set up a Data Cloud One architecture with a single home org as the hub connecting the companion orgs.",
+     "You can enable Data 360 on an existing Salesforce org to share functionality with current users, or set up a completely new org. A new org keeps Data 360 functionality separate from the existing Salesforce ecosystem."
+    ]
+   },
+   {
+    "heading": "Connecting orgs with Data Cloud One",
+    "points": [
+     "A companion connection is a bidirectional connection between a single Data 360 home org and one or more companion Salesforce orgs.",
+     "Companion connections build on standard CRM connections. A standard connection lets Data 360 ingest CRM data. A companion connection also lets the connected org use features powered by Data 360 and sync unified data back to the companion org.",
+     "Companion org users with access to the Data Cloud One app can view DMO data directly in Data Explorer and Profile Explorer.",
+     "Pitch: you don't rebuild your data model for every org. You define data once in the central home org, and companion orgs inherit that intelligence for their local workflows."
+    ]
+   },
+   {
+    "heading": "Licensing constraints",
+    "points": [
+     "All orgs in a Data 360 cluster must use the exact same type of Data 360 licenses.",
+     "This applies to the production home org, sandboxes created from it, all Data Cloud One companion orgs, and their sandboxes."
+    ]
+   },
+   {
+    "heading": "Managing shared metadata",
+    "points": [
+     "DMOs and calculated insight objects (CIOs) in shared data spaces are shared with the companion org.",
+     "The companion org can reference this data with Data 360 features and use it with platform features such as Flow and related list enrichments.",
+     "Metadata is synced between the home org and a connected companion org only when it is part of a data space shared with that companion org. This syncing lets the companion org reference data in Data 360 objects in shared data spaces.",
+     "Takeaway: Data Cloud One creates a centralized hub so multiple companion orgs can access unified data and features without duplicating the underlying architecture or metadata."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Home org",
+    "definition": "The primary Salesforce org with Data 360 provisioned. It is the central hub of a Data Cloud One architecture."
+   },
+   {
+    "term": "Companion org",
+    "definition": "An additional Salesforce org connected to the Data 360 home org through a companion connection."
+   },
+   {
+    "term": "Companion connection",
+    "definition": "A bidirectional connection between a single Data 360 home org and one or more companion orgs. It builds on standard CRM connections."
+   },
+   {
+    "term": "Data Cloud One",
+    "definition": "The multi-org architecture in which one home org is the central hub for companion orgs that use its Data 360 data and features."
+   },
+   {
+    "term": "Hyperforce",
+    "definition": "Salesforce's public cloud architecture. Data 360 on Hyperforce is hosted on AWS regions and uses infrastructure-level encryption for data at rest."
+   },
+   {
+    "term": "Data space",
+    "definition": "A logical partition of Data 360 data and metadata. Sharing a data space with a companion org determines which metadata and objects sync."
+   },
+   {
+    "term": "Data model object (DMO)",
+    "definition": "A Data 360 object that holds harmonized data. DMOs in shared data spaces are shared with companion orgs."
+   },
+   {
+    "term": "Calculated insight object (CIO)",
+    "definition": "A Data 360 object holding calculated insights. CIOs in shared data spaces are shared with companion orgs."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain that Data 360 is hosted only on AWS across multiple regions and that Hyperforce provides disk encryption at rest.",
+   "I can explain that one Data 360 instance per region can help meet residency requirements.",
+   "I can explain that connecting data spaces causes processing across all connected orgs, even though the home org's storage location doesn't change.",
+   "I can define home org and companion org.",
+   "I can explain when to choose multiple separate Data 360 orgs versus a Data Cloud One hub.",
+   "I can name the two provisioning options: an existing org or a new org.",
+   "I can explain how a companion connection differs from a standard CRM connection.",
+   "I can state the licensing rule that all orgs in the cluster, including sandboxes, need the same Data 360 license type.",
+   "I can explain that metadata syncs only for data spaces shared with the companion org, and that DMOs and CIOs in those spaces are shared."
+  ],
+  "quiz": [
+   {
+    "question": "What capability does a companion connection provide that a standard connection does not?",
+    "options": [
+     "It strictly enforces data residency laws.",
+     "It converts unstructured data into data spaces.",
+     "It allows connected orgs to use features powered by Data 360 and access the Data Cloud One app.",
+     "It permanently encrypts the home org database."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "A standard connection only lets Data 360 ingest CRM data. A companion connection is bidirectional, so the connected org can use Data 360-powered features, access the Data Cloud One app, and receive unified data. The other options describe things companion connections don't do."
+   },
+   {
+    "question": "How does metadata sync between a Data 360 home org and a companion org?",
+    "options": [
+     "Metadata syncs automatically regardless of data space assignment.",
+     "Companion orgs cannot utilize synced metadata.",
+     "The home org must manually export a CSV file to the companion org.",
+     "Metadata is synced only when it is part of a data space that is shared with the companion org."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Metadata syncs only when it belongs to a data space shared with the companion org. Syncing is not automatic for all metadata, it needs no CSV export, and companion orgs do use the synced metadata to reference Data 360 objects."
+   },
+   {
+    "question": "Which cloud infrastructure provider hosts Data 360?",
+    "options": [
+     "Only AWS, across multiple regions",
+     "Azure and Google Cloud only",
+     "Any public cloud provider the customer chooses",
+     "Only Salesforce data centers"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data 360 is hosted only on AWS across multiple AWS regions. It runs on both Salesforce first-party and public cloud infrastructure."
+   },
+   {
+    "question": "What happens when you connect data spaces between a home org and companion orgs?",
+    "options": [
+     "Data is moved permanently to the home org region and deleted from companions",
+     "Data is processed across all connected orgs, which might be in different territories",
+     "Nothing changes about processing",
+     "Data residency is automatically enforced per companion org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Connecting data spaces causes data to be processed across all connected orgs, possibly in different territories. This is a residency consideration. Adding a companion org by itself doesn't change where the home org's data is stored."
+   },
+   {
+    "question": "A customer needs complete, isolated control of data for different business units. What might you recommend?",
+    "options": [
+     "A single home org with many companion orgs",
+     "Provisioning multiple separate Data 360 orgs",
+     "Sharing all data spaces with every org",
+     "Using only standard CRM connections to one org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "For isolated control per business unit you might provision multiple separate Data 360 orgs. A single home org with companions is the choice for centralized control."
+   },
+   {
+    "question": "Which statements about Data 360 licensing in a multi-org cluster are true?",
+    "options": [
+     "All orgs in the cluster must use the exact same type of Data 360 licenses",
+     "The rule covers the home org's sandboxes and the companion orgs' sandboxes",
+     "Companion orgs may use any Data 360 license type",
+     "Only the production home org must match"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "All orgs must have the same Data 360 license type. That covers the production home org, sandboxes created from it, companion orgs, and their sandboxes."
+   },
+   {
+    "question": "Which describes the home org?",
+    "options": [
+     "Any Salesforce org that ingests CRM data",
+     "The primary org with Data 360 provisioned, acting as the central hub",
+     "An org connected only through a standard connection",
+     "A sandbox of a companion org"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The home org is the primary Salesforce org with Data 360 provisioned. It acts as the hub. Companion orgs connect to it."
+   },
+   {
+    "question": "Which options are available for provisioning the primary Data 360 hub?",
+    "options": [
+     "Enable Data 360 on an existing Salesforce org",
+     "Set up a completely new org to keep Data 360 separate from the existing ecosystem",
+     "Enable it only on a companion org",
+     "Install it from a CSV import"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "You can enable Data 360 on an existing org to share functionality with current users, or set up a new org to keep it separate. The hub is the home org, not a companion org, and CSV import isn't a provisioning method."
+   },
+   {
+    "question": "What can companion org users with access to the Data Cloud One app do?",
+    "options": [
+     "View DMO data directly in Data Explorer and Profile Explorer",
+     "Edit the home org's metadata",
+     "Convert the companion org into a home org",
+     "Bypass data space sharing"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Users with access to the Data Cloud One app can view DMO data in Data Explorer and Profile Explorer. They can't bypass data space sharing."
+   },
+   {
+    "question": "Which objects in shared data spaces are shared with a companion org and usable with features such as Flow and related list enrichments?",
+    "options": [
+     "DMOs and CIOs",
+     "Only CSV files",
+     "Only standard CRM connections",
+     "Only sandboxes"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "DMOs and calculated insight objects in shared data spaces are shared with the companion org. Companion orgs can use them with Data 360 and platform features such as Flow and related list enrichments."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

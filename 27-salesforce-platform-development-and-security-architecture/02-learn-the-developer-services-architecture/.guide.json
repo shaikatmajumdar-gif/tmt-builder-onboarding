@@ -1,0 +1,348 @@
+{
+ "guide": {
+  "overview": "This unit explains how Developer Services support Agent and Application Lifecycle Management (ALM) on the Salesforce Platform. ALM is what you do (building and managing changes to agents and apps from design to release). DevOps is how you do it (culture, practices and tools that shorten the development lifecycle). The lifecycle has four stages, Build, Test, Deploy and Observe, all sitting on a foundation of Governance. The unit covers the tools for each stage and the governance topics: the Trust Layer, Guardian, Digital Wallet, and Agentforce User Licenses (AULs) and Platform User Licenses (PULs).",
+  "key_learnings": [
+   {
+    "heading": "ALM and DevOps",
+    "points": [
+     "ALM is the process of building and managing changes to agents and applications from design to final release. Think of it as what you do.",
+     "DevOps combines cultural philosophies, practices and tools to shorten the software development lifecycle. Think of it as how you do it.",
+     "DevOps breaks down barriers between development and operations teams. This speeds feature delivery and improves support.",
+     "The same lifecycle applies whether a team customizes out-of-the-box apps such as Sales Cloud, builds from scratch, or embeds Agentforce in existing apps.",
+     "The lifecycle starts with defining goals, mapping requirements and creating a roadmap, so that solutions address the right business problems."
+    ]
+   },
+   {
+    "heading": "Four core stages plus Governance",
+    "points": [
+     "Build: developers and admins build features and configure conversational experiences.",
+     "Test: validate features and interactions in a safe environment before go-live.",
+     "Deploy: move validated work into production through a structured process.",
+     "Observe: monitor how agents and apps perform in the real world. The insights feed back into planning for continuous improvement.",
+     "Governance is the foundational layer under all four stages. It provides guardrails, standards and compliance oversight."
+    ]
+   },
+   {
+    "heading": "Build stage: visual (low-code/no-code) tools",
+    "points": [
+     "Schema Builder and Object Creator define and streamline data models.",
+     "Salesforce Sandbox is an isolated environment that clones production metadata and data. It is used to test integrations or train users without risking live processes. Data Mask and Seed seed sandboxes with relevant, masked data for compliance.",
+     "Flow Builder automates routine tasks such as follow-up tasks, reminder emails and record updates.",
+     "App Builder creates and customizes apps. Experience Builder builds external sites. Both use drag and drop.",
+     "Model Builder creates no-code predictive models. Prompt Builder augments experiences with targeted AI prompts.",
+     "Agentforce Builder describes and configures agents with AI. It offers pre-built templates and a visual, instruction-based editor that connects agents to Prompts, Flows, Apex and APIs. Teams can also build conversationally."
+    ]
+   },
+   {
+    "heading": "Build stage: pro-code tools",
+    "points": [
+     "Agentforce Vibes IDE is a browser-based VS Code with the Agentforce Vibes extension, available in virtually every sandbox.",
+     "Agentforce Vibes (enterprise vibe coding) uses a collaborative, AI-powered Dev Agent to turn ideas into code and apps. It is context-aware, automates repetitive tasks and is protected by the Salesforce Trust Layer.",
+     "Lifecycle Center tracks changes in development sandboxes and syncs them to GitHub, giving a shared source of truth.",
+     "Because of the shared source of truth, low-code and pro-code users work together. They can use clicks in the Lifecycle Center UI or the CLI in an IDE, and flows, agent configurations and code all stay in sync."
+    ]
+   },
+   {
+    "heading": "Test stage",
+    "points": [
+     "Partial or Full Copy Sandboxes with Data Mask & Seed simulate realistic environments while keeping data secure.",
+     "Scale Test simulates peak load on a Full Sandbox to confirm apps and agents handle real-world traffic.",
+     "DevOps Testing runs automated tests, including Apex unit tests and code analysis, to validate functionality and security.",
+     "Agentforce Testing Center validates an AI agent's accuracy against defined test cases.",
+     "Agentforce Vibes can help with test case generation and scenario validation.",
+     "Code Analyzer unifies several industry-leading code scanners with the Graph Engine. It helps write performant, secure code.",
+     "Apex Guru gives AI-driven insights on performance and code efficiency. It reduces technical debt."
+    ]
+   },
+   {
+    "heading": "Deploy stage",
+    "points": [
+     "Lifecycle Center manages the move of validated changes from testing to production through automated deployments. It tracks changes and reduces manual errors.",
+     "Scale Center gives real-time observability into performance metrics after deployment. It can serve as a unified source of truth for performance talks with stakeholders.",
+     "Salesforce CLI creates and manages orgs, synchronizes source to and from orgs, and creates and installs packages.",
+     "DX Inspector monitors and manages metadata changes in sandboxes, commits them to Lifecycle Center, and lets users create pull requests for review from the org.",
+     "Metadata API moves metadata between orgs during development."
+    ]
+   },
+   {
+    "heading": "Observe stage",
+    "points": [
+     "Event Monitoring and Field Audit Trail track usage and system activity, and track changes to sensitive data, for security and compliance.",
+     "Agentforce Observability is a central way to monitor, optimize and scale autonomous agents. It drives adoption, gives insights and quantifies ROI.",
+     "Security Center gives a centralized view of security posture across all sandboxes and production orgs. It uses Agentforce to summarize user activity for faster threat investigations. It offers templates to identify high-risk sensitive data. Data Classification is part of Security Center and finds where sensitive information lives.",
+     "Scale Center gives near real-time performance metrics and AI-driven insights for Apex, Reports and Database performance. The Agentforce Scale Agent detects and resolves scale hotspots in production or full-copy sandboxes."
+    ]
+   },
+   {
+    "heading": "Governance, AULs and PULs",
+    "points": [
+     "Governance brings together people, technology and process across the whole lifecycle so teams can innovate quickly without compromising security or compliance.",
+     "Secure innovation: the Trust Layer secures AI interactions. The Salesforce Guardian suite of security and privacy products helps manage data across the lifecycle. Data 360 and MuleSoft help govern data, metadata and APIs.",
+     "Manage consumption and access: Digital Wallet tracks consumption credits for better budgeting. AULs and PULs give teams access to the solutions built.",
+     "Agentforce User License (AUL) brings Agentforce capabilities to every user, including internal roles such as IT and HR requesters. It is a low-barrier entry point for Agentforce and Data 360 access.",
+     "Platform User Licenses (PULs) let customers build and deploy custom apps and agents across departments, with seat-based or login-based options.",
+     "Together AULs and PULs target non-Salesforce users and occasional Salesforce users, which covers nearly 60% of employees. AUL also sets up future upgrades to higher-tier Platform licenses.",
+     "Plan the license strategy early so developers and users can use the solution as soon as the project is complete."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "ALM (Agent and Application Lifecycle Management)",
+    "definition": "The process of building and managing changes to agents and apps from design to final release. It is the what."
+   },
+   {
+    "term": "DevOps",
+    "definition": "Cultural philosophies, practices and tools that shorten the software development lifecycle. It is the how."
+   },
+   {
+    "term": "Lifecycle Center",
+    "definition": "A tool that tracks changes in development sandboxes, syncs them to GitHub as a shared source of truth, and automates deployment of validated changes to production."
+   },
+   {
+    "term": "Agentforce Vibes",
+    "definition": "AI-powered enterprise vibe coding with a collaborative Dev Agent that turns ideas into code. It is safeguarded by the Trust Layer."
+   },
+   {
+    "term": "Agentforce Vibes IDE",
+    "definition": "A browser-based VS Code with the Agentforce Vibes extension, available in virtually every sandbox."
+   },
+   {
+    "term": "Agentforce Builder",
+    "definition": "A tool to describe and configure agents with AI, using templates or a visual instruction-based editor."
+   },
+   {
+    "term": "Agentforce Testing Center",
+    "definition": "A tool that validates an AI agent's accuracy against defined test cases."
+   },
+   {
+    "term": "Scale Test",
+    "definition": "Simulates peak load on a Full Sandbox to validate scalability."
+   },
+   {
+    "term": "Scale Center",
+    "definition": "Provides near real-time performance metrics and AI-driven insights. It includes the Agentforce Scale Agent to resolve scale hotspots."
+   },
+   {
+    "term": "Code Analyzer",
+    "definition": "Unifies industry-leading code scanners with the Graph Engine to improve code quality, performance and security."
+   },
+   {
+    "term": "Apex Guru",
+    "definition": "Gives AI-driven insights on Apex performance and efficiency and reduces technical debt."
+   },
+   {
+    "term": "DX Inspector",
+    "definition": "Monitors metadata changes in sandboxes, commits them to Lifecycle Center and supports pull requests from the org."
+   },
+   {
+    "term": "Salesforce CLI",
+    "definition": "A command-line tool to create and manage orgs, sync source and create and install packages."
+   },
+   {
+    "term": "Metadata API",
+    "definition": "Used to move metadata between orgs during development."
+   },
+   {
+    "term": "Data Mask and Seed",
+    "definition": "Seeds sandboxes with relevant data that is masked to help meet compliance requirements."
+   },
+   {
+    "term": "Event Monitoring",
+    "definition": "Monitors system activity and usage of apps and agents for security and compliance."
+   },
+   {
+    "term": "Field Audit Trail",
+    "definition": "Tracks changes to sensitive data."
+   },
+   {
+    "term": "Agentforce Observability",
+    "definition": "A central way to monitor, optimize and scale autonomous agents and quantify ROI."
+   },
+   {
+    "term": "Security Center",
+    "definition": "A centralized view of security posture across sandboxes and production orgs. It includes Data Classification."
+   },
+   {
+    "term": "Digital Wallet",
+    "definition": "Tracks consumption credits so customers know what is spent and can budget."
+   },
+   {
+    "term": "AUL (Agentforce User License)",
+    "definition": "A foundational SKU that brings Agentforce access to every user across an organization."
+   },
+   {
+    "term": "PUL (Platform User License)",
+    "definition": "A license to build and deploy custom apps and agents, with seat-based or login-based options."
+   },
+   {
+    "term": "Salesforce Guardian",
+    "definition": "A suite of security and privacy products that helps manage data across the development lifecycle."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Define ALM (what) versus DevOps (how).",
+   "List the four stages (Build, Test, Deploy, Observe) and say that Governance underpins them.",
+   "Name the low-code builders and what each does.",
+   "Name the pro-code tools: Agentforce Vibes IDE, Agentforce Vibes and Lifecycle Center.",
+   "Explain how a shared source of truth keeps low-code and pro-code work in sync.",
+   "Match each Test tool to its purpose: Sandboxes with Data Mask & Seed, Scale Test, DevOps Testing, Testing Center, Code Analyzer, Apex Guru.",
+   "Match each Deploy tool to its purpose: Lifecycle Center, Scale Center, Salesforce CLI, DX Inspector, Metadata API.",
+   "Describe the Observe tools: Event Monitoring, Field Audit Trail, Agentforce Observability, Security Center and Scale Center.",
+   "Explain the governance pillars: Trust Layer, Guardian, Data 360 and MuleSoft, Digital Wallet.",
+   "Explain AUL versus PUL and why to plan the license strategy early."
+  ],
+  "quiz": [
+   {
+    "question": "Which core stage of the Agent and Application Lifecycle Management focuses on analyzing real-world performance to provide data for future planning and continuous improvement?",
+    "options": [
+     "Test stage",
+     "Observe stage",
+     "Build stage",
+     "Deploy stage"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Observe stage monitors how agents and apps perform in the real world. The insights feed back into planning. Test validates before go-live, Build creates features, and Deploy moves work into production."
+   },
+   {
+    "question": "How do Developer Services support the Application Lifecycle Management process for teams using both low-code and pro-code tools?",
+    "options": [
+     "By requiring pro-code developers to manually convert low-code configurations into Apex code before deployment",
+     "By isolating the low-code building environment from the pro-code versioning system to prevent metadata conflicts",
+     "By restricting the use of Agentforce agents to projects developed exclusively with high-code IDEs",
+     "By providing a shared source of truth that keeps all components and configurations in sync across different development styles"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Lifecycle Center and related tools provide a shared source of truth. Flows, agent configurations and code stay in sync whether users work with clicks or the CLI. The other options describe isolation, manual conversion or restrictions that the unit does not describe."
+   },
+   {
+    "question": "Which of the following are the four core stages of Platform ALM, supported by a Governance layer?",
+    "options": [
+     "Build, Test, Deploy, Observe",
+     "Plan, Build, Release, Retire",
+     "Design, Code, Test, Maintain",
+     "Build, Deploy, License, Audit"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The four stages are build, test, deploy and observe. Governance is the foundation beneath them rather than a fifth stage in the sequence."
+   },
+   {
+    "question": "Which tool simulates peak load on a Full Sandbox to confirm an app can handle real-world traffic?",
+    "options": [
+     "Scale Test",
+     "Code Analyzer",
+     "Metadata API",
+     "Data Classification"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Scale Test simulates peak load performance on a Full Sandbox. Code Analyzer scans code, Metadata API moves metadata, and Data Classification finds sensitive data."
+   },
+   {
+    "question": "Which tools help validate quality in the Test stage? Select all that apply.",
+    "options": [
+     "Agentforce Testing Center",
+     "Code Analyzer",
+     "Apex Guru",
+     "Digital Wallet"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The Testing Center validates agent accuracy. Code Analyzer and Apex Guru improve code quality and performance. Digital Wallet tracks consumption credits and is a governance tool."
+   },
+   {
+    "question": "Which tool tracks changes in development sandboxes, syncs them to GitHub, and manages automated deployments of validated changes to production?",
+    "options": [
+     "Lifecycle Center",
+     "Experience Builder",
+     "Field Audit Trail",
+     "Prompt Builder"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Lifecycle Center tracks sandbox changes and syncs them to GitHub as a shared source of truth. It also manages automated deployments that reduce manual errors."
+   },
+   {
+    "question": "A team wants to track changes to sensitive data and monitor system activity after launch for security and compliance. Which services support this?",
+    "options": [
+     "Event Monitoring and Field Audit Trail",
+     "Schema Builder and Flow Builder",
+     "Salesforce CLI and Metadata API",
+     "Model Builder and App Builder"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Event Monitoring tracks system activity and usage. Field Audit Trail tracks changes to sensitive data. Both are used in the Observe stage."
+   },
+   {
+    "question": "What does Digital Wallet help customers do?",
+    "options": [
+     "Track consumption credits and budget from real data",
+     "Classify sensitive data",
+     "Run Apex unit tests",
+     "Build predictive models with no code"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Digital Wallet is part of managing consumption. It shows how much is being spent so customers can budget based on real data."
+   },
+   {
+    "question": "Which statements about AULs and PULs are correct? Select all that apply.",
+    "options": [
+     "AULs bring Agentforce capabilities to every user, including roles such as IT and HR requesters",
+     "PULs offer seat-based or login-based options for building and deploying custom apps and agents",
+     "Together they target non-Salesforce users and occasional Salesforce users, covering nearly 60% of employees",
+     "AULs can only be used by developers with pro-code tools"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three statements match the unit. AULs are not limited to developers. They give broad access across the organization."
+   },
+   {
+    "question": "Which tool is a browser-based version of VS Code with an extension tailored for Salesforce development and available in virtually every sandbox?",
+    "options": [
+     "Agentforce Vibes IDE",
+     "Flow Builder",
+     "Security Center",
+     "Scale Center"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce Vibes IDE is the browser-based VS Code with the Agentforce Vibes extension. The other tools are a low-code automation builder and observability or security tools."
+   },
+   {
+    "question": "Which tool provides a centralized view of security posture across all sandboxes and production orgs and includes Data Classification?",
+    "options": [
+     "Security Center",
+     "DX Inspector",
+     "Agentforce Builder",
+     "Apex Guru"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Security Center gives a centralized view of security posture and uses Agentforce to summarize user activity. Data Classification is part of it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

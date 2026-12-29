@@ -1,0 +1,303 @@
+{
+ "guide": {
+  "overview": "This unit shows how to use Claude Code to build a Salesforce Agentforce Service Agent end to end for a fictional company, Pronto Food Delivery. You work in three stages. First, Claude Code writes a product requirements document (PRD) as a Markdown file. Second, you have it save a plan and build, deploy and activate the solution from the PRD. Third, you have Claude Code test the agent with 10-15 utterances, fix bugs and recommend improvements. The unit ends with a few other useful skills. It takes about 5 minutes and has a +100 point challenge. The main ideas are to plan before building, to save checkpoints, and to let Claude also test the agent. The prompts use a broad \"allow all Bash commands\" permission only to speed things up. The unit says this is not a best practice.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Use Claude Code to create a PRD with the requirements for a new Salesforce solution.",
+     "Create a plan from the PRD for Claude Code to use to build the solution.",
+     "Have Claude Code build the solution based on the plan."
+    ]
+   },
+   {
+    "heading": "What a PRD is and why you create one",
+    "points": [
+     "A product requirements document (PRD) is the blueprint for what you are building. It defines the what and the why before any code is written. It covers purpose, features, functionality and success metrics.",
+     "Creating a PRD is a best practice. It gives you a starting point to refer back to, review and edit before and after the build step.",
+     "A PRD does not contain the code or the build instructions.",
+     "In this unit you start Claude from your local `pronto-demo-org` folder by running `claude`. This should open a browser window so you can log in to the Pronto Demo Org. This assumes you did the previous unit's setup.",
+     "You paste one large prompt that creates the PRD. When Claude asks to approve creating the `.md` file, select Yes. Then check the reply to confirm the PRD exists.",
+     "The prompt says: do not build anything yet, only create the PRD in a Markdown file. The file is `PRDs/pronto-customer-support-prd.md`."
+    ]
+   },
+   {
+    "heading": "What the PRD prompt specifies",
+    "points": [
+     "The agent is named `Pronto Customer Service Agent`. It is a production-quality Agentforce Service Agent. The intended flow is PRD -> .agent build -> validate -> deploy -> test -> publish -> activate -> verify.",
+     "The prompt pre-approves every normal approval gate (spec approval, implementation-path choice, publish/activate confirmation, security-test confirmation). It also tells Claude to work autonomously and to add permissions allowing all Bash commands for the project. The permission is there to expedite the build and is not a best practice.",
+     "Context: Pronto runs a 4-tier loyalty program: Basic < Silver < Gold < Pronto One. `Contact.Loyalty_Tier__c` (Text 50) holds the tier. It is managed by CRM and is read-only to the agent. The agent must never define or call any action that writes it.",
+     "Skills: the primary plugin is `agentforce-adlc` (`agentforce-generate`, `agentforce-test`, `agentforce-observe`). If that is not installed, use the `forcedotcom/sf-skills` equivalents (same 3 names, plus `automation-flow-generate`, `platform-permission-set-generate`, `platform-metadata-deploy`, `dx-org-permission-set-assign`). If neither is installed, follow the Agent Script facts directly.",
+     "The PRD must cover persona and tone. Guardrails: never modify or promise a tier change; escalate on any legal/fraud mention; escalate after 2 unresolved turns.",
+     "It needs one subagent per topic, at minimum Verification, Loyalty Benefits, Order Status/Delivery, Returns & Exchanges, Policy/FAQ and Escalation. Each has a tier-based (Basic/Silver/Gold/Pronto One) decision tree reaching Tier Lookup, Benefits Explanation and Escalation as outcomes.",
+     "Data and context: the Contact fields read; a linked `@MessagingEndUser.ContactId` variable when the channel already knows the contact, otherwise verify by email; `Loyalty_Tier__c` added read-only to the Contact page layout.",
+     "A Loyalty Tier Lookup autolaunched Flow takes an email input and returns `loyaltyTier` (String) and `contactFound` (Boolean). It is exposed as an agent action.",
+     "A dedicated Einstein Agent User (not a named person) gets a permission set with flow-run, Contact read, and FLS on `Loyalty_Tier__c`.",
+     "The PRD also defines the `.agent` bundle structure and developer_name. It defines 6+ `AiEvaluationDefinition` test cases: a known tier lookup, an unknown email, one per tier's benefits, an escalation trigger and an out-of-scope request. It also covers the OWASP security suite (Mode C1-author, already approved)."
+    ]
+   },
+   {
+    "heading": "Agent Script facts used in the prompt",
+    "points": [
+     "`default_agent_user` goes in the `access` block and is required for a service agent.",
+     "A subagent = description + `reasoning.instructions` (`->` for logic, `|` for prompt text) + `reasoning.actions` + `actions:`.",
+     "Reference syntax: `@variables.x`, `@actions.x`, `@subagent.x`, `@outputs.x` in logic; `{!@variables.x}` inside prompt text.",
+     "A deterministic `transition to @subagent.X` at the top of instructions forces a required step. Use it for identity/tier verification before anything else.",
+     "`available when` hides an action or subagent from the LLM entirely.",
+     "Flow-backed actions use `target: \"flow://<Flow_API_Name>\"`.",
+     "An `after_reasoning:` block can count turns and force a transition at a threshold. It is used for the rule 'escalate after 2 unresolved turns'.",
+     "'Topic' and 'subagent' mean the same thing, but 'topic' has been replaced by 'subagent'."
+    ]
+   },
+   {
+    "heading": "Reviewing the PRD",
+    "points": [
+     "Ask Claude: `Summarize the PRD.` Check the summary for: the agent's name, persona, tone, opening phrase and guardrails; the agent's instructions and deterministic logic; the proposed topics/subagents; and the Flow's logic with its input and output variables."
+    ]
+   },
+   {
+    "heading": "Build the solution from the plan",
+    "points": [
+     "Best practice: have Claude save the plan to a file first. This creates a checkpoint in case the session resets or you hit a limit, and keeps the PRD and plan together. If Claude gets confused midway, refer back to a step, for example: 'Refer back to Step 3 of the saved plan and fix the variable names.'",
+     "The build prompt asks Claude to: generate the authoring bundle; write the `.agent` file; build and deploy the Flow, page-layout change and permission set (with assignment); validate the bundle; live-preview with real actions across every subagent and branch and fix issues until behavior matches the PRD; write and run the eval suite and iterate to a clean pass; then publish, activate and verify the activated agent with a final preview.",
+     "Ask for a short report: PRD path, bundle name, Flow/permission-set names, test results, activation status.",
+     "Afterwards, check your org for the custom field on Contact, the new Flow and the Agentforce Agent.",
+     "Be prepared to answer questions, give guidance and give more instructions if the solution does not work. You may still be prompted to continue even with the Bash permission.",
+     "Alternative approach: tell Claude Code you are building an Agentforce Agent and ask it to walk you through each PRD section one at a time instead of building everything at once."
+    ]
+   },
+   {
+    "heading": "Test it from Claude Code",
+    "points": [
+     "It is a best practice to have Claude test your agent too.",
+     "The test prompt asks Claude to run 10-15 diverse utterances through the Pronto Customer Service agent. It uses `/agentforce-generate` and `/agentforce-test`, and the Salesforce Agent Preview non-interactive chat via the CLI (`sf agent`). It tests, iterates and deploys an improved version, continues until results are satisfactory, and reports all bugs, how they were fixed, and recommended next steps.",
+     "Read the recommendations, which are meant to improve the agent. You can apply them yourself or ask Claude: `Make the appropriate changes to apply those recommendations.`"
+    ]
+   },
+   {
+    "heading": "Other useful skills",
+    "points": [
+     "`/dx-org-manage What is the InstanceName of my Salesforce Organization?` finds the org's instance.",
+     "`/agentforce-architecture-analyze Analyze the Pronto Max Service Agent` checks the architecture of an agent.",
+     "`/platform-permission-set-generate` can create a permission set, for example `AgentSetup` using the system permission 'Use Setup with Agentforce'.",
+     "`/dx-org-permission-set-assign` assigns a permission set, for example assigning `AgentSetup` to your user ID.",
+     "Resources listed include Slack canvases and channels (`#claude-code-support`, `#community-claude-code`) and Claude docs on Agent Skills, Skills Authoring Best Practices and Claude Code Overview."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "PRD (product requirements document)",
+    "definition": "The blueprint that defines the what and why of a project (purpose, features, functionality, success metrics) before any code is written."
+   },
+   {
+    "term": "Claude Code",
+    "definition": "The coding agent, run from the command line with `claude`, used here to write the PRD, build, deploy and test the agent."
+   },
+   {
+    "term": "agentforce-adlc",
+    "definition": "The primary plugin containing skills for building Agentforce agents, including `agentforce-generate`, `agentforce-test` and `agentforce-observe`."
+   },
+   {
+    "term": "forcedotcom/sf-skills",
+    "definition": "The fallback skill set, with the same three agentforce skill names plus others such as `automation-flow-generate` and `platform-permission-set-generate`. It is used if `agentforce-adlc` is not installed."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "The language of the `.agent` file, with subagents, `->` logic, `|` prompt text, actions and variable references."
+   },
+   {
+    "term": "Subagent",
+    "definition": "The current name for what used to be called a topic. It is a unit of agent behavior made of description, reasoning instructions, actions and action definitions."
+   },
+   {
+    "term": "`default_agent_user`",
+    "definition": "A setting in the `access` block of the `.agent` file. It is required for a service agent."
+   },
+   {
+    "term": "`available when`",
+    "definition": "A condition that hides an action or subagent from the LLM entirely."
+   },
+   {
+    "term": "`after_reasoning:`",
+    "definition": "A block that runs after reasoning. It can count turns and force a transition, for example to escalate after 2 unresolved turns."
+   },
+   {
+    "term": "`AiEvaluationDefinition`",
+    "definition": "The metadata type for agent test cases, used for the eval suite."
+   },
+   {
+    "term": "Loyalty Tier Lookup Flow",
+    "definition": "An autolaunched Flow taking an email and returning `loyaltyTier` (String) and `contactFound` (Boolean), exposed as an agent action via `flow://`."
+   },
+   {
+    "term": "Einstein Agent User",
+    "definition": "A dedicated user, not a named person, that the service agent runs as. It has a permission set for flow-run, Contact read and FLS on `Loyalty_Tier__c`."
+   },
+   {
+    "term": "`sf agent`",
+    "definition": "The Salesforce CLI command group used for non-interactive Agent Preview chat testing."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Starting Claude and prompts in sequence",
+    "language": "text",
+    "code": "cd pronto-demo-org\nclaude\n\n# 1. Paste the PRD prompt (creates PRDs/pronto-customer-support-prd.md, no build)\n# 2. Summarize the PRD.\n# 3. Work autonomously: ... Build and deploy it based on the PRD. ...\n# 4. Work autonomously: ... Execute 10-15 diverse utterances through the Pronto Customer Service agent ..."
+   },
+   {
+    "title": "Agent Script reference syntax (from the unit's facts)",
+    "language": "text",
+    "code": "@variables.x      # in logic\n@actions.x\n@subagent.X\n@outputs.x\n{!@variables.x}   # inside prompt text\ntarget: \"flow://<Flow_API_Name>\"   # flow-backed action"
+   }
+  ],
+  "revision_checklist": [
+   "I can explain what a PRD is (what and why) and why to create one first.",
+   "I know the primary plugin is `agentforce-adlc` and that `sf-skills` is the fallback.",
+   "I can list the minimum subagents: Verification, Loyalty Benefits, Order Status/Delivery, Returns & Exchanges, Policy/FAQ, Escalation.",
+   "I know the guardrails: never modify or promise a tier change, escalate on legal/fraud, escalate after 2 unresolved turns.",
+   "I remember `Loyalty_Tier__c` is read-only to the agent.",
+   "I know the Flow inputs and outputs (email -> `loyaltyTier`, `contactFound`).",
+   "I can recall the Agent Script basics: `default_agent_user`, `->` and `|`, `available when`, `after_reasoning:`, `flow://`.",
+   "I know to save the plan as a checkpoint and can describe the build prompt steps.",
+   "I can describe the testing prompt (10-15 utterances, `sf agent` preview) and how to apply recommendations.",
+   "I know the other skills: `/dx-org-manage`, `/agentforce-architecture-analyze`, `/platform-permission-set-generate`, `/dx-org-permission-set-assign`."
+  ],
+  "quiz": [
+   {
+    "question": "What does a PRD contain?",
+    "options": [
+     "A PRD defines the what and the why of a project.",
+     "A PRD contains the code to build a solution.",
+     "A PRD contains the instructions for how to build a solution.",
+     "A PRD contains nuts. Avoid them if you have nut allergies."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A PRD is the blueprint that defines the what and why (purpose, features, functionality, success metrics) before any code is written. It is not the code or the build instructions. The nuts option is a joke."
+   },
+   {
+    "question": "What is the primary plugin, which contains a number of skills, that should be used to build Agentforce agents?",
+    "options": [
+     "agentforce-generate",
+     "sf-skills",
+     "agentforce-adlc",
+     "agentforce-bot-upgrade"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "`agentforce-adlc` is the primary plugin. It contains skills such as `agentforce-generate`, `agentforce-test` and `agentforce-observe`. `agentforce-generate` is one skill inside it. `sf-skills` is the fallback if the plugin is not installed."
+   },
+   {
+    "question": "Why does the unit recommend having Claude save the plan to a file before building?",
+    "options": [
+     "It creates a checkpoint you can refer back to if the session resets or you hit a limit.",
+     "It is required for the Flow to deploy.",
+     "It lets Claude skip validation.",
+     "It automatically publishes the agent."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A saved plan is a checkpoint that keeps the PRD and plan together. You can point Claude back to a step if it gets confused. It does not affect deployment or validation."
+   },
+   {
+    "question": "Which Agent Script construct would you use to force a required step, such as identity/tier verification, before anything else happens?",
+    "options": [
+     "`available when`",
+     "A deterministic `transition to @subagent.X` at the top of the instructions",
+     "`default_agent_user`",
+     "A `|` prompt text line"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A deterministic `transition to @subagent.X` at the top of instructions forces the step. `available when` hides things from the LLM. `default_agent_user` sets the running user."
+   },
+   {
+    "question": "How does the PRD prompt implement the rule 'escalate after 2 unresolved turns'?",
+    "options": [
+     "With an `after_reasoning:` block that counts turns and forces a transition at a threshold",
+     "By writing to `Loyalty_Tier__c`",
+     "By using `available when` on the Verification subagent",
+     "By manually watching the chat"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "An `after_reasoning:` block can count turns and force a transition once a threshold is reached."
+   },
+   {
+    "question": "Which statements about `Contact.Loyalty_Tier__c` are true in this unit? (Select all that apply.)",
+    "options": [
+     "It is a Text 50 field.",
+     "It is managed by CRM.",
+     "The agent may update it to promote customers.",
+     "It is read-only to the agent and added read-only to the Contact page layout."
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "The field is Text(50), managed by CRM and read-only to the agent. The agent must never define or call an action that writes it, and must never promise a tier change."
+   },
+   {
+    "question": "What are the inputs and outputs of the Loyalty Tier Lookup Flow?",
+    "options": [
+     "Input: email. Outputs: `loyaltyTier` (String) and `contactFound` (Boolean).",
+     "Input: loyaltyTier. Output: email.",
+     "Input: order ID. Output: refund amount.",
+     "No inputs; output is a list of all Contacts."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The autolaunched Flow takes an email and returns `loyaltyTier` as a String and `contactFound` as a Boolean. It is exposed as an agent action."
+   },
+   {
+    "question": "Which is the best description of the testing step in this unit?",
+    "options": [
+     "Claude runs 10-15 diverse utterances through the agent using `/agentforce-generate`, `/agentforce-test` and `sf agent` preview chat, then fixes bugs, redeploys and reports recommendations.",
+     "Testing is only done by hand in the Setup UI.",
+     "Claude tests only one utterance.",
+     "Testing is skipped because the PRD guarantees correctness."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says it is a best practice to have Claude test the agent too. It iterates until results are satisfactory and reports bugs, fixes and next-step recommendations."
+   },
+   {
+    "question": "The prompts add permissions to allow all Bash commands. How does the unit describe this?",
+    "options": [
+     "A best practice for every project",
+     "Only included to expedite the build, not a best practice",
+     "Required by Salesforce for any deployment",
+     "Something that stops all prompts from ever appearing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says it is included only to expedite the build, not as a best practice. You may still be prompted to continue."
+   },
+   {
+    "question": "Which skill would you use to assign a permission set such as `AgentSetup` to your user?",
+    "options": [
+     "`/dx-org-permission-set-assign`",
+     "`/agentforce-architecture-analyze`",
+     "`/dx-org-manage`",
+     "`/agentforce-observe`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "`/dx-org-permission-set-assign` assigns permission sets. `/agentforce-architecture-analyze` analyzes agent architecture, and `/dx-org-manage` handles org info such as the instance name."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

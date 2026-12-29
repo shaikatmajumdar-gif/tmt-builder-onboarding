@@ -1,0 +1,218 @@
+{
+ "guide": {
+  "overview": "This unit covers the evaluate phase of the Agent Development Lifecycle (ADLC) and the role of the agent QA lead. The QA lead diagnoses quality issues while the agent is still in preproduction. These are issues where an answer is technically correct but misses the intended tone, context or business standard. You will learn how accuracy differs from effectiveness, how custom scoring evals turn a subjective vibe check into a verifiable score, and how the QA lead hunts for hallucinations and logic gaps and works with the agent builder to fix instructions. The unit takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Distinguish between accuracy and effectiveness in agent output.",
+     "Explain how custom scoring evals let the QA lead define business-specific success criteria."
+    ]
+   },
+   {
+    "heading": "Refining the agentic voice before it reaches the customer",
+    "points": [
+     "A technically correct answer isn't always a high-quality one. A response can be factually true but miss the intended tone or context.",
+     "The agent QA lead identifies and diagnoses these quality issues while the agent is in preproduction.",
+     "The QA lead acts as the final curator of the agent's digital personality.",
+     "They analyze the delta between the subagent's output and the desired business standard so the agent represents the brand well.",
+     "This phase moves beyond pass-fail testing into qualitative excellence."
+    ]
+   },
+   {
+    "heading": "Accuracy versus effectiveness",
+    "points": [
+     "Think of the evaluate phase as a rehearsal before opening night. The agent tester checks whether the agent can follow the script (accuracy). The QA lead checks whether the performance lands with the audience (effectiveness).",
+     "The QA lead looks for subtle flaws, such as a response that is too robotic or a subagent that gives too much unnecessary detail.",
+     "This diagnostic work keeps a vibe-coded feel from leaking into a professional environment.",
+     "The goal is an agent that doesn't just solve the problem but does so in a way that builds customer trust."
+    ]
+   },
+   {
+    "heading": "Custom scoring evals",
+    "points": [
+     "Custom scoring evals define exactly what a good outcome looks like for specific scenarios.",
+     "The evaluators score every interaction against business-specific criteria, such as empathy in a support case or precision in a sales quote.",
+     "They move evaluation from a subjective vibe check to a verifiable score."
+    ]
+   },
+   {
+    "heading": "Preventing hallucinations with rigorous review",
+    "points": [
+     "The QA lead hunts for hallucinations or logic gaps that survived the initial build.",
+     "They analyze why a specific response failed and work with the agent builder to adjust the instructions.",
+     "This feedback loop creates a predictable business asset. By the end of the phase, the agent has been scrubbed of the unpredictability that plagues standalone LLM prototypes.",
+     "Leadership can deploy with confidence: they no longer hope the agent behaves, they verify that it will.",
+     "The next topic is the quality gates required to move a pilot into a high-stakes production environment."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agent QA lead",
+    "definition": "The ADLC role that diagnoses qualitative quality issues, such as tone, excess detail, hallucinations and logic gaps, in preproduction."
+   },
+   {
+    "term": "Evaluate phase",
+    "definition": "The ADLC phase, compared to a rehearsal before opening night, where agent quality is judged against business standards before release."
+   },
+   {
+    "term": "Custom scoring eval",
+    "definition": "An evaluator that scores every interaction against business-specific criteria, such as empathy or precision, to give a verifiable score."
+   },
+   {
+    "term": "Accuracy",
+    "definition": "Whether the agent's output is factually correct and follows the script. The agent tester primarily checks this."
+   },
+   {
+    "term": "Effectiveness",
+    "definition": "Whether a response lands well with the audience: right tone, context and level of detail, in a way that builds trust."
+   },
+   {
+    "term": "Hallucination",
+    "definition": "A fabricated or unsupported agent response that the QA lead looks for during review."
+   },
+   {
+    "term": "Vibe-coded feel",
+    "definition": "An unpolished, unpredictable quality that the evaluate phase prevents from leaking into a professional environment."
+   },
+   {
+    "term": "Delta",
+    "definition": "The gap between the subagent's output and the desired business standard, which the QA lead analyzes."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain the difference between accuracy (tester) and effectiveness (QA lead).",
+   "I can describe the QA lead's role as the final curator of the agent's digital personality.",
+   "I can give examples of subtle flaws: robotic tone and unnecessary detail.",
+   "I can explain how custom scoring evals replace a vibe check with a verifiable score.",
+   "I can name example criteria: empathy in support and precision in sales quotes.",
+   "I can describe how the QA lead and agent builder work together to fix hallucinations and logic gaps.",
+   "I know that this phase happens in preproduction, before quality gates for production."
+  ],
+  "quiz": [
+   {
+    "question": "An agent’s response to a billing dispute is factually correct but uses a robotic, impersonal tone that doesn’t reflect the company’s brand voice. Which role is responsible for catching this type of issue during the ADLC?",
+    "options": [
+     "Agent tester, whose job is to validate that agent responses are accurate across diverse test scenarios",
+     "Agent builder, who adjusts the deterministic sandwich to produce more natural-sounding outputs",
+     "Agent QA lead, who diagnoses qualitative flaws like robotic tone that pass automated testing but fall below business standards",
+     "Agent supervisor, who monitors live sessions and flags tone issues as they occur in production"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The QA lead diagnoses qualitative flaws, such as robotic tone, in preproduction. The tester checks accuracy. The builder fixes issues after they are diagnosed. A supervisor in production would be too late, because this phase happens before the customer sees the agent."
+   },
+   {
+    "question": "How do custom scoring evals improve upon subjective quality review in the evaluate phase?",
+    "options": [
+     "They automatically rewrite subagent instructions when a score falls below a set threshold, removing the QA lead from the process.",
+     "They measure token counts and response speed to produce a composite efficiency score for each subagent.",
+     "They score every interaction against business-specific criteria—such as empathy in support or precision in sales quotes—replacing a vibe check with a verifiable, repeatable standard.",
+     "They compare each agent response against competitor chatbots to ensure Agentforce scores higher on industry benchmarks."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Custom scoring evals score interactions against business-specific criteria, which turns a subjective vibe check into a verifiable score. The QA lead stays involved and works with the builder. The evals are not about speed, token counts or competitor benchmarks."
+   },
+   {
+    "question": "Which analogy does the unit use to contrast the agent tester with the QA lead?",
+    "options": [
+     "The tester checks that the agent can follow the script, and the QA lead checks that the performance lands with the audience.",
+     "The tester writes the script, and the QA lead memorizes it.",
+     "The tester sells the product, and the QA lead supports it.",
+     "The tester deploys the agent, and the QA lead monitors it."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The evaluate phase is likened to a rehearsal before opening night. The tester checks script-following (accuracy) and the QA lead checks audience impact (effectiveness)."
+   },
+   {
+    "question": "Which of these is a flaw the QA lead looks for that an accuracy check might miss? Select all that apply.",
+    "options": [
+     "A response that is too robotic",
+     "A subagent that gives too much unnecessary detail",
+     "A response that misses the intended context",
+     "A response with the wrong CSS color"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The QA lead looks for subtle effectiveness flaws such as robotic tone, excess detail and missed context. CSS color is not discussed and is unrelated."
+   },
+   {
+    "question": "When does the QA lead diagnose quality issues?",
+    "options": [
+     "Only after the agent is live in production",
+     "While the agent is still in preproduction",
+     "Before any agent is built",
+     "Only when customers complain"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The QA lead catches issues in preproduction, before the agent reaches customers."
+   },
+   {
+    "question": "What does the QA lead do after analyzing why a specific response failed?",
+    "options": [
+     "Deletes the agent",
+     "Works with the agent builder to adjust the instructions",
+     "Waits for customers to report it",
+     "Disables all scoring evals"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The feedback loop between QA lead and agent builder, where instructions are adjusted, creates a predictable business asset."
+   },
+   {
+    "question": "What is the main benefit of rigorous review for leadership?",
+    "options": [
+     "They can hope the agent behaves well.",
+     "They can verify that the agent will behave as expected and deploy with confidence.",
+     "They no longer need any business criteria.",
+     "They avoid needing production quality gates."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "By the end of the phase the agent has been scrubbed of LLM-prototype unpredictability, so leaders verify behavior rather than hope. Quality gates for production are still the next topic."
+   },
+   {
+    "question": "Which pair is an example of business-specific criteria for custom scoring evals?",
+    "options": [
+     "Empathy in a support case and precision in a sales quote",
+     "Server uptime and database size",
+     "Number of Apex classes and page layouts",
+     "Token count and latency"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit gives empathy in support and precision in sales quotes as examples. The other options are technical metrics, not the business-specific qualitative criteria described."
+   },
+   {
+    "question": "Why does the unit say the evaluate phase moves beyond pass-fail testing?",
+    "options": [
+     "Because pass-fail tests are never used in the ADLC",
+     "Because it also assesses qualitative excellence, such as tone, brand fit and trust, not only whether an answer is right",
+     "Because the QA lead replaces the agent builder",
+     "Because hallucinations are acceptable if the tone is good"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A correct answer can still fail on tone, context or detail. The QA lead evaluates these qualities so the agent represents the brand and builds trust."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

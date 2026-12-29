@@ -1,0 +1,263 @@
+{
+ "guide": {
+  "overview": "This unit shows how to write and run an Apex unit test for a trigger that fires on a single record operation. You test the `AccountDeletion` trigger, a `before delete` trigger on `Account` that blocks deletion of accounts that have related opportunities. You create a test class named `TestAccountDeletion`, set up test data inside the test method, and delete the account inside a `Test.startTest()` and `Test.stopTest()` block. You then check the `Database.DeleteResult` to confirm the trigger blocked the deletion. You also run all test methods in the class from the Testing side panel. The unit ends by asking you to create the `RestrictContactByName` trigger on `Contact` for the hands-on challenge.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and prerequisites",
+    "points": [
+     "You will be able to write a test for a trigger that fires on a single record operation.",
+     "You will be able to execute all test methods in a class.",
+     "The trigger under test is `AccountDeletion`, a `before delete` trigger on `Account`. It prevents deletion of an account that has related opportunities.",
+     "Create the trigger in the editor with the Command Palette (Ctrl+Shift+P or ⌘+Shift+P) and the command `SFDX: Create Apex Trigger`. Choose the sObject `Account`, the event `before delete`, and the directory `force-app/main/default/triggers`.",
+     "If you disabled `AccountDeletion` in an earlier unit so the challenge checker could run, re-enable it. In Setup, open Apex Triggers, click Edit next to the trigger, select Is Active, and save.",
+     "If your org still has the triggers `AddRelatedRecord`, `CalloutTrigger`, or `HelloWorldTrigger` from earlier units, disable them. Edit each one in Setup > Apex Triggers, deselect Is Active, and save."
+    ]
+   },
+   {
+    "heading": "How the AccountDeletion trigger works",
+    "points": [
+     "The trigger queries accounts whose `Id` is in `Trigger.old` and also appears in `SELECT AccountId FROM Opportunity`. The query uses `WITH USER_MODE`.",
+     "For each matching account it calls `Trigger.oldMap.get(a.Id).addError('Cannot delete account with related opportunities.')`. This blocks the deletion and attaches that error message."
+    ]
+   },
+   {
+    "heading": "Writing the positive-case test",
+    "points": [
+     "Create the class with `SFDX: Create Apex Class`, using the `DefaultApexClass` template, the name `TestAccountDeletion`, and the directory `force-app/main/default/classes`.",
+     "The class is annotated `@IsTest` and declared `private with sharing`. Its test method `TestDeleteAccountWithOneOpportunity` is also annotated `@IsTest` and is `static void`.",
+     "The test method sets up its own data. It inserts an `Account` and then inserts an `Opportunity` linked to it through `AccountId`. The inserts use `insert as user`.",
+     "It then calls `Database.delete(acct, false, AccessLevel.USER_MODE)` inside `Test.startTest()` and `Test.stopTest()`. The `false` argument means partial success is allowed, so no exception is thrown. The method returns a `Database.DeleteResult`.",
+     "The test verifies the result with `Assert.isFalse(result.isSuccess())`, `Assert.isTrue(result.getErrors().size() > 0)`, and `Assert.areEqual('Cannot delete account with related opportunities.', result.getErrors()[0].getMessage())`.",
+     "This is the positive case, because it checks the behavior the trigger was designed to produce."
+    ]
+   },
+   {
+    "heading": "Running the test",
+    "points": [
+     "Save the test class and open the Testing side panel from the Activity Bar.",
+     "Search for `TestAccountDeletion`, hover over the class line, and click the run icon to run all test methods in the class."
+    ]
+   },
+   {
+    "heading": "Testing more scenarios and test data",
+    "points": [
+     "`TestAccountDeletion` has one test method that covers a single account record and only the positive case.",
+     "Also test an account without opportunities, which should delete successfully, and bulk account deletions.",
+     "Creating test data inside each test method becomes time-consuming as methods multiply. With many test methods, put data creation in a test utility class and call it from several methods. The next unit covers this."
+    ]
+   },
+   {
+    "heading": "Test.startTest and Test.stopTest",
+    "points": [
+     "`Test.startTest()` and `Test.stopTest()` delimit a block of code that gets a fresh set of governor limits.",
+     "In this test, data setup uses two DML statements before the code under test runs. Putting only the code under test inside the block isolates the setup's limit usage from the test's, so you can check that your code stays within governor limits.",
+     "Also use this block when testing asynchronous Apex."
+    ]
+   },
+   {
+    "heading": "Code coverage note and challenge preparation",
+    "points": [
+     "A known Developer Console issue stops code coverage from updating correctly when you run a subset of tests. To refresh coverage, use Test | Run All instead of Test | New Run.",
+     "For the hands-on challenge, create a `Contact` trigger named `RestrictContactByName` that fires on `before insert, before update`.",
+     "The trigger loops over `Trigger.New` and calls `c.AddError('The Last Name \"'+c.LastName+'\" is not allowed for DML')` when `c.LastName == 'INVALIDNAME'`."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "`Test.startTest()` / `Test.stopTest()`",
+    "definition": "A method pair that delimits a block of code that gets a fresh set of governor limits. It isolates the code under test from the test-data setup and is also used when testing asynchronous Apex."
+   },
+   {
+    "term": "`Database.DeleteResult`",
+    "definition": "The object returned by `Database.delete()`. It reports whether the delete succeeded through `isSuccess()` and lists any errors through `getErrors()`."
+   },
+   {
+    "term": "Positive case",
+    "definition": "A test of the behavior the code was designed to produce. Here, the trigger blocks deletion of an account that has opportunities."
+   },
+   {
+    "term": "`@IsTest`",
+    "definition": "The annotation that marks a class or method as test code."
+   },
+   {
+    "term": "`addError()`",
+    "definition": "A method that attaches an error to a record or field. It prevents the DML operation from succeeding for that record."
+   },
+   {
+    "term": "Test utility class",
+    "definition": "A shared class that creates test data so that several test methods can reuse it."
+   },
+   {
+    "term": "`Assert` class",
+    "definition": "A class with methods such as `isTrue`, `isFalse` and `areEqual` that verify expected results in tests."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "AccountDeletion trigger",
+    "language": "apex",
+    "code": "trigger AccountDeletion on Account (before delete) {\n  // Prevent the deletion of accounts if they have related opportunities.\n  for(Account a : [SELECT Id FROM Account\n    WHERE Id IN (SELECT AccountId FROM Opportunity) AND\n    Id IN :Trigger.old WITH USER_MODE]) {\n    Trigger.oldMap.get(a.Id).addError('Cannot delete account with related opportunities.');\n  }\n}"
+   },
+   {
+    "title": "TestAccountDeletion test class",
+    "language": "apex",
+    "code": "@IsTest\nprivate with sharing class TestAccountDeletion {\n  @IsTest\n  static void TestDeleteAccountWithOneOpportunity() {\n    Account acct = new Account(Name='Test Account');\n    insert as user acct;\n    Opportunity opp = new Opportunity(\n      Name=acct.Name + ' Opportunity',\n      StageName='Prospecting',\n      CloseDate=System.today().addMonths(1),\n      AccountId=acct.Id);\n    insert as user opp;\n    Test.startTest();\n      Database.DeleteResult result = Database.delete(acct, false, AccessLevel.USER_MODE);\n    Test.stopTest();\n    Assert.isFalse(result.isSuccess());\n    Assert.isTrue(result.getErrors().size() > 0);\n    Assert.areEqual('Cannot delete account with related opportunities.',\n      result.getErrors()[0].getMessage());\n  }\n}"
+   },
+   {
+    "title": "RestrictContactByName trigger (challenge)",
+    "language": "apex",
+    "code": "trigger RestrictContactByName on Contact (before insert, before update) {\n  //check contacts prior to insert or update for invalid data\n  for(Contact c : Trigger.New) {\n    if(c.LastName == 'INVALIDNAME') {\n      //invalidname is invalid\n      c.AddError('The Last Name \"'+c.LastName+'\" is not allowed for DML');\n    }\n  }\n}"
+   }
+  ],
+  "revision_checklist": [
+   "I can describe what `AccountDeletion` does and which event it uses.",
+   "I can write a test class with `@IsTest` that sets up an account and an opportunity.",
+   "I can explain why the test uses `Database.delete` with `allOrNone` false and a `Database.DeleteResult`.",
+   "I can write assertions for `isSuccess()`, the error count, and the error message.",
+   "I can explain what `Test.startTest()` and `Test.stopTest()` do.",
+   "I can run all test methods in a class from the Testing side panel.",
+   "I know to add tests for accounts without opportunities and for bulk deletes.",
+   "I know when to use a test utility class.",
+   "I know to use Test | Run All to refresh code coverage in the Developer Console.",
+   "I can create the `RestrictContactByName` trigger for the challenge."
+  ],
+  "quiz": [
+   {
+    "question": "What does the `AccountDeletion` trigger do?",
+    "options": [
+     "Deletes related opportunities when an account is deleted",
+     "Prevents deletion of an account that has related opportunities",
+     "Prevents creation of accounts without opportunities",
+     "Sends an email when an account is deleted"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "It is a `before delete` trigger on `Account`. It calls `addError` on accounts that have related opportunities, which blocks their deletion."
+   },
+   {
+    "question": "Why does the test call `Database.delete(acct, false, AccessLevel.USER_MODE)` instead of a `delete` statement?",
+    "options": [
+     "The `delete` statement cannot run in tests",
+     "With `allOrNone` set to false, no exception is thrown and the `DeleteResult` can be inspected for errors",
+     "`Database.delete` bypasses triggers",
+     "It gives the test more governor limits"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Passing `false` for `allOrNone` makes failures come back in the `Database.DeleteResult` instead of as an exception. The test can then assert on `isSuccess()` and the error message. Triggers still fire."
+   },
+   {
+    "question": "What does the `Test.startTest()` / `Test.stopTest()` block give you?",
+    "options": [
+     "A fresh set of governor limits for the enclosed code",
+     "Automatic code coverage",
+     "Permission to skip test data setup",
+     "Rollback of the trigger"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The enclosed code gets a fresh set of governor limits. This isolates the limit usage of the data setup from the code under test."
+   },
+   {
+    "question": "Which assertions does the test make after the delete?",
+    "options": [
+     "`isSuccess()` is false",
+     "`getErrors().size()` is greater than 0",
+     "The first error message equals 'Cannot delete account with related opportunities.'",
+     "The account still has zero opportunities"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The test asserts a failed result, at least one error, and the exact error message. It makes no assertion about the opportunity count."
+   },
+   {
+    "question": "Which additional scenarios should you test beyond this positive case?",
+    "options": [
+     "Deleting an account without opportunities",
+     "Bulk account deletions",
+     "Neither, because one test is enough",
+     "Only deleting opportunities"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit says to test more scenarios, including deleting an account with no opportunities and bulk deletions, so the trigger works in all cases."
+   },
+   {
+    "question": "How can you avoid repeating test-data setup across many test methods?",
+    "options": [
+     "Put data creation in a test utility class and call it from the test methods",
+     "Copy the code into every method",
+     "Use production data",
+     "Disable the trigger"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A test utility class centralizes data creation so many test methods can reuse it. The next unit covers this."
+   },
+   {
+    "question": "A Developer Console issue affects code coverage when you run a subset of tests. What should you use to update coverage correctly?",
+    "options": [
+     "Test | New Run",
+     "Test | Run All",
+     "Test | Always Run Asynchronously",
+     "Restart Salesforce"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says to use Test | Run All rather than Test | New Run to refresh coverage results."
+   },
+   {
+    "question": "In which events does the `RestrictContactByName` trigger fire?",
+    "options": [
+     "after insert, after update",
+     "before insert, before update",
+     "before delete",
+     "before insert only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "It is declared `on Contact (before insert, before update)`. It rejects any contact whose `LastName` is 'INVALIDNAME'."
+   },
+   {
+    "question": "Besides isolating setup limits, when else should you use `Test.startTest()` and `Test.stopTest()`?",
+    "options": [
+     "When testing asynchronous Apex",
+     "When testing Visualforce markup only",
+     "Never; they are optional for all code",
+     "When creating custom objects"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says to use this block when testing asynchronous Apex."
+   },
+   {
+    "question": "How do you run all test methods in `TestAccountDeletion` in the Web Console?",
+    "options": [
+     "Open the Testing side panel, search for the class, and click the run icon on the class line",
+     "Run the trigger from Setup",
+     "Use Data Loader",
+     "Execute anonymous `AccountDeletion`"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Open the Testing side panel from the Activity Bar, search for `TestAccountDeletion`, then hover over the class line and click the run icon."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

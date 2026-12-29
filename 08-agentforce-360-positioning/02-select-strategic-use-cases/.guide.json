@@ -1,0 +1,190 @@
+{
+ "guide": {
+  "overview": "This unit explains how to choose the first Agentforce use cases. Not all use cases are equal: the goal is the sweet spot where business value meets implementation feasibility, producing credibility-building wins that prove the value of agentic AI to your organization. You start with four essential questions (business goal, risk appetite, data needs, team engagement). You then apply them in a 3-step framework: opportunity discovery, matrix mapping, and strategic sequencing.",
+  "key_learnings": [
+   {
+    "heading": "Why use case selection matters",
+    "points": [
+     "Not all use cases are created equal, so choose carefully before looking at specific examples.",
+     "The aim is the sweet spot where business value meets implementation feasibility.",
+     "Early wins build credibility and prove the value of agentic AI to your organization.",
+     "Answering the key questions up front helps you avoid costly pivots that derail promising initiatives."
+    ]
+   },
+   {
+    "heading": "Four essential questions for your first use case",
+    "points": [
+     "What specific business goal will this address? Focus on use cases tied to measurable problems, not abstract possibilities.",
+     "What is your organization's risk appetite? In a highly regulated industry with low risk tolerance, consider internal agents first to build confidence.",
+     "What data does the agent need to succeed? The simpler and cleaner the data requirements, the faster the path to value.",
+     "How will teams actually engage with this agent? Clear deployment plans prevent agents from becoming expensive demos.",
+     "These questions seem basic, but they are where most organizations stumble."
+    ]
+   },
+   {
+    "heading": "3-step framework for implementation success",
+    "points": [
+     "Use the four questions throughout the 3-step framework.",
+     "Step 1, Opportunity discovery: bring together a cross-functional team to brainstorm use cases. Look for pain points, bottlenecks, or routine tasks that keep teams from focusing on strategic work.",
+     "Step 2, Matrix mapping: plot each opportunity on the framework matrix, honestly assessing both complexity and impact. This visual exercise often reveals surprising insights about which initiatives deserve priority.",
+     "Step 3, Strategic sequencing: create a roadmap showing how you progress from initial implementations to more transformative applications. This long-term view helps justify investments and maintain momentum."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Sweet spot",
+    "definition": "The point where business value meets implementation feasibility."
+   },
+   {
+    "term": "Risk appetite",
+    "definition": "How much risk an organization is willing to accept. Low appetite, as in regulated industries, points to internal agents first."
+   },
+   {
+    "term": "Opportunity discovery",
+    "definition": "Step 1: a cross-functional team brainstorms use cases by looking for pain points, bottlenecks, and routine tasks."
+   },
+   {
+    "term": "Matrix mapping",
+    "definition": "Step 2: plotting each opportunity by complexity and impact."
+   },
+   {
+    "term": "Strategic sequencing",
+    "definition": "Step 3: building a roadmap from initial implementations to more transformative applications."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain the sweet spot of business value and feasibility.",
+   "Recall the four essential questions.",
+   "Explain why low-risk-appetite organizations start with internal agents.",
+   "Name and describe the 3 steps: opportunity discovery, matrix mapping, strategic sequencing.",
+   "State that the matrix assesses complexity and impact."
+  ],
+  "quiz": [
+   {
+    "question": "An organization in a highly regulated industry wants to implement Agentforce but has low risk tolerance. What approach should they consider first to build confidence?",
+    "options": [
+     "Deploy customer-facing agents immediately to demonstrate ROI and prove value to stakeholders quickly.",
+     "Focus on the most complex use cases that require extensive data integration across multiple systems.",
+     "Start with internal agents first to build confidence before expanding to external use cases.",
+     "Implement agents without clear deployment plans to test various scenarios and gather feedback."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "With low risk tolerance in a regulated industry, internal agents build confidence first. Customer-facing agents are riskier, complex integrations slow value, and agents without deployment plans become expensive demos."
+   },
+   {
+    "question": "Which of the following are the four essential questions for choosing a first use case?",
+    "options": [
+     "What specific business goal will this address?",
+     "What is your organization's risk appetite?",
+     "What data does the agent need to succeed?",
+     "Which competitor has already deployed an agent?",
+     "How will teams actually engage with this agent?"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     4
+    ],
+    "explanation": "The four questions cover business goal, risk appetite, data needs, and team engagement. Competitor deployments are not one of them."
+   },
+   {
+    "question": "What is the purpose of Step 1, Opportunity discovery?",
+    "options": [
+     "Plot opportunities on a complexity and impact matrix.",
+     "Bring a cross-functional team together to brainstorm use cases, looking for pain points, bottlenecks, and routine tasks.",
+     "Create a long-term roadmap.",
+     "Select the data model."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Step 1 is cross-functional brainstorming. Plotting is Step 2 and roadmapping is Step 3."
+   },
+   {
+    "question": "In Step 2, Matrix mapping, what do you assess for each opportunity?",
+    "options": [
+     "Cost and headcount",
+     "Complexity and impact",
+     "Risk and brand",
+     "Speed and licensing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Each opportunity is plotted on the matrix by honestly assessing complexity and impact."
+   },
+   {
+    "question": "What does Step 3, Strategic sequencing, produce?",
+    "options": [
+     "A list of brainstormed ideas",
+     "A roadmap showing progress from initial implementations to more transformative applications",
+     "A data audit",
+     "A final vendor contract"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Strategic sequencing creates a roadmap that helps justify investments and maintain momentum."
+   },
+   {
+    "question": "Why does the unit stress clear deployment plans?",
+    "options": [
+     "They prevent agents from becoming expensive demos.",
+     "They remove the need for data.",
+     "They guarantee low risk.",
+     "They replace the matrix."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The question about how teams will engage with the agent exists so agents don't end up as expensive demos."
+   },
+   {
+    "question": "Which kind of use case should you favor first, according to the business goal question?",
+    "options": [
+     "Abstract possibilities with large potential",
+     "Use cases tied to measurable problems",
+     "Whatever is most technically novel",
+     "Use cases without clear owners"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Focus on use cases tied to measurable problems, not abstract possibilities."
+   },
+   {
+    "question": "How do data requirements affect the choice of a first use case?",
+    "options": [
+     "Complex data is preferred because it shows more value.",
+     "Data has no effect on the choice.",
+     "Simpler and cleaner data requirements give a faster path to value.",
+     "Only external data matters."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The simpler and cleaner the data requirements, the faster the path to value."
+   },
+   {
+    "question": "What is the goal of selecting strategic use cases?",
+    "options": [
+     "Find the sweet spot where business value meets implementation feasibility, creating credibility-building wins",
+     "Deploy as many agents as possible at once",
+     "Pick the highest-complexity use case",
+     "Avoid measuring results"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The aim is credibility-building wins at the intersection of value and feasibility."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

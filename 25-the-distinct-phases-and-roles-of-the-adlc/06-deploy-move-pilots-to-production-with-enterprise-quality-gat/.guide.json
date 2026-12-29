@@ -1,0 +1,220 @@
+{
+ "guide": {
+  "overview": "This unit covers the deploy phase of the Agent Development Lifecycle (ADLC). Deploy is the formal move from a controlled sandbox or lab environment to live production, where the agent meets real customers. The unit explains three ideas. First, enterprise quality gates are the sign-off checks, led by the agent QA lead, that stop underperforming agents from reaching customers. Second, Agentforce is a unified platform, so the exact agent that was tested and evaluated is the one that goes live. Third, the Agentforce Experience Layer (AXL) UI service lets the agent builder define rich interactive components once and render them natively across Slack, Teams, WhatsApp, and mobile apps. The unit ends by pointing to the next phase, where the agent supervisor monitors the live system in real time.",
+  "key_learnings": [
+   {
+    "heading": "Crossing from sandbox to production",
+    "points": [
+     "The deploy phase is where strategy meets the reality of customer interactions. It is the formal transition from a controlled lab environment to a live, global stage.",
+     "Success needs more than technical readiness. It also needs a formal sign-off that the agent is ready to uphold the brand's reputation.",
+     "Deployment turns a promising pilot into a permanent part of the digital workforce."
+    ]
+   },
+   {
+    "heading": "Enterprise quality gates",
+    "points": [
+     "Before the switch is flipped, the agent QA lead verifies that every quality threshold is fully met.",
+     "The gates act as an enterprise-grade safety net that prevents underperforming agents from reaching customers.",
+     "They remove the unpredictability common in simple prototypes. They help the organization avoid the risks of hallucinations or logic gaps in a live setting.",
+     "This rigor lets leadership deploy with total confidence.",
+     "The gates are a formal verification and sign-off step. They are not an automatic migration without human approval."
+    ]
+   },
+   {
+    "heading": "Unified platform for smooth transitions",
+    "points": [
+     "Agentforce handles deployment through a unified platform. This removes the need to stitch together fragmented tools.",
+     "The architectural consistency makes deployment faster and more reliable than using point solutions.",
+     "The exact agent that was tested and evaluated is the one that goes live. No context or logic is lost in the move to production.",
+     "This helps customers who need to scale quickly without sacrificing stability."
+    ]
+   },
+   {
+    "heading": "Agentforce Experience Layer (AXL)",
+    "points": [
+     "The AXL UI service lets the agent builder define rich interactive components once, such as visual seat maps or rebooking tiles.",
+     "Those components render natively across Slack, Teams, WhatsApp, or mobile apps.",
+     "AXL decouples the agent's logic from the UI. This keeps the brand experience consistent on every surface.",
+     "AXL does not do monitoring, versioning or backup of scripts, or translation. It solves the build-once, render-everywhere problem."
+    ]
+   },
+   {
+    "heading": "What comes next",
+    "points": [
+     "Deployment is not the end of the work. With thousands of customers interacting at once, someone has to watch performance.",
+     "The next phase covers the agent supervisor, who monitors the system in real time to catch issues before they escalate."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Deploy phase",
+    "definition": "The ADLC phase in which a tested agent formally moves from sandbox to production and goes live to customers."
+   },
+   {
+    "term": "Enterprise quality gates",
+    "definition": "Formal verification checkpoints. The agent QA lead confirms that every quality threshold is met before the agent reaches live customers."
+   },
+   {
+    "term": "Agent QA lead",
+    "definition": "The role that verifies all quality thresholds are met before deployment."
+   },
+   {
+    "term": "Agent builder",
+    "definition": "The role that defines the agent and its rich interactive components, using AXL to define them once."
+   },
+   {
+    "term": "Agent supervisor",
+    "definition": "The role that monitors the live agent system in real time. It is covered in the next phase."
+   },
+   {
+    "term": "Agentforce Experience Layer (AXL)",
+    "definition": "A UI service that decouples agent logic from the UI. Components are defined once and rendered natively across Slack, Teams, WhatsApp, and mobile apps."
+   },
+   {
+    "term": "Unified platform",
+    "definition": "The Agentforce approach of keeping build, test, and deploy on one platform. This avoids fragmented point solutions and keeps the tested agent identical to the live one."
+   },
+   {
+    "term": "Hallucination",
+    "definition": "An agent producing incorrect or fabricated output. Quality gates help keep this risk out of live settings."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can describe the deploy phase as the formal move from sandbox to production.",
+   "I can explain that quality gates are sign-off checks led by the agent QA lead, and that they guard against hallucinations and logic gaps.",
+   "I can explain why a unified platform means the tested agent is the one that goes live.",
+   "I can explain what AXL does: build components once, render natively on Slack, Teams, WhatsApp, and mobile, and decouple logic from UI.",
+   "I can name examples of AXL components: seat maps and rebooking tiles.",
+   "I know the agent supervisor's real-time monitoring comes after deployment."
+  ],
+  "quiz": [
+   {
+    "question": "What’s the role of enterprise quality gates in the deploy phase of the ADLC?",
+    "options": [
+     "They automatically migrate the agent’s test configuration into the production environment without human sign-off.",
+     "They allow the agent builder to add new subagents middeployment to handle unexpected customer requests.",
+     "They’re the formal verification step where the agent QA lead confirms every quality threshold is met before the agent reaches live customers.",
+     "They restrict the agent to a limited set of preapproved responses until the agent supervisor grants full production access."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Quality gates are the formal verification step in which the agent QA lead confirms that every quality threshold is met before go-live. They involve sign-off, so the first option is wrong. They don't add subagents mid-deployment. They also aren't a restricted-response mode controlled by the supervisor."
+   },
+   {
+    "question": "What problem does the Agentforce Experience Layer (AXL) specifically solve during the deploy phase?",
+    "options": [
+     "It creates a backup copy of all Agent Scripts so the team can roll back to a previous version if deployment fails.",
+     "It monitors agent response times across all deployment surfaces and alerts the agent supervisor to performance drops",
+     "It decouples agent logic from the UI, allowing rich interactive components to be built once and rendered natively across Slack, Teams, WhatsApp, and mobile apps.",
+     "It automatically translates the agent’s responses into multiple languages at deployment time to support global rollouts."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "AXL decouples agent logic from the UI, so components are defined once and rendered natively on many surfaces. Backups, monitoring, and translation are not what AXL is described as doing. Monitoring is the agent supervisor's job in the next phase."
+   },
+   {
+    "question": "Who verifies that every quality threshold is met before an agent is deployed?",
+    "options": [
+     "The agent QA lead",
+     "The agent supervisor",
+     "Customers",
+     "The AXL UI service"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The agent QA lead verifies the thresholds before go-live. The agent supervisor monitors the live system afterward."
+   },
+   {
+    "question": "Which risks do enterprise quality gates help the organization avoid in a live setting?",
+    "options": [
+     "Hallucinations",
+     "Logic gaps",
+     "Having the same agent go live that was tested",
+     "Underperforming agents reaching customers"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Gates guard against hallucinations, logic gaps, and underperforming agents reaching customers. Having the tested agent go live is the desired outcome, not a risk."
+   },
+   {
+    "question": "What does the unified platform guarantee about the move to production?",
+    "options": [
+     "The exact agent that was tested and evaluated is the one that goes live, with no loss of context or logic.",
+     "The agent is rebuilt from scratch in production using point solutions.",
+     "Quality gates are skipped to speed up deployment.",
+     "Only Slack is supported as a surface."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce's unified platform avoids fragmented tools, so the tested and evaluated agent is the one deployed. The other options contradict the unit."
+   },
+   {
+    "question": "Which surfaces does the unit name for native rendering by AXL?",
+    "options": [
+     "Slack",
+     "Teams",
+     "WhatsApp",
+     "Mobile apps"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "The unit says AXL components render natively across Slack, Teams, WhatsApp, and mobile apps."
+   },
+   {
+    "question": "Which is an example of a rich interactive component the agent builder might define once with AXL?",
+    "options": [
+     "A visual seat map",
+     "A rebooking tile",
+     "A sandbox refresh schedule",
+     "A cookie banner"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit gives visual seat maps and rebooking tiles as examples. Sandbox refresh schedules and cookie banners are unrelated."
+   },
+   {
+    "question": "What does the deploy phase represent?",
+    "options": [
+     "The formal transition from a controlled lab environment to a live stage",
+     "The phase where the agent's initial strategy is drafted",
+     "The phase of real-time monitoring by the agent supervisor",
+     "The retirement of the agent"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Deploy is the formal transition from sandbox or lab to production. Real-time monitoring is the next phase, handled by the agent supervisor."
+   },
+   {
+    "question": "Why does decoupling agent logic from the UI benefit an organization?",
+    "options": [
+     "It ensures a consistent brand experience on every surface without rebuilding components for each channel.",
+     "It makes the agent stop using logic in production.",
+     "It removes the need for quality gates.",
+     "It lets customers edit the agent's logic."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Because logic and UI are separate, components are defined once and rendered natively everywhere, so the brand stays consistent. It doesn't remove logic or quality gates."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

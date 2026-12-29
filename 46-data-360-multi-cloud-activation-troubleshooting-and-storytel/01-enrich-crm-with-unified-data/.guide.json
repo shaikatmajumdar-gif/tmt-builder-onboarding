@@ -1,0 +1,336 @@
+{
+ "guide": {
+  "overview": "This unit covers how to operationalize unified Data 360 data inside Sales Cloud and Service Cloud (CRM). You learn the enrichment types (Copy Field, Related List, Direct-DMO Related List), supported objects and data types, how copy field execution and security work, matching options, architectural and security constraints (limits, overwrite risk, merge issues, currency and Person Account restrictions), and how to embed data on Lightning pages using the Dynamic Related List - Single component and the native Data 360 Profile Related Records, Profile Insights and Profile Engagements components. Note: Data Cloud was rebranded to Data 360 on October 14, 2025, but the UI still shows Data Cloud labels such as Data Cloud Copy Field and Data Cloud Related List.",
+  "key_learnings": [
+   {
+    "heading": "Value of in-platform activation",
+    "points": [
+     "Resolving identities and calculating insights is only half the work; you must put unified data in front of sales and service teams in the CRM.",
+     "Example scenario: Contact data lives in CRM while purchase history sits in a third-party ecommerce system. You can calculate an aggregated Lifetime Value from external orders and show both the metric and the underlying sales orders on the CRM Contact record.",
+     "The UI still shows Data Cloud names (for example, Data Cloud Copy Field, Data Cloud Related List) after the rebrand to Data 360."
+    ]
+   },
+   {
+    "heading": "Types of enrichments",
+    "points": [
+     "Copy field enrichment: physically copies data from Data 360 objects to target CRM objects, for example a calculated lifetime value into a custom number field on Contact.",
+     "Related list enrichment: does not copy data; users view related Data 360 records on a CRM page through unified or individual objects, for example ecommerce purchases from a Sales Order object. Configuring related list metadata requires the Data Cloud Architect permission set (includes View All and Modify All).",
+     "Direct-DMO related list enrichment: shows records from any DMO connected directly to a Salesforce object, with no identity resolution required.",
+     "Both Copy Field and Related List enrichments are supported in the Data 360 home org and in Data Cloud One companion orgs."
+    ]
+   },
+   {
+    "heading": "Supported target objects and data types",
+    "points": [
+     "Related lists can only be created on Account, Contact, and Lead.",
+     "Copy fields support Account, Asset, Case, Collection Plan, Contact, Contract, Custom Object, Lead, Opportunity, Order, Product, and Quote.",
+     "You manually map source field formats to compatible target CRM fields. Text, DateTime, Email, Phone, URL, Percent, Boolean, and Currency map to the same type.",
+     "Exceptions: Number source maps to Double target; Date source maps to DateOnly target.",
+     "Related list enrichments accept any data format except Array of Floats."
+    ]
+   },
+   {
+    "heading": "Copy field execution and security",
+    "points": [
+     "Runs via integration is the 'who': an automated integration user (not a human) does the copying, so that user needs CRM object and field permissions to write to the target.",
+     "Executes in system mode is the 'how': the privilege level. Copy Field enrichments ignore Data 360 row-level security, so all designated records are copied.",
+     "Example: a territory row-level policy in Data 360 is ignored during the copy, so Lifetime Value for all customers lands in CRM. You then apply standard CRM security and sharing rules on the target object to govern who sees it.",
+     "This is the key security consideration for Copy Field: govern access with CRM sharing after the copy."
+    ]
+   },
+   {
+    "heading": "Copy field enrichment matching",
+    "points": [
+     "Enrichments use associations to other objects to match CRM records to Data 360 data; you create a Unified Individual or Unified Account object for these associations.",
+     "Via Primary Key: if the Individual DMO has a field, copy data for individuals matching the Contact object's primary key values.",
+     "Via Unified DMO: with a Unified Individual DMO, use the Unified Link Individual DMO to match the UID to the Contact primary key.",
+     "Via Calculated Insight Object Lookup: if a calculated insight has a relationship on its dimension with an Individual, Account, Unified Individual, or Unified Account DMO, use it to match records with the same primary key as a Contact."
+    ]
+   },
+   {
+    "heading": "Related list access and maintenance",
+    "points": [
+     "To let users see external data without full Data 360 or unified profile access, configure permission sets to grant Controlled by Parent access on a data space.",
+     "With Controlled by Parent, users can see the related list data if they can view the parent record (for example the Contact); no direct Data 360 access is needed."
+    ]
+   },
+   {
+    "heading": "Scale, latency, and limits",
+    "points": [
+     "A data graph used as the foundation for enrichments has a hard limit of 10 million data graph profile records enriching the primary object.",
+     "Related list data displays in near real time and by default returns the last 7 days; a longer date range can cause significant latency depending on volume.",
+     "Copy Field uses a batch job: initial load takes hours or days; later incremental syncs are quicker. A full sync can run up to 24 hours and process 60 to 100 million records depending on environment.",
+     "Each Copy Field enrichment consumes exactly one Data Action and one Data Target; monitor license limits.",
+     "The maximum fields per enrichment without performance impact equals the maximum custom fields allowed on that CRM entity."
+    ]
+   },
+   {
+    "heading": "Data loss and merge risks",
+    "points": [
+     "Mapping a Copy Field to an existing user-edited CRM field overwrites user input and can cause unrecoverable data loss (for example a last name update overwritten by older Data 360 data). Best practice: map to a new dedicated custom field.",
+     "Standard duplicate rules that merge CRM records can break Direct-DMO related list enrichments because they rely on the Salesforce record ID, which may belong to the deleted merged record. Fix: refresh the data stream if using a Salesforce CRM Connector, or update the IDs for an external source."
+    ]
+   },
+   {
+    "heading": "Object-specific restrictions",
+    "points": [
+     "Currency fields: multi-currency orgs are not supported; a mismatch between org currency and Data 360 currency means records are not copied; if org currency changes while a currency enrichment is active, redo the setup.",
+     "Person Accounts: person account fields that are strictly contact fields (Person prefix or _pc suffix) cannot be used in Copy Field enrichments. Starting Winter '26, Person Account fields can be selected in Direct-DMO Related List enrichments in a Person Account enabled org, using fields from the underlying Account or Contact as matching fields.",
+     "Case object: adding a copy field enrichment means standard auto-assignment and feed tracking aren't supported.",
+     "The unified contact point DMO is the only derived DMO usable in related list enrichments."
+    ]
+   },
+   {
+    "heading": "Embedding data in Lightning pages",
+    "points": [
+     "Copy Field enrichments just populate CRM fields; use Lightning App Builder to configure UI for Related List enrichments and to embed native Data 360 components on Contact and Lead record pages.",
+     "Best practice for Related List enrichments: the standard Dynamic Related List - Single component, which allows UI-level filters, for example Order Start Date <= today and Sales Order Status = Completed, so reps see only finalized, actionable orders.",
+     "Data 360 Profile Related Records: shows data from a related DMO tied to the unified profile; choose the primary DMO and related DMO and up to 10 fields; Contact record home page only.",
+     "Data 360 Profile Insights: shows measures from a Calculated Insight that has a single dimension only; numeric measures can be graphed and money amounts formatted as currency; Contact and Lead pages.",
+     "Data 360 Profile Engagements: shows recent records from up to five related unified engagement DMOs; default last 7 days, expandable to 30 or 90 days via a filter icon; Contact and Lead pages."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Copy field enrichment",
+    "definition": "Enrichment that physically copies Data 360 data into fields on a target CRM object, using a batch job."
+   },
+   {
+    "term": "Related list enrichment",
+    "definition": "Enrichment that displays Data 360 records on a CRM Account, Contact, or Lead page without copying the data."
+   },
+   {
+    "term": "Direct-DMO related list enrichment",
+    "definition": "Related list showing records from any DMO connected directly to a Salesforce object, with no identity resolution needed."
+   },
+   {
+    "term": "System mode",
+    "definition": "Privilege level at which Copy Field enrichments run, ignoring Data 360 row-level security so all designated records are copied."
+   },
+   {
+    "term": "Runs via integration",
+    "definition": "Means an automated integration user, not a human user, performs the copy and needs CRM object and field permissions."
+   },
+   {
+    "term": "Controlled by Parent",
+    "definition": "Access granted on a data space so users can see related list data if they can view the parent CRM record."
+   },
+   {
+    "term": "Dynamic Related List - Single",
+    "definition": "Standard Lightning component recommended for surfacing related list enrichments with UI-level filters."
+   },
+   {
+    "term": "Data 360 Profile Insights",
+    "definition": "Native component showing measures from a single-dimension Calculated Insight on Contact and Lead pages."
+   },
+   {
+    "term": "Data 360 Profile Engagements",
+    "definition": "Native component showing recent records from up to five unified engagement DMOs; 7 days by default, up to 30 or 90."
+   },
+   {
+    "term": "Data 360 Profile Related Records",
+    "definition": "Native component showing up to 10 fields from a related DMO; Contact record home page only."
+   },
+   {
+    "term": "Data Cloud Architect permission set",
+    "definition": "Permission set (View All, Modify All) required to configure related list metadata."
+   },
+   {
+    "term": "Data graph limit",
+    "definition": "Hard limit of 10 million data graph profile records that can enrich the primary object."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three enrichment types and what each does",
+   "List target objects for Related Lists vs Copy Fields",
+   "Recall data type mappings (Number to Double, Date to DateOnly; Array of Floats not allowed in related lists)",
+   "Explain 'runs via integration' (who) vs 'executes in system mode' (how)",
+   "Describe the three copy field matching options",
+   "Explain Controlled by Parent access",
+   "State key limits: 10 million data graph profiles, 7 day default, 24 hour full sync, 60 to 100 million records, one Data Action and one Data Target per enrichment",
+   "Explain why to map Copy Field to a new custom field",
+   "Know merge, currency, Person Account, and Case restrictions",
+   "Know Dynamic Related List - Single and its filtering use",
+   "Distinguish Profile Related Records (Contact only, 10 fields), Profile Insights (single dimension), and Profile Engagements (up to five DMOs, 7/30/90 days)"
+  ],
+  "quiz": [
+   {
+    "question": "Which tool provides the best architectural solution for surfacing Data 360 Sales Orders on a CRM Contact record while ensuring users only see orders where the status equals Completed?",
+    "options": [
+     "The native Data 360 Profile Engagements app",
+     "The standard Dynamic Related List - Single component",
+     "A Copy Field enrichment mapping all orders to a single field",
+     "The CDP Highlights Panel component"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The standard Dynamic Related List - Single component supports UI-level filtering (such as Sales Order Status equals Completed). Profile Engagements shows engagement DMOs, not filtered orders; a Copy Field cannot sensibly hold many orders; the CDP Highlights Panel is not a component described in this unit."
+   },
+   {
+    "question": "What is a strict security consideration you must account for when configuring a Copy Field enrichment?",
+    "options": [
+     "The data is physically copied via integration, which requires you to apply standard CRM security and sharing rules on the target object to govern access.",
+     "The enrichment forces all targeted CRM fields to be temporarily masked.",
+     "The enrichment must be configured by a user who possesses the Marketing Cloud Admin permission set.",
+     "The enrichment automatically deletes the CRM data after 30 days."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Copy Field runs via integration in system mode, ignoring Data 360 row-level security, so you must govern access with CRM sharing rules on the target. The other options describe behavior not in the source."
+   },
+   {
+    "question": "What is a strict architectural constraint when configuring the Data 360 Profile Insights component on a Lightning page?",
+    "options": [
+     "It can only display measures from a calculated insight that has a single dimension.",
+     "It is restricted to displaying a maximum of 10 fields from an engagement DMO.",
+     "It can only be placed on a Data Cloud One companion org, not the home org.",
+     "It forces data to display as a 30-day timeline and cannot be formatted as currency."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Profile Insights only shows measures from a single-dimension calculated insight. The 10 fields limit belongs to Profile Related Records, the timeline to Profile Engagements; currency formatting is supported, and enrichments work in both home and companion orgs."
+   },
+   {
+    "question": "Which target objects support Related List enrichments?",
+    "options": [
+     "Account, Contact, and Lead",
+     "Opportunity, Case, and Quote",
+     "Any custom object",
+     "Contact only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Related lists can only be created on Account, Contact, and Lead. Copy Fields support a much wider list including Opportunity, Case, Quote, and custom objects."
+   },
+   {
+    "question": "A Data 360 Number field is being copied to CRM. Which target field type must it map to, and what about a Date field?",
+    "options": [
+     "Number to Double; Date to DateOnly",
+     "Number to Integer; Date to DateTime",
+     "Number to Text; Date to Text",
+     "Number to Double; Date to DateTime"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Number maps to Double and Date maps to DateOnly; other listed types (Text, DateTime, Email, etc.) map to the same type."
+   },
+   {
+    "question": "Why are Data 360 row-level security policies not respected during a Copy Field enrichment?",
+    "options": [
+     "The enrichment executes in system mode via an integration user, copying all designated records",
+     "Row-level security only applies to Related Lists",
+     "The enrichment runs as the logged-in regional manager",
+     "Row-level security is disabled in companion orgs"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Execution in system mode means all designated records are copied regardless of Data 360 row-level security; CRM sharing then controls access."
+   },
+   {
+    "question": "What is the best practice to avoid unrecoverable data loss with Copy Field enrichments?",
+    "options": [
+     "Map the enrichment to a new, dedicated custom field",
+     "Map to existing fields where users edit data so they stay current",
+     "Increase the date range to 90 days",
+     "Enable multi-currency"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Mapping to an existing user-edited field lets the sync overwrite user entries (possibly with older data). A dedicated custom field prevents this."
+   },
+   {
+    "question": "Which statements about Related List enrichment behavior are true? (Select all that apply.)",
+    "options": [
+     "Data displays in near real time",
+     "By default, data from the last 7 days is returned",
+     "Specifying a range beyond 7 days can cause significant latency",
+     "Data is copied in a nightly batch with a 24-hour max job"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Related lists are near real time, default to 7 days, and longer ranges add latency. The batch job with a 24-hour full sync describes Copy Field enrichments."
+   },
+   {
+    "question": "Which are valid limits or constraints for Copy Field enrichments? (Select all that apply.)",
+    "options": [
+     "Each enrichment consumes one Data Action and one Data Target",
+     "Multi-currency orgs are not supported for currency fields",
+     "Person account fields with a Person prefix or _pc suffix can't be used",
+     "They fully support auto-assignment and feed tracking on Case"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three are stated constraints. For Case, standard auto-assignment and feed tracking aren't supported."
+   },
+   {
+    "question": "How can users see enriched related list data without full Data 360 access?",
+    "options": [
+     "Grant Controlled by Parent access on a data space via permission sets",
+     "Assign the Data Cloud Architect permission set to all users",
+     "Copy the data into Contact fields",
+     "Give them View All on all data graphs"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "With Controlled by Parent, users who can view the parent record (e.g., Contact) can see the related list data. The Architect permission set is for configuring metadata."
+   },
+   {
+    "question": "Which Data 360 component can be placed only on the Contact record home page and displays up to 10 fields from a related DMO?",
+    "options": [
+     "Data 360 Profile Related Records",
+     "Data 360 Profile Insights",
+     "Data 360 Profile Engagements",
+     "Dynamic Related List - Single"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Profile Related Records is Contact-only with up to 10 fields. Insights and Engagements work on both Contact and Lead pages."
+   },
+   {
+    "question": "What is true of the Data 360 Profile Engagements component?",
+    "options": [
+     "Shows up to five engagement DMOs, last 7 days by default, expandable to 30 or 90",
+     "Shows up to 10 engagement DMOs for 30 days only",
+     "Is Lead-only",
+     "Displays only calculated insight measures"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Profile Engagements supports up to five unified engagement DMOs, defaulting to 7 days with a filter to 30 or 90 days, on Contact and Lead pages."
+   },
+   {
+    "question": "A Direct-DMO related list stops showing data after duplicate rules merged Contacts. What is the cause and fix?",
+    "options": [
+     "It relies on the Salesforce record ID of the deleted record; refresh the data stream (CRM Connector) or update IDs (external source)",
+     "The 10 million profile limit was exceeded; delete profiles",
+     "Currency mismatch; redo setup",
+     "The integration user lost permissions; reassign the permission set"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The enrichment references the Salesforce record ID; merging deletes one record so the ID becomes invalid. Refresh the stream or update IDs."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

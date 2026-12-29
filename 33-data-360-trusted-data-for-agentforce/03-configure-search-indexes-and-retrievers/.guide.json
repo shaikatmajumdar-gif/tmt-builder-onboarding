@@ -1,0 +1,189 @@
+{
+ "guide": {
+  "overview": "This unit explains how unstructured data that has already been ingested into Data 360 is made usable by Agentforce. First the system chunks files into small, meaningful pieces and converts them into vector embeddings. You then choose a Vector (semantic) or Hybrid search index. Finally, a Retriever acts as the logical layer between the search service and AI applications. It enables Retrieval Augmented Generation (RAG), which grounds LLM responses in accurate, current and pertinent enterprise data.",
+  "key_learnings": [
+   {
+    "heading": "Why indexing is needed",
+    "points": [
+     "Ingesting a file, for example a 50-page PDF, into an Unstructured Data Lake Object (UDLO) is only the first step.",
+     "For an LLM to read and use the document, the content must be translated into a mathematical form and indexed.",
+     "Two concepts do this work: Search Indexes process the data, and Retrievers fetch the data."
+    ]
+   },
+   {
+    "heading": "Chunking and vector embeddings",
+    "points": [
+     "Chunking breaks large unstructured files into manageable, semantically meaningful pieces.",
+     "After chunking, Data 360 converts the text chunks into vector embeddings. These are numerical representations that machines can read and understand."
+    ]
+   },
+   {
+    "heading": "Vector vs. Hybrid Search Index",
+    "points": [
+     "Vector Search Index, also called Semantic Search: it retrieves semantically similar content by finding vector embeddings mathematically close to the user's query. It understands meaning rather than relying on exact keyword matches.",
+     "Hybrid Search Index: it combines the semantic understanding of vector search with traditional keyword-based search. This improves search accuracy, and the unit describes it as often positioned as the most accurate index type for enterprise data.",
+     "You choose the index type when you create the search index in Data 360."
+    ]
+   },
+   {
+    "heading": "Retrievers and RAG",
+    "points": [
+     "A Retriever is the logical layer between the Data 360 search service and your AI applications. It defines the runtime search and retrieval configuration.",
+     "A Retriever is a reusable, packageable artifact that simplifies setting up knowledge retrieval.",
+     "Retrieval Augmented Generation (RAG) grounds LLM prompts by augmenting them with accurate, current and pertinent enterprise information. The LLM does not rely only on its public training data.",
+     "The Retriever fetches the relevant chunks from the Search Index and injects them into Agentforce Data Libraries, Prompt Templates or Flows.",
+     "The result is an agent response that is relevant, accurate and trustworthy."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Chunking",
+    "definition": "Breaking large unstructured files into manageable, semantically meaningful pieces before indexing."
+   },
+   {
+    "term": "Vector Embedding",
+    "definition": "A numerical representation of unstructured data (a text chunk) that machines can read and compare."
+   },
+   {
+    "term": "Vector Search Index",
+    "definition": "Also called Semantic Search. It finds chunks whose embeddings are mathematically close to the query, based on meaning rather than exact keywords."
+   },
+   {
+    "term": "Hybrid Search Index",
+    "definition": "An index that combines semantic vector search with traditional keyword search for higher accuracy."
+   },
+   {
+    "term": "Retriever",
+    "definition": "The logical layer between the Data 360 search service and AI applications. It defines runtime search and retrieval configuration and is reusable and packageable."
+   },
+   {
+    "term": "Retrieval Augmented Generation (RAG)",
+    "definition": "A framework that grounds LLM prompts by augmenting them with accurate, current and pertinent enterprise information."
+   },
+   {
+    "term": "Unstructured Data Lake Object (UDLO)",
+    "definition": "The Data 360 object into which unstructured files, such as PDFs, are ingested before they are chunked and indexed."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why ingesting a file into a UDLO is not enough for AI use.",
+   "Define chunking and vector embeddings.",
+   "Contrast Vector (semantic) and Hybrid search indexes.",
+   "State the role of a Retriever as the logical layer between the search service and AI apps.",
+   "Define RAG and list where retrieved chunks are injected: Data Libraries, Prompt Templates and Flows."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary advantage of using a Hybrid Search Index over a standard Vector Search Index?",
+    "options": [
+     "It enhances search accuracy by combining semantic vector embeddings with traditional keyword search.",
+     "It bypasses the need to chunk unstructured files.",
+     "It physically copies the raw data into the LLM's training model.",
+     "It permanently encrypts all numerical vector embeddings."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Hybrid search combines semantic (vector) search with keyword search to improve accuracy. Chunking is still required, data is not copied into LLM training, and encryption is not what distinguishes hybrid search."
+   },
+   {
+    "question": "In a Data 360 architecture, what is the specific function of a Retriever?",
+    "options": [
+     "It is a formula used to calculate a customer's total lifetime value.",
+     "It acts as the logical layer between the search service and AI applications to enable RAG.",
+     "It serves as an external blob store for Amazon S3 files.",
+     "It automatically deletes duplicate contact points across various DLOs."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A Retriever is the logical layer between the search service and AI applications, and it enables RAG. The other options describe calculated insights, storage, or deduplication, which are unrelated."
+   },
+   {
+    "question": "What happens to unstructured files before they can be searched?",
+    "options": [
+     "They are chunked into semantically meaningful pieces and converted to vector embeddings.",
+     "They are converted into Flows.",
+     "They are deleted from the UDLO.",
+     "They are translated into structured Contact records."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Data 360 chunks the files and then generates vector embeddings from the chunks."
+   },
+   {
+    "question": "Which describes a Vector Search Index (Semantic Search)?",
+    "options": [
+     "It matches only exact keywords.",
+     "It finds chunks whose embeddings are mathematically close to the query, based on meaning.",
+     "It requires no embeddings.",
+     "It replaces the Retriever."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Vector search understands meaning by comparing embeddings, rather than relying on exact keyword matches."
+   },
+   {
+    "question": "Into which Agentforce components can a Retriever inject relevant chunks? (Select all that apply.)",
+    "options": [
+     "Data Libraries",
+     "Prompt Templates",
+     "Flows",
+     "Page layouts"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit says Retrievers inject relevant chunks into Agentforce Data Libraries, Prompt Templates or Flows. Page layouts are not mentioned."
+   },
+   {
+    "question": "What does RAG do for an LLM?",
+    "options": [
+     "It retrains the LLM on your data.",
+     "It grounds prompts by augmenting them with accurate, current and pertinent enterprise information.",
+     "It replaces the need for a search index.",
+     "It encrypts the prompt."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "RAG augments prompts with retrieved enterprise data so the LLM does not rely only on its public training data. It does not retrain the model."
+   },
+   {
+    "question": "Which statements about Retrievers are true? (Select all that apply.)",
+    "options": [
+     "They define the runtime search and retrieval configuration.",
+     "They are reusable, packageable artifacts.",
+     "They perform the chunking of files.",
+     "They are the index type used for keyword-only search."
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Retrievers define runtime retrieval configuration and are reusable and packageable. Chunking is part of indexing, and the index type is a separate choice."
+   },
+   {
+    "question": "What are the numerical representations of text chunks called?",
+    "options": [
+     "Vector embeddings",
+     "Contact points",
+     "Calculated Insights",
+     "Data streams"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Chunks are converted into vector embeddings so machines can compare them mathematically."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

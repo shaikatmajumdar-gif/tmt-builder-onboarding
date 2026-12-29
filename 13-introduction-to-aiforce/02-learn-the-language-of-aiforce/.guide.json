@@ -1,0 +1,291 @@
+{
+ "guide": {
+  "overview": "This unit builds the shared vocabulary behind Salesforce AIforce (also referred to in the source as Headless 360). It explains what going headless means, how APIs, MCP, platform-hosted MCP servers, the Salesforce CLI, IDEs and ADLC Skills let developers and agents reach Salesforce from anywhere, and the agent concepts you will hear in customer conversations: deterministic vs probabilistic behavior, skills, A2A and orchestration. It also walks through the five systems of the Agentic Enterprise Architecture: Context (Data 360), Record (Customer 360), Agency (Agentforce), Insight (Tableau) and Engagement (Slack). The unit takes about 25 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Core terms: Headless, APIs and MCP",
+    "points": [
+     "Headless means decoupling the Salesforce backend intelligence (data, logic and APIs) from any fixed UI or screen. Salesforce can then be used from a custom app, a chat tool, a developer IDE or an AI agent without the standard Salesforce interface.",
+     "Simple version: Salesforce capabilities are no longer tied to a single front door. They are accessible from anywhere.",
+     "APIs work like waiters in a restaurant. The app or agent makes a request, the API takes it to the system (the kitchen) and returns the result. In AIforce, any app, agent or tool can use APIs to request data, trigger workflows or take action without opening the Salesforce UI.",
+     "MCP (Model Context Protocol) is the open standard that lets any AI agent call Salesforce tools. It works like a universal plug. Agents do not need custom one-off integrations, because MCP gives a standard way to connect, call tools, query data and take action.",
+     "Platform-Hosted MCP Servers are Salesforce-managed servers that expose your Salesforce APIs, data and logic as tools any AI agent can call. There is no integration code to write and no servers to stand up, and all Salesforce trust controls are enforced automatically on every call.",
+     "The key differentiator of hosted MCP servers is that Salesforce runs the infrastructure and enforces trust automatically. For customers, this is the difference between a months-long integration project and being up and running in days."
+    ]
+   },
+   {
+    "heading": "Developer tools: CLI, IDE and ADLC Skills",
+    "points": [
+     "The Salesforce CLI is a developer tool for working with Salesforce from a terminal. You can create, deploy and manage Salesforce components without a browser. With AIforce, CLI capabilities are expanding to support agentic development workflows.",
+     "An IDE is where developers write, test and deploy code. Examples are Agentforce Vibes IDE, VS Code, Cursor and Windsurf. Developers do not need to leave their preferred IDE, because they connect to Salesforce through MCP Servers and ADLC Skills.",
+     "ADLC (Agent Development Lifecycle) Skills are open-source skills that enable coding agents, such as Claude Code or Cursor, to build, test and observe Agentforce agents directly from any IDE.",
+     "The three core ADLC skills are Develop (build Agentforce agents from any IDE), Test (validate agent behavior without leaving your tools) and Observe (monitor and optimize agent performance).",
+     "No Salesforce login is required. Developers get enterprise safety and Salesforce frameworks built in without specialized platform expertise."
+    ]
+   },
+   {
+    "heading": "Agent concepts: deterministic, probabilistic, skills, A2A, orchestration",
+    "points": [
+     "Deterministic agents behave like a traditional workflow. They follow a defined, predictable path, and the same input always gives the same output (like a calculator: 2+2 is always 4).",
+     "Probabilistic agents use AI reasoning to decide what to do. They handle ambiguity and variation, but outputs may differ by context (like a weather report: a 95% chance of rain).",
+     "AIforce supports both. ADLC Skills help developers build agents that combine deterministic reliability with probabilistic flexibility.",
+     "Skills are the specific tasks an agent is trained to perform, such as looking up orders, processing refunds, sending emails and pulling reports. They are like the tools on a Swiss Army knife, and the agent selects the right one for the job.",
+     "A2A (agent to agent) is one agent handing work directly to another agent automatically, with no human intermediary. The result is a single seamless workflow.",
+     "Orchestration coordinates multiple agents and systems to complete a complex task, like a conductor leading an orchestra. AIforce provides built-in cross-product orchestration across Service Cloud, Sales Cloud, Data 360 and external systems, without custom glue code."
+    ]
+   },
+   {
+    "heading": "The systems of the Agentic Enterprise",
+    "points": [
+     "AIforce is powered by the Salesforce Agentic Enterprise Architecture. Together its systems let data, logic and AI be decoupled from a traditional screen and deployed securely to any surface.",
+     "System of Context is Data 360. It is the data foundation that makes agent actions reliable. With AIforce, unified data becomes trusted context for any agent or tool, not just those built inside Salesforce. It unifies structured and unstructured data without moving or duplicating it.",
+     "System of Record is Customer 360. It holds the institutional knowledge of how a business runs: 27 years of proven workflows, approvals, rules and processes. With AIforce, this becomes trusted business logic available to any agent, not just Agentforce agents. Agents acting within it inherit that knowledge instead of starting from zero.",
+     "System of Agency is Agentforce. This is where agents are built, deployed and governed at scale, combining AI reasoning with deterministic execution. With AIforce, governance becomes trusted execution that extends to any agent, whether built on Agentforce, a third-party platform or any model.",
+     "System of Insight is Tableau. It turns data into governed understanding, with consistent metrics, definitions and measures for every human and agent. With AIforce, that understanding is accessible on any surface, not just inside a Tableau dashboard.",
+     "System of Engagement is Slack. It is the conversational interface where people direct agents, review outputs and approve actions. With AIforce, it becomes a trusted human-in-the-loop on any surface (Slack, Teams, voice). It plays two roles: it holds the conversational record (context, history, intent) and it keeps humans in control by letting them approve agent actions and redirect work."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Slack channel: #ask-headless-360.",
+     "Documents: Headless Toolkit First Call Deck and Headless 360 Objection Handling & FAQ.",
+     "Website: Agentforce Vibes IDE.",
+     "The unit includes videos from Patrick Stokes on AIforce and headless architecture, and from David Balilies (Field CTO Platform) on 13 agentic terms."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Headless",
+    "definition": "Decoupling Salesforce backend intelligence (data, logic, APIs) from any fixed UI or screen, so it can be used from anywhere."
+   },
+   {
+    "term": "API",
+    "definition": "Application Programming Interface. It lets an app, agent or tool request data, trigger workflows or take action in Salesforce without the UI (like a waiter between you and the kitchen)."
+   },
+   {
+    "term": "MCP (Model Context Protocol)",
+    "definition": "An open standard that lets any AI agent connect to and call Salesforce tools, like a universal plug."
+   },
+   {
+    "term": "Platform-Hosted MCP Server",
+    "definition": "A Salesforce-managed server that exposes Salesforce APIs, data and logic as tools for any AI agent. It needs no integration code, and trust controls are enforced on every call."
+   },
+   {
+    "term": "Salesforce CLI",
+    "definition": "A command-line developer tool for creating, deploying and managing Salesforce components without a browser."
+   },
+   {
+    "term": "IDE",
+    "definition": "Integrated Development Environment, such as Agentforce Vibes IDE, VS Code, Cursor or Windsurf, where developers write, test and deploy code."
+   },
+   {
+    "term": "ADLC Skills",
+    "definition": "Open-source skills (Develop, Test, Observe) that let coding agents build, test and observe Agentforce agents from any IDE."
+   },
+   {
+    "term": "Deterministic",
+    "definition": "Predictable behavior in which the same input always produces the same output, like a workflow or calculator."
+   },
+   {
+    "term": "Probabilistic",
+    "definition": "AI-reasoning-based behavior that handles ambiguity but may produce different outputs depending on context."
+   },
+   {
+    "term": "Skills",
+    "definition": "Specific tasks an agent is trained to perform, such as looking up orders or processing refunds."
+   },
+   {
+    "term": "A2A",
+    "definition": "Agent to agent. One agent hands work directly to another with no human intermediary."
+   },
+   {
+    "term": "Orchestration",
+    "definition": "Coordinating multiple agents and systems to complete a complex task in the right order and at the right time."
+   },
+   {
+    "term": "System of Context",
+    "definition": "Data 360, the unified data foundation that gives agents trusted context."
+   },
+   {
+    "term": "System of Record",
+    "definition": "Customer 360, the trusted business logic and institutional knowledge of how a business runs."
+   },
+   {
+    "term": "System of Agency",
+    "definition": "Agentforce, where agents are built, deployed and governed at scale."
+   },
+   {
+    "term": "System of Insight",
+    "definition": "Tableau, which provides governed understanding of what data means."
+   },
+   {
+    "term": "System of Engagement",
+    "definition": "Slack, the conversational interface for human-in-the-loop work and the conversational record."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can define Headless in one sentence.",
+   "I can explain APIs, MCP and platform-hosted MCP servers and why hosted servers cut integration time.",
+   "I can describe the Salesforce CLI and IDEs and how developers use them with AIforce.",
+   "I can name the three ADLC Skills (Develop, Test, Observe) and say that no Salesforce login is required.",
+   "I can contrast deterministic and probabilistic agents with an example of each.",
+   "I can define skills, A2A and orchestration.",
+   "I can match each system to its product: Context (Data 360), Record (Customer 360), Agency (Agentforce), Insight (Tableau), Engagement (Slack).",
+   "I can explain Slack's two roles in a headless architecture.",
+   "I know where to find the resources: #ask-headless-360, the First Call Deck, the Objection Handling & FAQ and Agentforce Vibes IDE."
+  ],
+  "quiz": [
+   {
+    "question": "What does Headless mean in the context of Salesforce?",
+    "options": [
+     "Building integrations without using APIs",
+     "Running an AI model that does not require customer data",
+     "Replacing the Salesforce Platform with third-party tools",
+     "Decoupling backend intelligence from any fixed UI or screen"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Headless decouples Salesforce data, logic and APIs from any fixed UI so they can be used from anywhere. It still uses APIs, still uses customer data, and does not replace the platform."
+   },
+   {
+    "question": "What do ADLC (Agent Development Lifecycle) Skills enable developers to do?",
+    "options": [
+     "Allow business users to design custom mobile apps",
+     "Require developers to log into Salesforce to write code",
+     "Enable coding agents to build and test agents directly from an IDE",
+     "Replace the need for the Salesforce Trust Layer"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "ADLC Skills let coding agents like Claude Code or Cursor develop, test and observe Agentforce agents from any IDE. No Salesforce login is required, and they do not replace trust controls."
+   },
+   {
+    "question": "Which are the three core ADLC Skills?",
+    "options": [
+     "Develop, Test, Observe",
+     "Plan, Build, Deploy",
+     "Query, Update, Delete",
+     "Connect, Orchestrate, Report"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "ADLC has Develop, Test and Observe skills."
+   },
+   {
+    "question": "What is the key differentiator of Platform-Hosted MCP Servers?",
+    "options": [
+     "Customers must write custom integration code for each agent",
+     "Salesforce runs the infrastructure and trust controls are enforced automatically on every call",
+     "They only work with Agentforce agents",
+     "They require a Salesforce UI session"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Salesforce manages the servers, so there is no integration code or server to stand up, and trust is enforced automatically. They work with any AI agent."
+   },
+   {
+    "question": "Which statement best describes a deterministic agent?",
+    "options": [
+     "It uses AI reasoning, and its outputs vary by context",
+     "It follows a defined path, so the same input always gives the same output",
+     "It hands work to another agent",
+     "It monitors agent performance"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Deterministic behavior is like a calculator or traditional workflow. The first option describes probabilistic behavior."
+   },
+   {
+    "question": "Which system is the System of Context in the Agentic Enterprise Architecture?",
+    "options": [
+     "Customer 360",
+     "Tableau",
+     "Data 360",
+     "Slack"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Data 360 is the System of Context. Customer 360 is Record, Tableau is Insight and Slack is Engagement."
+   },
+   {
+    "question": "Which system is the System of Agency, where agents are built, deployed and governed at scale?",
+    "options": [
+     "Agentforce",
+     "Slack",
+     "Tableau",
+     "Customer 360"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Agentforce is the System of Agency, combining AI reasoning with deterministic execution."
+   },
+   {
+    "question": "What are the two structural roles Slack plays in a headless architecture?",
+    "options": [
+     "Holding the conversational record and keeping humans in control to approve and redirect agent actions",
+     "Hosting MCP servers and running the CLI",
+     "Storing 27 years of business logic and building dashboards",
+     "Unifying data and orchestrating agents"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Slack is where the conversational record lives and where humans approve agent actions and redirect work."
+   },
+   {
+    "question": "What does A2A describe?",
+    "options": [
+     "An agent handing off work directly to another agent without a human intermediary",
+     "A human approving an agent action",
+     "An API connecting two databases",
+     "A developer deploying from the CLI"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A2A means agent to agent, with automatic handoffs creating a seamless workflow."
+   },
+   {
+    "question": "Which of the following are IDEs mentioned as places developers can connect to Salesforce via MCP Servers and ADLC Skills? Select all that apply.",
+    "options": [
+     "Agentforce Vibes IDE",
+     "VS Code",
+     "Cursor",
+     "Windsurf"
+    ],
+    "correct": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "explanation": "All four are named as examples of IDEs developers can keep using."
+   },
+   {
+    "question": "Which system represents 27 years of proven business logic (workflows, approvals, rules, processes)?",
+    "options": [
+     "System of Record (Customer 360)",
+     "System of Insight (Tableau)",
+     "System of Context (Data 360)",
+     "System of Engagement (Slack)"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Customer 360 is the System of Record, the institutional knowledge of how a business runs."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

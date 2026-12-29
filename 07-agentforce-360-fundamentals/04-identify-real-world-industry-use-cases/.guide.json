@@ -1,0 +1,224 @@
+{
+ "guide": {
+  "overview": "This unit shows how Agentforce applies to real industries, because industry-specific examples drive buying decisions more than generic benefits. It covers four examples: retail and ecommerce (the always-on associate), financial services (the compliance officer), healthcare (the care coordinator) and technology (the troubleshooter). It also covers how Salesforce Customer Success (Success Plans and Professional Services) helps customers reach value faster. The common theme is that Agentforce is a digital workforce that perceives, decides and acts. It handles routine work autonomously so humans can focus on complex, high-value work.",
+  "key_learnings": [
+   {
+    "heading": "Retail and ecommerce: The Always-On Associate",
+    "points": [
+     "Scenario: an online retailer during Black Friday, when reps are swamped.",
+     "Agentforce manages thousands of order inquiries simultaneously.",
+     "It goes beyond answering questions. It processes exchanges, initiates returns, and upsells complementary products based on purchase history.",
+     "Business value: it turns a support ticket into a revenue opportunity."
+    ]
+   },
+   {
+    "heading": "Financial Services: The Compliance Officer",
+    "points": [
+     "In banking, accuracy is everything.",
+     "Agentforce handles balance inquiries and transaction histories while strictly adhering to regulatory standards.",
+     "It guides customers through complex loan applications.",
+     "Business value: consistency in compliance, more trust, and less risk of human error about rates or terms."
+    ]
+   },
+   {
+    "heading": "Healthcare: The Care Coordinator",
+    "points": [
+     "Healthcare struggles to balance efficiency and empathy.",
+     "Agentforce manages appointment requests and prescription refills while maintaining patient context.",
+     "It handles the administrative burden instantly and routes clinical questions to medical professionals.",
+     "Business value: better care coordination without compromising regulatory compliance."
+    ]
+   },
+   {
+    "heading": "Technology: The Troubleshooter",
+    "points": [
+     "Tech companies deal with customers at varied expertise levels.",
+     "Agentforce diagnoses technical issues and adapts its communication style: simplified for beginners, detailed for experts.",
+     "It solves routine technical issues autonomously.",
+     "Business value: it drastically reduces the time experts spend on basic troubleshooting."
+    ]
+   },
+   {
+    "heading": "Accelerating Time to Value",
+    "points": [
+     "Salesforce Customer Success offers Success Plans and Professional Services.",
+     "Success Plans provide strategic guidance and tailored support.",
+     "Professional Services accelerates time-to-value with expert advisory services and hands-on implementation.",
+     "Together they help customers achieve measurable business outcomes that increase growth and ROI, not just purchase technology."
+    ]
+   },
+   {
+    "heading": "The Foundation Is Set",
+    "points": [
+     "Agentforce isn't just a chatbot. It's a digital workforce that perceives, decides, and acts.",
+     "To close deals, you need to know who to talk to and what keeps them up at night.",
+     "The next unit's focus is identifying target buyers."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce",
+    "definition": "Salesforce's digital workforce of AI agents that perceive, decide and act, rather than just a chatbot."
+   },
+   {
+    "term": "Always-On Associate",
+    "definition": "The retail and ecommerce example: Agentforce handles inquiries, exchanges and returns, and upsells at high volume."
+   },
+   {
+    "term": "Compliance Officer",
+    "definition": "The financial services example: Agentforce gives consistent answers that follow regulatory standards."
+   },
+   {
+    "term": "Care Coordinator",
+    "definition": "The healthcare example: Agentforce handles appointments and refills with patient context and routes clinical questions to professionals."
+   },
+   {
+    "term": "Troubleshooter",
+    "definition": "The technology example: Agentforce diagnoses issues and adapts its communication to the user's expertise."
+   },
+   {
+    "term": "Success Plans",
+    "definition": "Customer Success offering that provides strategic guidance and tailored support."
+   },
+   {
+    "term": "Professional Services",
+    "definition": "Customer Success offering that accelerates time-to-value with expert advisory services and hands-on implementation."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Describe the four industry use cases: retail, financial services, healthcare and technology.",
+   "Match each industry to its nickname: Always-On Associate, Compliance Officer, Care Coordinator, Troubleshooter.",
+   "Explain how Agentforce turns a support ticket into a revenue opportunity.",
+   "Explain why compliance consistency matters in banking.",
+   "Explain that clinical questions are routed to medical professionals.",
+   "Distinguish Success Plans from Professional Services.",
+   "Explain that Agentforce frees humans for complex cases and doesn't replace them.",
+   "Know that the next topic is identifying target buyers."
+  ],
+  "quiz": [
+   {
+    "question": "How does deploying Agentforce primarily affect the daily workload and strategic value of a customer support team?",
+    "options": [
+     "It replaces the need for reps by automating every customer interaction.",
+     "It automates routine inquiries like password resets, empowering humans to focus on complex cases.",
+     "It routes every customer inquiry to a human agent but provides a real-time transcript.",
+     "It requires human approval for every automated response sent to a customer to ensure accuracy."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce handles routine inquiries autonomously so people can focus on complex cases. It doesn't automate every interaction or replace reps. It also doesn't route everything to humans or need approval for every response."
+   },
+   {
+    "question": "In the retail Black Friday example, what does Agentforce do beyond answering order inquiries?",
+    "options": [
+     "Processes exchanges, initiates returns, and upsells complementary products",
+     "Only escalates all inquiries to reps",
+     "Sets regulatory rates for products",
+     "Diagnoses technical issues for experts"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The retail example says Agentforce processes exchanges, initiates returns and upsells based on purchase history, which turns a support ticket into a revenue opportunity."
+   },
+   {
+    "question": "Which benefit is highlighted for Agentforce in financial services?",
+    "options": [
+     "Consistency in compliance and reduced human error about rates or terms",
+     "Routing clinical questions to professionals",
+     "Adapting tone for beginners and experts",
+     "Hands-on implementation"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "In banking, Agentforce adheres to regulatory standards, which builds trust and reduces human error about rates or terms. The other options belong to healthcare, technology and Professional Services."
+   },
+   {
+    "question": "In healthcare, how does Agentforce handle clinical questions?",
+    "options": [
+     "It answers them autonomously",
+     "It routes them to medical professionals",
+     "It ignores them",
+     "It denies the patient access"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce handles administrative tasks such as appointments and refills, and routes clinical questions to medical professionals."
+   },
+   {
+    "question": "Which tasks does Agentforce handle in the healthcare example? (Select all that apply.)",
+    "options": [
+     "Appointment requests",
+     "Prescription refills",
+     "Maintaining patient context",
+     "Diagnosing medical conditions"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The source lists appointment requests, prescription refills and maintaining patient context. Clinical questions go to medical professionals, so Agentforce does not diagnose conditions."
+   },
+   {
+    "question": "In the technology example, how does Agentforce adapt to users?",
+    "options": [
+     "It uses the same wording for everyone",
+     "It simplifies communication for beginners and gives detail to experts",
+     "It refuses beginners",
+     "It only works with experts"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce adapts its communication style to the user's expertise, which reduces the time experts spend on basic troubleshooting."
+   },
+   {
+    "question": "Which Customer Success offering provides strategic guidance and tailored support?",
+    "options": [
+     "Success Plans",
+     "Professional Services",
+     "Slack canvas",
+     "Trailcast"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Success Plans provide strategic guidance and tailored support. Professional Services provides expert advisory services and hands-on implementation."
+   },
+   {
+    "question": "Which offering accelerates time-to-value with expert advisory services and hands-on implementation?",
+    "options": [
+     "Success Plans",
+     "Professional Services",
+     "Cookie Consent Manager",
+     "Agentforce Resources"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Professional Services provides expert advisory services and hands-on implementation to speed up time-to-value."
+   },
+   {
+    "question": "Which phrase best describes Agentforce according to this unit?",
+    "options": [
+     "A simple chatbot",
+     "A digital workforce that perceives, decides, and acts",
+     "A reporting dashboard",
+     "A replacement for all employees"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states that Agentforce isn't just a chatbot. It's a digital workforce that perceives, decides, and acts."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

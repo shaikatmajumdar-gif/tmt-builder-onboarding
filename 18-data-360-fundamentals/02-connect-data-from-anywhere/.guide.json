@@ -1,0 +1,282 @@
+{
+ "guide": {
+  "overview": "This unit covers the connect stage of Data 360, the first step in building a trusted data foundation. In this stage Data 360 removes data silos by connecting data from anywhere: Salesforce orgs, external cloud platforms and legacy systems. It can do this in real time or in batches, and it handles both structured data (rows and columns) and unstructured data (PDFs, emails, audio). You learn the strategic value of unifying these data types, including grounding AI, semantic search and team-level efficiency gains. You also learn the three connect pillars (broad connectivity, zero copy, and unstructured and real-time ingestion) and why zero-copy data matters for cost and freshness.",
+  "key_learnings": [
+   {
+    "heading": "The connect stage",
+    "points": [
+     "Connect is the first step in Data 360. It eliminates data silos and creates a trusted data foundation.",
+     "Data can come from internal Salesforce orgs, external cloud platforms or legacy systems, in real time or in batches.",
+     "It supports structured data (rows and columns, transactions, CRM records) and unstructured data (PDFs, emails, audio, chats). This gives analytics, automation and AI agents the raw material they need.",
+     "Data 360 should be positioned as an integration and federation layer that accesses data where it lives. It is not another central data warehouse that replaces existing data investments."
+    ]
+   },
+   {
+    "heading": "Strategic value: trusted context across structured and unstructured data",
+    "points": [
+     "Structured data includes transactions, purchase history and CRM records. Unstructured data includes PDF contracts, email threads, chat transcripts and audio.",
+     "Unified profiles act as a dynamic system of reference that links records across the tech stack. They do not create a rigid, redundant golden record, and they preserve source data integrity.",
+     "Human reps and Agentforce agents get trusted enterprise context. This combines transactional history with relationship sentiment, past service interactions and institutional knowledge."
+    ]
+   },
+   {
+    "heading": "Strategic value: grounding AI and semantic search",
+    "points": [
+     "Data 360 uses retrieval augmented generation (RAG) to retrieve relevant unstructured data, such as emails and contracts, and combine it with structured records. This grounds AI in your business data rather than generic public data.",
+     "Grounding reduces AI hallucinations and makes automated responses accurate, relevant and trusted.",
+     "Semantic search understands meaning and context. Traditional search only matches exact keywords, like Control+F.",
+     "Example: a search for 'billing dispute' surfaces emails that say 'wrong charge' or 'incorrect invoice'."
+    ]
+   },
+   {
+    "heading": "Operational efficiency across teams",
+    "points": [
+     "Sales: analyze recorded calls and emails for competitive insights, or automate lead scoring based on conversation context.",
+     "Service: analyze chat logs to find recurring product issues, or proactively send repair recommendations based on patterns in assets.",
+     "Marketing: identify trends in survey feedback to build campaigns that respond to current customer sentiment."
+    ]
+   },
+   {
+    "heading": "Zero-copy access: efficiency and cost",
+    "points": [
+     "Zero copy lets businesses query structured and unstructured data directly in external platforms such as Snowflake, Databricks, Google BigQuery and Amazon Redshift. They don't have to copy the data into Salesforce.",
+     "Traditional approaches used complex ETL (extract, transform, load) pipelines that are slow and costly and create redundant silos.",
+     "Zero copy eliminates those ETL pipelines and reduces storage redundancy. It also ensures the business acts on the most current data in the source system.",
+     "No data movement: data stays in the customer's warehouse or lake, which preserves their security, governance and storage models.",
+     "Live, federated queries: Data 360 queries the external platform directly and retrieves only the necessary records.",
+     "Customers get more from existing cloud data investments without duplicate storage costs or brittle migration pipelines. This is a major competitive differentiator."
+    ]
+   },
+   {
+    "heading": "Pillar 1: Broad connectivity",
+    "points": [
+     "A data stream is the configuration object that defines how, when and what data enters Data 360.",
+     "There are over 275 prebuilt connectors, so no complex custom code is needed.",
+     "Retailer example: Service Cloud supplies support tickets through the CRM connector. Amazon S3 supplies 10 years of historical purchases (batch). A mobile app streams real-time views and clicks through the Mobile SDK.",
+     "Salesforce ecosystem: Salesforce CRM (Sales and Service Cloud), Marketing Cloud Engagement, B2C Commerce and Marketing Cloud Personalization. Starter bundles automatically map common datasets, like email engagement or service cases, to the data model.",
+     "Cloud storage and apps: Amazon S3, Google Cloud Storage, Microsoft Azure, plus mobile apps and websites for capturing behavior.",
+     "MuleSoft and APIs: the MuleSoft Anypoint Connector and ingestion APIs handle legacy systems and custom sources."
+    ]
+   },
+   {
+    "heading": "Pillar 3: Unstructured and real-time data for AI",
+    "points": [
+     "Unstructured content includes PDF contracts, emails, audio recordings, support chats and knowledge articles. Data 360 either ingests the files or references them directly in external storage.",
+     "Making this content searchable grounds Agentforce agents, powers automated flows and drives visual analytics in Tableau.",
+     "Streaming ingestion captures events such as a mobile app click or a website view in near real time. This triggers immediate reactions instead of waiting for batch updates.",
+     "Example: a customer browsing for help with a recent purchase. Data 360 has the order and product details plus live clicks. The system can trigger a popup chat or place the customer in a real-time segment."
+    ]
+   },
+   {
+    "heading": "Why this matters to the customer",
+    "points": [
+     "Reduces costs: zero copy minimizes expensive, complex ETL.",
+     "Accelerates AI: unstructured data such as PDFs and emails makes agents more intelligent and accurate.",
+     "Holistic view: all data is accessible in one place, whether it lives in a legacy ERP system, a Snowflake warehouse or a mobile app."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Connect stage",
+    "definition": "The first step in Data 360, where data from anywhere is connected to eliminate silos and build a trusted data foundation."
+   },
+   {
+    "term": "Structured data",
+    "definition": "Traditional rows-and-columns data such as transactions, purchase history and CRM records."
+   },
+   {
+    "term": "Unstructured data",
+    "definition": "Content such as PDFs, emails, audio, chat transcripts and knowledge articles."
+   },
+   {
+    "term": "Zero copy",
+    "definition": "Querying data directly in external platforms such as Snowflake, Databricks, BigQuery or Redshift without copying or moving it into Salesforce."
+   },
+   {
+    "term": "ETL",
+    "definition": "Extract, transform, load: pipelines that copy data between systems. They are slow and costly and create redundant data."
+   },
+   {
+    "term": "Data stream",
+    "definition": "The configuration object that defines how, when and what data enters Data 360."
+   },
+   {
+    "term": "Prebuilt connectors",
+    "definition": "More than 275 ready-made connectors that bring data into Data 360 without custom code."
+   },
+   {
+    "term": "Starter bundles",
+    "definition": "Bundles that automatically map common datasets, like email engagement or service cases, to the data model."
+   },
+   {
+    "term": "Retrieval augmented generation (RAG)",
+    "definition": "A process that retrieves relevant unstructured data and combines it with structured records to ground AI in business data."
+   },
+   {
+    "term": "Semantic search",
+    "definition": "Search based on the meaning and context of content, not exact keyword matches."
+   },
+   {
+    "term": "Streaming ingestion",
+    "definition": "Capturing events such as clicks or views in near real time to trigger immediate reactions."
+   },
+   {
+    "term": "MuleSoft Anypoint Connector",
+    "definition": "A connector used for legacy systems or custom data sources, alongside ingestion APIs."
+   },
+   {
+    "term": "Federated query",
+    "definition": "A live query that Data 360 sends to an external platform to retrieve only the necessary records."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why the connect stage is the first step and what it achieves.",
+   "I can contrast structured and unstructured data and give examples of each.",
+   "I can explain how RAG and semantic search improve AI accuracy and search.",
+   "I can describe benefits of Data 360 for Sales, Service and Marketing.",
+   "I can define zero copy and name platforms it works with (Snowflake, Databricks, BigQuery, Redshift).",
+   "I can explain why zero copy avoids ETL, redundancy and stale data.",
+   "I can define a data stream and the three connector categories (Salesforce ecosystem, cloud storage and apps, MuleSoft and APIs).",
+   "I can explain streaming ingestion and give a real-time example.",
+   "I can summarize why the connect stage matters to customers: lower costs, faster AI and a holistic view."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary benefit of combining structured data (like transactions) with unstructured data (like emails and chat logs) in Data 360?",
+    "options": [
+     "It converts all PDF documents into traditional database rows and columns.",
+     "It allows AI agents to ignore transaction history and focus only on sentiment.",
+     "It creates a holistic view that combines customer history with the context of their communications.",
+     "It restricts data access to only the Sales team to prevent security breaches."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Combining both types gives reps and agents trusted enterprise context: transactional history plus sentiment and past interactions. Data 360 does not convert PDFs into rows. Agents use both kinds of data, not sentiment alone. Access is not restricted to Sales."
+   },
+   {
+    "question": "How does zero-copy data allow Data 360 to access data from external platforms like Snowflake or Databricks?",
+    "options": [
+     "It queries the data directly from the external platform without physically moving or copying it.",
+     "It uses complex ETL pipelines to copy the data into Salesforce nightly.",
+     "It requires the external platform to export data into CSV files for manual upload.",
+     "It permanently moves the original data out of the external platform and into Data 360."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Zero copy uses live, federated queries against the source, where the data stays. The other options describe ETL, manual export or migration, which zero copy is designed to avoid."
+   },
+   {
+    "question": "What is a data stream in Data 360?",
+    "options": [
+     "A real-time chat window shown to customers",
+     "The configuration object that defines how, when and what data enters Data 360",
+     "A Snowflake warehouse table",
+     "A report showing ingestion costs"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A data stream is the configuration object for ingestion. It defines how, when and what data comes in."
+   },
+   {
+    "question": "Which technique does Data 360 use to ground AI in your specific business data, reducing hallucinations?",
+    "options": [
+     "Retrieval augmented generation (RAG)",
+     "Nightly ETL batch copying",
+     "Manual golden-record creation",
+     "Control+F keyword matching"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "RAG retrieves relevant unstructured data and combines it with structured records, so AI answers draw on your data rather than generic public data."
+   },
+   {
+    "question": "A service rep searches for 'billing dispute' and gets emails mentioning 'wrong charge' and 'incorrect invoice'. Which capability makes this possible?",
+    "options": [
+     "Exact keyword search",
+     "Semantic search",
+     "Zero-copy ETL",
+     "Starter bundles"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Semantic search understands meaning and context. Exact keyword search would miss emails that never use the word 'dispute'."
+   },
+   {
+    "question": "Which are benefits of zero-copy access? (Select all that apply.)",
+    "options": [
+     "Eliminates the need for complex, expensive ETL pipelines",
+     "Reduces storage redundancy",
+     "Ensures the business acts on the most current data in the source system",
+     "Requires moving all data into Salesforce storage first"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Zero copy avoids ETL, duplicate storage and stale data. It does not require moving data into Salesforce."
+   },
+   {
+    "question": "Which connection method suits a legacy system or custom data source?",
+    "options": [
+     "Starter bundles for Marketing Cloud",
+     "The MuleSoft Anypoint Connector and ingestion APIs",
+     "Only the Mobile SDK",
+     "Amazon S3 connector only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "MuleSoft Anypoint Connector and ingestion APIs cover legacy and custom sources so no data is left behind."
+   },
+   {
+    "question": "In the retailer example, which source streams real-time product views and clicks?",
+    "options": [
+     "Service Cloud via the CRM connector",
+     "Amazon S3",
+     "Mobile App via the Mobile SDK",
+     "Snowflake via zero copy"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The mobile app streams real-time events using the Mobile SDK. Service Cloud supplies tickets and S3 supplies historical purchases."
+   },
+   {
+    "question": "How should Data 360 be positioned when talking to enterprise buyers?",
+    "options": [
+     "As another central data warehouse that replaces existing data investments",
+     "As an integration and federation layer that accesses data where it lives without duplication",
+     "As a tool for structured data only",
+     "As an ETL replacement that copies data nightly"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data 360 is an integration and federation layer, not a replacement warehouse. It works with unstructured data too, and zero copy avoids copying."
+   },
+   {
+    "question": "What does streaming ingestion enable?",
+    "options": [
+     "Capturing events like app clicks in near real time to trigger immediate reactions",
+     "Only weekly batch loads",
+     "Converting PDFs into tables",
+     "Replacing all connectors"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Streaming ingestion captures time-sensitive events in near real time instead of waiting for batch updates."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,211 @@
+{
+ "guide": {
+  "overview": "This unit explains how dynamic data masking in Data 360 protects PII, financial records and medical data. Object-level and field-level security decide whether a user can see a field. Dynamic data masking decides how the user sees it. Masking happens at query time and doesn't change the underlying data. The unit covers three masking methods (redaction, nullification, and datetime and numeric rounding) and how masking extends to unstructured data such as PDFs. It also gives the main architectural best practice: don't mask key fields used in joins and queries. Dynamic Masking and AI-Assisted Tagging are premium features that need the Data Masking add-on license.",
+  "key_learnings": [
+   {
+    "heading": "Why dynamic masking matters",
+    "points": [
+     "Customers often object to exposing PII, financial records or medical data. Dynamic data masking helps answer those objections.",
+     "Object-level security and field-level security policies control IF a user can see a field. Dynamic data masking controls HOW they see it.",
+     "Masking conceals sensitive data at query time. It doesn't alter the underlying data's usability or accuracy in the database.",
+     "Authorized users, such as data scientists, can see the raw data. Restricted users, such as service agents, see the same data fully or partially obscured.",
+     "It lets enterprises share a Data 360 instance with broader teams without the risk of PII exposure.",
+     "Dynamic Masking and AI-Assisted Tagging are premium features. They require the Data Masking add-on license."
+    ]
+   },
+   {
+    "heading": "Masking methods",
+    "points": [
+     "Redaction replaces the data with X to completely hide the original content. Examples are masking a phone number or the first characters of an email.",
+     "Nullification replaces the actual value with NULL, so the value is invisible to the user.",
+     "Datetime and numeric rounding reduces the precision of values but keeps the data generally useful. For example, it shows only the year 2022 instead of 11/15/2022.",
+     "Choose the method that matches the customer's compliance requirements. Use rounding when users need trends but not exact values."
+    ]
+   },
+   {
+    "heading": "Unstructured data",
+    "points": [
+     "Masking policies also extend to unstructured data.",
+     "If a customer ingests a 50-page PDF, Data 360 automatically tags PII, such as email addresses, within the text.",
+     "Data 360 fully redacts those values in the resulting search index queries."
+    ]
+   },
+   {
+    "heading": "Architectural best practices and constraints",
+    "points": [
+     "Balance security with system usability when you design a masked architecture.",
+     "Avoid masking key fields used in joins and queries, such as primary keys and foreign keys.",
+     "If a key is masked, row-level security (RLS) policies that rely on joining those values fail and return no results.",
+     "Masked keys also break relationships, so related lists show no data."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Dynamic data masking",
+    "definition": "Concealing sensitive data at query time, fully or partially, without changing the underlying stored data."
+   },
+   {
+    "term": "Redaction",
+    "definition": "A masking method that replaces data with X to completely hide the original content."
+   },
+   {
+    "term": "Nullification",
+    "definition": "A masking method that replaces the actual value with NULL."
+   },
+   {
+    "term": "Datetime and numeric rounding",
+    "definition": "A masking method that reduces the precision of values, such as showing only the year instead of the full date."
+   },
+   {
+    "term": "AI-Assisted Tagging",
+    "definition": "A premium feature that tags PII. It requires the Data Masking add-on license."
+   },
+   {
+    "term": "Data Masking add-on license",
+    "definition": "The license required for Dynamic Masking and AI-Assisted Tagging."
+   },
+   {
+    "term": "Row-level security (RLS)",
+    "definition": "Policies that restrict which rows a user can see. They can rely on joins over key values, so masking those keys breaks them."
+   },
+   {
+    "term": "Key field",
+    "definition": "A primary key or foreign key used in joins and queries. Don't mask these."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain that field-level security controls if a user sees a field and masking controls how.",
+   "I know masking occurs at query time and doesn't alter stored data.",
+   "I can describe redaction (X), nullification (NULL) and datetime/numeric rounding.",
+   "I know masking extends to unstructured data such as PDFs, with PII redacted in search index queries.",
+   "I know not to mask primary or foreign keys used in joins, and I know why (RLS fails and related lists are empty).",
+   "I remember that Dynamic Masking and AI-Assisted Tagging need the Data Masking add-on license."
+  ],
+  "quiz": [
+   {
+    "question": "A business analyst needs to analyze seasonal purchasing trends without seeing the customer’s exact purchase date. Which masking method should you recommend?",
+    "options": [
+     "Redaction",
+     "Nullification",
+     "AI-Assisted Tagging",
+     "Datetime Rounding"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Datetime rounding reduces precision, for example showing only the year or month. The data stays useful for trend analysis. Redaction and nullification remove the value entirely. AI-Assisted Tagging identifies PII and isn't a masking method."
+   },
+   {
+    "question": "What is an architectural best practice to follow when you implement dynamic data masking in Data 360?",
+    "options": [
+     "Mask all Boolean fields to default them to TRUE.",
+     "Avoid masking key fields used in joins and queries to prevent breaking relationships and returning zero results.",
+     "Physically alter the raw source data before you apply a masking policy.",
+     "Apply masking policies exclusively to the default data space."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Masking primary or foreign keys breaks joins, makes RLS policies return no results, and empties related lists. Masking happens at query time, so the raw data isn't physically altered. The other options aren't recommended practices."
+   },
+   {
+    "question": "Which statement best describes the difference between field-level security and dynamic data masking?",
+    "options": [
+     "Field-level security controls whether a user can see a field. Dynamic masking controls how they see it.",
+     "Field-level security obscures values. Dynamic masking hides the field entirely.",
+     "They are the same feature.",
+     "Dynamic masking permanently changes stored data. Field-level security doesn't."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Security policies decide if a field is visible. Masking decides how the data appears, for example fully or partially obscured. Masking doesn't alter stored data."
+   },
+   {
+    "question": "Which masking method replaces a value with NULL?",
+    "options": [
+     "Redaction",
+     "Nullification",
+     "Rounding",
+     "Tagging"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Nullification replaces the actual value with NULL. Redaction replaces it with X."
+   },
+   {
+    "question": "Which masking method replaces data with X to completely hide the original content?",
+    "options": [
+     "Nullification",
+     "Datetime rounding",
+     "Redaction",
+     "Numeric rounding"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Redaction uses X characters, for example on a phone number or the first characters of an email."
+   },
+   {
+    "question": "What happens if you apply a masking policy to a primary or foreign key?",
+    "options": [
+     "RLS policies that join on those values return no results.",
+     "Related lists show no data.",
+     "Nothing changes, because masking is cosmetic.",
+     "The underlying data is deleted."
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Masked keys break joins, so RLS policies fail and return nothing. They also break relationships, so related lists are empty. The underlying data isn't altered or deleted."
+   },
+   {
+    "question": "What is required to use Dynamic Masking and AI-Assisted Tagging?",
+    "options": [
+     "The Data Masking add-on license",
+     "No license; they are standard",
+     "Only a field-level security policy",
+     "A separate Data 360 org"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Both are premium features that require the Data Masking add-on license."
+   },
+   {
+    "question": "A customer ingests a 50-page PDF containing email addresses. How does Data 360 handle them with masking?",
+    "options": [
+     "It ignores unstructured data.",
+     "It automatically tags PII in the text and fully redacts those values in search index queries.",
+     "It deletes the PDF.",
+     "It rounds the email addresses."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Masking policies extend to unstructured data. PII is tagged automatically and fully redacted in search index query results."
+   },
+   {
+    "question": "Which are true of dynamic data masking?",
+    "options": [
+     "It happens at query time.",
+     "It lets authorized users such as data scientists see raw data.",
+     "It lets restricted users such as service agents see obscured data.",
+     "It reduces the accuracy of the stored data."
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Masking is applied at query time based on the user. It doesn't alter the underlying data's usability or accuracy."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

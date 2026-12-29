@@ -1,0 +1,248 @@
+{
+ "guide": {
+  "overview": "This unit shows how to ground search on unstructured data in Data 360 (Data Cloud). You learn how a search index configuration chunks text content, turns the chunks into vector embeddings, and makes them searchable from Agentforce, Prompt Builder, Flow Builder and Tableau. You then build a vector search index configuration named `My_kav` on the Knowledge Article Version DMO using Advanced Setup, and inspect the resulting chunk DMO (CDMO) and index DMOs (IDMOs). The work is done in a Data 360 Playground, which expires, so finish while it is active.",
+  "key_learnings": [
+   {
+    "heading": "Why ground search on unstructured data",
+    "points": [
+     "Grounded search brings customer-specific data into Agentforce, Tableau, Flow Builder and other tools, so AI output, analytics and automation are more accurate and relevant.",
+     "To ground search you break unstructured data into semantically appropriate chunks, then create vector embeddings (numerical representations) from those chunks.",
+     "The chunked content is stored in the Data 360 search index. Generative AI apps (Prompt Builder, Agentforce), automation (Flow Builder) and analytics (Tableau) can search it."
+    ]
+   },
+   {
+    "heading": "Chunking",
+    "points": [
+     "You can chunk UDMOs (unstructured data model objects) or any DMOs with text fields, such as Salesforce Knowledge articles.",
+     "Chunking splits content into manageable, semantically meaningful pieces of text. These are stored in chunk data model objects (CDMOs), which are created from DMOs or UDMOs.",
+     "Semantic-based passage extraction uses the meaning of HTML tags. Headings (`<h1>`, `<h2>`), lists (`<ul>`, `<ol>`) and bold text (`<strong>`) used as a subheading are treated as passage boundaries.",
+     "Window-based passage extraction uses block-level elements such as `<div>` and `<p>`, or raw text separated by line breaks. If a paragraph has no HTML, extraction is done at the sentence level."
+    ]
+   },
+   {
+    "heading": "Vector embeddings and IDMOs",
+    "points": [
+     "A vector embedding is a numerical representation of chunked text that stores relationships between words or phrases and captures semantic meaning.",
+     "Semantically similar chunks have similar vector embeddings.",
+     "Vector embeddings are referenced by index data model objects (IDMOs)."
+    ]
+   },
+   {
+    "heading": "Search index configurations",
+    "points": [
+     "To prepare unstructured data for search you create a search index configuration, which chunks and vectorizes the data.",
+     "Create one for any data object with text fields holding concepts, narratives or detailed descriptions that users search. Examples are Salesforce Knowledge articles, and text documents such as chat transcripts in an external blob store like Amazon S3.",
+     "The Knowledge Article Version object lets you query, retrieve or search across all article types by version.",
+     "Fields worth indexing: Name (the article title), Description (the summary, mapped from Summary), and custom rich text fields (131K limit) that hold unstructured data.",
+     "In the advanced builder, field selection and chunking strategy choices affect result accuracy."
+    ]
+   },
+   {
+    "heading": "Steps to create the My_kav index",
+    "points": [
+     "Launch the Data Cloud playground. In App Launcher select Data Cloud. Go to Process & Enrich > Search Indexes > New.",
+     "Choose Advanced Setup and click Next. On Select Source Object choose Vector Search and the Knowledge Article Version DMO, then click Next. Ignore any error message.",
+     "On Select Fields to Chunk, click Manage Fields, select all fields and Save. Keep the default chunking strategy and click Next.",
+     "Keep the default vectorization strategy and click Next.",
+     "On Select Related Fields for Search Filtering, add no fields and click Next.",
+     "On Search Index Configuration Details, replace the auto-generated name with `My_kav`. The API name fills in automatically. Click Save."
+    ]
+   },
+   {
+    "heading": "Status and inspecting the results",
+    "points": [
+     "Status goes Submitted, then In Progress, then Ready if there are no failures. Processing can take several minutes, so click Refresh and check that Search Index Last Run Status is Ready.",
+     "Sample Knowledge articles are usually small, so there is typically one chunk and one vector per record. Longer content can produce more records in the CDMO and IDMO.",
+     "Details page shows the index information and last run status. Configuration tab shows the fields indexed, chunking strategy and chunking configuration. Process History tab shows records processed and chunks created. Data Model tab (search for `My_kav`) shows the chunk and index DMOs.",
+     "The CDMO and IDMOs can be used in Flow Builder, Agentforce, Prompt Builder and Tableau."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Search index configuration",
+    "definition": "A configuration that chunks and vectorizes data from a DMO or UDMO so it can be searched."
+   },
+   {
+    "term": "UDMO",
+    "definition": "Unstructured data model object. It references unstructured data in Data 360."
+   },
+   {
+    "term": "CDMO",
+    "definition": "Chunk data model object. It stores the chunks of text created from a DMO or UDMO."
+   },
+   {
+    "term": "IDMO",
+    "definition": "Index data model object. It references the vector embeddings of the chunks."
+   },
+   {
+    "term": "Vector embedding",
+    "definition": "A numerical representation of chunked text that captures its semantic meaning. Similar content has similar embeddings."
+   },
+   {
+    "term": "Semantic-based passage extraction",
+    "definition": "A chunking strategy that uses the meaning of HTML tags such as headings, lists and bold subheadings as passage boundaries."
+   },
+   {
+    "term": "Window-based passage extraction",
+    "definition": "A chunking strategy that uses block-level elements (`<div>`, `<p>`) or line breaks. It works at sentence level if there is no HTML."
+   },
+   {
+    "term": "Grounding",
+    "definition": "Supplying customer-specific data to AI, analytics and automation so outputs fit users' context."
+   },
+   {
+    "term": "Knowledge Article Version DMO",
+    "definition": "The DMO used in this unit for indexing. It has Name, Description and custom rich text fields."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain how grounding with chunks and vector embeddings improves AI, analytics and automation.",
+   "Distinguish UDMO, CDMO and IDMO.",
+   "Compare semantic-based and window-based passage extraction.",
+   "Describe what a vector embedding is.",
+   "List the Knowledge Article Version fields worth indexing.",
+   "Recall the Advanced Setup steps and the `My_kav` name.",
+   "Know the status progression Submitted > In Progress > Ready.",
+   "Know what the Details, Configuration, Process History and Data Model tabs show.",
+   "Remember the playground expires, so finish while it is active."
+  ],
+  "quiz": [
+   {
+    "question": "What is the purpose of creating a search index configuration in Data 360?",
+    "options": [
+     "To chunk and vectorize unstructured data so it can be searched",
+     "To delete duplicate Knowledge articles",
+     "To create a new data stream from the CRM connector",
+     "To export data to Amazon S3"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A search index configuration chunks the data and creates vector embeddings so it is ready for search and grounding. The other options are not what it does."
+   },
+   {
+    "question": "Where are the chunks of text stored after chunking a DMO or UDMO?",
+    "options": [
+     "Index data model objects (IDMOs)",
+     "Chunk data model objects (CDMOs)",
+     "Data lake objects only",
+     "Data streams"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Chunks are stored in CDMOs. IDMOs reference the vector embeddings."
+   },
+   {
+    "question": "What do IDMOs reference?",
+    "options": [
+     "Raw documents in blob storage",
+     "Vector embeddings of chunked content",
+     "Data stream schedules",
+     "Knowledge article categories"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Vector embeddings are referenced by index data model objects."
+   },
+   {
+    "question": "Which HTML elements does semantic-based passage extraction treat as logical boundaries?",
+    "options": [
+     "Headings, lists and bold text acting as a subheading",
+     "Only `<div>` tags",
+     "Only line breaks",
+     "Only images"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Semantic-based extraction uses headings (`<h1>`, `<h2>`), lists (`<ul>`, `<ol>`) and `<strong>` subheadings. `<div>`, `<p>` and line breaks belong to window-based extraction."
+   },
+   {
+    "question": "Which setup option do you choose in the challenge to get more control over chunking and vectorization?",
+    "options": [
+     "Quick Setup",
+     "Advanced Setup",
+     "Import Setup",
+     "Flow Setup"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The challenge uses Advanced Setup, which gives more control over chunking and vectorization. You mostly keep the defaults."
+   },
+   {
+    "question": "Which are fields of the Knowledge Article Version object worth indexing for search? Select all that apply.",
+    "options": [
+     "Name",
+     "Description (mapped from Summary)",
+     "Custom rich text fields",
+     "Playground expiration date"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Name, Description and custom rich text fields (131K limit) are the recommended fields. The expiration date is not a field of the object."
+   },
+   {
+    "question": "In the challenge, what should you do on the Select Related Fields for Search Filtering page, and what name do you give the configuration?",
+    "options": [
+     "Add all fields; name it `Knowledge_Search`",
+     "Add no fields; name it `My_kav`",
+     "Add Name only; name it `My_kav`",
+     "Skip the page; keep the auto-generated name"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "You add no related fields and replace the auto-generated name with `My_kav`."
+   },
+   {
+    "question": "What is the normal status progression of a search index after you save it?",
+    "options": [
+     "Ready, Submitted, In Progress",
+     "Submitted, In Progress, Ready",
+     "In Progress, Ready, Submitted",
+     "Draft, Active, Ready"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The status goes Submitted, then In Progress, then Ready when there are no failures."
+   },
+   {
+    "question": "Which tab shows the number of records processed and chunks created for a search index?",
+    "options": [
+     "Details",
+     "Configuration",
+     "Process History",
+     "Data Model"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Process History shows records processed and chunks created. Configuration shows fields, chunking strategy and configuration. Data Model shows the CDMO and IDMOs."
+   },
+   {
+    "question": "Why do the sample Knowledge articles usually produce one record in the CDMO and one in the IDMO each?",
+    "options": [
+     "Data 360 only supports one chunk per article",
+     "The sample articles are small enough to fit in a single chunk",
+     "Vectorization is disabled by default",
+     "IDMOs only store one record"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Sample articles are small, so there is one chunk and one vector per record. Longer content can create more records."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

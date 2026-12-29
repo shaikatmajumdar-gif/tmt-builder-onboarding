@@ -1,0 +1,248 @@
+{
+ "guide": {
+  "overview": "This unit explains that signing an Agentforce deal is only the start. In FY27 an account executive's (AE's) number moves when customers consume Agentforce, so adoption drives quota. The unit describes why Service is the best first use case, summarizes the four moments of an Agentforce deployment from the CY27 CKO2 adoption session, and ends with a practical discovery exercise. In that exercise you launch the Maximize Agentforce Adoption Skill in Slackbot to prepare for one 30-minute discovery session, with one real use case and one clear next step.",
+  "key_learnings": [
+   {
+    "heading": "Why adoption defines your number in FY27",
+    "points": [
+     "Agentforce being sold and the customer signing is the beginning, not the finish line.",
+     "In FY27 your number moves when customers consume Agentforce, not just when the deal is signed.",
+     "The consumption loop: the more agents run, the more value customers see, the more they expand, and the more your ACV grows.",
+     "Discovery is not just a sales skill. It is the foundation of the whole consumption loop."
+    ]
+   },
+   {
+    "heading": "The four moments of an Agentforce deployment (CY27 CKO2 session)",
+    "points": [
+     "The session is Connor Marsden and Madhav Thattai's May 12 Agentforce Adoption & Data 360 session. It shows how to define, build, and release an Agentforce agent with your customer.",
+     "First moment: start with a service outcome in mind, not a menu of use cases. Deploy a service agent across web, voice and digital, then move on to other agents. Next convert website visitors with a 24/7 marketing agent, then identify and automate two high-value processes for Agentforce Operations. Output: Outcome Plan + Go-Live Date. The source text writes this as '27/4', which is most likely a typo for 24/7.",
+     "Second moment: earn trust with proof of value on a limited, curated dataset in a sandbox. Output: sandbox ready + scoped dataset.",
+     "Third moment: run live use cases and prove real, consistent outcomes before rollout. Output: working agent + dashboard.",
+     "Fourth moment: activate the lifecycle of evaluate, deploy, observe, repeat, and consume. Output: live agent + adoption cadence.",
+     "AEs own scope, sponsorship, and resourcing across all four moments."
+    ]
+   },
+   {
+    "heading": "Why Service is the best first use case",
+    "points": [
+     "Service is high-volume, well-defined, and measurable.",
+     "A service agent handles routine inquiries, resolves cases end to end, and escalates to service representatives when needed, 24/7.",
+     "The business case resonates with the CFO, COO, and CIO in the same conversation.",
+     "Service use cases move fastest. The data is usually clean, the process is documented, and ROI is visible within 90 days.",
+     "The early win builds the executive credibility you need to expand.",
+     "Guidance: start with a service agent and expand from there."
+    ]
+   },
+   {
+    "heading": "Examples of service agent use cases by industry",
+    "points": [
+     "Financial Services: Banking Service, Loan Product Discovery, Collections, Wealth Advisor, Relationship Manager, Transaction Dispute Management agents.",
+     "Health and Life Sciences: Provider Matching, Benefits Reevaluation, Proactive Maintenance, Patient Support agents.",
+     "Retail and Consumer Goods: B2C Guided Shopping, B2B and D2C Shopping, Merchant, Loyalty Promotions, WISMO (Where Is My Order) agents.",
+     "Manufacturing and Automotive: Proactive Maintenance, Sales Agreement, Field Service Scheduling agents.",
+     "Energy and Utilities: Billing Inquiry, New Connections, Outage Triage, Collections, Field Scheduling agents.",
+     "Communications and Media: Get Media Opportunity, Summarize Media Opportunity, Find Digital Product, Create Proposal, Ad Proposals agents.",
+     "Public Sector (Education and Nonprofit): Case Management, Grants Management, Benefits and Services, Candidate Sourcing agents.",
+     "Cross-industry/platform: Service Agent (general), Troubleshooting Agent, Employee Service Agent.",
+     "Salesforce may offer some of these out of the box with different industry solutions."
+    ]
+   },
+   {
+    "heading": "Starting the discovery process",
+    "points": [
+     "Goal: one 30-minute discovery session, one real use case, one clear next step.",
+     "An AE who completes this badge arrives with a structured framework, leaves with a real use case identified, and can build a compelling POV before the next meeting.",
+     "Step 1: launch the Maximize Agentforce Adoption Skill from within Slackbot.",
+     "Step 2: the prompt has the skill name. Press enter/return to start it.",
+     "Step 3: answer the three questions, for example 1:A, 2:C, 3:A.",
+     "You get better results by giving more information, such as the customer name, the names of the people you are meeting, and any details about the account not yet in Org62.",
+     "Slackbot researches your Org62 data and other sources. It returns a 15-minute action plan and suggested discovery questions for your chosen audience."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Consumption loop",
+    "definition": "The cycle in which more agents running leads to more customer value, then expansion, then higher ACV."
+   },
+   {
+    "term": "AE",
+    "definition": "Account executive, who owns scope, sponsorship, and resourcing across the Agentforce deployment moments."
+   },
+   {
+    "term": "ACV",
+    "definition": "Annual contract value, which grows as customers expand their Agentforce use."
+   },
+   {
+    "term": "Service agent",
+    "definition": "An agent that handles routine inquiries, resolves cases end to end, and escalates to service representatives when needed, 24/7."
+   },
+   {
+    "term": "Outcome Plan + Go-Live Date",
+    "definition": "The output of the first moment, which starts with a service outcome."
+   },
+   {
+    "term": "Maximize Agentforce Adoption Skill",
+    "definition": "A Slackbot skill that asks three questions, researches Org62 and other sources, and returns a 15-minute action plan with discovery questions."
+   },
+   {
+    "term": "WISMO",
+    "definition": "Where Is My Order, a retail service agent use case."
+   },
+   {
+    "term": "POV",
+    "definition": "Point of view, a compelling view of the customer's use case that you build before the next meeting."
+   },
+   {
+    "term": "Org62",
+    "definition": "Salesforce's internal org, which holds account data that Slackbot researches."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why adoption and consumption, not just the signature, define my FY27 number.",
+   "I can describe the consumption loop.",
+   "I can name the four deployment moments and their outputs.",
+   "I can explain why Service is the best first use case, including clean data, documented process, and ROI within 90 days.",
+   "I can give example service agent use cases for several industries.",
+   "I know the steps to launch the Maximize Agentforce Adoption Skill in Slackbot and what it returns.",
+   "I can state the discovery goal: one 30-minute session, one use case, one next step."
+  ],
+  "quiz": [
+   {
+    "question": "What defines a sales representative’s number in FY27?",
+    "options": [
+     "The signature on the initial deal",
+     "The creation of a structured discovery framework",
+     "The customer’s consumption, driven by Agentforce",
+     "The percentage of routine inquiries handle"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "In FY27 your number moves when customers consume Agentforce. A signature is only the beginning, and a discovery framework is a tool, not the measure. The percentage of routine inquiries handled is an agent metric, not the quota driver."
+   },
+   {
+    "question": "Which factor makes Service the highest-probability entry point for an initial Agentforce use case?",
+    "options": [
+     "It resonates only with the CFO.",
+     "It focuses on the least documented processes.",
+     "It provides a measurable ROI visible within 90 days.",
+     "It requires integrating data across multiple domains."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Service is high-volume, well-defined, and measurable, with ROI visible within 90 days. It resonates with the CFO, COO, and CIO, not only the CFO. Its processes are documented and its data is usually clean, so it does not need multi-domain integration."
+   },
+   {
+    "question": "What does the consumption loop describe?",
+    "options": [
+     "More agents run, customers see more value, they expand, and ACV grows",
+     "The customer renews, then the AE closes a new deal",
+     "Discovery ends once the contract is signed",
+     "Agents are built, then removed after a sandbox test"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The loop is run more agents, see more value, expand, and grow ACV. Discovery is its foundation, not something that ends at signature."
+   },
+   {
+    "question": "Which are reasons Service use cases move fastest? Select all that apply.",
+    "options": [
+     "The data is usually clean",
+     "The process is documented",
+     "ROI is visible within 90 days",
+     "They avoid any need for executive sponsorship"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Clean data, documented processes, and ROI within 90 days make Service fast. Executive sponsorship is still needed, and AEs own sponsorship."
+   },
+   {
+    "question": "In the four moments of deployment, what is the output of the sandbox proof-of-value moment?",
+    "options": [
+     "Outcome Plan + Go-Live Date",
+     "Sandbox ready + scoped dataset",
+     "Working agent + dashboard",
+     "Live agent + adoption cadence"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Earning trust on a limited, curated dataset in a sandbox produces a sandbox ready and a scoped dataset. The other outputs belong to the other moments."
+   },
+   {
+    "question": "What should the first deployment moment start with?",
+    "options": [
+     "A menu of every possible use case",
+     "A service outcome in mind",
+     "A full production rollout",
+     "A marketing agent only"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The session says to kick off with a service outcome, not a menu of use cases. The marketing agent and Agentforce Operations come after a service agent is deployed."
+   },
+   {
+    "question": "Who owns scope, sponsorship, and resourcing across the deployment moments?",
+    "options": [
+     "Account executives",
+     "Only the customer's CIO",
+     "Only service representatives",
+     "Only the Slackbot skill"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit states that AEs own scope, sponsorship, and resourcing across the board."
+   },
+   {
+    "question": "What does the Maximize Agentforce Adoption Skill in Slackbot return?",
+    "options": [
+     "A signed contract",
+     "A 15-minute action plan and suggested discovery questions for your audience",
+     "A full production agent",
+     "A list of sandbox datasets"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "After you answer three questions, Slackbot researches Org62 and other sources. It returns a 15-minute action plan and suggested discovery questions for your chosen audience."
+   },
+   {
+    "question": "How can you get better results from the Maximize Agentforce Adoption Skill?",
+    "options": [
+     "Give more information, such as the customer name, the attendees, and account details not yet in Org62",
+     "Answer only with A for every question",
+     "Skip naming the customer",
+     "Use it only after the meeting"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "More context, such as the customer name, who you are meeting, and details not yet in Org62, improves the research and the results."
+   },
+   {
+    "question": "What is the goal of the discovery process described in this unit?",
+    "options": [
+     "Five workshops and a full deployment",
+     "One 30-minute discovery session, one real use case, one clear next step",
+     "A menu of all use cases for the customer",
+     "Closing the deal before any research"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit states the goal as one 30-minute session, one real use case, and one clear next step."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

@@ -1,0 +1,216 @@
+{
+ "guide": {
+  "overview": "This unit teaches you to use real Agentforce customer success stories as proof of value. Nine stories fall into three categories: Game Changers (unprecedented growth), Service Excellence (happier customers, lower costs), and Operational Transformation (efficiency and scale). You learn the challenge, fix and results for each story. You also learn which story to use for which customer concern: scaling, service efficiency or rapid deployment. The core message is that you are not selling software. You are selling results that other companies have already achieved.",
+  "key_learnings": [
+   {
+    "heading": "Game Changers: Unprecedented Growth",
+    "points": [
+     "iFood: piloted an Agentforce sales agent named Diana on WhatsApp. It got a 2.7% conversion rate from cold leads, which is 5x to 7x better than human sales reps. It is hailed as a million-dollar asset. iFood is scaling from a 1,900-lead test to over 4 million leads.",
+     "Asymbl: needed to hire 100 employees in 100 days without blowing the budget. It deployed SDR and recruiter agents alongside its human team. Results: $575K annual cost savings, 427% increase in targeted engagement, and 5x sales pipeline coverage with just 1 SDR.",
+     "Lennar: had 50,000 leads per week, no after-hours engagement and a 180-day sales cycle. LISA (Lennar Internet Service Agent) works the night shift, pre-qualifying leads and scheduling tours. Results: 175+ new after-hours lead conversations every week, and 2x higher likelihood of appointment scheduling from agent-generated leads."
+    ]
+   },
+   {
+    "heading": "Service Excellence: Happier Customers, Lower Costs",
+    "points": [
+     "Pandora: agents Clara and Gemma handle 46,000 monthly conversations. Results: 60% autonomous case deflection and a 10% NPS boost. Clara handles the routine work. Gemma acts as a digital personal shopper, extending the in-store experience online.",
+     "Heathrow Airport: its FAQ agent achieved a 90% case deflection rate. This frees staff from repetitive queries so they can focus on complex traveler needs.",
+     "Smartsheet: agents drove a $2M ROI increase in 3 months and saved employees 54 minutes per day. Customer-facing agents handle 4,000+ weekly conversations with a 10x return on investment."
+    ]
+   },
+   {
+    "heading": "Operational Transformation: Efficiency and Scale",
+    "points": [
+     "Nebraska Medicine: had fragmented patient data that wasted call center time. It launched an EHR Health Cloud Agent as a single source of truth. Call center agents save up to 1 minute per call (a 20% reduction). It was deployed in less than 1 day with zero engineering resources.",
+     "Eaton: a manufacturing company that identified 82 use cases and took 34 live into production in its first 90 days. Its CIO called it groundbreaking for the future of Eaton.",
+     "Salesforce (Customer Zero): Salesforce runs its own business on Agentforce. Agentforce for Sales Development worked 243,000+ leads and created 5,800+ opportunities, augmenting 400+ human SDRs across AMER/Africa/UKI, with no leads left behind. The Help Agent on Help.Salesforce.com has handled 4.3M+ conversations with a 70% resolution rate. 84% of 380,000+ internal support interactions are fully resolved without a human."
+    ]
+   },
+   {
+    "heading": "Put These Wins to Work",
+    "points": [
+     "Scaling challenges: highlight Asymbl and Lennar to show growth without added headcount.",
+     "Service efficiency: use Pandora and Smartsheet to show that deflection increases satisfaction.",
+     "Rapid deployment: reference Nebraska Medicine to prove value in under 24 hours.",
+     "After-hours lead loss: Lennar's LISA is the best fit.",
+     "Remember that you are selling results that companies have already achieved. Use their success to build credibility."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Case deflection",
+    "definition": "Resolving customer inquiries autonomously with an agent so they never reach a human. Examples are Pandora at 60% and Heathrow at 90%."
+   },
+   {
+    "term": "Diana",
+    "definition": "The iFood Agentforce sales agent on WhatsApp that converted 2.7% of cold leads."
+   },
+   {
+    "term": "LISA",
+    "definition": "Lennar Internet Service Agent. It works the night shift, pre-qualifying leads and scheduling tours."
+   },
+   {
+    "term": "Clara and Gemma",
+    "definition": "Pandora's agents. Clara handles routine tasks and Gemma is a digital personal shopper."
+   },
+   {
+    "term": "Customer Zero",
+    "definition": "Salesforce running its own business on Agentforce, as in Sales Development and the Help Agent."
+   },
+   {
+    "term": "NPS",
+    "definition": "Net Promoter Score, a customer satisfaction measure. Pandora boosted it by 10%."
+   },
+   {
+    "term": "EHR Health Cloud Agent",
+    "definition": "The Nebraska Medicine agent that gives call center staff a single source of truth for patient data."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the three story categories and which customers belong in each.",
+   "Recall the key metric for iFood, Asymbl and Lennar.",
+   "Recall the key metric for Pandora, Heathrow and Smartsheet.",
+   "Recall the key metric for Nebraska Medicine, Eaton and Salesforce Customer Zero.",
+   "Match each customer concern (scaling, service efficiency, rapid deployment, after-hours) to the best story.",
+   "Explain why you sell results, not software."
+  ],
+  "quiz": [
+   {
+    "question": "A retail company is concerned about losing potential customers during after-hours when their sales team is unavailable. Which customer story best demonstrates how Agentforce addresses this challenge?",
+    "options": [
+     "Pandora deployed Clara and Gemma to handle 46,000 monthly conversations, achieving 60% autonomous case deflection and a 10% NPS boost.",
+     "Lennar implemented LISA to engage 175+ after-hours leads weekly, resulting in 2x higher appointment scheduling likelihood.",
+     "iFood piloted Diana on WhatsApp, achieving a 2.7% conversion rate that was 5x to 7x better than human sales reps.",
+     "Asymbl deployed SDR agents to generate $575K in annual savings and a 427% increase in targeted engagement."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Lennar's LISA works the night shift, engaging after-hours leads. Pandora is about service deflection, iFood about cold-lead conversion, and Asymbl about hiring and cost savings."
+   },
+   {
+    "question": "Which story should you use to prove value can be delivered in under 24 hours?",
+    "options": [
+     "Eaton",
+     "Nebraska Medicine",
+     "Smartsheet",
+     "Heathrow Airport"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Nebraska Medicine deployed its EHR Health Cloud Agent in less than 1 day with zero engineering resources."
+   },
+   {
+    "question": "What case deflection rate did Heathrow Airport's FAQ agent achieve?",
+    "options": [
+     "60%",
+     "70%",
+     "84%",
+     "90%"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Heathrow's FAQ agent achieved 90%. 60% is Pandora, and 70% and 84% are Salesforce Help Agent figures."
+   },
+   {
+    "question": "Which two stories are recommended for customers with scaling challenges who want to grow without headcount?",
+    "options": [
+     "Asymbl",
+     "Lennar",
+     "Pandora",
+     "Nebraska Medicine"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "Asymbl and Lennar are the scaling stories. Pandora is for service efficiency and Nebraska Medicine is for rapid deployment."
+   },
+   {
+    "question": "What was Asymbl's challenge?",
+    "options": [
+     "Hire 100 employees in 100 days without blowing the budget",
+     "Reduce a 180-day sales cycle",
+     "Unify fragmented patient data",
+     "Handle 50,000 leads per week"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Asymbl needed to hire 100 employees in 100 days on budget. The 180-day cycle and 50,000 leads belong to Lennar, and patient data belongs to Nebraska Medicine."
+   },
+   {
+    "question": "Which results did Smartsheet achieve?",
+    "options": [
+     "$2M ROI increase in 3 months and 54 minutes saved per employee per day",
+     "90% case deflection",
+     "82 use cases identified in 90 days",
+     "2.7% cold-lead conversion"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Smartsheet saw a $2M ROI increase in 3 months, 54 minutes saved per day, and a 10x return on investment."
+   },
+   {
+    "question": "How many use cases did Eaton identify and take live in its first 90 days?",
+    "options": [
+     "34 identified, 82 live",
+     "82 identified, 34 live",
+     "100 identified, 50 live",
+     "82 identified, 82 live"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Eaton identified 82 use cases and took 34 live into production."
+   },
+   {
+    "question": "Which story shows Pandora-style service benefits: deflection that also raises satisfaction?",
+    "options": [
+     "Pandora: 60% autonomous deflection and 10% NPS boost",
+     "iFood: 4 million leads",
+     "Lennar: 175+ after-hours conversations",
+     "Asymbl: 5x pipeline coverage"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Pandora paired 60% autonomous case deflection with a 10% NPS increase, showing that deflection can improve satisfaction."
+   },
+   {
+    "question": "Which of these are Salesforce Customer Zero results?",
+    "options": [
+     "243,000+ leads worked by Agentforce for Sales Development",
+     "4.3M+ Help Agent conversations with a 70% resolution rate",
+     "$575K annual cost savings",
+     "1,900-lead pilot"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The Customer Zero results are the 243,000+ leads worked and the Help Agent's 4.3M+ conversations at 70% resolution. $575K is Asymbl and the 1,900-lead pilot is iFood."
+   },
+   {
+    "question": "What is the key mindset when using these stories with customers?",
+    "options": [
+     "Sell software features",
+     "Sell the results these companies have already achieved",
+     "Focus on technical architecture",
+     "Avoid mentioning metrics"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says you aren't selling software. You are selling proven results to build credibility."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

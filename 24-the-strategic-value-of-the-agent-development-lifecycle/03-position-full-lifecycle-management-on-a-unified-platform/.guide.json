@@ -1,0 +1,181 @@
+{
+ "guide": {
+  "overview": "This unit shows you how to position the Agent Development Lifecycle (ADLC) on the unified Agentforce platform when talking to buyers. Many point solutions and hyperscalers make teams spend more time on integration than on building value. Agentforce manages the full agent lifecycle in one environment, where every role, from agent builder to agent supervisor, works together. Leading with the ADLC moves the buyer conversation from prompt-crafting to operating intelligent systems that reliably deliver business value at scale. It also addresses the critical ownership gap that stalls most pilots. A four-dimension comparison (Tooling, Governance, Accountability, Reliability) contrasts fragmented point solutions with the unified platform.",
+  "key_learnings": [
+   {
+    "heading": "Eliminate tool fragmentation with a unified architecture",
+    "points": [
+     "Most point solutions or hyperscalers force teams to spend more time on integration than on building value.",
+     "Agentforce provides full agent lifecycle management on one unified platform.",
+     "You can pitch a single environment where every role, from the agent builder to the agent supervisor, works together.",
+     "You are not just selling an agent. You are selling an end-to-end view of what it takes to operate enterprise-grade AI.",
+     "The analogy used is a collection of parts versus a high-performance engine."
+    ]
+   },
+   {
+    "heading": "Move the conversation from prompting to operating",
+    "points": [
+     "Move buyers away from simple prompt-crafting. Show them how to build intelligent systems that reliably deliver business value and scale across the enterprise.",
+     "This turns AI from a shiny distraction into a dependable coworker.",
+     "Leading with the ADLC addresses the critical ownership gap that stalls most pilots.",
+     "The ADLC gives buyers the tools to know exactly what is happening with their agents at any moment.",
+     "That transparency separates agents that thrive in production from those that fall apart."
+    ]
+   },
+   {
+    "heading": "Fragmented point solutions vs. the Agentforce unified platform",
+    "points": [
+     "Tooling: point solutions require manual stitching. Agentforce offers one unified workspace.",
+     "Governance: point solutions are a black box of routing. Agentforce offers absolute transparency and control.",
+     "Accountability: point solutions leave critical ownership gaps. Agentforce has defined personas for every stage.",
+     "Reliability: point solutions rely on probabilistic coaxing. Agentforce uses hybrid reasoning and deterministic control.",
+     "A unified platform prevents pilots from stalling in the research phase."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "ADLC",
+    "definition": "Agent Development Lifecycle. It is the full lifecycle for building, operating and managing agents, and it is positioned as the way to move buyers from prompting to operating."
+   },
+   {
+    "term": "Critical ownership gap",
+    "definition": "The lack of clear responsibility for agents across lifecycle stages, which stalls most pilots. Defined personas for every stage close it."
+   },
+   {
+    "term": "Point solution",
+    "definition": "A fragmented tool covering one part of the lifecycle. It requires manual stitching with other tools."
+   },
+   {
+    "term": "Hybrid reasoning and deterministic control",
+    "definition": "The Agentforce approach to reliability. It contrasts with the probabilistic coaxing that fragmented tools depend on."
+   },
+   {
+    "term": "Agent supervisor",
+    "definition": "One of the roles, alongside the agent builder, that works together in the single unified Agentforce environment."
+   },
+   {
+    "term": "Prompt-crafting",
+    "definition": "Writing prompts to get AI behavior. It is the narrow view of AI that the ADLC conversation moves buyers beyond."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name the four comparison dimensions: Tooling, Governance, Accountability, Reliability.",
+   "Recall the point-solution and Agentforce position for each dimension.",
+   "Explain why leading with the ADLC shifts the conversation from prompt-crafting to operating.",
+   "Define the critical ownership gap and say how the ADLC addresses it.",
+   "Describe the unified environment where builder through supervisor roles work together.",
+   "Remember that you sell an end-to-end view of operating enterprise-grade AI, not just an agent."
+  ],
+  "quiz": [
+   {
+    "question": "How does the Agentforce approach to governance differ from fragmented point solutions?",
+    "options": [
+     "Agentforce restricts governance to the Build phase only, while point solutions spread governance across all lifecycle stages.",
+     "Agentforce provides absolute transparency and control on a unified platform, while point solutions create a black box of routing with critical ownership gaps.",
+     "Point solutions offer more granular governance controls because each tool is purpose-built for its specific stage.",
+     "Agentforce delegates governance responsibilities to third-party auditors, while point solutions keep governance internal."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The comparison lists governance for point solutions as a black box of routing and for Agentforce as absolute transparency and control. Ownership gaps are a point-solution problem. The other options reverse or invent claims."
+   },
+   {
+    "question": "What's the strategic effect of leading a buyer conversation with the ADLC rather than leading with prompt-crafting capabilities?",
+    "options": [
+     "It positions Salesforce as the lowest-cost AI provider by reducing the number of LLM API calls needed.",
+     "It demonstrates that Agentforce agents require no human oversight once deployed to production.",
+     "It shifts the conversation from simple chatbot features to operating intelligent systems that reliably deliver business value at scale.",
+     "It shows buyers that Agentforce can replace their entire IT team with autonomous AI Operations Leaders."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Leading with the ADLC moves buyers from prompt-crafting to operating intelligent systems that reliably deliver value at scale. The other options make cost, no-oversight or replacement claims that the source doesn't support."
+   },
+   {
+    "question": "Which dimension of the comparison contrasts 'manual stitching' with 'one unified workspace'?",
+    "options": [
+     "Governance",
+     "Tooling",
+     "Accountability",
+     "Reliability"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Tooling is the dimension where point solutions require manual stitching and Agentforce offers one unified workspace."
+   },
+   {
+    "question": "Which Agentforce characteristic addresses the Reliability dimension?",
+    "options": [
+     "Defined personas for every stage",
+     "One unified workspace",
+     "Hybrid reasoning and deterministic control",
+     "Absolute transparency and control"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Reliability is addressed by hybrid reasoning and deterministic control, in contrast with the probabilistic coaxing of point solutions. The other options address Accountability, Tooling and Governance."
+   },
+   {
+    "question": "What problem does leading with the ADLC address that stalls most pilots?",
+    "options": [
+     "The critical ownership gap",
+     "Too many available LLMs",
+     "Lack of prompt templates",
+     "Excess transparency"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The ADLC addresses the critical ownership gap by giving visibility into agents and defined roles, so pilots don't stall."
+   },
+   {
+    "question": "How does the unit describe the Accountability dimension for Agentforce?",
+    "options": [
+     "A black box of routing",
+     "Defined personas for every stage",
+     "Critical ownership gaps",
+     "Reliance on probabilistic coaxing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Agentforce provides defined personas for every stage. Critical ownership gaps describe point solutions."
+   },
+   {
+    "question": "Which statements describe what you are selling when you position Agentforce's unified platform? (Select all that apply.)",
+    "options": [
+     "A single environment where roles from agent builder to agent supervisor work together",
+     "An end-to-end view of what it takes to operate enterprise-grade AI",
+     "A standalone prompt-writing tool",
+     "A collection of loosely connected parts"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The pitch is a single shared environment and an end-to-end view of operating enterprise-grade AI. A prompt-only tool and a collection of parts describe what you are moving buyers away from."
+   },
+   {
+    "question": "Why do point solutions and hyperscalers hurt teams, according to the unit?",
+    "options": [
+     "They force teams to spend more time on integration than on building value.",
+     "They lack any AI models.",
+     "They only support one role.",
+     "They cannot be used in production at all."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says fragmented tools force teams to spend more time on integration than on building value. The other options are not stated."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

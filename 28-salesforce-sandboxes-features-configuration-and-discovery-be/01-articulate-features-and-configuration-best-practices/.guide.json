@@ -1,0 +1,341 @@
+{
+ "guide": {
+  "overview": "This unit explains how Salesforce Sandboxes reduce the risk of change by giving teams secure, isolated copies of a production org. It covers the sandbox types (scratch orgs, Developer, Developer Pro, Partial Copy and Full Copy) and the jobs each one suits. It also covers the Create, Clone and Refresh workflow, built-in productivity features (source tracking, selective access, progress bar, storage upgrades, DX Inspector), why Full Copy Sandboxes matter for final verification, and the products that work with sandboxes: Agentforce Testing Center, Data 360 Sandboxes, Data Mask & Seed, Scale Test and Lifecycle Center. You can use it to describe risk mitigation features, list the features and limits of each sandbox type, and explain environment management best practices.",
+  "key_learnings": [
+   {
+    "heading": "Why sandboxes matter (risk mitigation)",
+    "points": [
+     "A sandbox is a secure, isolated copy of a production org's metadata and data. It protects the live environment while teams test integrations, configure tools or train users.",
+     "Testing directly in production risks broken business processes, performance degradation and overwritten data.",
+     "Customers may not ask for a sandbox by name, but they do ask for insurance and time to market, and sandboxes provide both.",
+     "Analogy: a sandbox is a dress rehearsal before opening night."
+    ]
+   },
+   {
+    "heading": "Sandbox types for building",
+    "points": [
+     "Scratch orgs: temporary orgs that are easy to create and deprecate, configured to test features.",
+     "Developer Sandbox: an isolated developer environment for testing metadata changes. It has no production data, so you can populate it with Data Mask, Data Seed or synthetic data to stay compliant.",
+     "Developer Pro Sandbox: larger storage limits for development and QA. Use it for integration testing or larger data sets while refining production metadata."
+    ]
+   },
+   {
+    "heading": "Sandbox types for testing",
+    "points": [
+     "Partial Copy Sandbox: a copy of production metadata plus a sample of production data, as defined by a sandbox template. Use it for QA tasks such as UAT, integration testing and training.",
+     "Full Copy Sandbox: a replica of production, including all data (object records, attachments) and metadata. Only Full Copy supports performance testing, load testing and staging.",
+     "Because Full Copy uses actual data, it is the best place to safely train, test and refine AI prompts and models before they go live."
+    ]
+   },
+   {
+    "heading": "Jobs to be done by sandbox type",
+    "points": [
+     "Scratch orgs, Developer and Developer Pro: write code, build software, test units, conduct QA. Developer Pro also adds integration testing.",
+     "Partial Copy: build software, test units, QA, integration testing, test batch data, training, UAT.",
+     "Full Copy: integration testing, test batch data, training, UAT, test performance and load capacity, stage pre-release software."
+    ]
+   },
+   {
+    "heading": "Sandbox templates",
+    "points": [
+     "Templates give precise control over which objects and data are copied.",
+     "They are used with Partial Copy or Full Copy Sandboxes.",
+     "They help customers stay within storage limits and ensure teams work only with relevant data."
+    ]
+   },
+   {
+    "heading": "Create, Clone and Refresh",
+    "points": [
+     "Create: Salesforce copies metadata from production to the sandbox, and the data copied depends on the sandbox type. Use it for a brand-new project, training, or a clean slate for a new developer. On Hyperforce, Quick Create builds sandboxes up to three times faster than standard builds, from a point-in-time snapshot of production.",
+     "Clone: creates a copy of an existing sandbox, including its unique data and metadata, instead of pulling from production. Configure one gold standard environment and replicate it so developers can work in parallel without overwriting each other. Quick Clone works for all sandbox types and is up to three times faster on Hyperforce. It is useful for replicating bugs, creating template sandboxes, and providing staging, UAT and training environments.",
+     "Refresh: updates a sandbox's metadata and data (depending on type) from the source org. For cloned sandboxes or those using a template, refresh updates data and metadata. The org ID of the sandbox changes every time it is refreshed. Use it to match the latest production configuration and data."
+    ]
+   },
+   {
+    "heading": "Built-in sandbox features",
+    "points": [
+     "Source tracking: for Developer and Developer Pro Sandboxes, Salesforce DX tooling automatically tracks metadata changes, so no manual tracking is needed and conflicts are resolved early.",
+     "Selective sandbox access: use Public Groups to limit access to only the users who need it, instead of giving everyone access and fixing email addresses later.",
+     "Monitor progress: a progress bar in Setup shows where a sandbox is in the creation or refresh queue.",
+     "Storage upgrades: Developer and Developer Pro data storage can be upgraded to test larger data sets.",
+     "DX Inspector: a change management tool that replaces the top bar in sandboxes and shows the current sandbox name. It gives quick access to metadata change tracking and to committing changes to Lifecycle Center. It also supports org-to-org metadata deployment (Beta) and configuration data deployment (Dev Preview). Its Changes tab gives a unified view of all modifications in the sandbox."
+    ]
+   },
+   {
+    "heading": "Ideal environment management path",
+    "points": [
+     "Code in Developer or Developer Pro sandboxes.",
+     "Move to Partial Copy or Full Copy for dedicated QA.",
+     "Before go-live, use a Full Copy Sandbox for UAT and load testing, with tools like Scale Test and Data Mask & Seed to ensure performance and privacy.",
+     "This structured path applies to work from Salesforce releases to Agentforce."
+    ]
+   },
+   {
+    "heading": "Verifying success with Full Sandboxes",
+    "points": [
+     "A Full Sandbox is a complete mirror of production, with all metadata and object records.",
+     "It is essential for training AI agents and testing complex integrations, where missing data relationships can cause errors.",
+     "It is used for UAT, performance checks and staging final releases, and it eliminates risks like data corruption."
+    ]
+   },
+   {
+    "heading": "Agentforce Testing Center and Data 360 Sandboxes",
+    "points": [
+     "Agentforce Testing Center: generate custom test scenarios and use expert evaluation tools to assess response accuracy, conversation quality, topic recognition, action execution and knowledge retrieval.",
+     "Data 360 Sandboxes: build, test and deploy Data 360 configurations (data streams, models, calculated insights) securely before go-live.",
+     "A dedicated Data 360 sandbox helps with multiple development streams (a dedicated team and skill set), parallel Salesforce projects (other implementations don't impact Data 360), and complex configurations (activations, predictive AI, trust layer grounding)."
+    ]
+   },
+   {
+    "heading": "Data Mask & Seed, Scale Test and Lifecycle Center",
+    "points": [
+     "Data Mask & Seed: automates sandbox seeding with real or synthetic data. It simplifies GDPR and HIPAA compliance by masking sensitive info while retaining underlying values.",
+     "Scale Test: in a Full Sandbox, tests at production throughput and analyzes performance degradation. It can handle up to 4x more requests per second than a standard sandbox.",
+     "Lifecycle Center: a low-code interface for change and release management. Sandboxes connect to it via DX Inspector, which tracks changes so users can commit metadata and create review requests. It links to work items, supports version control and source control branches, and moves changes through development, review and test environments.",
+     "Customers can also move specific metadata (Beta) and configuration data (Dev Preview) from one org to a target org in one step."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Sandbox",
+    "definition": "A secure, isolated copy of a production org used to develop, test and train without risking live data or processes."
+   },
+   {
+    "term": "Scratch org",
+    "definition": "A temporary org that is easy to create and deprecate, used to configure and test features."
+   },
+   {
+    "term": "Developer Sandbox",
+    "definition": "An isolated environment for building and testing metadata changes, with no production data."
+   },
+   {
+    "term": "Developer Pro Sandbox",
+    "definition": "A Developer-style sandbox with larger storage, suited to development, QA and integration testing."
+   },
+   {
+    "term": "Partial Copy Sandbox",
+    "definition": "A sandbox with production metadata and a sample of data defined by a sandbox template."
+   },
+   {
+    "term": "Full Copy Sandbox",
+    "definition": "A complete replica of production, including all data and metadata. It is the only type supporting performance testing, load testing and staging."
+   },
+   {
+    "term": "Sandbox template",
+    "definition": "A definition used with Partial Copy or Full Copy Sandboxes to choose which objects and data to copy."
+   },
+   {
+    "term": "Create",
+    "definition": "Copies production metadata into a new sandbox. The data copied depends on the sandbox type."
+   },
+   {
+    "term": "Clone",
+    "definition": "Copies an existing sandbox with its data and metadata rather than pulling from production."
+   },
+   {
+    "term": "Refresh",
+    "definition": "Updates a sandbox from its source org. The sandbox's org ID changes with each refresh."
+   },
+   {
+    "term": "Quick Create / Quick Clone",
+    "definition": "Hyperforce features that build or clone sandboxes up to three times faster than standard builds."
+   },
+   {
+    "term": "Source tracking",
+    "definition": "Automatic metadata change tracking via Salesforce DX tooling in Developer and Developer Pro Sandboxes."
+   },
+   {
+    "term": "DX Inspector",
+    "definition": "A change management tool in sandboxes for tracking changes, committing to Lifecycle Center and deploying metadata or configuration data."
+   },
+   {
+    "term": "Lifecycle Center",
+    "definition": "A low-code interface for change and release management that integrates with version control."
+   },
+   {
+    "term": "Data Mask & Seed",
+    "definition": "A tool that masks sensitive data and seeds sandboxes with real or synthetic data for privacy-compliant testing."
+   },
+   {
+    "term": "Scale Test",
+    "definition": "A tool for testing at production throughput in a Full Sandbox."
+   },
+   {
+    "term": "Agentforce Testing Center",
+    "definition": "A tool for generating test scenarios and evaluating AI agent behavior."
+   },
+   {
+    "term": "Data 360 Sandbox",
+    "definition": "A sandbox for building, testing and deploying Data 360 configurations before go-live."
+   },
+   {
+    "term": "ALM",
+    "definition": "Agent and Application Lifecycle Management: the strategy of providing the right environment for each task."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain the risks of testing in production and how sandboxes mitigate them.",
+   "I can list the five environments (scratch org, Developer, Developer Pro, Partial Copy, Full Copy) and their jobs to be done.",
+   "I know that only Full Copy supports performance testing, load testing and staging.",
+   "I can distinguish Create, Clone and Refresh and say when to use each.",
+   "I remember that a refresh changes the sandbox org ID.",
+   "I can describe Quick Create and Quick Clone on Hyperforce (up to 3x faster).",
+   "I can explain source tracking, Public Groups access, the progress bar, storage upgrades and DX Inspector.",
+   "I can describe the ideal path: Developer or Developer Pro, then Partial Copy or Full Copy QA, then Full Copy UAT and load testing.",
+   "I can describe Agentforce Testing Center, Data 360 Sandboxes, Data Mask & Seed, Scale Test and Lifecycle Center."
+  ],
+  "quiz": [
+   {
+    "question": "Which sandbox is specifically required when a team needs to perform performance testing and load testing in an environment that’s a complete replica of production?",
+    "options": [
+     "Developer Pro",
+     "Partial Copy",
+     "Full Copy",
+     "Developer"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Only Full Copy Sandboxes support performance testing, load testing and staging, because they replicate production including all data and metadata. Developer Pro and Developer have no production data. Partial Copy has only a sample of data."
+   },
+   {
+    "question": "What’s the primary benefit of using the clone action when managing sandbox environments instead of the create action?",
+    "options": [
+     "It updates an existing sandbox with the most recent metadata from the production organization.",
+     "It allows a team to replicate a \"gold standard\" configuration for multiple users to work in parallel.",
+     "It provides a clean slate for new developers by pulling only metadata directly from production.",
+     "It automatically tracks metadata changes using Salesforce DX tooling to resolve early conflicts."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Cloning copies an existing sandbox, with its data and metadata, so one gold standard environment can be replicated for parallel work. The first option describes refresh, the third describes create, and the fourth describes source tracking."
+   },
+   {
+    "question": "What happens to a sandbox's org ID when it is refreshed?",
+    "options": [
+     "It stays the same",
+     "It changes each time it is refreshed",
+     "It is copied from production",
+     "It is only changed for Full Copy sandboxes"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The org ID of the sandbox changes each time it's refreshed."
+   },
+   {
+    "question": "Which sandbox types can use sandbox templates to choose which objects and data to copy?",
+    "options": [
+     "Developer and Developer Pro",
+     "Scratch orgs and Developer",
+     "Partial Copy and Full Copy",
+     "Only Developer Pro"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Templates are used with Partial Copy or Full Copy Sandboxes to control the data copied and stay within storage limits."
+   },
+   {
+    "question": "Which are benefits of Quick Create and Quick Clone on Hyperforce? (Select all that apply.)",
+    "options": [
+     "Builds up to three times faster than standard builds",
+     "Quick Create can build from a point-in-time snapshot of production",
+     "Quick Clone works for all sandbox types",
+     "They remove the need for any sandbox storage"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "Quick Create and Quick Clone are up to three times faster on Hyperforce. Quick Create uses a point-in-time snapshot, and Quick Clone works for all sandbox types. Neither removes storage limits."
+   },
+   {
+    "question": "Which tool gives a unified Changes tab, replaces the top bar in sandboxes, and connects to Lifecycle Center?",
+    "options": [
+     "Scale Test",
+     "DX Inspector",
+     "Data Mask & Seed",
+     "Agentforce Testing Center"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "DX Inspector tracks changes in the sandbox, shows the sandbox name, and lets users commit changes and create review requests in Lifecycle Center."
+   },
+   {
+    "question": "A customer needs to test at production throughput and handle up to 4x more requests per second than a standard sandbox. What should they use?",
+    "options": [
+     "Scale Test in a Full Sandbox",
+     "Source tracking in a Developer Sandbox",
+     "Sandbox templates in a Partial Copy Sandbox",
+     "Public Groups"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Scale Test in a Full Sandbox analyzes performance degradation and handles up to 4x more requests per second than a standard sandbox."
+   },
+   {
+    "question": "Which tool helps with GDPR and HIPAA compliance by masking sensitive information while retaining underlying values, and can seed sandboxes with synthetic data?",
+    "options": [
+     "Lifecycle Center",
+     "Data Mask & Seed",
+     "DX Inspector",
+     "Scale Test"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Data Mask & Seed masks sensitive data and automates seeding with real or synthetic data."
+   },
+   {
+    "question": "How can you limit sandbox access to only the users who need it without manually fixing email addresses afterward?",
+    "options": [
+     "Use Public Groups",
+     "Use a Full Copy Sandbox",
+     "Use Quick Clone",
+     "Use the Setup progress bar"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Selective sandbox access uses Public Groups to restrict access to the needed users."
+   },
+   {
+    "question": "Which are valid reasons to invest in a dedicated Data 360 sandbox? (Select all that apply.)",
+    "options": [
+     "Multiple development streams with a dedicated team",
+     "Parallel Salesforce projects that shouldn't impact Data 360 work",
+     "Testing complex activations, predictive AI and trust layer grounding",
+     "Avoiding the need for any production org"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "These are the three scenarios the unit lists. A sandbox never replaces production."
+   },
+   {
+    "question": "Which sandbox is the best place to safely train, test and refine AI prompts and models with actual data before going live?",
+    "options": [
+     "Scratch org",
+     "Developer Sandbox",
+     "Full Copy Sandbox",
+     "Developer Pro Sandbox"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Full Copy Sandboxes use actual production data and relationships, so they suit AI training and testing. Developer-type environments don't include production data."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

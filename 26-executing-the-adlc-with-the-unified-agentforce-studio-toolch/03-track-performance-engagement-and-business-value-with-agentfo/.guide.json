@@ -1,0 +1,237 @@
+{
+ "guide": {
+  "overview": "This unit covers the Observe phase and the hand-off to the Control and orchestrate phase of the Agent Development Lifecycle (ADLC) in the Agentforce Studio toolchain. It explains how Agentforce Observability gives real-time session tracing so the agent supervisor can see the exact reasoning path of a live interaction. It also covers how correlating agent actions with CRM data lets the chief AI officer show business value, such as case resolution and revenue growth. Finally, it shows how production data from the observe phase feeds the continuous improvement flywheel in the control and orchestrate phase, which manages operational drift. The unit ends with a table of ADLC phases, tools and roles.",
+  "key_learnings": [
+   {
+    "heading": "Visualize the Reasoning Path for Absolute Transparency",
+    "points": [
+     "Deploying an agent without observability is like flying a plane without a dashboard. You can't tell whether you're heading toward your goal or a mountain.",
+     "Agentforce Observability provides real-time instrumentation so that every agent interaction drives a specific business outcome.",
+     "Real-time session tracing lets the agent supervisor view the exact logic and reasoning path used during a live session.",
+     "This turns the agent from an unpredictable black box into a governed, auditable business asset.",
+     "It directly answers skepticism about how an AI reached a conclusion, such as a seller's customer questioning a recommendation."
+    ]
+   },
+   {
+    "heading": "Translate Operational Metrics into Strategic Value",
+    "points": [
+     "High-performing organizations go beyond simple metrics like token counts or response times. They track engagement, efficacy and the business value the digital workforce creates.",
+     "The aim is to prove the agent is solving problems, not just generating text.",
+     "Correlating agent actions with CRM data shows the direct impact on case resolution and revenue growth.",
+     "This data lets the chief AI officer justify the investment and decide where to expand the agentic workforce next.",
+     "It moves the conversation from technical performance to strategic ROI."
+    ]
+   },
+   {
+    "heading": "Manage Operational Drift with Real-Time Feedback",
+    "points": [
+     "Even well-built agents can drift as customer behaviors or market conditions change.",
+     "Continuous monitoring identifies these shifts early. The data is fed back into the control and orchestrate phase.",
+     "The control and orchestrate phase uses production data gathered during observe to fuel the continuous improvement flywheel. It refines agent goals and subagents for the next iteration.",
+     "This loop keeps the agent aligned with the company's safety and performance standards.",
+     "The supervisor acts as a safety valve. They step in when an interaction is too complex for the current subagents.",
+     "This human-in-the-loop accountability builds trust with executive leadership. You manage success in real time instead of hoping the agent performs."
+    ]
+   },
+   {
+    "heading": "ADLC Phases, Tools, and Roles at a Glance",
+    "points": [
+     "Design: Salesforce catalog and setup with Agentforce maps metadata and suggests data sources. Role: agent builder.",
+     "Plan: define the agent's core mission and measurable success criteria. Role: chief AI officer.",
+     "Build: use Agent Script to create a deterministic sandwich of control and trust. Role: agent builder.",
+     "Test: scenario mapping and stress-testing in the Testing Center for edge cases. Role: agent tester.",
+     "Evaluate: diagnose preproduction quality and measure judgment accuracy with Custom Scoring Evals. Role: agent QA lead.",
+     "Deploy: Quality Gates and the Experience Layer (AXL) render the agent natively on any surface, such as Slack or Teams. Role: agent QA lead.",
+     "Experiment: validate agent logic and compare performance with the A/B Testing API. Role: agent QA lead.",
+     "Observe: real-time monitoring and session tracing via the session trace OTel API (Beta Now), powered by Agentforce for Scale. Role: agent supervisor.",
+     "Control and orchestrate: use production data to fuel the improvement flywheel and scale via Agent Fabric. Role: AI operations leaders.",
+     "Scale (IDE-based): ADLC Skills in the develop, test and observe phases. Coding agents build, test and optimize agents from an IDE like Claude Code or Cursor.",
+     "Following the ADLC helps organizations break out of pilot purgatory and build a reliable, revenue-generating digital workforce."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Agentforce Observability",
+    "definition": "Real-time instrumentation and monitoring of agent interactions, covering session tracing and performance, engagement and business value."
+   },
+   {
+    "term": "Session tracing",
+    "definition": "Viewing the exact reasoning path and logic an agent used during a live interaction."
+   },
+   {
+    "term": "Session trace OTel API",
+    "definition": "The API (Beta Now) used in the observe phase for session tracing and transparency."
+   },
+   {
+    "term": "Agent supervisor",
+    "definition": "The role responsible for the observe phase. It views reasoning paths and intervenes when interactions are too complex for the subagents."
+   },
+   {
+    "term": "Chief AI officer",
+    "definition": "The role that defines the agent's mission and success criteria in the plan phase. It uses CRM-correlated data to justify investment."
+   },
+   {
+    "term": "Operational drift",
+    "definition": "Gradual misalignment of an agent's performance as customer behaviors or market conditions change."
+   },
+   {
+    "term": "Improvement flywheel",
+    "definition": "The continuous loop in which production data from observe is used in control and orchestrate to refine goals and subagents."
+   },
+   {
+    "term": "Agent Fabric",
+    "definition": "The capability used to scale toward control and orchestrate, operated by AI operations leaders."
+   },
+   {
+    "term": "Pilot purgatory",
+    "definition": "The state of agents stuck in experiments and never reaching reliable production value."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain how session tracing lets the agent supervisor see the exact reasoning path of a live interaction.",
+   "I can explain why correlating agent actions with CRM data demonstrates ROI to the chief AI officer.",
+   "I can describe how production data from observe fuels the improvement flywheel in control and orchestrate.",
+   "I can define operational drift and explain the supervisor's safety-valve role.",
+   "I can match each ADLC phase to its core tool or action and responsible role.",
+   "I can name the metrics beyond token counts and response times: engagement, efficacy and business value."
+  ],
+  "quiz": [
+   {
+    "question": "A seller’s customer is skeptical about how the AI arrived at a specific product recommendation. Which Agentforce Observability capability most directly addresses this concern?",
+    "options": [
+     "Custom scoring evals that show the customer a numerical quality score for every agent interaction.",
+     "The A/B testing API results that prove the recommended configuration outperformed the previous version.",
+     "Real-time session tracing that allows the agent supervisor to pull back the curtain and view the exact logic path used during the live interaction.",
+     "The session trace OTel API export that sends reasoning logs to an external audit platform like Datadog or Splunk."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Real-time session tracing lets the agent supervisor see the exact reasoning path of a live interaction, which addresses the skepticism directly. Custom scoring evals are preproduction quality measures. A/B testing compares configurations. The external audit platform export is not what the unit describes."
+   },
+   {
+    "question": "How does correlating agent actions with CRM data in the Observe phase move the conversation from technical performance to strategic ROI?",
+    "options": [
+     "It allows the agent builder to auto-generate new subagents based on which CRM fields the agent accessed most frequently.",
+     "It gives the agent tester a baseline of live customer data to use when generating new edge case scenarios in the Testing Center.",
+     "It enables the agent supervisor to automatically reassign unresolved cases to human agents based on CRM priority scores.",
+     "It allows leadership to see the direct impact of agent activity on case resolution and revenue growth, giving the chief AI officer the evidence needed to justify investment and expand the agentic workforce."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Correlating agent actions with CRM data shows the impact on case resolution and revenue growth. That lets the chief AI officer justify investment and decide where to expand. The other options describe capabilities the unit doesn't attribute to this correlation."
+   },
+   {
+    "question": "Which role is responsible for the Observe phase of the ADLC?",
+    "options": [
+     "Agent tester",
+     "Agent supervisor",
+     "Agent QA lead",
+     "Agent builder"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The agent supervisor uses real-time monitoring and session tracing in the Observe phase. The tester handles Test, the QA lead handles Evaluate, Deploy and Experiment, and the builder handles Design and Build."
+   },
+   {
+    "question": "What does the control and orchestrate phase do with production data gathered during the observe phase?",
+    "options": [
+     "Archives it for compliance only",
+     "Uses it to fuel the continuous improvement flywheel and refine agent goals and subagents for the next iteration",
+     "Replaces the need for the Testing Center",
+     "Uses it only to calculate token counts"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Production data from observe feeds the improvement flywheel, which refines goals and subagents. The other options are not described in the unit."
+   },
+   {
+    "question": "Which metrics do high-performing organizations focus on, beyond simple token counts or response times?",
+    "options": [
+     "Engagement",
+     "Efficacy",
+     "Business value created by the digital workforce",
+     "Only latency"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit says high-performing organizations track engagement, efficacy and actual business value. Latency and response times are the simple metrics they move past."
+   },
+   {
+    "question": "What is operational drift?",
+    "options": [
+     "An agent's performance moving out of alignment as customer behaviors or market conditions change",
+     "A deployment failure on Slack",
+     "A syntax error in Agent Script",
+     "A licensing change"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Drift happens when conditions change, even for well-built agents. Continuous monitoring catches it early so the data can flow back to control and orchestrate."
+   },
+   {
+    "question": "In what way does the supervisor act as a safety valve?",
+    "options": [
+     "By deleting subagents automatically",
+     "By intervening when an interaction becomes too complex for the current subagents to handle",
+     "By writing Agent Script for each session",
+     "By disabling session tracing"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The supervisor provides human-in-the-loop accountability by stepping in when interactions exceed what the subagents can handle. This builds trust with executive leadership."
+   },
+   {
+    "question": "Which tool or action is associated with the Experiment phase?",
+    "options": [
+     "Custom Scoring Evals",
+     "Agent Fabric",
+     "The A/B Testing API",
+     "The session trace OTel API"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Experiment uses the A/B Testing API to validate logic and compare performance. Custom Scoring Evals belong to Evaluate, the session trace OTel API to Observe, and Agent Fabric to control and orchestrate."
+   },
+   {
+    "question": "Which role defines the agent's core mission and measurable success criteria in the Plan phase?",
+    "options": [
+     "Chief AI officer",
+     "Agent supervisor",
+     "Agent tester",
+     "AI operations leaders"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The chief AI officer owns the Plan phase. The same role also uses CRM-correlated observability data to justify investment."
+   },
+   {
+    "question": "What does the unit say session tracing turns the agent from and into?",
+    "options": [
+     "From a governed asset into a black box",
+     "From an unpredictable black box into a governed and auditable business asset",
+     "From a pilot into a prototype",
+     "From a coworker into a tool"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Visibility into the exact reasoning path makes the agent transparent, governed and auditable instead of an opaque black box."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

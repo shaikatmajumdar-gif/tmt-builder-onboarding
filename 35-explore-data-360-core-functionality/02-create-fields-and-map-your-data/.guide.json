@@ -1,0 +1,228 @@
+{
+ "guide": {
+  "overview": "This unit is a hands-on project in a Data Cloud Playground (Data 360). You create a formula field named `Is US Based` on the `Lead_Home` data stream, add a matching custom field to the Lead data model object (DMO), and map fields to the Customer 360 Data Model. You map `Phone` to `Formatted E164 Phone Number` because unification requires it. You also map the Case and Case History data streams (`Case_Home` and `CaseHistory2_Home`) to the Case and Case Update DMOs. The unit ends with a Verify Step check that earns 100 points. It takes about 15 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives and context",
+    "points": [
+     "You create a formula field, add a custom field to a DMO, and map fields to the Customer 360 Data Model.",
+     "The badge needs a new custom Data Cloud Playground. The org has limited time. If it expires before you finish, you lose your work and must start over.",
+     "Formula fields are optional extra fields. You can create them while creating a data stream or afterwards. They help you standardize data formatting, update unique identifiers, or add flags for data that meets criteria."
+    ]
+   },
+   {
+    "heading": "Create a formula field",
+    "points": [
+     "Open the Data Stream tab and click the `Lead_Home` data stream. Choose New Formula Field from the options at the top. It may be in a drop-down.",
+     "Set Field Label to `Is US Based` and confirm the Field API Name is `Is_US_Based`.",
+     "Set Formula Return Type to Text.",
+     "The formula checks the `Country` field of the Lead data lake object (DLO). It returns \"TRUE\" if the uppercased value is \"USA\" or \"UNITED STATES\", and \"FALSE\" otherwise.",
+     "Test the formula in the Tested Value panel. Entering Japan and clicking Test gives FALSE. Entering USA gives TRUE. Click Save once both tests pass."
+    ]
+   },
+   {
+    "heading": "Harmonize and map: custom field",
+    "points": [
+     "DLO fields must be mapped to DMOs in the Customer 360 Data Model, the Data 360 standard canonical data model. In the app, DMOs appear as Data Model entities.",
+     "Starter data bundles prepopulate many mappings. Custom fields and some fields required for unification must be mapped manually.",
+     "On the `Lead_Home` data stream page, click Review in the Data Mapping section. DLOs are on one side and Data Model entities are on the other, and both are searchable.",
+     "Under the Lead section of Data Model entities, open the Unmapped dropdown and click Add New Field. Name it `Is US Based`, choose Text as the Data Type, and leave Enable Value Suggestion unchecked. Click Save.",
+     "Select `Is US Based` under `Lead_Home` on the left and `Is US Based` under Lead on the right. A line connects them. Click Save."
+    ]
+   },
+   {
+    "heading": "Map phone for unification",
+    "points": [
+     "Select `Phone` under `Lead_Home`. Then find Formatted E164 Phone Number under Contact Point Phone in the DMOs.",
+     "If no line connects them, select Formatted E164 Phone Number to draw it. Then click Save & Close.",
+     "This mapping is required for unification."
+    ]
+   },
+   {
+    "heading": "Map Case and Case History",
+    "points": [
+     "Case was not added with a bundle, so it has no mappings. On `Case_Home`, click Start in the Data Mapping section. Click Select Objects, search for Case, and click + on the Case standard object. The + should turn green. Click Done. Several fields are mapped automatically.",
+     "Manually map Status to Case Status, Account Id to Account, and Contact Id to Individual. Then click Save & Close. These support identity resolution rulesets and segmentation.",
+     "On `CaseHistory2_Home`, click Start and then Select Objects. Search for Case Update, click + on it, and click Done.",
+     "Map Case History2 ID to Case Update Id (Primary Key), Case ID to Case, Owner ID to Related Owner, Last Modified By ID to Last Modified By, and Previous Update to Previous Update Date. Then click Save & Close."
+    ]
+   },
+   {
+    "heading": "Verify your work",
+    "points": [
+     "Click Verify Step. The check confirms that you created a custom DMO field mapped to the new formula field. It also confirms that the Case and Case History mappings exist.",
+     "The challenge is worth 100 points.",
+     "Resources: Salesforce Help articles on Data Mapping and Supported Library Functions."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Formula field",
+    "definition": "An optional field generated in a data stream, during or after creation. It standardizes formatting, updates identifiers, or flags data that meets criteria."
+   },
+   {
+    "term": "Data lake object (DLO)",
+    "definition": "The storage object that holds ingested data stream data in Data 360, such as the Lead DLO."
+   },
+   {
+    "term": "Data model object (DMO)",
+    "definition": "An object in the Customer 360 Data Model that organizes Data 360 data. It appears as a Data Model entity in the app."
+   },
+   {
+    "term": "Customer 360 Data Model",
+    "definition": "The Data 360 standard canonical data model."
+   },
+   {
+    "term": "Starter data bundle",
+    "definition": "A bundle that creates data streams with many mappings prepopulated."
+   },
+   {
+    "term": "Formatted E164 Phone Number",
+    "definition": "A field on the Contact Point Phone DMO. The Lead `Phone` field must be mapped to it for unification."
+   },
+   {
+    "term": "Enable Value Suggestion",
+    "definition": "A checkbox when adding a DMO field. The project keeps it unchecked."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Is US Based formula",
+    "language": "",
+    "code": "IF(UPPER(sourceField['Country']) == \"USA\" || UPPER(sourceField['Country']) == \"UNITED STATES\", \"TRUE\" , \"FALSE\")"
+   }
+  ],
+  "revision_checklist": [
+   "Create the `Is US Based` formula field (Text) on `Lead_Home` and test it with Japan and USA.",
+   "Add the custom Lead DMO field `Is US Based` (Text) and map it.",
+   "Map `Phone` to Formatted E164 Phone Number.",
+   "Add the Case DMO to `Case_Home` and map Status, Account Id and Contact Id.",
+   "Add the Case Update DMO to `CaseHistory2_Home` and map the five listed fields.",
+   "Click Verify Step."
+  ],
+  "quiz": [
+   {
+    "question": "What Formula Return Type do you choose for the Is US Based formula field?",
+    "options": [
+     "Boolean",
+     "Text",
+     "Number",
+     "Date"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The formula returns the strings \"TRUE\" or \"FALSE\", so the return type is Text."
+   },
+   {
+    "question": "Which source field does the Is US Based formula evaluate?",
+    "options": [
+     "Phone",
+     "Status",
+     "Country",
+     "Account Id"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The formula uses `sourceField['Country']` from the Lead DLO."
+   },
+   {
+    "question": "What output do you expect when you test the formula with the value Japan?",
+    "options": [
+     "TRUE",
+     "FALSE",
+     "An error",
+     "Null"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Japan is neither \"USA\" nor \"UNITED STATES\", so the IF returns \"FALSE\". USA returns TRUE."
+   },
+   {
+    "question": "Why must the Is US Based field be mapped manually?",
+    "options": [
+     "Starter bundles never map anything",
+     "It is a custom field not covered by prepopulated mappings",
+     "DMOs cannot be mapped automatically",
+     "It is a primary key"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Bundles prepopulate many mappings, but custom fields and some fields required for unification must be mapped manually."
+   },
+   {
+    "question": "Which field must the Lead Phone field be mapped to, as required for unification?",
+    "options": [
+     "Formatted E164 Phone Number",
+     "Case Status",
+     "Individual",
+     "Previous Update Date"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Phone maps to Formatted E164 Phone Number under Contact Point Phone."
+   },
+   {
+    "question": "Which are correct manual mappings for Case_Home? Select all that apply.",
+    "options": [
+     "Status to Case Status",
+     "Account Id to Account",
+     "Contact Id to Individual",
+     "Contact Id to Case Update Id"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three are the mappings listed in the project. Case Update Id belongs to the Case Update DMO, not Case."
+   },
+   {
+    "question": "Which DMO do you add for the CaseHistory2_Home data stream?",
+    "options": [
+     "Case",
+     "Case Update",
+     "Lead",
+     "Individual"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Case History is mapped to the Case Update standard object."
+   },
+   {
+    "question": "In the Case Update mapping, which DLO field maps to the primary key Case Update Id?",
+    "options": [
+     "Case ID",
+     "Owner ID",
+     "Case History2 ID",
+     "Previous Update"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Case History2 ID maps to Case Update Id (Primary Key). Case ID maps to Case, and Previous Update maps to Previous Update Date."
+   },
+   {
+    "question": "When adding the new DMO field Is US Based, what do you do with Enable Value Suggestion?",
+    "options": [
+     "Check it",
+     "Leave it unchecked",
+     "Check it only for text fields",
+     "Delete it"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The project says to keep the Enable Value Suggestion box unchecked."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

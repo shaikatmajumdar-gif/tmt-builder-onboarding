@@ -1,0 +1,309 @@
+{
+ "guide": {
+  "overview": "This unit introduces the Apex testing framework. You learn why Apex unit tests matter (quality, regression protection, and the deployment requirement), how to write a test class and test methods with `@IsTest`, how to use `Assert` methods, and how to run tests and read results in Web Console. You also learn how to raise code coverage by testing every branch, how to group test classes into a test suite, and how test data behaves (rolled back, isolated from org data unless `SeeAllData=true`). The unit ends with a hands-on challenge that uses a `VerifyDate` class.",
+  "key_learnings": [
+   {
+    "heading": "Why Apex unit tests matter",
+    "points": [
+     "The Apex testing framework lets you write and run tests for Apex classes and triggers.",
+     "Tests confirm that classes and triggers work as expected.",
+     "Tests form a suite of regression tests you can rerun whenever code changes, so updates don't break existing functionality.",
+     "Tests are required to deploy Apex to production or distribute it to customers in packages.",
+     "Apex code can only be written in a sandbox or developer org, not in production. It is deployed to production from a sandbox.",
+     "Good tests deliver higher-quality apps to production users and increase package subscribers' trust."
+    ]
+   },
+   {
+    "heading": "Code coverage requirement",
+    "points": [
+     "Before deploying or packaging code, at least 75% of Apex code must be covered by tests, and all those tests must pass.",
+     "Each trigger must also have some coverage.",
+     "Don't write tests only to hit 75%. Test common use cases, including positive and negative cases, and bulk and single-record processing.",
+     "Aim for the highest coverage possible. 75% is the minimum."
+    ]
+   },
+   {
+    "heading": "Test class and method syntax",
+    "points": [
+     "Test classes are annotated with `@IsTest`. They can be `private` or `public`. Use `private` for pure unit-test classes.",
+     "Public test classes are typically used for test data factory classes.",
+     "Classes annotated with `@IsTest` must be top-level classes.",
+     "Test methods are also annotated with `@IsTest`. Method visibility (public or private) doesn't matter, because the framework can always access them.",
+     "`@IsTest` can take multiple modifiers in parentheses, separated by spaces, such as `@IsTest(seeAllData=true)`.",
+     "Test classes annotated with `@IsTest` don't count against the 6 MB Apex code limit per org."
+    ]
+   },
+   {
+    "heading": "The TemperatureConverter example and assertions",
+    "points": [
+     "`TemperatureConverter.FahrenheitToCelsius(Decimal fh)` computes `(fh - 32) * 5/9` and returns the result with `setScale(2)`.",
+     "`TemperatureConverterTest` has test methods for a warm temperature (70 gives 21.11), the freezing point (32 gives 0), the boiling point (212 gives 100) and a negative temperature (-10 gives -23.33).",
+     "`Assert.areEqual(expected, actual)` takes the expected value first and the actual value second. An optional third string parameter describes the comparison and is logged if the assertion fails.",
+     "A failed assertion throws a fatal `AssertException` that can't be caught. The message looks like `System.AssertException: Assertion Failed: Boiling point temperature is not expected.: Expected: 0, Actual: 100.00`.",
+     "If one test fails, the test run reports it, for example one out of four tests failed.",
+     "Passing `null` to `FahrenheitToCelsius()` throws a `System.NullPointerException`. You can handle it by returning `null` for invalid input and adding a test for that behavior.",
+     "Good tests also cover boundary values (minimum and maximum), positive and negative numbers, and invalid parameter values."
+    ]
+   },
+   {
+    "heading": "Running tests and viewing coverage in Web Console",
+    "points": [
+     "Before running tests, enable the Salesforcedx-vscode-apex-testing: Retrieve-test-code-coverage setting.",
+     "Open the Testing side panel, search for the test class, then hover over it and click the run icon to run all its test methods.",
+     "Passing tests show green checkmarks. Results are also written as JSON and Markdown files in `.sfdx/tools/testresults/apex`.",
+     "Code coverage is generated automatically after a run. Rerun tests whenever you change Apex code to refresh coverage.",
+     "Enable Highlight Apex Code Coverage while a class file is open to see covered (green) and uncovered (red) lines."
+    ]
+   },
+   {
+    "heading": "Increasing code coverage",
+    "points": [
+     "One test method can give full coverage for a simple class, but you should still test varied inputs.",
+     "A common cause of less than 100% coverage is not exercising every branch of conditional code (`if`/`else`).",
+     "In `TaskUtil.getTaskPriority()`, a test passing only `'NY'` gives 75% coverage, with six covered lines and two uncovered lines.",
+     "The invalid-input branch (blank or longer than 2 characters, returns `null`) and the `'CA'` branch (returns `'High'`) need their own tests. After adding `testTaskHighPriority()` and `testTaskPriorityInvalid()`, coverage reaches 100%.",
+     "The `==` operator compares strings case-insensitively, so `'ca'` equals `'CA'`.",
+     "`Assert.isNull()` verifies a null result."
+    ]
+   },
+   {
+    "heading": "Test suites",
+    "points": [
+     "A test suite is a collection of Apex test classes that you run together, for example before a deployment or a Salesforce release.",
+     "In Web Console, use the Command Palette (`SFDX: Create Apex Test Suite`), name the suite and pick the test classes. The example suite `TempConverterTaskUtilSuite` contains `TaskUtilTest` and `TemperatureConverterTest`.",
+     "Run the suite from the Testing side panel by hovering over the suite name and clicking run."
+    ]
+   },
+   {
+    "heading": "Creating test data",
+    "points": [
+     "Records created in test methods aren't committed to the database. They're rolled back when the test finishes, so no cleanup is needed.",
+     "By default, tests can't see pre-existing org data, except setup and metadata objects such as `User` or `Profile`. Create your own test data to make tests robust.",
+     "To access org data (not a best practice), annotate the method with `@IsTest(SeeAllData=true)`.",
+     "No separate database is used for tests, so unique-constraint fields can still cause errors when you insert duplicate records."
+    ]
+   },
+   {
+    "heading": "Test limitations (Tell Me More)",
+    "points": [
+     "Test methods don't send emails.",
+     "Test methods can't make callouts to external services. Use mock callouts instead.",
+     "SOSL searches in tests return empty results. Use `Test.setFixedSearchResults()` to define the records to return.",
+     "You can run Apex tests with the Salesforce Apex Extension for Visual Studio Code."
+    ]
+   },
+   {
+    "heading": "Hands-on challenge preparation",
+    "points": [
+     "Create an Apex class named `VerifyDate` with the provided code.",
+     "`CheckDates(date1, date2)` returns `date2` if it is within 30 days after `date1`. Otherwise it returns the last day of `date1`'s month.",
+     "The private helpers are `DateWithin30Days` (false if `date2 < date1` or `date2 >= date1 + 30`) and `SetEndOfMonthDate`.",
+     "Passing the challenge earns +500 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "@IsTest",
+    "definition": "Annotation that marks a top-level class or a method as containing test code. It accepts modifiers such as `seeAllData=true`."
+   },
+   {
+    "term": "Code coverage",
+    "definition": "The percentage of Apex code lines executed by tests. At least 75% is required for deployment or packaging, and all tests must pass."
+   },
+   {
+    "term": "Assert.areEqual",
+    "definition": "Method that compares an expected value (first parameter) with an actual value (second parameter), with an optional message as a third parameter."
+   },
+   {
+    "term": "AssertException",
+    "definition": "Fatal exception, which can't be caught, thrown when an assertion fails."
+   },
+   {
+    "term": "Test suite",
+    "definition": "A collection of Apex test classes that you run together."
+   },
+   {
+    "term": "SeeAllData=true",
+    "definition": "`@IsTest` modifier that gives a test access to pre-existing org data. Not a best practice."
+   },
+   {
+    "term": "Regression tests",
+    "definition": "Tests rerun after code changes to make sure existing functionality still works."
+   },
+   {
+    "term": "Boundary conditions",
+    "definition": "The minimum and maximum values a method can handle. Tests should include them."
+   },
+   {
+    "term": "Test.setFixedSearchResults()",
+    "definition": "Method that defines the records a SOSL search returns in a test, since SOSL returns empty results in tests by default."
+   }
+  ],
+  "code_examples": [
+   {
+    "title": "Basic test class structure",
+    "language": "apex",
+    "code": "@IsTest\nprivate with sharing class MyTestClass {\n  @IsTest static void myTest() {\n    // code_block\n  }\n}"
+   },
+   {
+    "title": "TemperatureConverter and a test method",
+    "language": "apex",
+    "code": "public with sharing class TemperatureConverter {\n  public static Decimal FahrenheitToCelsius(Decimal fh) {\n    Decimal cs = (fh - 32) * 5/9;\n    return cs.setScale(2);\n  }\n}\n\n@IsTest\nprivate with sharing class TemperatureConverterTest {\n  @IsTest static void testBoilingPoint() {\n    Decimal celsius = TemperatureConverter.FahrenheitToCelsius(212);\n    Assert.areEqual(100, celsius, 'Boiling point temperature is not expected.');\n  }\n}"
+   },
+   {
+    "title": "Covering all branches of TaskUtil",
+    "language": "apex",
+    "code": "@IsTest\nprivate with sharing class TaskUtilTest {\n  @IsTest\n  static void testTaskPriority() {\n    String pri = TaskUtil.getTaskPriority('NY');\n    Assert.areEqual('Normal', pri);\n  }\n  @IsTest\n  static void testTaskHighPriority() {\n    String pri = TaskUtil.getTaskPriority('CA');\n    Assert.areEqual('High', pri);\n  }\n  @IsTest\n  static void testTaskPriorityInvalid() {\n    String pri = TaskUtil.getTaskPriority('Montana');\n    Assert.isNull(pri);\n  }\n}"
+   }
+  ],
+  "revision_checklist": [
+   "Explain the benefits of Apex unit tests, including regression protection and deployment requirements.",
+   "State the 75% coverage rule, that all tests must pass, and that triggers need some coverage.",
+   "Write a private `@IsTest` test class with `@IsTest static` test methods.",
+   "Use `Assert.areEqual(expected, actual, message)` with the correct parameter order.",
+   "Run tests in Web Console, enable the coverage setting and read the results.",
+   "Find uncovered lines and add tests for every branch.",
+   "Create and run a test suite.",
+   "Explain test data rollback, data isolation and `SeeAllData=true`.",
+   "List test limitations: no emails, no callouts, and empty SOSL results.",
+   "Create the `VerifyDate` class for the challenge."
+  ],
+  "quiz": [
+   {
+    "question": "What is the minimum percentage of Apex code that must be covered by tests to deploy to production or package?",
+    "options": [
+     "50%",
+     "75%",
+     "90%",
+     "100%"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "At least 75% of Apex code must be covered, and all the tests must pass. Each trigger must also have some coverage."
+   },
+   {
+    "question": "Which statements about test classes annotated with `@IsTest` are true?",
+    "options": [
+     "They must be top-level classes.",
+     "They can be declared private or public.",
+     "They count toward the 6 MB Apex code limit.",
+     "Test method visibility (public or private) doesn't matter."
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "`@IsTest` classes must be top-level and can be private or public. The framework can always access test methods. Test classes don't count toward the 6 MB limit."
+   },
+   {
+    "question": "In `Assert.areEqual(100, celsius, 'msg')`, what is the role of the third parameter?",
+    "options": [
+     "The expected value",
+     "The actual value",
+     "A message logged if the assertion fails",
+     "The tolerance of the comparison"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The first parameter is the expected value and the second is the actual value. The optional third string describes the comparison and is logged on failure."
+   },
+   {
+    "question": "What happens when an assertion fails in a test method?",
+    "options": [
+     "A catchable exception is thrown and the test continues",
+     "A fatal `AssertException` that can't be caught is thrown and the test fails",
+     "The failure is ignored but logged",
+     "All other test methods in the class are skipped"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A failed assertion throws an `AssertException`, which is fatal and can't be caught. The test run reports that test as failed, for example 1 of 4."
+   },
+   {
+    "question": "A test for `TaskUtil.getTaskPriority()` passes only `'NY'` and gives 75% coverage. What do you add to reach 100%?",
+    "options": [
+     "Another test with `'NY'`",
+     "Tests passing `'CA'` and an invalid state such as `'Montana'`",
+     "`@IsTest(SeeAllData=true)`",
+     "A test suite"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The uncovered lines are the invalid-input return and the `'CA'` branch. Tests that exercise those branches cover them."
+   },
+   {
+    "question": "What happens to records created in a test method?",
+    "options": [
+     "They're committed to the database",
+     "They're rolled back when the test finishes",
+     "They stay until manually deleted",
+     "They're stored in a separate test database"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Records created in tests are rolled back when the test finishes. No separate database is used, which is why unique-constraint fields can still cause errors."
+   },
+   {
+    "question": "By default, which data can an Apex test access?",
+    "options": [
+     "All data in the org",
+     "Only data created by the current user",
+     "Only data it creates itself, plus setup and metadata objects such as `User` and `Profile`",
+     "No data at all"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Tests are isolated from org data by default. Use `@IsTest(SeeAllData=true)` to access it, though that is not a best practice."
+   },
+   {
+    "question": "Which of these is true about test methods?",
+    "options": [
+     "They can send emails",
+     "They can make real callouts to external services",
+     "SOSL searches return empty results unless `Test.setFixedSearchResults()` is used",
+     "They can only run in production"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Test methods don't send emails and can't make callouts (use mocks). SOSL returns empty results unless fixed results are set."
+   },
+   {
+    "question": "What is a test suite?",
+    "options": [
+     "A single test method with several assertions",
+     "A collection of Apex test classes that you run together",
+     "A report of code coverage",
+     "A package for the AppExchange"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A test suite groups test classes so you can run them together without running every test in the org."
+   },
+   {
+    "question": "What does passing `null` to `FahrenheitToCelsius()` do in the original class?",
+    "options": [
+     "Returns 0",
+     "Returns null",
+     "Throws a `System.NullPointerException`",
+     "Throws a compile error"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The runtime dereferences the null parameter when evaluating the formula, so it throws a `System.NullPointerException`. You can add a null check that returns `null` and test it."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

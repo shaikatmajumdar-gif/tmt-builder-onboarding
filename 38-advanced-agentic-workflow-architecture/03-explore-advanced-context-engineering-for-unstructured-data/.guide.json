@@ -1,0 +1,245 @@
+{
+ "guide": {
+  "overview": "This unit explains how to turn enterprise \"dark data\" (diagrams, flowcharts, complex tables, Slack threads, annotated PDFs) into usable agent memory. It covers the advanced context pipeline (AI-assisted extraction, perspective tuning, native integration), agentic RAG, the four components of high-precision grounding (ensemble retrievers, advanced retriever mode, semantic search, inline citations), and troubleshooting patterns for moving a pilot into production. It takes about 5 minutes to read.",
+  "key_learnings": [
+   {
+    "heading": "Unlocking dark data",
+    "points": [
+     "Dark data is enterprise knowledge that traditional systems and standard keyword search cannot access or interpret.",
+     "Examples: parts diagrams with specs and callouts; flowcharts of multi-step troubleshooting; complex tables in large service manuals; Slack conversations where engineers solved edge cases; annotated PDFs with handwritten field-technician notes.",
+     "Advanced context engineering turns these unstructured files into actionable agent memory, so agents move from following rules to actively solving problems."
+    ]
+   },
+   {
+    "heading": "The advanced context pipeline",
+    "points": [
+     "The pipeline lets you process documents in hours instead of days.",
+     "AI-assisted extraction: automatically brings in accurate context from complex visuals such as parts diagrams, using LLM-based parsing to read labels and preserve table structures.",
+     "Perspective tuning: configure context so agents interpret the same content from multiple business perspectives, for example a Service view versus a Sales view of the same technical manual.",
+     "Native integration: native connectors ingest data from SharePoint, Google Drive and Zendesk directly into the vector database within Data 360."
+    ]
+   },
+   {
+    "heading": "Implementing agentic RAG",
+    "points": [
+     "Standard RAG simply fetches text. Agentic RAG makes the agent an intelligent orchestrator.",
+     "The agent autonomously decides when to search external knowledge bases, reformulates vague queries, and evaluates retrieved information for relevance. It does not wait for a perfect keyword match.",
+     "Benefits: handles ambiguous questions without escalation, synthesizes information from multiple sources, and provides built-in validation through inline citations."
+    ]
+   },
+   {
+    "heading": "Key components of high-precision grounding",
+    "points": [
+     "Ensemble retrievers: combine multiple data sources (such as case history and technical bulletins) and search types into a single prompt action to find the most relevant information.",
+     "Advanced retriever mode: automatically rewrites vague user queries before searching the index, for example turning \"It's not working\" into \"Product troubleshooting and error diagnosis\".",
+     "Semantic search: uses vector embeddings to search by meaning and intent, not just keywords.",
+     "Inline citations: platform-native validation for every claim in a generated response, so users can verify claims instantly."
+    ]
+   },
+   {
+    "heading": "Troubleshooting context engineering",
+    "points": [
+     "Incorrect answers despite having the documentation: in the Agentforce Testing Center, check the faithfulness score (is the agent inventing facts?) and the context relevance score (is search returning the wrong documents?).",
+     "Visual data gaps: if the agent can't find information in complex diagrams, make sure AI-assisted extraction is enabled during ingestion so labels and callouts are read.",
+     "Outdated information: use native connectors for SharePoint or Google Drive for real-time syncing and version control.",
+     "Interpretation conflicts: if different teams need different explanations of the same document, use perspective tuning to create specialized views (for example sales vs. service) of the same knowledge base.",
+     "For Conversational Analytics (the Data Analysis Subagent), interpretation conflicts can be improved with Semantic Model tuning and calibration in Tableau Next: Business Preferences, Q&A Calibration and Optimize Model. The unit refers to the related Design Semantic Models for AI Readiness content."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Dark data",
+    "definition": "Enterprise knowledge in complex unstructured formats (diagrams, flowcharts, tables, chats, annotated PDFs) that traditional systems and keyword search cannot interpret."
+   },
+   {
+    "term": "AI-assisted extraction",
+    "definition": "Pipeline stage that uses LLM-based parsing to read labels and callouts in visuals and preserve table structures during ingestion."
+   },
+   {
+    "term": "Perspective tuning",
+    "definition": "Configuring context so agents interpret the same content from different business perspectives, such as Service vs. Sales."
+   },
+   {
+    "term": "Native integration",
+    "definition": "Native connectors (SharePoint, Google Drive, Zendesk) that ingest data into the vector database within Data 360."
+   },
+   {
+    "term": "Agentic RAG",
+    "definition": "RAG in which the agent orchestrates retrieval: decides when to search, reformulates vague queries, and evaluates relevance of results."
+   },
+   {
+    "term": "Ensemble retrievers",
+    "definition": "Retrievers that combine multiple data sources and search types into a single prompt action."
+   },
+   {
+    "term": "Advanced retriever mode",
+    "definition": "Feature that automatically rewrites vague user queries before searching the index."
+   },
+   {
+    "term": "Semantic search",
+    "definition": "Search using vector embeddings to match meaning and intent rather than keywords only."
+   },
+   {
+    "term": "Inline citations",
+    "definition": "Platform-native validation attached to claims in a generated response, letting users verify them."
+   },
+   {
+    "term": "Faithfulness score",
+    "definition": "Testing Center metric indicating whether the agent is sticking to the source or inventing facts."
+   },
+   {
+    "term": "Context relevance score",
+    "definition": "Testing Center metric indicating whether search returns the right documents."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Name five types of dark data.",
+   "List the three pipeline stages and what each does.",
+   "Explain how agentic RAG differs from standard RAG.",
+   "Name the four high-precision grounding components and their roles.",
+   "Match each problem (incorrect answers, visual gaps, outdated info, interpretation conflicts) to its fix.",
+   "Explain faithfulness score vs. context relevance score.",
+   "Recall the Tableau Next features for Conversational Analytics tuning."
+  ],
+  "quiz": [
+   {
+    "question": "When an agent provides incorrect answers despite having access to documentation, which advanced tool should an architect use to identify knowledge gaps?",
+    "options": [
+     "Apex debug logs",
+     "RAG Quality Analysis and the Agentforce Testing Center",
+     "Standard Salesforce reports",
+     "The LLM’s public training log"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit points to the Agentforce Testing Center (with RAG quality metrics such as faithfulness and context relevance) to diagnose why answers are wrong. Apex debug logs, standard reports and an LLM's public training log don't measure retrieval or grounding quality."
+   },
+   {
+    "question": "A company notices their agent frequently provides inaccurate information to users, even though the relevant technical manuals are correctly ingested into the knowledge base. Which troubleshooting step should an architect take to identify the specific reason for these inaccuracies?",
+    "options": [
+     "Adjust the LLM temperature settings to more strictly align the agent with the provided knowledge base text.",
+     "Implement perspective tuning to ensure the agent interprets the technical manuals from the correct viewpoint.",
+     "Use the Agentforce Testing Center to analyze the faithfulness score and context relevance score to determine if the agent is inventing facts.",
+     "Enable native connectors for external data sources to ensure the agent has access to the most recent version-controlled procedures."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Faithfulness (is the agent inventing facts?) and context relevance (is search returning wrong documents?) diagnose the cause. Perspective tuning addresses interpretation conflicts, native connectors address outdated information, and temperature changes are not the diagnostic step described."
+   },
+   {
+    "question": "Which pipeline stage uses LLM-based parsing to read labels and preserve table structures from parts diagrams?",
+    "options": [
+     "Perspective tuning",
+     "AI-assisted extraction",
+     "Native integration",
+     "Inline citations"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "AI-assisted extraction reads labels and callouts in complex visuals and preserves tables. Perspective tuning changes interpretation, native integration handles ingestion connectors, and inline citations validate responses."
+   },
+   {
+    "question": "Sales and Service teams need different explanations of the same technical manual. What should you use?",
+    "options": [
+     "Ensemble retrievers",
+     "Advanced retriever mode",
+     "Perspective tuning",
+     "Native connectors"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "Perspective tuning creates specialized views (e.g., sales vs. service) over the same knowledge base."
+   },
+   {
+    "question": "An agent references old procedures. Which fix does the unit recommend?",
+    "options": [
+     "Use native connectors for SharePoint or Google Drive for real-time syncing and version control",
+     "Enable inline citations",
+     "Turn on semantic search",
+     "Rewrite the prompt manually"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Native connectors keep content synced and version-controlled. Citations and semantic search don't fix stale source content."
+   },
+   {
+    "question": "Which are behaviors of agentic RAG rather than standard RAG?",
+    "options": [
+     "The agent autonomously decides when to search external knowledge bases",
+     "The agent reformulates vague queries",
+     "The agent only fetches text matching exact keywords",
+     "The agent evaluates retrieved information for relevance"
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Agentic RAG makes the agent an orchestrator that decides when to search, reformulates queries and evaluates relevance. Waiting for exact keyword matches is the limitation it removes."
+   },
+   {
+    "question": "Which component automatically rewrites \"It's not working\" into \"Product troubleshooting and error diagnosis\" before searching the index?",
+    "options": [
+     "Advanced retriever mode",
+     "Inline citations",
+     "Ensemble retrievers",
+     "AI-assisted extraction"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Advanced retriever mode rewrites vague user queries. Ensemble retrievers combine sources and search types instead."
+   },
+   {
+    "question": "What do ensemble retrievers do?",
+    "options": [
+     "Combine multiple data sources and search types into a single prompt action",
+     "Provide a citation for each claim",
+     "Read handwritten notes in PDFs",
+     "Tune the semantic model in Tableau Next"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Ensemble retrievers merge sources such as case history and technical bulletins and different search types into one prompt action."
+   },
+   {
+    "question": "An agent can't find information contained in callouts of complex diagrams. What is the most likely fix?",
+    "options": [
+     "Ensure AI-assisted extraction is enabled during document ingestion",
+     "Lower the context relevance score",
+     "Add more Slack channels",
+     "Disable semantic search"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Visual data gaps are resolved by enabling AI-assisted extraction at ingestion so labels and callouts are read."
+   },
+   {
+    "question": "For Conversational Analytics (Data Analysis Subagent), which Tableau Next features help improve interpretation conflicts?",
+    "options": [
+     "Business Preferences",
+     "Q&A Calibration",
+     "Optimize Model",
+     "Ensemble retrievers"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The unit lists Business Preferences, Q&A Calibration and Optimize Model as semantic model tuning and calibration features. Ensemble retrievers belong to RAG grounding."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

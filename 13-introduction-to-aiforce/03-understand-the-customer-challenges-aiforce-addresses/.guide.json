@@ -1,0 +1,226 @@
+{
+ "guide": {
+  "overview": "This unit explains why most enterprises are still stuck in the shift to agentic AI, even though the results are strong: deal cycles accelerating by 60% with Slack, employees saving 1.5+ hours daily, and 60% autonomous case resolution in customer service. It covers the five core challenges that AIforce addresses: the Context Gap, the Do-It-Yourself Trap, Infrastructure Lag, Artificial Intelligence Governance, and the Developer Tension. You will use these to anchor customer and partner conversations. The next unit covers AIforce's direct answers to each one.",
+  "key_learnings": [
+   {
+    "heading": "The Reality of the Agentic Shift",
+    "points": [
+     "Proof points to share with customers and partners: deal cycles are accelerating by 60% with Slack; employees save 1.5+ hours daily through automation; customer service teams see 60% autonomous case resolution.",
+     "Despite these outcomes, most enterprises are still stuck, and you will hear this tension often on customer calls.",
+     "The challenges are the exact conversations happening in enterprise AI evaluations right now."
+    ]
+   },
+   {
+    "heading": "The Context Gap",
+    "points": [
+     "AI agents lack access to trusted, unified customer data.",
+     "A raw database only stores data. Salesforce is how a business runs, because it houses the workflows, automation, security, and compliance that make customer data meaningful.",
+     "In AIforce, context is not only in Salesforce or Slack. It is also in the conversations, decisions, and institutional knowledge spread across the enterprise and every tool in its ecosystem.",
+     "This deep context lets agents act effectively on behalf of users.",
+     "Discovery question: when your agent hits a workflow decision, such as a renewal above $50K that needs VP approval or a case flagged as high-churn risk, where does it go to find that logic? If the answer is that it doesn't, that is a context gap."
+    ]
+   },
+   {
+    "heading": "The Do-It-Yourself Trap",
+    "points": [
+     "To bridge the context gap, customers are often forced to build custom integration glue and proprietary gateways to connect agents to their own systems.",
+     "Many customers have tried to build their own headless connections back to Salesforce, but these efforts frequently fail because building it yourself is rarely simple.",
+     "DIY integrations are brittle and must be maintained. Customers would rather spend that time building better customer experiences."
+    ]
+   },
+   {
+    "heading": "Infrastructure Lag",
+    "points": [
+     "Agentic AI cannot succeed without a secure way to connect an agent's decisions to real execution.",
+     "This lag leaves most enterprises stuck between promising AI pilots and enterprise-scale production.",
+     "The cause is not that the technology isn't ready. The infrastructure for governed, accountable AI action isn't in place."
+    ]
+   },
+   {
+    "heading": "Artificial Intelligence Governance",
+    "points": [
+     "Without guardrails, trust controls, and auditability, agents cannot be deployed at enterprise scale.",
+     "Customers building their own agent infrastructure start from scratch. They must manually build user access, permissions, and data governance.",
+     "AIforce carries the Salesforce platform's proven security model through any access portal. Every permission, compliance rule, and audit trail travels with the platform automatically.",
+     "Agents don't bypass existing controls. They operate within them."
+    ]
+   },
+   {
+    "heading": "The Developer Tension",
+    "points": [
+     "Developers want to build anywhere, using favorite coding agents such as Cursor, Windsurf, or Claude Code.",
+     "In the past, Salesforce felt locked to its own specific tools and UI.",
+     "Enterprises need governance and security, which pulls against developer freedom.",
+     "AIforce resolves this by opening up the full platform and making it legible to external coding agents, while still enforcing enterprise trust and security."
+    ]
+   },
+   {
+    "heading": "Resources",
+    "points": [
+     "Slack channel: #ask-headless-360.",
+     "Documents: Headless Toolkit First Call Deck, and Headless 360 Objection Handling & FAQ."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Context Gap",
+    "definition": "The challenge that AI agents lack access to trusted, unified customer data and the workflows, automation, security, and compliance logic around it."
+   },
+   {
+    "term": "Do-It-Yourself (DIY) Trap",
+    "definition": "The situation where customers build brittle custom integration glue and proprietary gateways to connect agents to their systems, which often fails."
+   },
+   {
+    "term": "Infrastructure Lag",
+    "definition": "The missing infrastructure for governed, accountable AI action that connects an agent's decisions to real execution, which keeps enterprises stuck between pilots and production."
+   },
+   {
+    "term": "Artificial Intelligence Governance",
+    "definition": "The guardrails, trust controls, and auditability needed to deploy agents at enterprise scale, including user access, permissions, and data governance."
+   },
+   {
+    "term": "Developer Tension",
+    "definition": "Developers want to build anywhere with their favorite coding agents, while enterprises require governance and security."
+   },
+   {
+    "term": "Coding agents",
+    "definition": "External developer tools such as Cursor, Windsurf, or Claude Code that developers prefer to use."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Recall the three proof-point stats: 60% faster deal cycles with Slack, 1.5+ hours saved daily, and 60% autonomous case resolution.",
+   "Name the five challenges: Context Gap, DIY Trap, Infrastructure Lag, AI Governance, Developer Tension.",
+   "Explain why a raw database is not enough context for agents.",
+   "Explain why DIY headless connections fail: they are brittle, complex, and a maintenance burden.",
+   "Explain that infrastructure lag is about governed execution, not technology readiness.",
+   "State how AIforce handles governance: the platform security model travels with it, and agents operate within controls.",
+   "Describe the developer tension and the coding agents named: Cursor, Windsurf, Claude Code.",
+   "Remember the resources: #ask-headless-360, First Call Deck, and Objection Handling & FAQ."
+  ],
+  "quiz": [
+   {
+    "question": "What’s the Context Gap that AI agents face?",
+    "options": [
+     "Agents cannot access the internet.",
+     "Agents lack access to trusted, unified customer data and workflows.",
+     "Agents are too expensive to run.",
+     "Agents do not understand different languages."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Context Gap is that agents lack trusted, unified customer data and the workflows, automation, security, and compliance that give it meaning. The other options are not challenges named in this unit."
+   },
+   {
+    "question": "Why do custom integrations connecting external agents to Salesforce frequently fail?",
+    "options": [
+     "Salesforce does not have APIs.",
+     "Building and maintaining custom integration glue is brittle and complex.",
+     "External agents are not allowed to connect to databases.",
+     "Developers prefer using standard Salesforce tools."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Building it yourself is rarely simple, and DIY integration glue is brittle and hard to maintain. The unit never says Salesforce lacks APIs, and developers actually prefer their own coding agents."
+   },
+   {
+    "question": "Which statistic is cited in this unit as a result of agentic AI?",
+    "options": [
+     "Deal cycles accelerating by 60% with Slack",
+     "Employees saving 10 hours daily",
+     "100% autonomous case resolution",
+     "Deal cycles slowing by 15%"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit cites 60% faster deal cycles with Slack, 1.5+ hours saved daily, and 60% autonomous case resolution."
+   },
+   {
+    "question": "According to the unit, why are most enterprises stuck between AI pilots and production (Infrastructure Lag)?",
+    "options": [
+     "The AI technology is not ready.",
+     "The infrastructure for governed, accountable AI action isn't in place.",
+     "Employees refuse to use AI.",
+     "Salesforce data is stored in raw databases."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit says it's not because the technology isn't ready, but because the infrastructure to support governed, accountable AI action is missing."
+   },
+   {
+    "question": "Which are consequences of customers building their own agent infrastructure from scratch? (Select all that apply.)",
+    "options": [
+     "They must manually build user access management",
+     "They must manually build permissions",
+     "They must manually build data governance",
+     "They automatically inherit the Salesforce security model"
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "DIY builders must create access, permissions, and data governance themselves. Automatically carrying the Salesforce security model is what AIforce provides, not DIY."
+   },
+   {
+    "question": "How does AIforce handle governance when agents act?",
+    "options": [
+     "Agents bypass existing controls for speed.",
+     "Permissions, compliance rules, and audit trails travel with the platform, and agents operate within existing controls.",
+     "Governance is left to each customer's developers.",
+     "Governance only applies in Slack."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "AIforce carries the platform's proven security model through any access portal, so agents operate within existing controls."
+   },
+   {
+    "question": "What is the Developer Tension?",
+    "options": [
+     "Developers want to build anywhere with their favorite coding agents, while enterprises need trust and security.",
+     "Developers don't want to write code.",
+     "Developers prefer Salesforce-only tools.",
+     "Developers are not allowed to use Claude Code."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Developers prefer tools like Cursor, Windsurf, or Claude Code, and Salesforce used to feel locked to its own tools and UI. AIforce opens the platform while keeping governance."
+   },
+   {
+    "question": "Which question best surfaces a context gap in a customer conversation?",
+    "options": [
+     "How many licenses do you have?",
+     "When your agent hits a workflow decision like a renewal above $50K needing VP approval, where does it find that logic?",
+     "Which cloud provider do you use?",
+     "Do you use Slack?"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit suggests asking where agents find workflow logic, such as approval rules. If the answer is that they don't, that is a context gap."
+   },
+   {
+    "question": "According to the unit, where does context in AIforce live?",
+    "options": [
+     "Only in Salesforce",
+     "Only in Slack",
+     "In Salesforce and Slack, and also in conversations, decisions, and institutional knowledge across every tool in the ecosystem",
+     "Only in the agent's prompt"
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The unit says context isn't just in Salesforce or Slack. It is also spread across the enterprise and every tool in its ecosystem."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

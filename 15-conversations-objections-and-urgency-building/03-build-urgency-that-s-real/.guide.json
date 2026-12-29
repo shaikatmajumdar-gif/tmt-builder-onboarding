@@ -1,0 +1,256 @@
+{
+ "guide": {
+  "overview": "This unit teaches you to tell real urgency from sales pressure and to build urgency that comes from the customer's own situation. Manufactured urgency, such as \"this deal needs to close this quarter\", creates resistance. Real urgency links the customer's context to the cost of delay: what they lose each month they wait, what competitors are doing, and which internal event makes now the right time. It covers three types of compelling event that work for Agentforce deals: adoption metrics, third-party analyst data (451 Research) and customer proof points by industry and segment. It also gives a pre-call routing guide that matches the urgency lever to the buyer persona. Finally, it shows how to use Slackbot skills, including the Agentforce Objections and Urgency Coach skill, to build the narrative for a stalled deal. The unit takes about 5 minutes.",
+  "key_learnings": [
+   {
+    "heading": "Learning objectives",
+    "points": [
+     "Distinguish manufactured urgency (pressure), compelling events (real urgency), and why only one of them works.",
+     "Apply the right urgency lever for each buyer persona, using real use case metrics, third-party analyst data and externally approved customer proof points.",
+     "Use the Agentforce Objections and Urgency Coach skill to identify the most relevant compelling event for a specific stalled deal."
+    ]
+   },
+   {
+    "heading": "Urgency versus pressure",
+    "points": [
+     "Manufactured urgency (for example, 'this deal needs to close this quarter') is not a compelling event for the customer. They hear sales pressure, not business logic, so it creates resistance.",
+     "Real urgency connects the customer's specific situation to the cost of delay: what they lose every month they wait, what competitors are doing, and what critical internal event makes this the right moment.",
+     "Real urgency doesn't come from you. It comes from the customer's own context, reflected back clearly.",
+     "Your job is to surface that context and put the right proof point next to it.",
+     "Three types of compelling event work consistently for Agentforce deals: adoption metrics, third-party analyst data, and customer proof points."
+    ]
+   },
+   {
+    "heading": "Type 1: Adoption metrics",
+    "points": [
+     "This is the most credible urgency because it shows competitive differentiation is already in motion.",
+     "Find a use case similar to the customer's need in the Data Cloud + Agentforce Guide canvas, or in the public Agentforce Use Cases and 100+ Industry AI Use Cases, and use it when building the point of view (POV).",
+     "Example from Salesforce's own use: Sales Agent Account POV adoption hit 55% in Q1 FY27, up from Q4 FY26. That is across 20,000+ sellers in a single quarter, so it is broad deployment at scale, not a pilot or controlled test.",
+     "Telling this story means you are not asking the customer to risk something unproven. You are pointing at something already working in the field.",
+     "Urgency frame: competitors are starting to run agents across their sales motion, and sellers who adopted in Q1 FY27 are having different conversations today than those who didn't. That gap compounds.",
+     "The Slackbot prompt names the stalled deal account, the buyer (CEO, CFO, COO or VP of Sales) and the Agentforce Objections and Urgency Coach skill, and asks for a real customer use case."
+    ]
+   },
+   {
+    "heading": "Type 2: Third-party analyst data (451 Research)",
+    "points": [
+     "Some buyers need validation from a source with no stake in the sale. The report is 451 Research: The Rise of Agentic Sales (March 2026).",
+     "The report is for internal use only. Summarize key data points in your own words and do not share the document directly with customers.",
+     "Proof point: AI agents reduce prospecting, follow-up and administrative time by roughly one-third of the sales day, enabling 30-40% reallocation to higher-value activities.",
+     "Proof point: 50% of sales and sales operations respondents are 'very interested' in agentic AI for front-line sales, which signals that the customer's peers are already moving.",
+     "Proof point: organizations that deploy agents across interconnected systems (not as isolated tools) see the greatest performance gains, so early movers with a full platform approach compound the advantage.",
+     "Urgency frame: buyers expect this level of engagement, half of competitors' sales ops teams are planning to deploy it, and the question is whether you are early or late, not whether it becomes standard.",
+     "The Slackbot prompt tells the skill not to refer to the research directly, because it can only be summarized and cannot be shared with customers."
+    ]
+   },
+   {
+    "heading": "Type 3: Customer proof points by industry and segment",
+    "points": [
+     "The Top Agentforce Customer Stories canvas offers externally approved, customer-ready proof points, browsable by industry, use case, segment and cloud. They can be said out loud in a customer meeting.",
+     "Use the collection that matches where the customer's deal is, not just their industry.",
+     "Urgency frame: 'Here's what [comparable company] accomplished in their first 90 days. This isn't a 12-month program story, it's a 90-day outcome. What would that outcome be worth to you?'",
+     "The Slackbot prompt gives the account, industry, use case or pain point and buyer role. It asks for a proof point that creates urgency around acting now rather than next quarter, grounded in the Top Agentforce Customer Stories Canvas."
+    ]
+   },
+   {
+    "heading": "Match the compelling event to the buyer (routing guide)",
+    "points": [
+     "CEO / Board: competitive differentiation gap; analyst data on market movement.",
+     "CFO: cost of delay in hours and operational spend; ROI within 90 days.",
+     "COO: case volume that an agent could already be handling right now.",
+     "CIO / Chief AI Officer: integration window; governance advantage of acting on a mature platform.",
+     "VP of Sales / Revenue: seller time reallocation; real customer adoption rates as a benchmark.",
+     "Slackbot routing prompt: state that the deal stalled after the proposal, give the buyer role, and ask for the most credible compelling event and the recommended next step, using the Agentforce Objections and Urgency Coach skill."
+    ]
+   },
+   {
+    "heading": "Put Slackbot to work",
+    "points": [
+     "Launch the Maximize Agentforce Adoption skill from within Slackbot.",
+     "The prompt contains only the skill name, so press enter/return to start it.",
+     "Answer the 3 questions based on your current customer's situation.",
+     "Review the action plan Slackbot writes, and ask it to improve or update it as needed.",
+     "The unit ends with a Challenge worth +100 points."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Manufactured urgency",
+    "definition": "Seller-driven pressure, such as 'this needs to close this quarter', that isn't tied to the customer's business and creates resistance."
+   },
+   {
+    "term": "Real urgency / compelling event",
+    "definition": "A reason to act now drawn from the customer's own context: cost of delay, competitor movement or a critical internal event."
+   },
+   {
+    "term": "Adoption metrics",
+    "definition": "Type 1 compelling event: evidence of real-world use at scale, such as Sales Agent Account POV adoption of 55% across 20,000+ sellers in Q1 FY27."
+   },
+   {
+    "term": "451 Research: The Rise of Agentic Sales (March 2026)",
+    "definition": "Type 2 source: internal-use-only third-party analyst report. Summarize it in your own words and never share the document with customers."
+   },
+   {
+    "term": "Top Agentforce Customer Stories canvas",
+    "definition": "Type 3 source: externally approved, customer-ready proof points browsable by industry, use case, segment and cloud."
+   },
+   {
+    "term": "Agentforce Objections and Urgency Coach skill",
+    "definition": "A Slackbot skill that helps identify the most relevant compelling event and next step for a stalled deal."
+   },
+   {
+    "term": "Maximize Agentforce Adoption skill",
+    "definition": "A Slackbot skill that asks 3 questions about your customer's situation and writes an action plan."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can explain why 'close this quarter' pressure creates resistance while real urgency reflects the customer's cost of delay.",
+   "I can name the three types of compelling event: adoption metrics, third-party analyst data, customer proof points.",
+   "I can recall the Sales Agent Account POV example: 55% adoption in Q1 FY27 across 20,000+ sellers.",
+   "I can state the three 451 Research proof points and I know the report is internal-only and must be summarized in my own words.",
+   "I know the Top Agentforce Customer Stories canvas holds externally approved proof points and that I should match the collection to where the deal is.",
+   "I can match CEO/Board, CFO, COO, CIO/Chief AI Officer and VP of Sales to their urgency levers.",
+   "I can describe the steps to run the Maximize Agentforce Adoption skill and use the Agentforce Objections and Urgency Coach skill in Slackbot."
+  ],
+  "quiz": [
+   {
+    "question": "What is the key difference between \"manufactured urgency\" and \"real urgency\" in the COMMIT phase?",
+    "options": [
+     "Manufactured urgency is based on quarter-end deadlines, while real urgency is based on annual budget cycles.",
+     "Real urgency uses generic industry benchmarks, while manufactured urgency uses specific customer data.",
+     "Manufactured urgency is about what the competitor is doing, while real urgency comes from the seller's sales target.",
+     "Real urgency reflects the customer's specific cost of delay or a critical internal event, while manufactured urgency creates resistance."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Real urgency comes from the customer's own context (cost of delay, competitors, a critical internal event). Manufactured urgency, like a quarter-end close, is heard as sales pressure and creates resistance. The other options reverse or distort these ideas."
+   },
+   {
+    "question": "According to the pre-call routing guide, which urgency lever is most effective when engaging with a Chief Financial Officer (CFO)?",
+    "options": [
+     "Competitive differentiation gap and analyst data on market movement.",
+     "Seller time reallocation and adoption rate as a benchmark.",
+     "Integration window and governance advantage of acting on a mature platform.",
+     "Cost of delay in hours and operational spend; ROI within 90 days."
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "The CFO responds to cost of delay in hours and operational spend and to ROI within 90 days. The first option is for the CEO/Board, the second for the VP of Sales, and the third for the CIO/Chief AI Officer."
+   },
+   {
+    "question": "Which urgency lever does the routing guide recommend for a COO?",
+    "options": [
+     "Case volume that an agent could already be handling right now",
+     "Competitive differentiation gap",
+     "Integration window and governance",
+     "Seller time reallocation"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The COO is matched with case volume an agent could already be handling. The other levers belong to the CEO/Board, CIO/Chief AI Officer and VP of Sales."
+   },
+   {
+    "question": "Why is the Sales Agent Account POV adoption example credible for building urgency?",
+    "options": [
+     "It was a small controlled pilot with hand-picked users.",
+     "It reached 55% adoption across 20,000+ sellers in a single quarter, which shows broad deployment at scale.",
+     "It is third-party analyst data from 451 Research.",
+     "It guarantees a 90-day ROI for every customer."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The point is that this is not a pilot or controlled test. It is a real, at-scale deployment, so the customer isn't asked to risk something unproven."
+   },
+   {
+    "question": "How should you use the 451 Research: The Rise of Agentic Sales (March 2026) report in customer conversations?",
+    "options": [
+     "Send the PDF to the customer after the meeting.",
+     "Quote it and share the document in the proposal.",
+     "Summarize the key data points in your own words and do not share the document.",
+     "Avoid it, because third-party data doesn't help create urgency."
+    ],
+    "correct": [
+     2
+    ],
+    "explanation": "The report is for internal use only, so you may use its data points in your own words but must not share the document directly."
+   },
+   {
+    "question": "Which of the following are key proof points from the 451 Research report as described in this unit? Select all that apply.",
+    "options": [
+     "AI agents reduce prospecting, follow-up and admin time by about one-third of the sales day, enabling 30–40% reallocation to higher-value work.",
+     "50% of sales and sales ops respondents are 'very interested' in agentic AI for front-line sales.",
+     "Agents deployed across interconnected systems see the greatest performance gains.",
+     "Agentforce deals always close within one quarter."
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The first three are the report's proof points. The last is not from the source and would also be manufactured pressure."
+   },
+   {
+    "question": "Which source gives externally approved, customer-ready proof points that you can say out loud in a customer meeting?",
+    "options": [
+     "The 451 Research report",
+     "The Top Agentforce Customer Stories canvas",
+     "Internal adoption dashboards only",
+     "The Maximize Agentforce Adoption skill's action plan"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The Top Agentforce Customer Stories canvas is browsable by industry, use case, segment and cloud, and its stories are externally approved."
+   },
+   {
+    "question": "When using the Top Agentforce Customer Stories canvas, which collection should you pick?",
+    "options": [
+     "Only the one matching the customer's industry",
+     "The one that matches where the customer's deal is, not just their industry",
+     "Always the largest customer story",
+     "Any story, since all are equally relevant"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The guidance is to match the collection to where the deal is (use case, segment and so on), not only to the industry."
+   },
+   {
+    "question": "A deal has stalled after the proposal and the buyer is a CIO. What is the best way to find a credible compelling event and next step?",
+    "options": [
+     "Tell the CIO the pricing expires at quarter end.",
+     "Use the Agentforce Objections and Urgency Coach skill in Slackbot, stating the account, the stall point and the buyer role.",
+     "Share the 451 Research report with the CIO.",
+     "Wait until the next quarter and re-engage."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The unit's routing prompt asks the Urgency Coach skill for the most credible compelling event and recommended next step. For a CIO, the integration window and governance advantage are the levers. Quarter-end pressure creates resistance, and the report can't be shared."
+   },
+   {
+    "question": "Which steps are part of running the Maximize Agentforce Adoption skill in Slackbot? Select all that apply.",
+    "options": [
+     "Launch the skill from within Slackbot and press enter/return on the prefilled skill-name prompt.",
+     "Answer 3 questions about your current customer's situation.",
+     "Review the action plan and ask Slackbot to improve or update it.",
+     "Provide a signed contract before the skill will run."
+    ],
+    "correct": [
+     0,
+     1,
+     2
+    ],
+    "explanation": "The skill starts from a prompt containing just its name, asks 3 questions and writes an action plan you can refine. No contract is required."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

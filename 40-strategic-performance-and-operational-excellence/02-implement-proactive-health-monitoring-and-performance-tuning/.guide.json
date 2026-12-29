@@ -1,0 +1,305 @@
+{
+ "guide": {
+  "overview": "This unit explains how to keep Agentforce agents technically healthy and fast. It contrasts reactive troubleshooting with proactive health monitoring. It covers the three health categories (latency, error rate, grounding quality), the core metrics that Session Tracing Data Model (STDM) logs surface in Agentforce Studio, and early-detection alerts. It also covers native resilience features (failover, circuit breaker, delayed parallel retries), tuning practices (Testing Center, Digital Wallet, Agent Script), common pitfalls with their fixes, and tuning levers for grounding, instructions and latency. A financial services example shows how the layers work together to prevent cascade failures.",
+  "key_learnings": [
+   {
+    "heading": "Maintain Agent Health",
+    "points": [
+     "A healthy agent is reliable, fast and accurate. Proactive health monitoring focuses on the technical stability of the agentic system, the 'under the hood' performance. Analytics tracks business outcomes.",
+     "Latency is the time the agent takes to respond. Long waits lead to poor user satisfaction.",
+     "Error rate is the frequency of technical failures, such as timed-out API calls or LLM connection issues.",
+     "Grounding quality is how often the agent successfully finds the correct information in your data sources."
+    ]
+   },
+   {
+    "heading": "Reactive vs. proactive monitoring",
+    "points": [
+     "Reactive: you rely on lagging indicators, such as a spike in support tickets or a daily analytics report that arrives hours after a failure. The result is degraded service and frustrated users.",
+     "Proactive: you use Agentforce 360 and Data 360 to track agent health in real time.",
+     "Granular tracking: metrics are monitored in 5-minute intervals.",
+     "Instant alerts: if an API fails, the anomaly is detected and an alert fires within minutes.",
+     "Direct investigation: the operations team gets a link to investigate the exact failure in Salesforce Scale Center, so they can fix it before a widespread outage."
+    ]
+   },
+   {
+    "heading": "Core operational metrics and STDM",
+    "points": [
+     "The Session Tracing Data Model (STDM) in Data 360 captures turn-by-turn logs. These logs surface three key metrics in Agentforce Studio.",
+     "Agent Error Rate: the percentage of agent responses that fail, including both action errors and model errors. It detects technical breakdowns.",
+     "Average Interaction Latency: the time from a user's request to the agent's response. It pinpoints bottlenecks in complex workflows or external API calls.",
+     "Escalation Rate: how often the agent hands a session off to a human. It identifies knowledge gaps and helps measure ROI."
+    ]
+   },
+   {
+    "heading": "Real-world pattern: financial services firm",
+    "points": [
+     "Challenge: a wealth management firm's agent relied on a single LLM. During high market volatility the primary model slowed and returned intermittent errors, and with no fallback, hundreds of client interactions could have stalled.",
+     "Model gateway failover automatically switches to a backup LLM (for example OpenAI to Azure OpenAI) if the primary fails or returns errors.",
+     "Parallel retries trigger a second callout if the first stalls. The two race and the agent uses whichever returns first.",
+     "Intelligent thresholds: alerts configured at 5-minute intervals notify operations if latency or error rates exceed normal limits.",
+     "Result: no client outages. Operations detected model-level anomalies within minutes and used STDM logs to investigate and tune without a fire drill."
+    ]
+   },
+   {
+    "heading": "Alerts for early detection",
+    "points": [
+     "Do not wait for users to report issues. Set automated alerts that fire when performance drops below a threshold.",
+     "Example: alert if average response time exceeds 5 seconds for more than 10 consecutive turns. This lets the technical team investigate integration issues or slow database queries immediately."
+    ]
+   },
+   {
+    "heading": "Tuning for long-term performance",
+    "points": [
+     "Native failover: Agentforce automatically reroutes traffic to an equivalent backup model, such as Azure OpenAI, if your primary provider has an outage. You don't need custom routing.",
+     "Circuit breaker: if a large portion of traffic fails within a 60-second window, the built-in circuit breaker shifts all traffic to the backup model automatically.",
+     "Delayed parallel retries: if an LLM request stalls, a second parallel request is triggered and the first response wins. This combats latency.",
+     "Prevent agent drift: use Agentforce Testing Center to run batch tests before and after major configuration changes. This catches subtle behavioral changes.",
+     "Manage costs: the Digital Wallet is a free tool to monitor Data 360 and credit consumption, keeping ingestion, storage and reasoning costs aligned with business value."
+    ]
+   },
+   {
+    "heading": "Resolve technical debt with Agent Script",
+    "points": [
+     "If an agent produces unpredictable outcomes because its natural language instructions are too complex, move that logic into Agent Script.",
+     "Predictable control: conditional logic in a script gives a clear execution path.",
+     "Efficiency: it reduces the computational load on the LLM and improves response accuracy."
+    ]
+   },
+   {
+    "heading": "Troubleshooting tuning pitfalls",
+    "points": [
+     "Alert fatigue: if the team gets dozens of alerts that resolve themselves in minutes, thresholds are too strict. Switch from static thresholds (such as latency over 2 seconds) to deviation-based thresholds (such as latency over 150% of baseline for 5 minutes).",
+     "Unstable failover: rapid switching between primary and secondary models causes inconsistent behavior. Add a stabilization period, such as requiring the primary to stay stable for 10 minutes before rolling back.",
+     "Misdiagnosed root cause: a report may blame knowledge retrieval when the real issue is a slow API call. Manually review STDM logs and compare timing data for each step.",
+     "Compliance risk from automated fixes: for sensitive remediation actions, such as republishing a Knowledge article under legal review, add manual human approval gates.",
+     "Technical vs. business gap: an agent can be fast and reliable yet give wrong answers. Supplement latency and uptime with business metrics such as CSAT and NPS."
+    ]
+   },
+   {
+    "heading": "Performance tuning techniques",
+    "points": [
+     "Optimize grounding: if accuracy is low, check Data Graphs. Make sure the agent has the right context and the data is structured correctly.",
+     "Refine instructions: if the agent is too wordy or skips steps, update the Agent Script using clear, imperative language.",
+     "Monitor latency: if responses are slow, identify which external MCP servers or APIs cause the delay. Optimize those systems or adjust timeout settings."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Proactive health monitoring",
+    "definition": "Real-time tracking of an agent's technical stability so that issues are caught and fixed before customers are affected."
+   },
+   {
+    "term": "Latency",
+    "definition": "The time the agent takes to respond to a request."
+   },
+   {
+    "term": "Error rate",
+    "definition": "The frequency or percentage of technical failures, including action and model errors."
+   },
+   {
+    "term": "Grounding quality",
+    "definition": "How often the agent finds the correct information in your data sources."
+   },
+   {
+    "term": "Session Tracing Data Model (STDM)",
+    "definition": "A Data 360 model that captures turn-by-turn logs of agent sessions and surfaces health metrics in Agentforce Studio."
+   },
+   {
+    "term": "Escalation Rate",
+    "definition": "How often an agent hands a session to a human. It signals knowledge gaps and helps measure ROI."
+   },
+   {
+    "term": "Model gateway failover",
+    "definition": "Automatic switching to a backup LLM, such as OpenAI to Azure OpenAI, when the primary model fails."
+   },
+   {
+    "term": "Circuit breaker",
+    "definition": "A built-in feature that shifts all traffic to the backup model if a large portion of traffic fails in a 60-second window."
+   },
+   {
+    "term": "Delayed parallel retries",
+    "definition": "Triggering a second parallel LLM request when the first stalls, and using whichever responds first."
+   },
+   {
+    "term": "Agent drift",
+    "definition": "Gradual degradation or subtle behavior change in an agent over time. Batch tests in Agentforce Testing Center help prevent it."
+   },
+   {
+    "term": "Digital Wallet",
+    "definition": "A free tool for monitoring Data 360 and credit consumption and costs."
+   },
+   {
+    "term": "Agent Script",
+    "definition": "A scripting approach that puts conditional logic in a clear execution path, reducing LLM load and unpredictability."
+   },
+   {
+    "term": "Deviation-based threshold",
+    "definition": "An alert threshold relative to a baseline (such as 150% of baseline for 5 minutes) rather than a fixed value. It reduces alert fatigue."
+   },
+   {
+    "term": "Stabilization period",
+    "definition": "A required time of primary-model stability (such as 10 minutes) before rolling back from the backup model."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "I can name the three health categories: latency, error rate, grounding quality.",
+   "I can explain reactive vs. proactive monitoring, including the 5-minute intervals and the Scale Center link.",
+   "I can list the three STDM-based metrics in Agentforce Studio.",
+   "I can explain failover, circuit breaker (60-second window) and delayed parallel retries.",
+   "I can describe how Testing Center, Digital Wallet and Agent Script help long-term tuning.",
+   "I can give a fix for each pitfall: alert fatigue, failover flapping, misdiagnosis, compliance risk, and the technical-business gap.",
+   "I can match low accuracy, wordy behavior and slow responses to the right tuning lever."
+  ],
+  "quiz": [
+   {
+    "question": "Which metric is most critical for identifying that an agent requires additional training or updated Knowledge articles?",
+    "options": [
+     "The font size of the response.",
+     "The Escalation Rate to human agents combined with RAG Quality Analysis.",
+     "The physical location of the server.",
+     "The number of variables in the Agent Script."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A high escalation rate shows the agent is handing off sessions to humans, which signals knowledge gaps. Pairing it with RAG quality analysis shows whether retrieval and knowledge content are the cause. Font size, server location and variable count don't indicate knowledge gaps."
+   },
+   {
+    "question": "An architect is hardening an Agentforce implementation to handle potential LLM provider outages during peak hours. Which native feature should be utilized to automatically shift all traffic to a backup model if a high percentage of requests fail within a specific 60-second window?",
+    "options": [
+     "Parallel Retries",
+     "Circuit Breaker",
+     "Session Tracing Data Model (STDM)",
+     "Digital Wallet Monitoring"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "The circuit breaker shifts all traffic to the backup model when a large portion fails within 60 seconds. Parallel retries address stalled requests (latency). STDM provides logs. Digital Wallet tracks costs and consumption."
+   },
+   {
+    "question": "Which three categories of health should you monitor for an agent?",
+    "options": [
+     "Latency, error rate and grounding quality",
+     "CSAT, NPS and revenue",
+     "Storage, licenses and user count",
+     "Font, tone and length"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit names latency, error rate and grounding quality as the technical health categories. CSAT and NPS are business metrics that supplement them."
+   },
+   {
+    "question": "Which are the three key metrics surfaced in Agentforce Studio from STDM logs?",
+    "options": [
+     "Agent Error Rate, Average Interaction Latency, Escalation Rate",
+     "CSAT, NPS, Digital Wallet credits",
+     "Token count, prompt length, model size",
+     "Uptime, bandwidth, disk usage"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "STDM turn-by-turn logs surface Agent Error Rate, Average Interaction Latency and Escalation Rate."
+   },
+   {
+    "question": "How do delayed parallel retries reduce latency?",
+    "options": [
+     "They cache every answer permanently.",
+     "They send a second parallel request if the first stalls and use whichever returns first.",
+     "They reject slow requests and end the session.",
+     "They switch permanently to a cheaper model."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "If the LLM request stalls, a second request is sent in parallel. The two race and the first response is used."
+   },
+   {
+    "question": "Your team receives dozens of alerts that resolve themselves within minutes. What is the best fix?",
+    "options": [
+     "Disable all alerts.",
+     "Use deviation-based thresholds, such as latency above 150% of baseline for 5 minutes.",
+     "Use a lower static threshold, such as 1 second.",
+     "Check metrics once a day."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Alert fatigue means thresholds are too strict. Deviation-based thresholds relative to a baseline reduce noisy alerts. Lower static thresholds would make it worse, and daily checks return to reactive monitoring."
+   },
+   {
+    "question": "The system rapidly flips between the primary and backup models, causing inconsistent user experiences. What should you implement?",
+    "options": [
+     "A stabilization period before rolling back to the primary model.",
+     "A second backup model.",
+     "A shorter alert interval.",
+     "More Agent Script variables."
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Requiring the primary model to stay stable for a set time (such as 10 minutes) before rollback prevents flapping."
+   },
+   {
+    "question": "A health report blames knowledge retrieval for slow responses. What should you do to find the true cause?",
+    "options": [
+     "Accept the report and rebuild the Data Graph.",
+     "Manually review STDM logs and compare timing data for each step.",
+     "Increase the circuit breaker window.",
+     "Check Digital Wallet."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Reports can misdiagnose. Per-step timing in STDM logs may reveal that a slow API call is the real bottleneck."
+   },
+   {
+    "question": "Which are good practices for tuning and protecting agent performance over time? (Select all that apply.)",
+    "options": [
+     "Run batch tests in Agentforce Testing Center before and after major configuration changes.",
+     "Add human approval gates for sensitive automated remediation actions.",
+     "Rely only on technical metrics such as latency and uptime.",
+     "Move overly complex natural language logic into Agent Script."
+    ],
+    "correct": [
+     0,
+     1,
+     3
+    ],
+    "explanation": "Batch testing prevents drift, approval gates avoid compliance issues, and Agent Script gives predictable control. Relying only on technical metrics misses incorrect answers, so you should add business metrics like CSAT and NPS."
+   },
+   {
+    "question": "An agent is fast and reliable, yet customers complain about incorrect answers. What does the unit recommend?",
+    "options": [
+     "Ignore complaints since health metrics are green.",
+     "Supplement technical health metrics with business metrics such as CSAT and NPS.",
+     "Raise the latency threshold.",
+     "Remove all alerts."
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "A technically healthy agent can still give wrong answers. CSAT and NPS align technical and business views."
+   },
+   {
+    "question": "Which tool helps you keep Data 360 and reasoning credit consumption aligned with business value?",
+    "options": [
+     "Digital Wallet",
+     "Circuit Breaker",
+     "Scale Center",
+     "Data Graphs"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Digital Wallet is a free tool for monitoring Data 360 and credit consumption. The others handle failover, investigation and grounding."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}

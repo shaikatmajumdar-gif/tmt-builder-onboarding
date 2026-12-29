@@ -1,0 +1,224 @@
+{
+ "guide": {
+  "overview": "This unit explains how Data 360 governs data at scale by using metadata tags and classifications instead of hard-coded, field-by-field security rules. You learn how a taxonomy groups tags by sensitivity (for example PII, Financial Data) or regulatory purpose (for example GDPR, HIPAA). You also learn how tag propagation extends tags from a source object to related downstream objects, for example from an Individual DMO to the Unified Individual DMO created by Identity Resolution. Finally, you see how Unified Lineage visualizes tags on a relationship graph so you can verify propagation and find policy gaps. The unit takes about 5 minutes and leads into the next unit on data masking.",
+  "key_learnings": [
+   {
+    "heading": "The challenge of scaling governance",
+    "points": [
+     "Customers often have massive data models with thousands of fields across data lake objects (DLOs) and data model objects (DMOs).",
+     "Configuring and managing field-level security manually for every attribute does not scale.",
+     "Data 360 uses metadata tags and classifications to decouple governance from individual objects.",
+     "With a strong tagging taxonomy designed up front, security policies can be applied dynamically based on the tag instead of hard-coding rules field by field."
+    ]
+   },
+   {
+    "heading": "Data tagging and classifications",
+    "points": [
+     "Data tagging means attaching labels or metadata to data assets (objects, fields, or records) to describe their content, sensitivity, or purpose.",
+     "Custom classifications are designed in the Data Governance tab to group tags logically.",
+     "Classification examples: regulatory compliance (GDPR, HIPAA) or data sensitivity (PII, Financial Data).",
+     "Example: tag Email Address and Phone Number fields as PII. You can then search, filter and apply overarching data policies to all PII data across the platform at once.",
+     "Taxonomy examples from the unit: mark a dataset as Restricted or a field as PII."
+    ]
+   },
+   {
+    "heading": "Tag propagation",
+    "points": [
+     "Tag propagation keeps classification consistent by extending tags from a primary data object to its related or downstream objects and fields.",
+     "Example: a field tagged Restricted on a source Individual DMO automatically propagates to the generated Unified Individual DMO during Identity Resolution.",
+     "Related objects carry the same metadata labels natively, which reduces repetitive manual tagging by administrators.",
+     "Manual propagation is another option. It pushes tags from a primary DMO down to related downstream DMOs when new tags are added to the source after the related objects were already created."
+    ]
+   },
+   {
+    "heading": "Visualizing governance with Unified Lineage",
+    "points": [
+     "Unified Lineage is a visual relationship graph showing how data objects are connected.",
+     "It shows how data moves across sources, transformations, and activations.",
+     "Administrators can overlay governance tags directly on the graph.",
+     "Users can visually trace dependencies, confirm how tags propagate across the architecture, and detect gaps in policy enforcement.",
+     "It is recommended to showcase Unified Lineage when demonstrating Data 360 governance to a technical audience."
+    ]
+   },
+   {
+    "heading": "Summary",
+    "points": [
+     "Tagging and classifications organize and secure data at scale.",
+     "Tag propagation makes sensitivity rules follow the data from raw ingestion to the canonical data model.",
+     "Unified Lineage lets you audit all of this.",
+     "The next unit covers protecting sensitive information with data masking."
+    ]
+   }
+  ],
+  "glossary": [
+   {
+    "term": "Data tagging",
+    "definition": "Attaching labels or metadata to data assets such as objects, fields, or records to describe their content, sensitivity, or purpose."
+   },
+   {
+    "term": "Classification",
+    "definition": "A custom grouping of tags created in the Data Governance tab, for example for regulatory compliance (GDPR, HIPAA) or sensitivity (PII, Financial Data)."
+   },
+   {
+    "term": "Taxonomy",
+    "definition": "The designed structure of tags and classifications used to organize data by sensitivity and regulatory purpose."
+   },
+   {
+    "term": "Tag propagation",
+    "definition": "Extending tags from a primary data object to its related or downstream objects and fields to keep classification consistent."
+   },
+   {
+    "term": "Manual propagation",
+    "definition": "Pushing tags from a primary DMO down to related downstream DMOs when tags are added to the source after the related objects already exist."
+   },
+   {
+    "term": "Unified Lineage",
+    "definition": "A visual relationship graph showing how data objects connect and how data moves across sources, transformations, and activations. Governance tags can be overlaid on it."
+   },
+   {
+    "term": "DLO",
+    "definition": "Data lake object, a storage object in Data 360."
+   },
+   {
+    "term": "DMO",
+    "definition": "Data model object, part of the canonical data model in Data 360."
+   },
+   {
+    "term": "Unified Individual DMO",
+    "definition": "The DMO generated during Identity Resolution. It receives tags propagated from the source Individual DMO."
+   }
+  ],
+  "code_examples": [],
+  "revision_checklist": [
+   "Explain why field-by-field security does not scale for DLOs and DMOs.",
+   "Define data tagging and give examples of taxonomies (sensitivity, regulatory purpose).",
+   "Know that classifications are designed in the Data Governance tab.",
+   "Describe tag propagation and the Individual to Unified Individual DMO example.",
+   "Explain when to use manual propagation.",
+   "Describe how Unified Lineage shows tag propagation and policy gaps.",
+   "Know that data masking is covered in the next unit."
+  ],
+  "quiz": [
+   {
+    "question": "What is the primary purpose of applying tags and classifications to data assets in Data 360?",
+    "options": [
+     "To attach labels that describe data content and sensitivity so it can be easily searched, filtered, and governed",
+     "To permanently encrypt unstructured data files",
+     "To trigger immediate deletion of data subject rights requests",
+     "To automatically generate primary keys for ingested records"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Tags and classifications are metadata labels describing content, sensitivity, or purpose, which makes data searchable, filterable, and governable. They don't encrypt files, delete data subject requests, or generate primary keys."
+   },
+   {
+    "question": "How does Data 360 reduce the effort required to tag thousands of related fields across a complex data model?",
+    "options": [
+     "By relying on external master data management (MDM) systems",
+     "By using row-level security (RLS) policies to bypass metadata tagging",
+     "By allowing users to write manual SQL scripts to map tags to specific rows",
+     "By using tag propagation to extend tags from a primary data object to related or downstream objects and fields"
+    ],
+    "correct": [
+     3
+    ],
+    "explanation": "Tag propagation extends tags from a primary object to related or downstream objects and fields, which reduces manual tagging. The other options are not the mechanism described."
+   },
+   {
+    "question": "Where do you design custom classifications to group tags logically?",
+    "options": [
+     "In the Data Governance tab",
+     "In the Identity Resolution ruleset",
+     "In a data stream mapping",
+     "In Unified Lineage only"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "The unit says custom classifications are designed within the Data Governance tab. Unified Lineage visualizes tags but is not where classifications are designed."
+   },
+   {
+    "question": "A field is tagged Restricted on a source Individual DMO. What happens during Identity Resolution?",
+    "options": [
+     "The tag is removed so the Unified Individual can be retagged",
+     "The tag automatically propagates to the generated Unified Individual DMO",
+     "Nothing, the tag must always be reapplied by hand",
+     "The field is automatically masked"
+    ],
+    "correct": [
+     1
+    ],
+    "explanation": "Tag propagation carries the Restricted tag down to the Unified Individual DMO generated during Identity Resolution. Masking is a separate topic."
+   },
+   {
+    "question": "When is manual propagation useful?",
+    "options": [
+     "When new tags are added to the source after the related downstream DMOs were already created",
+     "When you want to delete tags from downstream objects",
+     "When you need to create a DLO",
+     "When you want to avoid using classifications"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Manual propagation pushes tags from a primary DMO to related downstream DMOs when tags are added after those related objects already exist."
+   },
+   {
+    "question": "Which are examples of classifications mentioned in the unit? (Select all that apply.)",
+    "options": [
+     "Regulatory compliance such as GDPR or HIPAA",
+     "Data sensitivity such as PII or Financial Data",
+     "Page layout assignment",
+     "Report folder sharing"
+    ],
+    "correct": [
+     0,
+     1
+    ],
+    "explanation": "The unit gives regulatory purpose (GDPR, HIPAA) and sensitivity (PII, Financial Data) as examples. The other two are unrelated to data classification."
+   },
+   {
+    "question": "What does Unified Lineage let administrators do with governance tags?",
+    "options": [
+     "Overlay them on a relationship graph to trace dependencies, confirm propagation, and detect gaps in policy enforcement",
+     "Convert them to SQL scripts",
+     "Automatically delete untagged data",
+     "Encrypt tagged fields"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Unified Lineage is a visual graph of how data is connected, and tags can be overlaid on it to verify propagation and find policy gaps."
+   },
+   {
+    "question": "Why is hard-coding security rules field by field a poor approach for large data models?",
+    "options": [
+     "It doesn't scale across thousands of fields in DLOs and DMOs",
+     "Salesforce doesn't allow field-level security",
+     "Fields can't be tagged",
+     "It only works for unstructured data"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "Manual management for thousands of attributes doesn't scale. Tag-based governance decouples policies from individual objects and applies them dynamically."
+   },
+   {
+    "question": "What benefit comes from tagging Email Address and Phone Number fields as PII?",
+    "options": [
+     "You can search, filter, and apply policies to all PII data across the platform at once",
+     "The fields are automatically deleted after 30 days",
+     "They become primary keys",
+     "They can no longer be used in Identity Resolution"
+    ],
+    "correct": [
+     0
+    ],
+    "explanation": "A shared PII tag lets you find and govern all such fields together with overarching policies."
+   }
+  ]
+ },
+ "generator": "Claude (`us.anthropic.claude-sonnet-5-5`)",
+ "notes": []
+}
