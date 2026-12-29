@@ -32,6 +32,7 @@
 
 ### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 2: Onboarding Kickoff & Cert Prep
 
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Apex Triggers + Apex Testing
 - 1️⃣ 🎓 [Apex Triggers](01-apex-triggers/README.md) · Module · 22 questions
   - 1️⃣ 📄 [Get Started with Apex Triggers](01-apex-triggers/01-get-started-with-apex-triggers/README.md) · Section · 12 questions
   - 2️⃣ 📄 [Bulk Apex Triggers](01-apex-triggers/02-bulk-apex-triggers/README.md) · Section · 10 questions
@@ -39,19 +40,27 @@
   - 1️⃣ 📄 [Get Started with Apex Unit Tests](02-apex-testing/01-get-started-with-apex-unit-tests/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Test Apex Triggers](02-apex-testing/02-test-apex-triggers/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Create Test Data for Apex Tests](02-apex-testing/03-create-test-data-for-apex-tests/README.md) · Section · 9 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Sales L1: Learn How to Sell Agentforce Sales
 - 3️⃣ 🎓 [Sales Cloud Fundamentals](03-sales-cloud-fundamentals/README.md) · Module · 9 questions
   - 1️⃣ 📄 [Get to Know Sales Cloud](03-sales-cloud-fundamentals/01-get-to-know-sales-cloud/README.md) · Section · 9 questions
 - 4️⃣ 🎓 [Accounts and Contacts](04-accounts-and-contacts/README.md) · Module · 18 questions
   - 1️⃣ 📄 [Store Information About Your Customers](04-accounts-and-contacts/01-store-information-about-your-customers/README.md) · Section · 9 questions
   - 2️⃣ 📄 [Badges](04-accounts-and-contacts/02-badges/README.md) · Section · 9 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Sales L2: Learn How Agentforce Sales Works
 - 5️⃣ 🎓 [Sales Cloud: Systems and Anatomy](05-sales-cloud-systems-and-anatomy/README.md) · Module · 29 questions
   - 1️⃣ 📄 [Discover the Agentic Enterprise Shift](05-sales-cloud-systems-and-anatomy/01-discover-the-agentic-enterprise-shift/README.md) · Section · 9 questions
   - 2️⃣ 📄 [Navigate Sales Cloud Systems](05-sales-cloud-systems-and-anatomy/02-navigate-sales-cloud-systems/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Explore the Anatomy of a Sales Agent](05-sales-cloud-systems-and-anatomy/03-explore-the-anatomy-of-a-sales-agent/README.md) · Section · 10 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Service L1: Learn How to Sell Agentforce Service
 - 6️⃣ 🎓 [Service Cloud Fundamentals](06-service-cloud-fundamentals/README.md) · Module · 29 questions
   - 1️⃣ 📄 [Get Started with Service Cloud](06-service-cloud-fundamentals/01-get-started-with-service-cloud/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Get to Know Your Service Buyer Personas](06-service-cloud-fundamentals/02-get-to-know-your-service-buyer-personas/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Explore Customer Challenges and Use Cases](06-service-cloud-fundamentals/03-explore-customer-challenges-and-use-cases/README.md) · Section · 9 questions
+
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Agentforce L1: Learn How to Sell Agentforce 360
 - 7️⃣ 🎓 [Agentforce 360 Fundamentals](07-agentforce-360-fundamentals/README.md) · Module · 34 questions
   - 1️⃣ 📄 [Discover Agentforce 360 and the Digital Workforce](07-agentforce-360-fundamentals/01-discover-agentforce-360-and-the-digital-workforce/README.md) · Section · 8 questions
   - 2️⃣ 📄 [Examine Core Features and Capabilities](07-agentforce-360-fundamentals/02-examine-core-features-and-capabilities/README.md) · Section · 9 questions
