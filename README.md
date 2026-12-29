@@ -48,6 +48,16 @@
   - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/a41d0a58-caad-4bfc-9bbc-cd61b896bc6c" /> Platform Administrator Certification Prep *(continued from week 2)*](https://github.com/shaikatmajumdar-gif/salesforce-platform-administrator-certification/blob/main/README.md)
   - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/a41d0a58-caad-4bfc-9bbc-cd61b896bc6c" /> Agentforce Specialist Certification Prep *(continued from week 2)*](https://github.com/shaikatmajumdar-gif/salesforce-agentforce-specialist-certification/blob/main/README.md)
 
+- **[<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 4: DMJ Essentials, Platform Essentials & Capstone Work](#-week-4-dmj-essentials-platform--capstone-work)**
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Operational Excellence Hands-On Lab Pre-Work](#-operational-excellence-hands-on-lab-pre-work)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Agentforce L3: Value Creation of Agentforce 360](#-agentforce-l3-value-creation-of-agentforce-360)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 L3: Learn Data 360 Architecture](#-data-360-l3-learn-data-360-architecture)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Claude Code for Building Agentforce Agents](#-claude-code-for-building-agentforce-agents)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/c704ac88-0b27-4846-bac0-b540b7565f38" /> Agentblazer Innovator: Get Hands-On with Prompt Builder](#-agentblazer-innovator-get-hands-on-with-prompt-builder)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/c704ac88-0b27-4846-bac0-b540b7565f38" /> Hands-On Lab: Agentforce Builder & Agent Script](#-hands-on-lab-agentforce-builder--agent-script)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/c704ac88-0b27-4846-bac0-b540b7565f38" /> Agentblazer Legend: Test and Monitor Your Agent](#-agentblazer-legend-test-and-monitor-your-agent)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/a41d0a58-caad-4bfc-9bbc-cd61b896bc6c" /> Platform Administrator Certification Prep *(continued from week 3)*](https://github.com/shaikatmajumdar-gif/salesforce-platform-administrator-certification/blob/main/README.md)
+  - [<img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/a41d0a58-caad-4bfc-9bbc-cd61b896bc6c" /> Agentforce Specialist Certification Prep *(continued from week 3)*](https://github.com/shaikatmajumdar-gif/salesforce-agentforce-specialist-certification/blob/main/README.md)
 
 [🔝 Back to **Top**](#-table-of-contents)
 
@@ -236,6 +246,10 @@
   - 2️⃣ 📄 [Ingest Knowledge Article Data](36-unstructured-data-in-data-360/02-ingest-knowledge-article-data/README.md) · Section · 10 questions
   - 3️⃣ 📄 [Create a Search Index Configuration](36-unstructured-data-in-data-360/03-create-a-search-index-configuration/README.md) · Section · 10 questions
 
+[🔝 Back to **Top**](#-table-of-contents)
+
+---
+
 ### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 4: DMJ Essentials, Platform Essentials & Capstone Work
 
 #### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Operational Excellence Hands-On Lab Pre-Work
@@ -265,7 +279,7 @@
   - 2️⃣ 📄 [Calculate Your Project’s CCR](42-sandbox-project-implementation-and-handoff/02-calculate-your-projects-ccr/README.md) · Section · 9 questions
   - 3️⃣ 📄 [Execute Change Management and Project Handoff](42-sandbox-project-implementation-and-handoff/03-execute-change-management-and-project-handoff/README.md) · Section · 11 questions
 
-#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Agentforce L3: Value Creation of Agentforce 360
+#### <img width="28" height="28" alt="image" src="https://github.com/user-attachments/assets/d4663975-870e-4c7a-b835-f15627bf7418" /> Data 360 L3: Learn Data 360 Architecture
 - 4️⃣3️⃣ 🎓 [Data 360 Advanced Architecture, Governance and Packaging](43-data-360-advanced-architecture-governance-and-packaging/README.md) · Module · 48 questions
   - 1️⃣ 📄 [Design Multi-Org Architectures](43-data-360-advanced-architecture-governance-and-packaging/01-design-multi-org-architectures/README.md) · Section · 10 questions
   - 2️⃣ 📄 [Understand the Open Lakehouse Data Pipeline](43-data-360-advanced-architecture-governance-and-packaging/02-understand-the-open-lakehouse-data-pipeline/README.md) · Section · 10 questions
