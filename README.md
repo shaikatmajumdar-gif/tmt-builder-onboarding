@@ -30,7 +30,7 @@
 
 ## 🗺️ Contents
 
-### :this-week-5234: Week 2: Onboarding Kickoff & Cert Prep
+### <img width="128" height="128" alt="image" src="https://github.com/user-attachments/assets/b674019d-d1da-4775-90bc-96355276e3db" /> Week 2: Onboarding Kickoff & Cert Prep
 
 - 1️⃣ 🎓 [Apex Triggers](01-apex-triggers/README.md) · Module · 22 questions
   - 1️⃣ 📄 [Get Started with Apex Triggers](01-apex-triggers/01-get-started-with-apex-triggers/README.md) · Section · 12 questions
