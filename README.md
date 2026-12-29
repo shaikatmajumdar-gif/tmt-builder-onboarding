@@ -30,6 +30,8 @@
 
 ## 🗺️ Contents
 
+### :this-week-5234: Week 2: Onboarding Kickoff & Cert Prep
+
 - 1️⃣ 🎓 [Apex Triggers](01-apex-triggers/README.md) · Module · 22 questions
   - 1️⃣ 📄 [Get Started with Apex Triggers](01-apex-triggers/01-get-started-with-apex-triggers/README.md) · Section · 12 questions
   - 2️⃣ 📄 [Bulk Apex Triggers](01-apex-triggers/02-bulk-apex-triggers/README.md) · Section · 10 questions
